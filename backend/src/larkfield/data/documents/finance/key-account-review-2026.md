@@ -32,9 +32,9 @@ We have {{OPE-056}} and {{GEN-043}} in total. So a small group carries about as 
 all the others together. A banker would call that a concentration of risk. A dispatcher would
 call it a full trailer. Both are right.
 
-The share is remarkably stable. I had expected that it would jump in summer, when some of the
-food companies ship more. What happens is that others ship less at the same time. We are lucky
-that our customers do not all have the same season.
+The share has slipped a little from quarter to quarter. I had expected it to rise in summer,
+when some of the food companies ship more. What happened is that the other customers grew
+faster. I take that as good news, since it means that we depend less on a few names.
 
 ## The first quarter
 
@@ -64,7 +64,8 @@ that never makes it into a system, and I am grateful for every phone call that b
 
 Compare this with the table above, and you will see that the ranking is not a league table. A
 customer can move from the top to the middle without anything having gone wrong. I would worry
-about a customer who falls for several quarters in a row, and so far there is none.
+about a customer who falls for several quarters in a row. I will look for that in every review
+from now on.
 
 ## The third quarter
 

@@ -69,8 +69,8 @@ sections:
         By service level, we billed {{orders:[[last_month_key]].economy_billed}} for
         economy, {{orders:[[last_month_key]].standard_billed}} for standard and
         {{orders:[[last_month_key]].express_billed}} for express. The balance between them
-        hardly moves from month to month. If it did, I would look for a mistake first and
-        for a trend afterward.
+        moves a little from month to month. Before I call that a trend, I would like to
+        see it last for a season.
       - >-
         Economy accounted for {{orders:[[last_month_key]].economy_orders}} orders this
         time. It fills the corners of trailers that would otherwise leave with air in

@@ -65,9 +65,9 @@ a shift between the service levels and did not find one. Customers seem to choos
 stay with it, whether or not it still fits.
 
 I also compared the average order. Economy came to {{orders:2026-H1.economy_average}}, standard
-to {{orders:2026-H1.standard_average}} and express to {{orders:2026-H1.express_average}}. The
-gap between economy and standard is smaller than most of us would guess. For some customers, the
-faster service would cost hardly more, and nobody has ever told them so.
+to {{orders:2026-H1.standard_average}} and express to {{orders:2026-H1.express_average}}. We
+have never laid these averages side by side for a customer. For some of them, the faster service
+would be well worth the difference, and nobody has ever told them so.
 
 That might be an opportunity. A customer who has been ordering express out of habit could save
 money with standard, and we could plan better. It sounds odd to suggest a cheaper product. But
@@ -107,10 +107,10 @@ were on time. The goal is {{OPE-006}}. Express was late in {{orders:2026-H1.expr
 of the cases, standard in {{orders:2026-H1.standard_late_share}} and economy in
 {{orders:2026-H1.economy_late_share}}.
 
-People expect economy to be the most reliable, because it has the most time. This is not how it
-works. Economy freight waits for a free place, and whatever waits can be forgotten. The
-terminals have started to mark economy pallets that are close to their promise. It would be
-interesting to see whether that helps.
+People expect economy to be far more reliable than the others, because it has the most time. The
+shares do not support that. Economy freight waits for a free place, and whatever waits can be
+forgotten. The terminals have started to mark economy pallets that are close to their promise.
+It would be interesting to see whether that helps.
 
 ## Refunds
 

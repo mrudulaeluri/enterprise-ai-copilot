@@ -12,8 +12,8 @@ updated: 2026-10-19
 ## Revenue
 
 Total revenue in the third quarter was {{FIN-003}}, with warehousing and contract services
-included. It was the best summer that we have had. August was the strongest month, and September
-lost some days to the storms along the river.
+included. It was the best summer that we have had. July was the strongest month for freight, and
+August was the quietest.
 
 ## Costs
 

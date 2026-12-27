@@ -34,13 +34,13 @@ never tells you why. Where I am guessing about the reason, I say so.
 | November | {{orders:2025-11.orders}} | {{orders:2025-11.billed}} | {{orders:2025-11.average}} | {{orders:2025-11.late_share}} |
 | December | {{orders:2025-12.orders}} | {{orders:2025-12.billed}} | {{orders:2025-12.average}} | {{orders:2025-12.late_share}} |
 
-The number of orders is steadier than most people in the building believe. Dispatch remembers
-the evenings on which the dock was full, and those are real. But over a whole month they even
-out with the quiet mornings that nobody talks about.
+The number of orders goes up and down, but less than most people in the building believe.
+Dispatch remembers the evenings on which the dock was full, and those are real. But over a whole
+month they even out with the quiet mornings that nobody talks about.
 
-The value of an average order moves more than the number of orders. It depends on a few large
-shipments. A single customer who moves a warehouse can change the average of a month. So please
-do not call it a trend until it has lasted for a while.
+The value of an average order hardly moves at all. That surprised me, because single shipments
+differ so much. Over a whole month, the large and the small ones cancel each other out. If the
+average ever does jump, I will look for a mistake in the data before I look for a reason.
 
 ## Service levels
 
@@ -112,7 +112,7 @@ review.
 Customers sent us {{orders:2025-H2.refund_requests}} requests and asked for
 {{orders:2025-H2.refund_asked}}. We approved {{orders:2025-H2.refund_approved}} of them and paid
 back {{orders:2025-H2.refund_approved_amount}}. The most common reason was a late delivery, with
-{{orders:2025-H2.refund_late_delivery}} requests. Damage followed with
+{{orders:2025-H2.refund_late_delivery}} requests. Damage was the reason for
 {{orders:2025-H2.refund_damaged_freight}}.
 
 In {{orders:2025-H2.refund_billing_error}} cases, the invoice was wrong. I have gone through all

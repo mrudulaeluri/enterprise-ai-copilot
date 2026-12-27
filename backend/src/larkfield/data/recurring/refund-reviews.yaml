@@ -13,9 +13,9 @@ sections:
       - >-
         The number of requests in the [[last_quarter]] was
         {{orders:[[last_quarter_key]].refund_requests}}, and the amount behind them was
-        {{orders:[[last_quarter_key]].refund_asked}}. Most of them arrived within a few
-        days of the delivery. Those that come in at the last moment are harder to check,
-        since nobody on the dock remembers the pallet.
+        {{orders:[[last_quarter_key]].refund_asked}}. They arrive at any time until the
+        deadline. Those that come in at the last moment are harder to check, since nobody
+        on the dock remembers the pallet.
       - >-
         Customers asked for {{orders:[[last_quarter_key]].refund_requests}} refunds in the
         [[last_quarter]]. Together they asked for
@@ -53,11 +53,11 @@ sections:
     pool:
       - >-
         Delays led the list again, with
-        {{orders:[[last_quarter_key]].refund_late_delivery}} requests. After that came
-        damage with {{orders:[[last_quarter_key]].refund_damaged_freight}}, lost goods
-        with {{orders:[[last_quarter_key]].refund_missing_freight}} and our own invoices
-        with {{orders:[[last_quarter_key]].refund_billing_error}}. The number of requests
-        about damage depends on the weather more than one would think.
+        {{orders:[[last_quarter_key]].refund_late_delivery}} requests. Damage was the
+        reason for {{orders:[[last_quarter_key]].refund_damaged_freight}}, lost goods for
+        {{orders:[[last_quarter_key]].refund_missing_freight}} and our own invoices for
+        {{orders:[[last_quarter_key]].refund_billing_error}}. The number of requests about
+        damage depends on the weather more than one would think.
       - >-
         Late deliveries were the reason for
         {{orders:[[last_quarter_key]].refund_late_delivery}} requests, damaged freight for

@@ -87,8 +87,8 @@ are not. There, express does not earn its cost on most days.
 | Third of 2026 | {{orders:2026-Q3.economy_late_share}} | {{orders:2026-Q3.standard_late_share}} | {{orders:2026-Q3.express_late_share}} |
 
 A late economy pallet annoys somebody. A late express pallet can stop a production line. The
-customer remembers that for years. Even if the shares in the table look alike, the damage is not
-the same.
+customer remembers that for years. Even where the shares in the table are close, the damage is
+not the same.
 
 Support tells me that express customers rarely ask for a refund when something goes wrong. They
 simply order from somebody else the next time. This is why I do not trust the refund figures as
