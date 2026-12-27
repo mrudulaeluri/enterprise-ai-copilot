@@ -1,0 +1,490 @@
+# Facts with the access label "operations". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: OPE-001
+    label: operations
+    topic: economy delivery time
+    statement: 'Economy freight is promised within 7 days of the order.'
+    value: '7 days'
+    accepted: ['seven days']
+    search_terms: ['7 days', 'seven days']
+
+  - id: OPE-002
+    label: operations
+    topic: standard delivery time
+    statement: 'Standard freight is promised within 4 days of the order.'
+    value: '4 days'
+    accepted: ['four days']
+    search_terms: ['4 days', 'four days']
+    earlier:
+      value: '5 days'
+      changed_on: 2025-07-01
+      search_terms: ['5 days', 'five days']
+
+  - id: OPE-003
+    label: operations
+    topic: express delivery time
+    statement: 'Express freight is promised within 2 days of the order.'
+    value: '2 days'
+    accepted: ['48 hours', 'two days']
+    search_terms: ['2 days', '48 hours', 'two days']
+
+  - id: OPE-004
+    label: operations
+    topic: fuel surcharge
+    statement: 'The fuel surcharge is 11.5% of the freight charge.'
+    value: '11.5%'
+    accepted: ['11.5 percent']
+    search_terms: ['11.5%', '11.5 percent']
+    earlier:
+      value: '9.75%'
+      changed_on: 2026-07-01
+      search_terms: ['9.75%', '9.75 percent']
+
+  - id: OPE-005
+    label: operations
+    topic: definition of a late delivery
+    statement: 'A delivery counts as late once it misses the promised delivery time.'
+    value: 'promised delivery time'
+    accepted: ['promised time of delivery']
+    search_terms: ['promised delivery time', 'promised time of delivery']
+
+  - id: OPE-006
+    label: operations
+    topic: on-time delivery target
+    statement: 'The on-time delivery target is 95% of all orders.'
+    value: '95%'
+    accepted: ['95 percent']
+    search_terms: ['95%', '95 percent']
+    earlier:
+      value: '93%'
+      changed_on: 2026-01-01
+      search_terms: ['93%', '93 percent']
+
+  - id: OPE-007
+    label: operations
+    topic: free cancellation period
+    statement: 'An order can be cancelled free of charge until it leaves the terminal.'
+    value: 'leaves the terminal'
+    accepted: ['has left the terminal', 'is shipped']
+    search_terms: ['leaves the terminal', 'has left the terminal', 'is shipped']
+
+  - id: OPE-008
+    label: operations
+    topic: refund request window
+    statement: 'Customers must request a refund within 30 days of delivery.'
+    value: '30 days'
+    accepted: ['thirty days']
+    search_terms: ['30 days', 'thirty days']
+
+  - id: OPE-009
+    label: operations
+    topic: refund decision time
+    statement: 'Every refund request is decided within 7 days.'
+    value: '7 days'
+    accepted: ['seven days']
+    search_terms: ['7 days', 'seven days']
+
+  - id: OPE-010
+    label: operations
+    topic: order number prefix
+    statement: 'Every order number starts with the prefix LF-1.'
+    value: 'LF-1'
+    accepted: ['LF-1xxxxx']
+    search_terms: ['LF-1', 'LF-1xxxxx']
+
+  - id: OPE-011
+    label: operations
+    topic: order system start date
+    statement: 'The current order system holds all orders placed since July 1, 2025.'
+    value: 'July 1, 2025'
+    accepted: ['1 July 2025', 'Jul 1, 2025', '2025-07-01', '07/01/2025']
+    search_terms: ['July 1, 2025', '1 July 2025', 'Jul 1, 2025', '2025-07-01', '07/01/2025']
+
+  - id: OPE-012
+    label: operations
+    topic: order system name
+    statement: 'Orders are kept in a system called Switchyard.'
+    value: 'Switchyard'
+    accepted: ['the Switchyard system']
+    search_terms: ['Switchyard', 'the Switchyard system']
+
+  - id: OPE-013
+    label: operations
+    topic: warehouse system name
+    statement: 'The warehouse teams track pallets in a system called Stackline.'
+    value: 'Stackline'
+    accepted: ['the Stackline system']
+    search_terms: ['Stackline', 'the Stackline system']
+
+  - id: OPE-014
+    label: operations
+    topic: route planning tool
+    statement: 'Dispatchers plan routes with a tool called Milewise.'
+    value: 'Milewise'
+    accepted: ['the Milewise tool']
+    search_terms: ['Milewise', 'the Milewise tool']
+
+  - id: OPE-015
+    label: operations
+    topic: dispatch opening time
+    statement: 'The dispatch desk opens at 5:00 AM every day.'
+    value: '5:00 AM'
+    accepted: ['5:00 a.m.', '05:00']
+    search_terms: ['5:00 AM', '5:00 a.m.', '05:00']
+
+  - id: OPE-016
+    label: operations
+    topic: dispatch closing time
+    statement: 'The dispatch desk closes at 11:30 PM every day.'
+    value: '11:30 PM'
+    accepted: ['11:30 p.m.', '23:30']
+    search_terms: ['11:30 PM', '11:30 p.m.', '23:30']
+
+  - id: OPE-017
+    label: operations
+    topic: number of tractors
+    statement: 'The fleet includes 38 tractors.'
+    value: '38 tractors'
+    accepted: ['thirty-eight tractors']
+    search_terms: ['38 tractors', 'thirty-eight tractors']
+
+  - id: OPE-018
+    label: operations
+    topic: number of box trucks
+    statement: 'The fleet includes 34 box trucks.'
+    value: '34 box trucks'
+    accepted: ['thirty-four box trucks']
+    search_terms: ['34 box trucks', 'thirty-four box trucks']
+
+  - id: OPE-019
+    label: operations
+    topic: number of cargo vans
+    statement: 'The fleet includes 16 cargo vans.'
+    value: '16 cargo vans'
+    accepted: ['sixteen cargo vans']
+    search_terms: ['16 cargo vans', 'sixteen cargo vans']
+
+  - id: OPE-020
+    label: operations
+    topic: number of trailers
+    statement: 'Larkfield owns 126 trailers of all types.'
+    value: '126 trailers'
+    accepted: []
+    search_terms: ['126 trailers']
+
+  - id: OPE-021
+    label: operations
+    topic: number of refrigerated trailers
+    statement: 'Of the trailers, 18 refrigerated trailers can carry chilled freight.'
+    value: '18 refrigerated trailers'
+    accepted: ['18 reefer trailers', 'eighteen refrigerated trailers']
+    search_terms: ['18 refrigerated trailers', '18 reefer trailers', 'eighteen refrigerated trailers']
+
+  - id: OPE-022
+    label: operations
+    topic: number of drivers
+    statement: 'Larkfield employs 68 drivers.'
+    value: '68 drivers'
+    accepted: ['sixty-eight drivers']
+    search_terms: ['68 drivers', 'sixty-eight drivers']
+
+  - id: OPE-023
+    label: operations
+    topic: daily driving limit
+    statement: 'Company policy limits each driver to 10 hours behind the wheel per day.'
+    value: '10 hours'
+    accepted: ['ten hours']
+    search_terms: ['10 hours', 'ten hours']
+
+  - id: OPE-024
+    label: operations
+    topic: vehicle inspection before departure
+    statement: 'Drivers spend at least 20 minutes inspecting the vehicle before departure.'
+    value: '20 minutes'
+    accepted: ['twenty minutes']
+    search_terms: ['20 minutes', 'twenty minutes']
+
+  - id: OPE-025
+    label: operations
+    topic: preventive maintenance interval
+    statement: 'Each vehicle gets preventive maintenance every 15,000 miles.'
+    value: '15,000 miles'
+    accepted: ['15000 miles']
+    search_terms: ['15,000 miles', '15000 miles']
+    earlier:
+      value: '20,000 miles'
+      changed_on: 2026-05-04
+      search_terms: ['20,000 miles', '20000 miles']
+
+  - id: OPE-026
+    label: operations
+    topic: tire replacement depth
+    statement: 'Steer tires are replaced when the tread is down to 5/32 inch.'
+    value: '5/32 inch'
+    accepted: ['5/32 of an inch', '5/32"']
+    search_terms: ['5/32 inch', '5/32 of an inch', '5/32"']
+
+  - id: OPE-027
+    label: operations
+    topic: yard speed limit
+    statement: 'The speed limit in every terminal yard is 10 miles per hour.'
+    value: '10 miles per hour'
+    accepted: ['10 mph', 'ten miles per hour']
+    search_terms: ['10 miles per hour', '10 mph', 'ten miles per hour']
+
+  - id: OPE-028
+    label: operations
+    topic: maximum pallet weight
+    statement: 'A single pallet may weigh at most 2,200 pounds.'
+    value: '2,200 pounds'
+    accepted: ['2,200 lb', '2,200 lbs', '2200 pounds']
+    search_terms: ['2,200 pounds', '2,200 lb', '2,200 lbs', '2200 pounds']
+
+  - id: OPE-029
+    label: operations
+    topic: maximum pallet height
+    statement: 'A loaded pallet may be at most 84 inches tall.'
+    value: '84 inches'
+    accepted: ['7 feet', 'eighty-four inches']
+    search_terms: ['84 inches', '7 feet', 'eighty-four inches']
+
+  - id: OPE-030
+    label: operations
+    topic: pallets per trailer
+    statement: 'A standard trailer holds 26 pallets in a single layer.'
+    value: '26 pallets'
+    accepted: ['twenty-six pallets']
+    search_terms: ['26 pallets', 'twenty-six pallets']
+
+  - id: OPE-031
+    label: operations
+    topic: dock doors in Columbus
+    statement: 'The Columbus terminal has 24 dock doors.'
+    value: '24 dock doors'
+    accepted: ['twenty-four dock doors']
+    search_terms: ['24 dock doors', 'twenty-four dock doors']
+
+  - id: OPE-032
+    label: operations
+    topic: dock doors in Indianapolis
+    statement: 'The Indianapolis terminal has 16 dock doors.'
+    value: '16 dock doors'
+    accepted: ['sixteen dock doors']
+    search_terms: ['16 dock doors', 'sixteen dock doors']
+
+  - id: OPE-033
+    label: operations
+    topic: dock doors in Louisville
+    statement: 'The Louisville terminal has 12 dock doors.'
+    value: '12 dock doors'
+    accepted: ['twelve dock doors']
+    search_terms: ['12 dock doors', 'twelve dock doors']
+
+  - id: OPE-034
+    label: operations
+    topic: dock doors in Pittsburgh
+    statement: 'The Pittsburgh terminal has 10 dock doors.'
+    value: '10 dock doors'
+    accepted: ['ten dock doors']
+    search_terms: ['10 dock doors', 'ten dock doors']
+
+  - id: OPE-035
+    label: operations
+    topic: dock doors in Toledo
+    statement: 'The Toledo terminal has 6 dock doors.'
+    value: '6 dock doors'
+    accepted: ['six dock doors']
+    search_terms: ['6 dock doors', 'six dock doors']
+
+  - id: OPE-036
+    label: operations
+    topic: Columbus warehouse size
+    statement: 'The Columbus warehouse covers 118,000 square feet.'
+    value: '118,000 square feet'
+    accepted: ['118,000 sq ft', '118000 square feet']
+    search_terms: ['118,000 square feet', '118,000 sq ft', '118000 square feet']
+    earlier:
+      value: '96,000 square feet'
+      changed_on: 2025-09-15
+      search_terms: ['96,000 square feet', '96000 square feet']
+
+  - id: OPE-037
+    label: operations
+    topic: free loading time
+    statement: 'Each stop includes 2 hours of free loading or unloading time.'
+    value: '2 hours'
+    accepted: ['two hours']
+    search_terms: ['2 hours', 'two hours']
+
+  - id: OPE-038
+    label: operations
+    topic: detention rate
+    statement: 'Waiting time beyond the free period costs the customer $75 per hour.'
+    value: '$75'
+    accepted: ['75 dollars']
+    search_terms: ['$75', '75 dollars']
+    earlier:
+      value: '$68'
+      changed_on: 2026-02-02
+      search_terms: ['$68', '68 dollars']
+
+  - id: OPE-039
+    label: operations
+    topic: liftgate fee
+    statement: 'A delivery that needs a liftgate costs an extra $95.'
+    value: '$95'
+    accepted: ['95 dollars']
+    search_terms: ['$95', '95 dollars']
+
+  - id: OPE-040
+    label: operations
+    topic: residential delivery fee
+    statement: 'A delivery to a home address costs an extra $110.'
+    value: '$110'
+    accepted: ['110 dollars']
+    search_terms: ['$110', '110 dollars']
+
+  - id: OPE-041
+    label: operations
+    topic: chilled freight temperature
+    statement: 'Chilled freight is kept at 34 to 38 degrees Fahrenheit.'
+    value: '34 to 38 degrees Fahrenheit'
+    accepted: ['34 to 38 F', '34-38 degrees Fahrenheit', 'between 34 and 38 degrees Fahrenheit', 'thirty-four to 38 degrees Fahrenheit']
+    search_terms: ['34 to 38 degrees Fahrenheit', '34 to 38 F', '34-38 degrees Fahrenheit', 'between 34 and 38 degrees Fahrenheit', 'thirty-four to 38 degrees Fahrenheit']
+
+  - id: OPE-042
+    label: operations
+    topic: forbidden freight
+    statement: 'Larkfield never accepts explosives as freight.'
+    value: 'explosives'
+    accepted: ['explosive materials']
+    search_terms: ['explosives', 'explosive materials']
+
+  - id: OPE-043
+    label: operations
+    topic: wind limit
+    statement: 'Empty trailers stay parked when wind gusts exceed 55 miles per hour.'
+    value: '55 miles per hour'
+    accepted: ['55 mph', 'fifty-five miles per hour']
+    search_terms: ['55 miles per hour', '55 mph', 'fifty-five miles per hour']
+
+  - id: OPE-044
+    label: operations
+    topic: delivery attempts
+    statement: 'The freight charge covers 2 delivery attempts.'
+    value: '2 delivery attempts'
+    accepted: ['2 attempts', 'two delivery attempts']
+    search_terms: ['2 delivery attempts', '2 attempts', 'two delivery attempts']
+
+  - id: OPE-045
+    label: operations
+    topic: storage after failed delivery
+    statement: 'Undelivered freight is stored for 5 days before it goes back to the sender.'
+    value: '5 days'
+    accepted: ['five days']
+    search_terms: ['5 days', 'five days']
+
+  - id: OPE-046
+    label: operations
+    topic: photos of damaged freight
+    statement: 'Drivers take at least 4 photos of any damaged freight.'
+    value: '4 photos'
+    accepted: ['four photos']
+    search_terms: ['4 photos', 'four photos']
+
+  - id: OPE-047
+    label: operations
+    topic: cross-dock time limit
+    statement: 'Freight may stay on the cross-dock floor for at most 18 hours.'
+    value: '18 hours'
+    accepted: ['eighteen hours']
+    search_terms: ['18 hours', 'eighteen hours']
+
+  - id: OPE-048
+    label: operations
+    topic: inventory count day
+    statement: 'The warehouses count part of their inventory every Wednesday.'
+    value: 'every Wednesday'
+    accepted: ['on Wednesdays', 'each Wednesday']
+    search_terms: ['every Wednesday', 'on Wednesdays', 'each Wednesday']
+
+  - id: OPE-049
+    label: operations
+    topic: Dispatch Manager
+    statement: 'Andre Lachapelle is the Dispatch Manager.'
+    value: 'Andre Lachapelle'
+    accepted: ['Lachapelle']
+    search_terms: ['Andre Lachapelle', 'Lachapelle']
+
+  - id: OPE-050
+    label: operations
+    topic: Fleet Maintenance Manager
+    statement: 'Harriet Dunleavy is the Fleet Maintenance Manager.'
+    value: 'Harriet Dunleavy'
+    accepted: ['Dunleavy']
+    search_terms: ['Harriet Dunleavy', 'Dunleavy']
+
+  - id: OPE-051
+    label: operations
+    topic: Columbus Terminal Manager
+    statement: 'Marcus Pellegrin is the Columbus Terminal Manager.'
+    value: 'Marcus Pellegrin'
+    accepted: ['Pellegrin']
+    search_terms: ['Marcus Pellegrin', 'Pellegrin']
+
+  - id: OPE-052
+    label: operations
+    topic: Indianapolis Terminal Manager
+    statement: 'Yolanda Briscoe is the Indianapolis Terminal Manager.'
+    value: 'Yolanda Briscoe'
+    accepted: ['Briscoe']
+    search_terms: ['Yolanda Briscoe', 'Briscoe']
+
+  - id: OPE-053
+    label: operations
+    topic: Louisville Terminal Manager
+    statement: 'Silas Whitcombe is the Louisville Terminal Manager.'
+    value: 'Silas Whitcombe'
+    accepted: ['Whitcombe']
+    search_terms: ['Silas Whitcombe', 'Whitcombe']
+
+  - id: OPE-054
+    label: operations
+    topic: Pittsburgh Terminal Manager
+    statement: 'Noor Haddadin is the Pittsburgh Terminal Manager.'
+    value: 'Noor Haddadin'
+    accepted: ['Haddadin']
+    search_terms: ['Noor Haddadin', 'Haddadin']
+
+  - id: OPE-055
+    label: operations
+    topic: Toledo Terminal Manager
+    statement: 'Gretchen Viklund is the Toledo Terminal Manager.'
+    value: 'Gretchen Viklund'
+    accepted: ['Viklund']
+    search_terms: ['Gretchen Viklund', 'Viklund']
+
+  - id: OPE-056
+    label: operations
+    topic: number of key accounts
+    statement: 'The sales team looks after 12 key accounts.'
+    value: '12 key accounts'
+    accepted: ['twelve key accounts']
+    search_terms: ['12 key accounts', 'twelve key accounts']
+
+  - id: OPE-057
+    label: operations
+    topic: peak season
+    statement: 'Peak season runs from October 1 to December 20.'
+    value: 'October 1 to December 20'
+    accepted: ['Oct 1 to Dec 20', 'October 1 through December 20']
+    search_terms: ['October 1 to December 20', 'Oct 1 to Dec 20', 'October 1 through December 20']
+
+  - id: OPE-058
+    label: operations
+    topic: weekly safety meeting time
+    statement: 'The weekly safety meeting starts at 6:15 AM.'
+    value: '6:15 AM'
+    accepted: ['6:15 a.m.', '06:15']
+    search_terms: ['6:15 AM', '6:15 a.m.', '06:15']

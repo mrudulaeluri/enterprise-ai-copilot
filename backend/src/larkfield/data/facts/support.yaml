@@ -1,0 +1,406 @@
+# Facts with the access label "support". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: SUP-001
+    label: support
+    topic: refund limit for support specialists
+    statement: 'A support specialist may approve refunds of up to $1,375 per order.'
+    value: '$1,375'
+    accepted: ['$1375', '1,375 dollars', '1375 dollars']
+    search_terms: ['$1,375', '$1375', '1,375 dollars', '1375 dollars']
+    earlier:
+      value: '$1,150'
+      changed_on: 2026-06-01
+      search_terms: ['$1,150', '$1150', '1,150 dollars', '1150 dollars']
+
+  - id: SUP-002
+    label: support
+    topic: refund limit for the support team lead
+    statement: 'The support team lead may approve refunds of up to $4,650 per order.'
+    value: '$4,650'
+    accepted: ['$4650', '4,650 dollars', '4650 dollars']
+    search_terms: ['$4,650', '$4650', '4,650 dollars', '4650 dollars']
+
+  - id: SUP-003
+    label: support
+    topic: refund limit for the support director
+    statement: 'Refunds above the team lead limit and up to $12,750 need the support director.'
+    value: '$12,750'
+    accepted: ['$12750', '12,750 dollars', '12750 dollars']
+    search_terms: ['$12,750', '$12750', '12,750 dollars', '12750 dollars']
+
+  - id: SUP-004
+    label: support
+    topic: goodwill credit limit per case
+    statement: 'Support may offer one goodwill credit of up to $185.50 per case.'
+    value: '$185.50'
+    accepted: ['185.50 dollars']
+    search_terms: ['$185.50', '185.50 dollars']
+
+  - id: SUP-005
+    label: support
+    topic: goodwill credit limit per year
+    statement: 'Goodwill credits for one customer may not exceed $742.50 per year.'
+    value: '$742.50'
+    accepted: ['742.50 dollars']
+    search_terms: ['$742.50', '742.50 dollars']
+
+  - id: SUP-006
+    label: support
+    topic: escalation path for stalled shipments
+    statement: 'Shipments without movement follow the escalation path called Amber Lantern.'
+    value: 'Amber Lantern'
+    accepted: ['the Amber Lantern path']
+    search_terms: ['Amber Lantern', 'the Amber Lantern path']
+
+  - id: SUP-007
+    label: support
+    topic: highest case priority
+    statement: 'The highest case priority is called Crimson Relay.'
+    value: 'Crimson Relay'
+    accepted: ['Crimson Relay priority']
+    search_terms: ['Crimson Relay', 'Crimson Relay priority']
+
+  - id: SUP-008
+    label: support
+    topic: email response target
+    statement: 'The target for a first reply to an email is 135 minutes.'
+    value: '135 minutes'
+    accepted: []
+    search_terms: ['135 minutes']
+    earlier:
+      value: '165 minutes'
+      changed_on: 2026-03-02
+      search_terms: ['165 minutes']
+
+  - id: SUP-009
+    label: support
+    topic: phone answer target
+    statement: 'The target for answering a call is 42.5 seconds.'
+    value: '42.5 seconds'
+    accepted: []
+    search_terms: ['42.5 seconds']
+
+  - id: SUP-010
+    label: support
+    topic: chat response target
+    statement: 'The target for a first reply in the support chat is 87.5 seconds.'
+    value: '87.5 seconds'
+    accepted: []
+    search_terms: ['87.5 seconds']
+
+  - id: SUP-011
+    label: support
+    topic: backlog alert level
+    statement: 'The team lead is alerted when the backlog passes 215 open cases.'
+    value: '215 open cases'
+    accepted: []
+    search_terms: ['215 open cases']
+
+  - id: SUP-012
+    label: support
+    topic: customer satisfaction score
+    statement: 'Customer satisfaction for the third quarter of 2026 was 4.37 out of 5.'
+    value: '4.37 out of 5'
+    accepted: ['4.37/5']
+    search_terms: ['4.37 out of 5', '4.37/5']
+
+  - id: SUP-013
+    label: support
+    topic: customer satisfaction goal
+    statement: 'The customer satisfaction goal for 2026 is 4.55 out of 5.'
+    value: '4.55 out of 5'
+    accepted: ['4.55/5']
+    search_terms: ['4.55 out of 5', '4.55/5']
+
+  - id: SUP-014
+    label: support
+    topic: first contact resolution rate
+    statement: 'In the third quarter of 2026, support solved 71.8% of cases at first contact.'
+    value: '71.8%'
+    accepted: ['71.8 percent']
+    search_terms: ['71.8%', '71.8 percent']
+    earlier:
+      value: '68.9%'
+      changed_on: 2026-07-01
+      search_terms: ['68.9%', '68.9 percent']
+
+  - id: SUP-015
+    label: support
+    topic: first contact resolution goal
+    statement: 'The goal is to solve 76.4% of cases at first contact.'
+    value: '76.4%'
+    accepted: ['76.4 percent']
+    search_terms: ['76.4%', '76.4 percent']
+
+  - id: SUP-016
+    label: support
+    topic: monthly case volume
+    statement: 'Support handled 3,418 cases in November 2026.'
+    value: '3,418 cases'
+    accepted: ['3418 cases']
+    search_terms: ['3,418 cases', '3418 cases']
+
+  - id: SUP-017
+    label: support
+    topic: reopened case rate
+    statement: 'In November 2026, 6.35% of closed cases were reopened.'
+    value: '6.35%'
+    accepted: ['6.35 percent']
+    search_terms: ['6.35%', '6.35 percent']
+
+  - id: SUP-018
+    label: support
+    topic: support case system
+    statement: 'Support cases are kept in a system called Beacon Desk.'
+    value: 'Beacon Desk'
+    accepted: ['the Beacon Desk system']
+    search_terms: ['Beacon Desk', 'the Beacon Desk system']
+    earlier:
+      value: 'Harbor Inbox'
+      changed_on: 2025-10-06
+      search_terms: ['Harbor Inbox']
+
+  - id: SUP-019
+    label: support
+    topic: escalation mailbox
+    statement: 'Urgent cases are forwarded to escalations-desk@larkfield.example.'
+    value: 'escalations-desk@larkfield.example'
+    accepted: []
+    search_terms: ['escalations-desk@larkfield.example']
+
+  - id: SUP-020
+    label: support
+    topic: escalation phone line
+    statement: 'The internal escalation line for support is 614-555-0117.'
+    value: '614-555-0117'
+    accepted: ['(614) 555-0117']
+    search_terms: ['614-555-0117', '(614) 555-0117']
+
+  - id: SUP-021
+    label: support
+    topic: after-hours support phone
+    statement: 'The support lead on duty after hours answers at 614-555-0163.'
+    value: '614-555-0163'
+    accepted: ['(614) 555-0163']
+    search_terms: ['614-555-0163', '(614) 555-0163']
+
+  - id: SUP-022
+    label: support
+    topic: reply text for late deliveries
+    statement: 'The approved reply for a late delivery is Macro LT-204.'
+    value: 'Macro LT-204'
+    accepted: ['LT-204']
+    search_terms: ['Macro LT-204', 'LT-204']
+
+  - id: SUP-023
+    label: support
+    topic: reply text for damaged freight
+    statement: 'The approved reply for damaged freight is Macro DG-317.'
+    value: 'Macro DG-317'
+    accepted: ['DG-317']
+    search_terms: ['Macro DG-317', 'DG-317']
+
+  - id: SUP-024
+    label: support
+    topic: refund refusal template
+    statement: 'A refused refund is explained with Template RD-452.'
+    value: 'Template RD-452'
+    accepted: ['RD-452']
+    search_terms: ['Template RD-452', 'RD-452']
+
+  - id: SUP-025
+    label: support
+    topic: caller identity check
+    statement: 'Callers prove who they are with the last four digits of the invoice number.'
+    value: 'last four digits of the invoice number'
+    accepted: ['last 4 digits of the invoice number']
+    search_terms: ['last four digits of the invoice number', 'last 4 digits of the invoice number']
+
+  - id: SUP-026
+    label: support
+    topic: abusive caller policy
+    statement: 'A call with an abusive customer may be ended after two recorded warnings.'
+    value: 'two recorded warnings'
+    accepted: ['2 recorded warnings']
+    search_terms: ['two recorded warnings', '2 recorded warnings']
+
+  - id: SUP-027
+    label: support
+    topic: call recording retention
+    statement: 'Call recordings are kept for 395 days.'
+    value: '395 days'
+    accepted: []
+    search_terms: ['395 days']
+
+  - id: SUP-028
+    label: support
+    topic: calls reviewed per month
+    statement: 'The quality team reviews 128 calls per month.'
+    value: '128 calls'
+    accepted: []
+    search_terms: ['128 calls']
+
+  - id: SUP-029
+    label: support
+    topic: quality review pass mark
+    statement: 'An agent passes the quality review with at least 87.5 points.'
+    value: '87.5 points'
+    accepted: []
+    search_terms: ['87.5 points']
+
+  - id: SUP-030
+    label: support
+    topic: support onboarding hours
+    statement: 'New support agents complete 112 hours of onboarding.'
+    value: '112 hours'
+    accepted: []
+    search_terms: ['112 hours']
+
+  - id: SUP-031
+    label: support
+    topic: portal label printing problem
+    statement: 'The problem that makes the portal print labels twice is tracked as Issue WP-1186.'
+    value: 'Issue WP-1186'
+    accepted: ['WP-1186']
+    search_terms: ['Issue WP-1186', 'WP-1186']
+
+  - id: SUP-032
+    label: support
+    topic: portal tracking delay problem
+    statement: 'The problem that delays tracking updates in the portal is tracked as Issue WP-1243.'
+    value: 'Issue WP-1243'
+    accepted: ['WP-1243']
+    search_terms: ['Issue WP-1243', 'WP-1243']
+
+  - id: SUP-033
+    label: support
+    topic: portal label workaround
+    statement: 'Agents fix double labels with the button named Reset Manifest View.'
+    value: 'Reset Manifest View'
+    accepted: ['the Reset Manifest View button']
+    search_terms: ['Reset Manifest View', 'the Reset Manifest View button']
+
+  - id: SUP-034
+    label: support
+    topic: damage claim form
+    statement: 'Damage claims are filed on Form CS-618.'
+    value: 'Form CS-618'
+    accepted: ['CS-618']
+    search_terms: ['Form CS-618', 'CS-618']
+
+  - id: SUP-035
+    label: support
+    topic: freight trace form
+    statement: 'A search for missing freight is opened with Form CS-633.'
+    value: 'Form CS-633'
+    accepted: ['CS-633']
+    search_terms: ['Form CS-633', 'CS-633']
+
+  - id: SUP-036
+    label: support
+    topic: time until freight is declared lost
+    statement: 'Freight is declared lost after 115 hours without a scan.'
+    value: '115 hours'
+    accepted: []
+    search_terms: ['115 hours']
+
+  - id: SUP-037
+    label: support
+    topic: lost freight compensation
+    statement: 'Compensation for lost freight is capped at $2.35 per pound.'
+    value: '$2.35 per pound'
+    accepted: ['$2.35 a pound', '$2.35/lb']
+    search_terms: ['$2.35 per pound', '$2.35 a pound', '$2.35/lb']
+
+  - id: SUP-038
+    label: support
+    topic: late delivery credit
+    statement: 'The credit for a late delivery is 8.25% of the freight charge.'
+    value: '8.25%'
+    accepted: ['8.25 percent']
+    search_terms: ['8.25%', '8.25 percent']
+    earlier:
+      value: '6.75%'
+      changed_on: 2026-07-01
+      search_terms: ['6.75%', '6.75 percent']
+
+  - id: SUP-039
+    label: support
+    topic: severe delay credit
+    statement: 'The credit for a delivery more than three days late is 17.5% of the freight charge.'
+    value: '17.5%'
+    accepted: ['17.5 percent']
+    search_terms: ['17.5%', '17.5 percent']
+
+  - id: SUP-040
+    label: support
+    topic: repeat complaint review
+    statement: 'A customer with three complaints in a quarter goes through the Orange Flag Review.'
+    value: 'Orange Flag Review'
+    accepted: ['Orange Flag process']
+    search_terms: ['Orange Flag Review', 'Orange Flag process']
+
+  - id: SUP-041
+    label: support
+    topic: main cause of complaints
+    statement: 'The main cause of complaints in the third quarter of 2026 was missed delivery windows.'
+    value: 'missed delivery windows'
+    accepted: ['missed delivery window']
+    search_terms: ['missed delivery windows', 'missed delivery window']
+
+  - id: SUP-042
+    label: support
+    topic: share of the main complaint cause
+    statement: 'The main cause made up 38.6% of all complaints in the third quarter of 2026.'
+    value: '38.6%'
+    accepted: ['38.6 percent']
+    search_terms: ['38.6%', '38.6 percent']
+
+  - id: SUP-043
+    label: support
+    topic: average call length
+    statement: 'The average support call lasts 412 seconds.'
+    value: '412 seconds'
+    accepted: []
+    search_terms: ['412 seconds']
+
+  - id: SUP-044
+    label: support
+    topic: refund payout run
+    statement: 'Approved refunds are paid in the weekly batch called the Thursday Ledger Run.'
+    value: 'Thursday Ledger Run'
+    accepted: ['Ledger Run']
+    search_terms: ['Thursday Ledger Run', 'Ledger Run']
+
+  - id: SUP-045
+    label: support
+    topic: satisfaction survey delay
+    statement: 'The satisfaction survey goes out 26.5 hours after delivery.'
+    value: '26.5 hours'
+    accepted: []
+    search_terms: ['26.5 hours']
+
+  - id: SUP-046
+    label: support
+    topic: support knowledge base
+    statement: 'Support articles are kept in a knowledge base called the Lantern Shelf.'
+    value: 'Lantern Shelf'
+    accepted: ['Lantern Shelf wiki']
+    search_terms: ['Lantern Shelf', 'Lantern Shelf wiki']
+
+  - id: SUP-047
+    label: support
+    topic: duplicate refund report
+    statement: 'Possible duplicate refunds are listed in Report RF-509.'
+    value: 'Report RF-509'
+    accepted: ['RF-509']
+    search_terms: ['Report RF-509', 'RF-509']
+
+  - id: SUP-048
+    label: support
+    topic: callback promise
+    statement: 'A promised callback is made within 105 minutes.'
+    value: '105 minutes'
+    accepted: []
+    search_terms: ['105 minutes']

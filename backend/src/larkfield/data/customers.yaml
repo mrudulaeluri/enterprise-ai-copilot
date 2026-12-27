@@ -1,0 +1,65 @@
+# Larkfield's 60 business customers, all invented. Edge cases are marked:
+#   similar_to: a customer whose name is easy to confuse with this one
+#   no_refunds: the generator never creates a refund for this customer
+
+customers:
+  - {name: Haverlock Grocers, tier: key, city: Columbus, state: OH}
+  - {name: Stonemill Building Supply, tier: key, city: Indianapolis, state: IN}
+  - {name: Quarrystone Beverages, tier: key, city: Louisville, state: KY}
+  - {name: Brightwall Foods, tier: key, city: Cincinnati, state: OH, similar_to: Brightwell Foods}
+  - {name: Northgate Paper Mill, tier: key, city: Dayton, state: OH, similar_to: North Gate Papers}
+  - {name: Ferrowick Auto Parts, tier: key, city: Detroit, state: MI}
+  - {name: Oxbow Home Appliances, tier: key, city: Fort Wayne, state: IN}
+  - {name: Tallgrass Pet Nutrition, tier: key, city: Peoria, state: IL}
+  - {name: Merriden Glassworks, tier: key, city: Pittsburgh, state: PA}
+  - {name: Calloway Farm Equipment, tier: key, city: Lexington, state: KY}
+  - {name: Vantrell Packaging, tier: key, city: Toledo, state: OH, no_refunds: true}
+  - {name: Hollowbrook Dairy, tier: key, city: Grand Rapids, state: MI}
+  - {name: Brightwell Foods, tier: standard, city: Akron, state: OH, similar_to: Brightwall Foods}
+  - {name: North Gate Papers, tier: standard, city: Canton, state: OH, similar_to: Northgate Paper Mill}
+  - {name: Halden Medical Supply, tier: standard, city: Bloomington, state: IN, similar_to: Haldane Medical Supply}
+  - {name: Haldane Medical Supply, tier: standard, city: Bloomington, state: IL, similar_to: Halden Medical Supply}
+  - {name: Kessler and Rowe Tools, tier: standard, city: Erie, state: PA, similar_to: Kestler Rowe Tooling}
+  - {name: Kestler Rowe Tooling, tier: standard, city: Lansing, state: MI, similar_to: Kessler and Rowe Tools}
+  - {name: Pennywhistle Toys, tier: standard, city: Springfield, state: OH, no_refunds: true}
+  - {name: Dunmarrow Candles, tier: standard, city: Bowling Green, state: KY, no_refunds: true}
+  - {name: Larchmere Books, tier: standard, city: Ann Arbor, state: MI, no_refunds: true}
+  - {name: Saltbox Ceramics, tier: standard, city: Wheeling, state: WV, no_refunds: true}
+  - {name: Applecrest Orchards, tier: standard, city: Mansfield, state: OH}
+  - {name: Birchline Cabinets, tier: standard, city: Evansville, state: IN}
+  - {name: Bluestem Garden Centers, tier: standard, city: Champaign, state: IL}
+  - {name: Bramblewood Textiles, tier: standard, city: Youngstown, state: OH}
+  - {name: Cedar Hollow Lighting, tier: standard, city: Kalamazoo, state: MI}
+  - {name: Copperline Plumbing Supply, tier: standard, city: Charleston, state: WV}
+  - {name: Cranfield Canvas, tier: standard, city: Terre Haute, state: IN}
+  - {name: Dovetail Flooring, tier: standard, city: Zanesville, state: OH}
+  - {name: Eastmoor Bakery Supply, tier: standard, city: Columbus, state: OH}
+  - {name: Elkridge Outdoor Gear, tier: standard, city: Morgantown, state: WV}
+  - {name: Fallowfield Seeds, tier: standard, city: Decatur, state: IL}
+  - {name: Flintlock Fasteners, tier: standard, city: Flint, state: MI}
+  - {name: Foxhollow Woodcraft, tier: standard, city: South Bend, state: IN}
+  - {name: Gablestone Roofing, tier: standard, city: Lima, state: OH}
+  - {name: Glenwick Sporting Goods, tier: standard, city: Owensboro, state: KY}
+  - {name: Greyfriar Print Shop, tier: standard, city: Harrisburg, state: PA}
+  - {name: Harrowgate Kitchenware, tier: standard, city: Muncie, state: IN}
+  - {name: Ivorytown Soap Works, tier: standard, city: Cincinnati, state: OH}
+  - {name: Junebug Party Goods, tier: standard, city: Rockford, state: IL}
+  - {name: Kettleby Tea Importers, tier: standard, city: Louisville, state: KY}
+  - {name: Lockhaven Hardware, tier: standard, city: Altoona, state: PA}
+  - {name: Maplethorn Syrup, tier: standard, city: Saginaw, state: MI}
+  - {name: Millpond Paint, tier: standard, city: Lafayette, state: IN}
+  - {name: Nettleford Pharmacy Supply, tier: standard, city: Paducah, state: KY}
+  - {name: Oldfield Snacks, tier: standard, city: Sandusky, state: OH}
+  - {name: Pinegrove Mattress, tier: standard, city: Huntington, state: WV}
+  - {name: Quillfeather Stationery, tier: standard, city: Marion, state: OH}
+  - {name: Redbarrel Pickles, tier: standard, city: Battle Creek, state: MI}
+  - {name: Ridgeback Canoes, tier: standard, city: Joliet, state: IL}
+  - {name: Rookwell Insulation, tier: standard, city: Findlay, state: OH}
+  - {name: Silverbirch Linens, tier: standard, city: Kokomo, state: IN}
+  - {name: Sparrowhawk Signs, tier: standard, city: Johnstown, state: PA}
+  - {name: Sunnyside Canning, tier: standard, city: Quincy, state: IL}
+  - {name: Thornbury Tile, tier: standard, city: Newark, state: OH}
+  - {name: Underhill Mushrooms, tier: standard, city: Kennett Square, state: PA}
+  - {name: Wexcombe Water Filters, tier: standard, city: Frankfort, state: KY}
+  - {name: Whitlock Office Products, tier: standard, city: Parkersburg, state: WV}
+  - {name: Yarrow Vitamins, tier: standard, city: Jackson, state: MI}

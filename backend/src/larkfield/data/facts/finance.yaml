@@ -1,0 +1,326 @@
+# Facts with the access label "finance". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: FIN-001
+    label: finance
+    topic: total revenue in 2025
+    statement: 'Total revenue for fiscal year 2025 was $31.46 million.'
+    value: '$31.46 million'
+    accepted: ['31.46 million dollars', '$31.46M', '$31,460,000']
+    search_terms: ['31.46 million', '$31.46M', '31,460,000']
+
+  - id: FIN-002
+    label: finance
+    topic: revenue forecast for 2026
+    statement: 'The revenue forecast for fiscal year 2026 is $34.72 million.'
+    value: '$34.72 million'
+    accepted: ['34.72 million dollars', '$34.72M', '$34,720,000']
+    search_terms: ['34.72 million', '$34.72M', '34,720,000']
+    earlier:
+      value: '$33.15 million'
+      changed_on: 2026-09-14
+      search_terms: ['33.15 million', '$33.15M', '33,150,000']
+
+  - id: FIN-003
+    label: finance
+    topic: total revenue in the third quarter of 2026
+    statement: 'Total revenue in the third quarter of 2026, including warehousing and contract services, was $8.93 million.'
+    value: '$8.93 million'
+    accepted: ['8.93 million dollars', '$8.93M', '$8,930,000']
+    search_terms: ['8.93 million', '$8.93M', '8,930,000']
+
+  - id: FIN-004
+    label: finance
+    topic: freight share of revenue
+    statement: 'Freight brought in 78.42% of total revenue in fiscal year 2025.'
+    value: '78.42%'
+    accepted: ['78.42 percent']
+    search_terms: ['78.42%', '78.42 percent']
+
+  - id: FIN-005
+    label: finance
+    topic: warehousing share of revenue
+    statement: 'Warehousing brought in 14.93% of total revenue in fiscal year 2025.'
+    value: '14.93%'
+    accepted: ['14.93 percent']
+    search_terms: ['14.93%', '14.93 percent']
+
+  - id: FIN-006
+    label: finance
+    topic: contract services share of revenue
+    statement: 'Contract services brought in 6.65% of total revenue in fiscal year 2025.'
+    value: '6.65%'
+    accepted: ['6.65 percent']
+    search_terms: ['6.65%', '6.65 percent']
+
+  - id: FIN-007
+    label: finance
+    topic: gross margin in 2025
+    statement: 'The gross margin for fiscal year 2025 was 23.85%.'
+    value: '23.85%'
+    accepted: ['23.85 percent']
+    search_terms: ['23.85%', '23.85 percent']
+
+  - id: FIN-008
+    label: finance
+    topic: operating margin in 2025
+    statement: 'The operating margin for fiscal year 2025 was 7.42%.'
+    value: '7.42%'
+    accepted: ['7.42 percent']
+    search_terms: ['7.42%', '7.42 percent']
+
+  - id: FIN-009
+    label: finance
+    topic: net income in 2025
+    statement: 'Net income for fiscal year 2025 was $1.684 million.'
+    value: '$1.684 million'
+    accepted: ['1.684 million dollars', '$1.684M', '$1,684,000']
+    search_terms: ['1.684 million', '$1.684M', '1,684,000']
+
+  - id: FIN-010
+    label: finance
+    topic: operating costs in 2025
+    statement: 'Total operating costs for fiscal year 2025 were $29.13 million.'
+    value: '$29.13 million'
+    accepted: ['29.13 million dollars', '$29.13M', '$29,130,000']
+    search_terms: ['29.13 million', '$29.13M', '29,130,000']
+
+  - id: FIN-011
+    label: finance
+    topic: capital budget for 2026
+    statement: 'The capital budget for fiscal year 2026 is $2.865 million.'
+    value: '$2.865 million'
+    accepted: ['2.865 million dollars', '$2.865M', '$2,865,000']
+    search_terms: ['2.865 million', '$2.865M', '2,865,000']
+
+  - id: FIN-012
+    label: finance
+    topic: fuel spending in 2025
+    statement: 'Larkfield spent $3.927 million on fuel in fiscal year 2025.'
+    value: '$3.927 million'
+    accepted: ['3.927 million dollars', '$3.927M', '$3,927,000']
+    search_terms: ['3.927 million', '$3.927M', '3,927,000']
+
+  - id: FIN-013
+    label: finance
+    topic: payroll cost in 2025
+    statement: 'Payroll cost $12.58 million in fiscal year 2025.'
+    value: '$12.58 million'
+    accepted: ['12.58 million dollars', '$12.58M', '$12,580,000']
+    search_terms: ['12.58 million', '$12.58M', '12,580,000']
+
+  - id: FIN-014
+    label: finance
+    topic: insurance cost in 2026
+    statement: 'Fleet and cargo insurance costs $846,300 in fiscal year 2026.'
+    value: '$846,300'
+    accepted: ['$846300', '846,300 dollars', '846300 dollars']
+    search_terms: ['$846,300', '$846300', '846,300 dollars', '846300 dollars']
+
+  - id: FIN-015
+    label: finance
+    topic: cash balance
+    statement: 'The cash balance on November 30, 2026 was $4.218 million.'
+    value: '$4.218 million'
+    accepted: ['4.218 million dollars', '$4.218M', '$4,218,000']
+    search_terms: ['4.218 million', '$4.218M', '4,218,000']
+
+  - id: FIN-016
+    label: finance
+    topic: credit line size
+    statement: 'The company has a credit line of $5.75 million.'
+    value: '$5.75 million'
+    accepted: ['5.75 million dollars', '$5.75M', '$5,750,000']
+    search_terms: ['5.75 million', '$5.75M', '5,750,000']
+
+  - id: FIN-017
+    label: finance
+    topic: credit line balance
+    statement: 'On November 30, 2026, the amount drawn on the credit line was $1.325 million.'
+    value: '$1.325 million'
+    accepted: ['1.325 million dollars', '$1.325M', '$1,325,000']
+    search_terms: ['1.325 million', '$1.325M', '1,325,000']
+
+  - id: FIN-018
+    label: finance
+    topic: credit line interest rate
+    statement: 'The interest rate on the credit line is 6.85%.'
+    value: '6.85%'
+    accepted: ['6.85 percent']
+    search_terms: ['6.85%', '6.85 percent']
+    earlier:
+      value: '7.35%'
+      changed_on: 2026-03-16
+      search_terms: ['7.35%', '7.35 percent']
+
+  - id: FIN-019
+    label: finance
+    topic: days to collect payment
+    statement: 'Customers take 43.7 days on average to pay an invoice.'
+    value: '43.7 days'
+    accepted: []
+    search_terms: ['43.7 days']
+
+  - id: FIN-020
+    label: finance
+    topic: goal for days to collect payment
+    statement: 'The goal is to collect payment within 38.5 days on average.'
+    value: '38.5 days'
+    accepted: []
+    search_terms: ['38.5 days']
+
+  - id: FIN-021
+    label: finance
+    topic: overdue invoices
+    statement: 'Invoices more than 60 days overdue add up to $612,480.'
+    value: '$612,480'
+    accepted: ['$612480', '612,480 dollars', '612480 dollars']
+    search_terms: ['$612,480', '$612480', '612,480 dollars', '612480 dollars']
+
+  - id: FIN-022
+    label: finance
+    topic: bad debt reserve
+    statement: 'The reserve for unpaid invoices is $187,250.'
+    value: '$187,250'
+    accepted: ['$187250', '187,250 dollars', '187250 dollars']
+    search_terms: ['$187,250', '$187250', '187,250 dollars', '187250 dollars']
+
+  - id: FIN-023
+    label: finance
+    topic: operating cost per mile
+    statement: 'It costs $2.874 to run a truck for one mile.'
+    value: '$2.874'
+    accepted: ['2.874 dollars']
+    search_terms: ['$2.874', '2.874 dollars']
+    earlier:
+      value: '$2.791'
+      changed_on: 2026-01-01
+      search_terms: ['$2.791', '2.791 dollars']
+
+  - id: FIN-024
+    label: finance
+    topic: average key account discount
+    statement: 'Key accounts receive an average discount of 13.65%.'
+    value: '13.65%'
+    accepted: ['13.65 percent']
+    search_terms: ['13.65%', '13.65 percent']
+
+  - id: FIN-025
+    label: finance
+    topic: Haverlock Grocers contract minimum
+    statement: 'The key account Haverlock Grocers has committed to at least $864,500 of freight per year.'
+    value: '$864,500'
+    accepted: ['$864500', '864,500 dollars', '864500 dollars']
+    search_terms: ['$864,500', '$864500', '864,500 dollars', '864500 dollars']
+
+  - id: FIN-026
+    label: finance
+    topic: Stonemill Building Supply contract minimum
+    statement: 'The key account Stonemill Building Supply has committed to at least $791,200 of freight per year.'
+    value: '$791,200'
+    accepted: ['$791200', '791,200 dollars', '791200 dollars']
+    search_terms: ['$791,200', '$791200', '791,200 dollars', '791200 dollars']
+
+  - id: FIN-027
+    label: finance
+    topic: Quarrystone Beverages contract minimum
+    statement: 'The key account Quarrystone Beverages has committed to at least $718,600 of freight per year.'
+    value: '$718,600'
+    accepted: ['$718600', '718,600 dollars', '718600 dollars']
+    search_terms: ['$718,600', '$718600', '718,600 dollars', '718600 dollars']
+
+  - id: FIN-028
+    label: finance
+    topic: general rate increase for 2027
+    statement: 'Freight rates will rise by 4.85% on average in January 2027.'
+    value: '4.85%'
+    accepted: ['4.85 percent']
+    search_terms: ['4.85%', '4.85 percent']
+
+  - id: FIN-029
+    label: finance
+    topic: purchase approval limit for managers
+    statement: 'Purchases above $7,850 need approval from the controller.'
+    value: '$7,850'
+    accepted: ['$7850', '7,850 dollars', '7850 dollars']
+    search_terms: ['$7,850', '$7850', '7,850 dollars', '7850 dollars']
+
+  - id: FIN-030
+    label: finance
+    topic: purchase approval limit for the controller
+    statement: 'Purchases above $48,500 need approval from the finance chief.'
+    value: '$48,500'
+    accepted: ['$48500', '48,500 dollars', '48500 dollars']
+    search_terms: ['$48,500', '$48500', '48,500 dollars', '48500 dollars']
+
+  - id: FIN-031
+    label: finance
+    topic: audit firm
+    statement: 'The annual audit is done by Penhallow Marsh Auditors.'
+    value: 'Penhallow Marsh Auditors'
+    accepted: ['Penhallow Marsh']
+    search_terms: ['Penhallow Marsh Auditors', 'Penhallow Marsh']
+
+  - id: FIN-032
+    label: finance
+    topic: audit fee
+    statement: 'The audit for fiscal year 2025 cost $96,400.'
+    value: '$96,400'
+    accepted: ['$96400', '96,400 dollars', '96400 dollars']
+    search_terms: ['$96,400', '$96400', '96,400 dollars', '96400 dollars']
+
+  - id: FIN-033
+    label: finance
+    topic: company bank
+    statement: 'Larkfield banks with Tamber Creek Commerce Bank.'
+    value: 'Tamber Creek Commerce Bank'
+    accepted: ['Tamber Creek Commerce']
+    search_terms: ['Tamber Creek Commerce Bank', 'Tamber Creek Commerce']
+
+  - id: FIN-034
+    label: finance
+    topic: fleet cost center
+    statement: 'Fleet expenses are booked to Cost Center 7140.'
+    value: 'Cost Center 7140'
+    accepted: ['cost centre 7140']
+    search_terms: ['Cost Center 7140', 'cost centre 7140']
+
+  - id: FIN-035
+    label: finance
+    topic: time to close the books
+    statement: 'The finance team closes the books in 6.25 business days.'
+    value: '6.25 business days'
+    accepted: ['6.25 working days']
+    search_terms: ['6.25 business days', '6.25 working days']
+
+  - id: FIN-036
+    label: finance
+    topic: truck lease payment
+    statement: 'Truck leases cost $41,870 per month.'
+    value: '$41,870'
+    accepted: ['$41870', '41,870 dollars', '41870 dollars']
+    search_terms: ['$41,870', '$41870', '41,870 dollars', '41870 dollars']
+
+  - id: FIN-037
+    label: finance
+    topic: Indianapolis rent
+    statement: 'Rent for the Indianapolis terminal is $27,640 per month.'
+    value: '$27,640'
+    accepted: ['$27640', '27,640 dollars', '27640 dollars']
+    search_terms: ['$27,640', '$27640', '27,640 dollars', '27640 dollars']
+
+  - id: FIN-038
+    label: finance
+    topic: marketing budget for 2026
+    statement: 'The marketing budget for fiscal year 2026 is $318,500.'
+    value: '$318,500'
+    accepted: ['$318500', '318,500 dollars', '318500 dollars']
+    search_terms: ['$318,500', '$318500', '318,500 dollars', '318500 dollars']
+
+  - id: FIN-039
+    label: finance
+    topic: Toledo break-even revenue
+    statement: 'The Toledo terminal breaks even at $214,900 of revenue per month.'
+    value: '$214,900'
+    accepted: ['$214900', '214,900 dollars', '214900 dollars']
+    search_terms: ['$214,900', '$214900', '214,900 dollars', '214900 dollars']
