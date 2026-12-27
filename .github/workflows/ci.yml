@@ -1,0 +1,79 @@
+name: CI
+
+# No path filters or job conditions: GitHub counts a skipped required check as passed.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new commit on a pull request cancels its older run. Each run on main gets its
+# own group, so those are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan needs the full history
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.5
+          enable-cache: false
+
+      - name: Install from the lock file
+        run: uv sync --locked --project backend
+
+      - name: Lint, format check, type check and unit tests
+        run: make check
+
+      # "make check" already runs ruff. The gitleaks hook only scans staged changes,
+      # so the next step scans the history instead.
+      - name: File hygiene hooks
+        env:
+          SKIP: ruff-check,ruff-format,gitleaks
+        run: uv run --locked --project backend pre-commit run --all-files --show-diff-on-failure
+
+      - name: Scan the full history for secrets
+        run: make scan-secrets
+
+  stack:
+    name: stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.5
+          enable-cache: false
+
+      - name: Start the local stack
+        run: make up
+
+      - name: Integration tests
+        run: make test-integration
+
+      - name: Show container status and logs
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --timestamps
+
+      - name: Clean up
+        if: always()
+        run: make reset

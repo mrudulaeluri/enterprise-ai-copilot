@@ -1,5 +1,9 @@
 .DEFAULT_GOAL := check
-.PHONY: setup format lint format-check typecheck test check up down reset logs test-integration
+
+# The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
+GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+.PHONY: setup format lint format-check typecheck test check scan-secrets up down reset logs test-integration
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -25,6 +29,19 @@ test:
 
 # Run every quality check; stops with an error if any of them fails
 check: lint format-check typecheck test
+
+# Scan every commit for secrets (needs Docker). A shallow clone is refused, because
+# the scan would miss the older commits. Gitleaks exits 0 even if git fails and it
+# reads no commits, so that case is turned into an error.
+scan-secrets:
+	@test "$$(git rev-parse --is-shallow-repository)" = false || \
+		{ echo "scan-secrets needs a git repository with its full history"; exit 1; }
+	@output=$$(docker run --rm --user "$$(id -u):$$(id -g)" --volume "$(CURDIR):/repo:ro" \
+		$(GITLEAKS_IMAGE) git /repo --redact --verbose --no-banner --no-color 2>&1); \
+	status=$$?; echo "$$output"; \
+	echo "$$output" | grep -q " [1-9][0-9]* commits scanned" || \
+		{ echo "scan-secrets failed: no commits were scanned"; exit 1; }; \
+	exit $$status
 
 # Create .env on first use. The rule has no prerequisites, so an existing file is
 # never overwritten.
