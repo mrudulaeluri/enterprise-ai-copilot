@@ -1,0 +1,164 @@
+first_id: DOC-SUP-131
+title: "Call quality notes, [[month]]"
+type: monthly report
+folder: Support/Call quality
+label: support
+authors: [Rosalind Umarov, Tamsin Oyelaran]
+first: 2025-09-19
+every: month
+count: 15
+slots:
+  topic: [a late pallet, a wrong invoice, a missing label, a broken crate, a changed address, a double pickup]
+  mood: [in a hurry, close to tears, very quiet, rather loud, unusually cheerful, tired of us]
+sections:
+  - heading: What we listened to
+    pool:
+      - >-
+        We went through {{SUP-028}} again, spread over the whole month. A good number were
+        about [[topic]]. The rest was the usual mix. We listened in pairs this time, and
+        that made us fairer, since each of us forgives different things.
+      - >-
+        This round came mostly from the early hours, because we had neglected them.
+        Morning calls are shorter and more direct. One caller, who was [[mood]], had been
+        trying to reach us since dawn. We need to say more clearly when somebody will pick
+        up.
+      - >-
+        We picked calls in which the customer was put on hold. Holding is not bad in
+        itself. It becomes bad when nobody says why or for how long. In a call about
+        [[topic]], the agent came back every minute to say that they were still searching,
+        and the customer relaxed.
+      - >-
+        The selection was random, as always, and by chance it contained several long
+        calls. Long does not mean poor. The longest was about [[topic]], and it ended with
+        a customer who will never have this problem again, because the agent took the time
+        to explain it.
+      - >-
+        We listened to calls from the busiest afternoon of the month. One can hear it. The
+        sentences get shorter and the greetings disappear. Nobody was rude, but a customer
+        who is [[mood]] notices the difference. On such days, we need more people and not
+        better intentions.
+      - >-
+        This time we chose calls that ended without a solution. What happens then? The
+        good ones close with a clear next step, and the weak ones fade out. In a call
+        about [[topic]], both sides thanked each other and nobody knew what would happen
+        next.
+  - heading: What went well
+    pool:
+      - >-
+        Agents repeat the problem before they solve it. This has become a habit, and
+        customers react to it. "Exactly" is the word we hear most often afterward. Even a
+        caller who was [[mood]] at the beginning calmed down as soon as somebody had put
+        the matter into plain words.
+      - >-
+        Everybody asks for the {{SUP-025}} now, without sounding like a border guard. Some
+        explain that it protects the customer. That works very well. We heard only a
+        single caller who objected, and the agent offered to call back and did so.
+      - >-
+        The tone. Really. We heard warmth in places where we would have expected routine.
+        An agent laughed with a customer about [[topic]] without making light of it. One
+        cannot write that into a guide, but we can say that we noticed it.
+      - >-
+        Handovers to the terminals have improved. Agents tell the dock what they need in
+        one sentence, and they stay on the line. A caller who was [[mood]] could hear how
+        different parts of our company worked together, and said that it was nice to
+        listen to.
+      - >-
+        Clear endings. Most agents now close with what they will do and by when. We
+        checked a few of these promises in {{SUP-018}}, and nearly all of them were kept.
+        The rest were kept a little later, with an apology that sounded as if it was
+        meant.
+      - >-
+        Agents admit when they do not know something. "I will find out" is a strong
+        sentence. In a call about [[topic]] it was the turning point, since the customer
+        had already heard several confident answers that were wrong.
+  - heading: What we can do better
+    pool:
+      - >-
+        Too much detail. Customers do not need to know how a cross-dock works to
+        understand that their freight will arrive tomorrow. When a caller is [[mood]],
+        each additional sentence makes it worse. Say the result first and offer the
+        explanation afterward.
+      - >-
+        We still say "I cannot do that" when we mean "somebody else can". The difference
+        is large for the person at the other end. If a decision belongs to the team lead,
+        say so and say when it will be made. Do not leave the customer standing in front
+        of a wall.
+      - >-
+        Notes are written too late. In a case about [[topic]], a second agent had to begin
+        from zero, although the first one had already found the answer. Write down at
+        least a line before you take the next call. You can make it pretty later on.
+      - >-
+        Interruptions. We finish sentences for customers because we have heard them so
+        often. For the caller, it is the first time. Count your breaths if it helps. A
+        caller who was [[mood]] tried to tell us something important and gave up halfway.
+      - >-
+        The start of a call is sometimes hard to understand. We say our own names all day
+        long, and it shows. Slow down for the first sentence. If the customer has to ask
+        who is speaking, the call begins with a small defeat for both of you.
+      - >-
+        Credits are offered too quickly in some calls and not at all in others. If the
+        case fits the rules, say it openly. If it does not, a kind word is worth more than
+        a promise that somebody else has to take back. When you are not sure, ask before
+        you speak.
+  - heading: Training
+    pool:
+      - >-
+        We will practice bad news. In pairs, with real cases, starting with [[topic]]. It
+        is easier to say "it will not arrive today" for the first time to a colleague than
+        to a customer. Bring a sentence that worked for you, and be prepared to have it
+        stolen.
+      - >-
+        New agents will listen to a set of calls that we chose for them. Some are
+        excellent, and some are not. They have to find out which is which and explain why.
+        This teaches more than our comments do, and it is a little humbling for the rest
+        of us.
+      - >-
+        There will be a short session on writing, because our calls are better than our
+        emails. We will take a real message about [[topic]] and cut it in half without
+        losing anything. Everybody will bring one of their own. Names will be removed
+        before we begin.
+      - >-
+        We are going to spend a morning on the dock. When you have seen how freight gets
+        lost, you talk about it differently. Wear closed shoes. The crew has promised to
+        show us the place where labels go to die.
+      - >-
+        A colleague from another team will join the next round of listening. We have
+        become used to our own way of hearing things. A fresh pair of ears may find our
+        favorite phrases as strange as customers do. The result will be on the agenda next
+        month.
+      - >-
+        Everyone who scored below {{SUP-029}} gets a personal talk, and nobody has to be
+        afraid of it. We listen to the call together, and the agent speaks first. In most
+        cases, they notice what we noticed, and a few things on top of it.
+  - heading: A call to remember
+    pool:
+      - >-
+        A caller who was [[mood]] wanted to end the contract. The agent asked what had
+        happened before [[topic]], and it turned out that there was a long story that
+        nobody had ever written down. In the end the customer stayed and asked for the
+        agent by name.
+      - >-
+        Somebody called about [[topic]] and mentioned in passing that a colleague of
+        theirs was in hospital. The agent paused, said something kind and only then went
+        on. It took a moment. The customer mentioned that moment in the survey and not the
+        freight.
+      - >-
+        The agent had made a mistake the day before and called the customer without being
+        asked. "I told you something wrong yesterday." There was a silence, and then the
+        customer laughed. We played this call to the whole team, with permission from both
+        of them.
+      - >-
+        A child answered the phone when we called back about [[topic]]. The agent
+        explained very seriously that we were looking for a pallet, and the child promised
+        to look under the bed. The parent called later, still laughing, and the case was
+        closed in a minute.
+      - >-
+        A customer who does not hear well asked us to write everything down. The agent did
+        so during the call, line by line, and read it back. It took a while. At the end
+        the customer said that nobody had ever done that before. We should offer it more
+        often.
+      - >-
+        In the middle of a long search for [[topic]], the customer began to give the agent
+        directions to a good bakery. The agent wrote them down. The pallet was found, the
+        bakery was visited, and there was cake for the team. We have no rule for this, and
+        we do not want one.

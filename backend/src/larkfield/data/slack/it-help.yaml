@@ -1,0 +1,120 @@
+id: CLF003
+name: it-help
+label: general
+private: false
+topic: "Stuck? Ask here. Urgent things: call the help desk"
+members:
+  - Marguerite Tolliver
+  - Priyanka Vellore
+  - Adaeze Nwosu
+  - Desmond Achterberg
+  - Bettina Kowalczyk
+  - Omar Rashidi
+  - Leonie Farquhar
+  - Felicity Nakagawa
+  - Mireille Fontaine
+  - Ruben Ostrander
+  - Dominic Varga
+  - Winona Estrella
+  - Elliot Prendergast
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+  - Tamsin Oyelaran
+  - Ingrid Sorvaag
+  - Victor Lindqvist
+  - Paloma Quintero
+  - Calvin Okonjo
+  - Hugh Abernethy
+  - Harriet Dunleavy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Silas Whitcombe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Jonah Stavros
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-03-02 08:20"
+    messages:
+      - {by: Hugh Abernethy, text: "my VPN stopped working over the weekend, it says the address does not exist"}
+      - {by: Winona Estrella, text: "you still have the old one saved. it's {{GEN-060}} now, the old name was switched off in February"}
+      - {by: Hugh Abernethy, text: "that did it, thank you"}
+      - {by: Winona Estrella, text: "anyone else with that error: same fix"}
+  - at: "2026-06-11 09:05"
+    messages:
+      - {by: Callum Redfern, text: "which number is the help desk again? the sticker on my laptop is unreadable"}
+      - {by: Elliot Prendergast, text: "{{GEN-049}}"}
+      - {by: Winona Estrella, text: "and new stickers are on my desk, help yourself"}
+  - at: "2026-08-20 10:12"
+    messages:
+      - {by: Paloma Quintero, text: "why did I have to change my password this morning? is something going on?"}
+      - {by: Dominic Varga, text: "I can't go into it here. if you were asked to change it, please do it today. questions by phone please, not in this channel", hints_at_private: true}
+      - {by: Paloma Quintero, text: "ok, done!"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 15
+scripts:
+  - messages:
+      - {by: a, text: "scanner in [[city]] freezes whenever I log in"}
+      - {by: b, text: "does it get to the start screen?"}
+      - {by: a, text: "yes and then nothing"}
+      - {by: b, text: "hold the side button until it buzzes, then try again"}
+      - {by: a, text: "buzzed. works. you're a wizard"}
+    roles:
+      b: [Winona Estrella, Elliot Prendergast]
+  - messages:
+      - {by: a, text: "can't print from [[system]], anyone else?"}
+      - {by: b, text: "same here since this morning"}
+      - {by: c, text: "on it, the print server fell asleep. try again in a few minutes"}
+      - {by: a, text: "it's back, thanks!"}
+    roles:
+      c: [Winona Estrella, Elliot Prendergast]
+  - messages:
+      - {by: a, text: "locked myself out of [[system]] :("}
+      - {by: b, text: "call the desk please, I need to check it's really you"}
+      - {by: a, text: "calling now"}
+    roles:
+      b: [Winona Estrella, Elliot Prendergast]
+  - messages:
+      - {by: a, text: "is [[system]] slow today or is it my connection?"}
+      - {by: b, text: "slow for me too"}
+      - {by: c, text: "we see it. a report got stuck, killing it now"}
+      - {by: c, text: "should be better"}
+      - {by: b, text: "yep, much better"}
+    roles:
+      c: [Winona Estrella, Elliot Prendergast]
+  - messages:
+      - {by: a, text: "I got a weird email about an unpaid parcel. delete?"}
+      - {by: b, text: "please don't delete it, report it first. and don't click anything"}
+      - {by: a, text: "didn't click! reported"}
+      - {by: b, text: "gold star for you"}
+    roles:
+      b: [Dominic Varga, Winona Estrella]
+  - messages:
+      - {by: a, text: "my second screen stays black, tried another cable already"}
+      - {by: b, text: "which dock do you have? round or square"}
+      - {by: a, text: "round"}
+      - {by: b, text: "those are cursed. come by and I'll swap it"}
+    roles:
+      b: [Winona Estrella, Elliot Prendergast]
+# Single messages without a thread.
+single_messages: 45
+single_authors: [Winona Estrella, Elliot Prendergast]
+singles:
+  - {text: "[[system]] will restart at lunch on [[day]], save your work please"}
+  - {text: "All good again with [[system]], thanks for your patience"}
+  - {text: "Please restart your laptop today if you haven't done so this week. Yes, you"}
+  - {text: "If your screen flickers, check the cable first. It's nearly always the cable"}
+  - {text: "New headsets have arrived, pick yours up in [[city]]"}
+  - {text: "Reminder: we will never ask for your password. Not by phone, not by email, not by pigeon"}
+  - {text: "Phones in [[city]] are being updated on [[day]] evening"}
+  - {text: "Can somebody in [[city]] check whether the screen at the gate is on?"}
+  - {text: "Found an unlabeled charger on the third desk by the window. Whose is it?"}
+  - {text: "Turning it off and on again: still undefeated"}
+  - {text: "If you change desks, tell us, so your phone moves with you"}
+  - {text: "The shared drive was read-only for a moment, fixed now"}
+  - {text: "Thank you for the cookies, whoever you are. The team is very happy"}
+  - {text: "Anybody else unable to open the calendar? Never mind, it's back"}
+  - {text: "Please don't unplug the small black box under the printer in [[city]]. It's the network"}

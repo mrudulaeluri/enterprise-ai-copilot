@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed down reset logs test-integration
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed down reset logs test-integration export-content
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -72,3 +72,7 @@ logs: .env
 # Run the tests that need the running database (start it with "make up")
 test-integration: .env
 	cd backend && uv run --locked pytest -m integration --no-cov
+
+# Write Larkfield's documents and Slack data to build/content, to read them
+export-content:
+	cd backend && uv run --locked python -m larkfield.export "$(CURDIR)/build/content"

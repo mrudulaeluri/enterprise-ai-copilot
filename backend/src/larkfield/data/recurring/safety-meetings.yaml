@@ -1,0 +1,114 @@
+first_id: DOC-OPE-151
+title: "Safety meetings in [[month]]"
+type: meeting notes
+folder: Operations/Safety meetings
+label: operations
+authors: [Hugh Abernethy, Calvin Okonjo]
+first: 2026-02-18
+every: month
+count: 10
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+  who: [a driver, a loader, a mechanic, a dispatcher, a shift lead]
+sections:
+  - heading: Topic of the month
+    pool:
+      - >-
+        Backing up. [[^who]] from [[city]] described how a trailer missed a colleague by a
+        hand's width. Everybody had been careful, and both had assumed that the other one
+        could see them. The lesson is simple and hard: if you cannot see your guide, you
+        stop, and you stay there until you can.
+      - >-
+        Lifting. We practiced with empty boxes, and it became clear that nearly all of us
+        bend our backs as soon as nobody is looking. The trainer filmed us, with our
+        permission. Watching ourselves was funnier than any training film, and it worked
+        better.
+      - >-
+        Weather. We talked about ice on the ramps and about wind in the yard. When gusts
+        go above {{OPE-043}}, empty trailers stay put. [[^who]] asked who decides. It is
+        the terminal manager, and nobody else has to argue about it.
+      - >-
+        Tiredness. This was the most honest meeting in a long time. [[^who]] told us about
+        waking up at the wheel for a split second, years ago, and about what it changed.
+        The limit of {{OPE-023}} is not there to annoy anyone. Several people stayed
+        afterward to talk.
+      - >-
+        Forklifts and people on foot. We walked through [[city]] and marked every corner
+        where they meet. There were more than we had thought. The first step will be
+        mirrors, and the next will be separate paths. The drivers asked for a rule about
+        headphones, and they got one.
+  - heading: Reports since the last meeting
+    pool:
+      - >-
+        A pallet tipped over while it was being wrapped. Nobody stood behind it, by luck
+        and not by plan. It was too high for its base. The limit is {{OPE-029}}, and tall
+        pallets need a wider footprint. The wrapping table has been moved away from the
+        walkway.
+      - >-
+        [[^who]] cut a hand on a metal strap in [[city]]. The gloves were in the locker.
+        The cut was cleaned and stitched, and the person is back at work. We now keep
+        strap cutters with a hook at every table, so that nobody has to use a knife.
+      - >-
+        Somebody reported a smell of fuel in the workshop. It was a loose cap, and it was
+        closed within minutes. We mention it because the person was not sure and called
+        anyway. That was right. A false alarm is an exercise, and a missed one is an
+        accident.
+      - >-
+        There were several reports about trucks that go too fast in the yard. The limit is
+        {{OPE-027}}. We will not put up a camera. The gate will simply speak to every
+        driver about it for a week, and we will see whether a friendly face can do what a
+        sign could not.
+      - >-
+        A visitor tripped over a cable in [[city]]. Nothing happened, but the cable had
+        been there since the morning, and many people had stepped over it. We asked
+        ourselves why nobody had picked it up. The honest answer was that everyone thought
+        somebody else would do it.
+  - heading: What we agreed
+    pool:
+      - >-
+        Every terminal checks its ladders before the next meeting and throws away the ones
+        with a wobble. Do not give them to anybody and do not take them home. Send Hugh a
+        photo of the pile. The terminal with the largest one has not failed. It has looked
+        closely.
+      - >-
+        Supervisors will begin each shift with one sentence about a risk of the day. One
+        sentence, not a speech. It may be the wet floor, a new colleague or an odd load.
+        We will try it for a month and then ask the crews whether it helped.
+      - >-
+        The first few minutes after a break are for looking and not for lifting. [[city]]
+        has tried this already. It sounds like lost time, but the crews there say that
+        they start calmer and pick up faster. The others will test it until we meet again.
+      - >-
+        We will buy better lamps for the yard and not more of the cheap ones. [[^who]]
+        brought a sample, and the difference was obvious to everybody. Calvin will ask for
+        the money. Until then, please park the forklifts so that their lights point to the
+        walkway.
+      - >-
+        Anyone who joins a meeting for the first time brings a question. It does not have
+        to be a clever one. New people see what we have stopped seeing, and it is easier
+        to speak when it is expected of you. [[city]] will begin with it.
+  - heading: Open points
+    pool:
+      - >-
+        The question of who pays for lost safety glasses is still open. The safety
+        department thinks that the company should do it and would like to stop talking
+        about it. Calvin will settle it before the next meeting. In the meantime, just
+        take a new pair.
+      - >-
+        We still have no good solution for the narrow stairs in [[city]]. A builder has
+        looked at them, shook his head and left. Until there is a plan, nothing is carried
+        down those stairs by hand, not even something light, and not even just this once.
+      - >-
+        [[^who]] asked for training on angry situations at the gate. It has nothing to do
+        with machines, but it does have to do with safety. Hugh will find out who could do
+        it. If you have been through such a situation, please talk to him, so that the
+        course fits our work.
+      - >-
+        The posters are out of date. Some show trucks that we have not owned for years. We
+        will take them down now and think about new ones afterward. An empty wall is
+        better than one that nobody believes. Ideas are welcome, and drawings even more
+        so.
+      - >-
+        Near misses are still reported far more often in some places than in others. It is
+        unlikely that the quiet places are safer. We will ask there what keeps people from
+        writing something down. If it is the form, we will change the form.

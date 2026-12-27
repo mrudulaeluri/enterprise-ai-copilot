@@ -1,0 +1,128 @@
+first_id: DOC-FIN-131
+title: "Refund review for the [[last_quarter]]"
+type: quarterly report
+folder: Finance/Refund reviews
+label: finance
+authors: [Omar Rashidi, Bettina Kowalczyk]
+first: 2026-01-20
+every: quarter
+count: 4
+sections:
+  - heading: Requests
+    pool:
+      - >-
+        The number of requests in the [[last_quarter]] was
+        {{orders:[[last_quarter_key]].refund_requests}}, and the amount behind them was
+        {{orders:[[last_quarter_key]].refund_asked}}. They arrive at any time until the
+        deadline. Those that come in at the last moment are harder to check, since nobody
+        on the dock remembers the pallet.
+      - >-
+        Customers asked for {{orders:[[last_quarter_key]].refund_requests}} refunds in the
+        [[last_quarter]]. Together they asked for
+        {{orders:[[last_quarter_key]].refund_asked}}. We count a request in the quarter in
+        which it reached us, and not in the one in which the freight was delivered.
+        Support has answered all of them.
+      - >-
+        In the [[last_quarter]], {{orders:[[last_quarter_key]].refund_requests}} requests
+        came in, for a total of {{orders:[[last_quarter_key]].refund_asked}}. A few orders
+        had more than one request, because more than one thing had gone wrong. We looked
+        at those by hand, to be sure that nobody received more than the price of the
+        order.
+  - heading: Decisions
+    pool:
+      - >-
+        Support and finance said yes to {{orders:[[last_quarter_key]].refund_approved}}
+        requests and no to {{orders:[[last_quarter_key]].refund_rejected}}. The approved
+        ones add up to {{orders:[[last_quarter_key]].refund_approved_amount}}. I was
+        pleased with the notes. A stranger could follow them, and that is what an auditor
+        is.
+      - >-
+        We approved {{orders:[[last_quarter_key]].refund_approved}} requests and paid
+        {{orders:[[last_quarter_key]].refund_approved_amount}}. We rejected
+        {{orders:[[last_quarter_key]].refund_rejected}}, which would have cost
+        {{orders:[[last_quarter_key]].refund_rejected_amount}}. The reasons for saying no
+        were clear in all the cases that I read. In some of them, the letter could have
+        been kinder.
+      - >-
+        {{orders:[[last_quarter_key]].refund_approved_amount}} went back to customers, in
+        {{orders:[[last_quarter_key]].refund_approved}} payments.
+        {{orders:[[last_quarter_key]].refund_rejected}} requests were turned down. I took
+        a sample and compared the decisions with the photos and the scans. I would have
+        decided nearly all of them in the same way.
+  - heading: Reasons
+    pool:
+      - >-
+        Delays led the list again, with
+        {{orders:[[last_quarter_key]].refund_late_delivery}} requests. Damage was the
+        reason for {{orders:[[last_quarter_key]].refund_damaged_freight}}, lost goods for
+        {{orders:[[last_quarter_key]].refund_missing_freight}} and our own invoices for
+        {{orders:[[last_quarter_key]].refund_billing_error}}. The number of requests about
+        damage depends on the weather more than one would think.
+      - >-
+        Late deliveries were the reason for
+        {{orders:[[last_quarter_key]].refund_late_delivery}} requests, damaged freight for
+        {{orders:[[last_quarter_key]].refund_damaged_freight}} and missing freight for
+        {{orders:[[last_quarter_key]].refund_missing_freight}}. In
+        {{orders:[[last_quarter_key]].refund_billing_error}} cases we had made a mistake
+        on the invoice. Those annoy me the most, because no storm and no traffic jam was
+        involved.
+      - >-
+        Looking at the amounts, customers asked for
+        {{orders:[[last_quarter_key]].refund_late_delivery_amount}} because of delays,
+        {{orders:[[last_quarter_key]].refund_damaged_freight_amount}} because of damage,
+        {{orders:[[last_quarter_key]].refund_missing_freight_amount}} for missing goods
+        and {{orders:[[last_quarter_key]].refund_billing_error_amount}} because of wrong
+        invoices. Damage is cheaper to prevent than to pay for, as the dock crews keep
+        telling us.
+  - heading: Compared with what we billed
+    pool:
+      - >-
+        The orders of these months cost us {{orders:[[last_quarter_key]].cost}} to carry
+        out and were billed at {{orders:[[last_quarter_key]].billed}}. What is left has to
+        pay for everything else, and the refunds come on top. I do not want us to become
+        mean. I want us to pack better.
+      - >-
+        We billed {{orders:[[last_quarter_key]].billed}} for orders placed in this
+        quarter. Next to that, the refunds look small. But a refund comes straight out of
+        the margin, and the margin on the trips was
+        {{orders:[[last_quarter_key]].margin}}. Seen like this, every avoided mistake is
+        worth several new orders.
+      - >-
+        To put this into proportion: the orders of the quarter were billed at
+        {{orders:[[last_quarter_key]].billed}}, and {{orders:[[last_quarter_key]].late}}
+        deliveries were late. Only some of the customers concerned asked for money. I take
+        this as a sign of trust, and I would not want to rely on it for ever.
+  - heading: What we suggest
+    pool:
+      - >-
+        Finance would like to see the photos at the same time as the request. Today they
+        arrive by separate mail, and matching them takes longer than the decision. The
+        portal could ask for them right away. I have talked with support about it, and
+        they would welcome it, too.
+      - >-
+        Let us correct invoices before they go out. A second look at every invoice with a
+        waiting charge would have prevented most of the errors that I saw. It costs
+        somebody a morning a week. That is less than we spend on apologizing, and it is
+        far more pleasant.
+      - >-
+        Please tell customers when the money will arrive. Many of them call again after a
+        refund has been approved, because it does not show up at once. A single sentence
+        in the message would save these calls. It has been on our list for some time, and
+        I would like to cross it off.
+  - heading: How to read this review
+    pool:
+      - >-
+        A refund can belong to an order from an earlier quarter, so the amounts here will
+        never match the freight reports line by line. That is not a mistake. If you want
+        to follow a single order from beginning to end, the order system shows both, and I
+        can show you where to look.
+      - >-
+        All figures come from the order system. We add up what customers asked for and
+        what we paid, and we do not estimate anything. Goodwill credits are not included,
+        since support books them separately. If you need a single case, ask me for it and
+        do not go by the totals.
+      - >-
+        This review is for finance and for the managers who decide about refunds. Please
+        do not share the amounts with customers, not even to show them that they are
+        treated fairly. If somebody asks for a comparison, tell them which rule was
+        applied to their case, and leave it at that.

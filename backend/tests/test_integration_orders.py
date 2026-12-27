@@ -8,6 +8,7 @@ from psycopg import Connection, errors, sql
 
 from copilot.config import APP_ROLE, MigrationSettings, Settings
 from larkfield.company import load_company_data
+from larkfield.order_figures import order_figures
 from larkfield.orders import generate
 from larkfield.seed import load
 
@@ -116,3 +117,22 @@ def _checksums(connection: Connection) -> list[object]:
         ).fetchone()
         for table in TABLES
     ]
+
+
+def test_figures_in_finance_documents_match_the_database(admin_connection: Connection) -> None:
+    """The documents quote figures from the generator. SQL has to arrive at the same ones."""
+    figures = order_figures(generate(load_company_data()))
+    rows = admin_connection.execute(
+        """
+        SELECT to_char(ordered_at AT TIME ZONE 'UTC', 'YYYY-MM') AS month,
+               count(*),
+               round(sum(price_cents) FILTER (WHERE status <> 'cancelled') / 100.0),
+               count(*) FILTER (WHERE delivered_at > promised_at)
+        FROM ops.orders GROUP BY month
+        """
+    ).fetchall()
+    assert len(rows) == 18
+    for month, orders, billed, late in rows:
+        assert figures[f"{month}.orders"] == f"{orders:,}"
+        assert figures[f"{month}.billed"] == f"${billed:,}"
+        assert figures[f"{month}.late"] == f"{late:,}"

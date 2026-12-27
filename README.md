@@ -56,11 +56,18 @@ admin user.
 Everything about Larkfield is invented. The data lives in
 `backend/src/larkfield/data`:
 
-- `company.yaml` and `facts/`: offices, employees and 280 facts, each with an access label
+- `company.yaml` and `facts/`: offices, employees and 292 facts, each with an access label
 - `unanswerable.yaml`: plausible topics that the data says nothing about
 - `customers.yaml`: the 60 customers of the orders database
+- `documents/`: 132 documents written one by one, in one folder per access label
+- `recurring/`: 13 series of reports, notes and newsletters, which add 165 documents
+- `slack/`: 12 public and private channels with about 1,200 messages
 
-A generator adds 5,000 orders and 400 refunds, always the same ones. To check the
-files and count the facts, run `uv run python -m larkfield.check` in `backend`.
+A generator adds 5,000 orders and 400 refunds. Every run gives the same orders,
+documents and messages. To read them, run `make export-content` and open
+`build/content`. To check the files and see how much they contain, run
+`uv run python -m larkfield.check` in `backend`.
+
+[docs/content.md](docs/content.md) explains how documents and messages refer to facts.
 
 [docs/permissions.md](docs/permissions.md) shows which role may read what.

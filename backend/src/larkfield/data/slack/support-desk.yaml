@@ -1,0 +1,116 @@
+id: CLF007
+name: support-desk
+label: support
+private: true
+topic: "Daily work of the support team"
+members:
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+  - Tamsin Oyelaran
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-05 14:20"
+    messages:
+      - {by: Tamsin Oyelaran, text: "this customer has had a goodwill credit nearly every month. can I give another one?"}
+      - {by: Kenji Albright, text: "check the total first, there is a yearly cap"}
+      - {by: Tamsin Oyelaran, text: "where do I find the cap?"}
+      - {by: Rosalind Umarov, text: "it's {{SUP-005}} per customer and year. if they're close to it, bring the case to me instead"}
+      - {by: Tamsin Oyelaran, text: "they are VERY close. bringing it"}
+  - at: "2026-03-11 16:55"
+    messages:
+      - {by: Tamsin Oyelaran, text: "a customer asked whether there's anyone they can call at night in an emergency"}
+      - {by: Kenji Albright, text: "not for customers, no. but *you* can call the lead on duty"}
+      - {by: Tamsin Oyelaran, text: "what's the number? it's not on my list"}
+      - {by: Kenji Albright, text: "{{SUP-021}}. save it now, you'll thank me later"}
+      - {by: Tamsin Oyelaran, text: "saved!"}
+  - at: "2026-03-26 11:38"
+    messages:
+      - {by: Tamsin Oyelaran, text: "that last caller was awful. how long do I have to put up with that?"}
+      - {by: Rosalind Umarov, text: "you don't. are you ok?"}
+      - {by: Tamsin Oyelaran, text: "yes, just shaky"}
+      - {by: Rosalind Umarov, text: "rule is {{SUP-026}}, then you may hang up. say clearly that you're recording the warning. and now go outside for a bit"}
+      - {by: Kenji Albright, text: "I've got your line"}
+  - at: "2026-04-22 09:51"
+    messages:
+      - {by: Tamsin Oyelaran, text: "another customer with labels printing double. is there a trick or do I send it to IT?"}
+      - {by: Kenji Albright, text: "there's a button in the portal admin view: {{SUP-033}}"}
+      - {by: Tamsin Oyelaran, text: "that's a name only a developer could love"}
+      - {by: Kenji Albright, text: "press it, wait a moment, print again. works every time"}
+  - at: "2026-06-04 13:07"
+    messages:
+      - {by: Rosalind Umarov, text: "Tobias asked me how long our calls are these days. has anybody looked lately?"}
+      - {by: Kenji Albright, text: "I pulled it this morning, the average is {{SUP-043}}"}
+      - {by: Rosalind Umarov, text: "longer than I thought. invoices?"}
+      - {by: Kenji Albright, text: "invoices."}
+  - at: "2026-07-15 10:26"
+    messages:
+      - {by: Tamsin Oyelaran, text: "customer says the survey came before she even unpacked the freight. when do we send it?"}
+      - {by: Kenji Albright, text: "automatically, {{SUP-045}} after the delivery"}
+      - {by: Tamsin Oyelaran, text: "maybe a bit early for a full trailer"}
+      - {by: Tobias Wendell, text: "good point, I'll put it on the list for the next round"}
+  - at: "2026-09-03 15:33"
+    messages:
+      - {by: Kenji Albright, text: "I think somebody got the money back twice. how do I check without going through everything by hand?"}
+      - {by: Rosalind Umarov, text: "open {{SUP-047}}, it lists possible doubles"}
+      - {by: Kenji Albright, text: "wow. ok. yes, it's on there"}
+      - {by: Rosalind Umarov, text: "thanks for catching it. leave it open, I'll talk to finance"}
+  - at: "2026-10-28 12:14"
+    messages:
+      - {by: Tamsin Oyelaran, text: "I promised a callback, how quickly do I need to do it? customer is nervous"}
+      - {by: Rosalind Umarov, text: "{{SUP-048}} is what we promise. sooner if you can"}
+      - {by: Tamsin Oyelaran, text: "calling right now then"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 14
+scripts:
+  - messages:
+      - {by: a, text: "can somebody take over the call with [[customer]]? I have to run to a training"}
+      - {by: b, text: "I can. anything I should know?"}
+      - {by: a, text: "friendly, but it's their third late truck. notes are in the case"}
+      - {by: b, text: "got it"}
+  - messages:
+      - {by: a, text: "is the terminal in [[city]] picking up for anyone?"}
+      - {by: b, text: "try the shift lead directly, the desk phone is dead"}
+      - {by: a, text: "that worked, thanks"}
+  - messages:
+      - {by: a, text: "how would you word this? customer is wrong but also kind of right"}
+      - {by: b, text: "start with the part where they're right"}
+      - {by: c, text: "and skip the word unfortunately"}
+      - {by: a, text: "sent. they replied with a smiley. magic"}
+  - messages:
+      - {by: a, text: "refund for [[customer]] is above my limit, who can look?"}
+      - {by: b, text: "send me the case"}
+      - {by: a, text: "sent, photos are in there"}
+      - {by: b, text: "approved, clear case. nice notes by the way"}
+    roles:
+      a: [Kenji Albright, Tamsin Oyelaran]
+      b: [Rosalind Umarov, Tobias Wendell]
+  - messages:
+      - {by: a, text: "does anyone speak to [[customer]] regularly? they only want \"the nice one\""}
+      - {by: b, text: "that would be me, obviously"}
+      - {by: c, text: "they mean the other nice one"}
+      - {by: b, text: "ouch"}
+# Single messages without a thread.
+single_messages: 62
+singles:
+  - {text: "morning all, queue is short, enjoy it"}
+  - {text: "logging off chat for a bit, phones are wild"}
+  - {text: "[[customer]] called just to say thank you. framing it"}
+  - {text: "case from [[city]] is solved, freight was in the wrong bay"}
+  - {text: "can someone cover my line for a few minutes?"}
+  - {text: "back!"}
+  - {text: "reminder: read the handover before your first call"}
+  - {text: "that was the longest hold music of my life"}
+  - {text: "customer asked if I'm a robot. I said not before lunch"}
+  - {text: "article about address changes is updated, have a look"}
+  - {text: "who has the headset with the good ear cushion"}
+  - {text: "closed the oldest case on the board. do I get cake"}
+  - {text: "[[customer]] changed their contact, note is on the account"}
+  - {text: "systems are slow, tell people it takes a moment longer today"}
+  - {text: "please add the order number to your notes, my crystal ball is broken"}
+  - {text: "so many angry calls in a row, going for a walk"}
+  - {text: "new template text looks great, thank you whoever wrote it"}
+  - {text: "[[city]] confirmed the pickup for [[day]]"}
+  - {text: "just had the sweetest call, an old driver looking for his former truck"}
+  - {text: "double check the city when you search for [[customer]], please"}
+  - {text: "handover is written, good night everybody"}

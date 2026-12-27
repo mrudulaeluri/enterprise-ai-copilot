@@ -1,0 +1,178 @@
+first_id: DOC-OPE-101
+title: "Dispatch notes, [[date]]"
+type: weekly report
+folder: Operations/Dispatch notes
+label: operations
+authors: [Andre Lachapelle, Yolanda Briscoe, Andre Lachapelle, Marcus Pellegrin]
+first: 2026-07-27
+every: week
+count: 20
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh, Toledo]
+  day: [Monday, Tuesday, Wednesday, Thursday, Friday]
+  road: [the river road, the interstate west of Columbus, the bridge at Louisville, the lake road, the tunnel at Pittsburgh, the bypass south of Dayton]
+  customer: [Applecrest Orchards, Birchline Cabinets, Bluestem Garden Centers, Cedar Hollow Lighting, Dovetail Flooring, Elkridge Outdoor Gear, Fallowfield Seeds, Foxhollow Woodcraft, Cranfield Canvas]
+sections:
+  - heading: How the week went
+    pool:
+      - >-
+        A calm start and a messy end. Everything ran as planned until [[day]], when
+        [[road]] was closed after an accident. We sent the evening trucks the long way
+        round and called every customer who was affected. Nobody was happy about it, but
+        nobody was surprised either, and that is what counts.
+      - >-
+        This was one of the better weeks. Trailers were where they should be, and the plan
+        in {{OPE-014}} needed very few changes by hand. [[city]] even had time to clean
+        out the far end of the dock. Let us not get used to it, but let us remember how it
+        feels.
+      - >-
+        We spent the week catching up. A server update on [[day]] took longer than
+        expected, and for part of the morning we worked on paper. It went better than it
+        sounds. Whoever kept the old forms in the cupboard, thank you, and please tell me
+        where the rest of them are.
+      - >-
+        Heavy volume from [[day]] on, and most of it came in after lunch. [[city]] opened
+        the overflow lane and kept it moving. I would rather have the freight in the
+        morning, and so would everybody else, but the customers have not read our plan.
+      - >-
+        Weather decided the week. On [[day]] we stopped the empty trailers in [[city]]
+        because of the wind and started again after dark. The drivers made good use of the
+        time. The later departures cost us some sleep and no deliveries, as far as I can
+        see at the moment.
+      - >-
+        An odd week with few orders and many questions. Several customers are moving their
+        stock around and want to know what we could do for them. I passed these on to
+        sales. In the meantime we used the quiet days to repair a door in [[city]] that
+        had been stuck since spring.
+      - >-
+        Nothing dramatic happened, and I am grateful for it. The night line between
+        [[city]] and [[city]] left on time every evening. On [[day]], a driver found a
+        pallet with a torn label and brought it home by asking around. That is still the
+        best tracking system we have.
+  - heading: Lanes to watch
+    pool:
+      - >-
+        The lane from [[city]] to [[city]] is too full at the start of the week and half
+        empty toward the end. I would like to shift some of the freight. Terminal
+        managers, please look at which customers could live with a later pickup and tell
+        me before the next plan is made.
+      - >-
+        Watch [[road]]. The construction there moves every few days, and the maps are
+        always a step behind. If you find a better way, tell the desk so that we can pass
+        it on. Do not simply take it and keep the secret to yourself.
+      - >-
+        Deliveries to [[customer]] need more time than we plan. The gate is narrow and the
+        person with the key has a long way to walk. I have added a buffer. If you are
+        early, please wait on the side street and not in front of the neighbor's garage.
+      - >-
+        [[customer]] has a new entrance. The old one is locked, and no sign says so. The
+        papers show the right address from this week on. Drivers who have been going there
+        for years, this note is for you, because you will not look at the papers.
+      - >-
+        Return loads from [[city]] are thin at the moment. If you hear of a customer who
+        ships in that direction, tell sales. A trailer that comes home empty costs us
+        almost as much as a full one, and it is much more boring to drive.
+      - >-
+        The late run to [[city]] has been held up at the same door on several evenings. I
+        went there on [[day]] to have a look. The problem was a stack of empty pallets
+        that nobody owned. They are gone now, and somebody owns the corner.
+      - >-
+        Please leave earlier for [[customer]] next [[day]]. The market next door takes up
+        the entire street from noon. We can get in before that, or we can listen to an
+        accordion for a while, as our driver did last week.
+  - heading: Notes for drivers
+    pool:
+      - >-
+        Do not start without your walk around the truck. On [[day]], somebody found a nail
+        in a tire in [[city]] that way. The limit for steer tires is {{OPE-026}}, and that
+        one would have gone from fine to flat on the way.
+      - >-
+        If a dock keeps you waiting, write down the times. {{^OPE-037:0}} are free, and
+        what comes after that is not. Without the times on paper we cannot ask for
+        anything. A signature next to them is even better, and most receivers will give
+        you one if you ask nicely.
+      - >-
+        Chilled freight: please look at the display at every stop, even when the unit
+        sounds fine. On the way to [[city]] one of them had switched itself off and kept
+        the light on. The range is {{OPE-041}}. If it leaves the range, call before you do
+        anything else.
+      - >-
+        A few people have asked about the daily limit. It is {{OPE-023}} behind the wheel,
+        and no, a short trip across town in your own car does not count, but be honest
+        with yourself about how tired you are. If it gets tight, call us early.
+      - >-
+        Please bring back the load bars. We have bought plenty of them and own very few,
+        according to the shelf in [[city]]. Look behind your seat. No questions will be
+        asked, although I may smile a little when I see where they have been.
+      - >-
+        At [[customer]], please use the bell and do not blow the horn. There is an office
+        above the dock, and the people in it know our phone number. They have used it.
+        They were very polite, and I would like to keep it that way.
+      - >-
+        When you drop a trailer in [[city]], leave the papers in the box and not on the
+        seat. The night shift cannot open the cab. On [[day]] they spent part of the
+        evening looking for a folder that was lying in plain sight behind a locked door.
+  - heading: Yard and equipment
+    pool:
+      - >-
+        We are short of straps in [[city]] and swimming in them in [[city]]. A box goes
+        across on [[day]]. If you see something piling up at your terminal, look at the
+        board before you order more, since it is probably missing somewhere else.
+      - >-
+        A tractor from [[city]] is in the workshop with a noise that nobody else can hear.
+        The driver is certain, and the driver has been right before. {{OPE-050}} has moved
+        it to the front of the line. Until it is back, the early run goes out with a
+        borrowed one.
+      - >-
+        The scanner batteries are getting old. If yours dies before the end of the shift,
+        put a red sticker on it and take another one. Without a sticker it goes back on
+        the charger and fools the next person. We have done this to each other for long
+        enough.
+      - >-
+        Trailer lights: please check the plug before you call the workshop. On [[day]] a
+        mechanic crossed the yard in [[city]] in the rain, only to push it in properly.
+        The mechanic took it well. The second time, I would not count on it.
+      - >-
+        [[city]] has a new forklift, and everybody wants to drive it. Only people with a
+        license may do so, and yes, this includes those who drove the old one for years
+        without anybody asking. The trainer is there on [[day]], so come and get your
+        papers in order.
+      - >-
+        The yard in [[city]] will be paved on [[day]] after the last departure. Please
+        move everything that has wheels to the other side. Whatever is still standing
+        there in the morning will be part of the road for a very long time.
+      - >-
+        The new board in [[city]] shows doors and departures at a glance. It has already
+        saved us a few walks. If something on it is wrong, correct it at once. A board
+        that people do not believe is only a decoration, and an expensive one.
+  - heading: Next week
+    pool:
+      - >-
+        Expect more freight than usual from [[day]] on. Sales told me about a promotion at
+        [[customer]] and at some others. I have held back a truck in [[city]] for it. If
+        the freight does not come, we will use the truck to move empty trailers.
+      - >-
+        I am away for a few days, and Yolanda has the desk. She knows what is open and
+        what can wait. Please do not call me about things that she can decide, since I
+        will only call her to ask. In an emergency, you know the number.
+      - >-
+        A new dispatcher starts on [[day]] and will sit next to me for a while. Be patient
+        on the phone. Say where you are and what you need, and spell the name of the
+        street. We all began with the wrong map in front of us at some point.
+      - >-
+        We will try an earlier departure to [[city]] and see whether the first deliveries
+        get any easier. It is only a test. Tell me what you see out there, the good and
+        the bad. If it only moves the queue to another gate, we go back to the old plan.
+      - >-
+        Please hand in your wishes for days off by [[day]]. I will do what I can. If
+        several people want the same date, talk to each other first. That usually works,
+        and it beats having me draw names from a helmet again.
+      - >-
+        The freight for [[customer]] has to be there before their opening on [[day]]. It
+        is a small load and an important one. It gets its own van, and the driver has the
+        phone number of the manager. Please do not add another stop "because it is on the
+        way".
+      - >-
+        Nothing special is planned, which makes me suspicious. Keep an eye on the weather,
+        look after each other on the dock and tell me early if something starts to wobble.
+        I would rather hear about a problem that goes away than miss one that does not.

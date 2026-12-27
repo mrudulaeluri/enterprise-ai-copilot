@@ -1,0 +1,97 @@
+first_id: DOC-GEN-131
+title: "Notes from the welcome day, [[month]]"
+type: training material
+folder: General/Training
+label: general
+authors: [Mireille Fontaine, Felicity Nakagawa]
+first: 2025-09-05
+every: quarter
+count: 6
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+sections:
+  - heading: The morning
+    pool:
+      - >-
+        We started with a walk through the terminal in [[city]] before anybody had to look
+        at a slide. The new colleagues saw a truck being loaded and asked why the heavy
+        freight was not at the back. It was the best question of the day, and the loader
+        who answered it should teach more often.
+      - >-
+        A good group, a little quiet at first. We asked everybody to say what they had
+        been told about freight before they came to us. The answer was mostly "nothing".
+        After the walk through [[city]] they had plenty to say, above all about the noise
+        and about how friendly the dock crew was.
+      - >-
+        The bus from [[city]] was late, so we turned the program around and began with the
+        paperwork. That was a mistake. People signed things before they knew what the
+        company does. Next time we will wait, drink something warm together and start with
+        the tour, whatever the plan says.
+  - heading: What we told them
+    pool:
+      - >-
+        {{GEN-002}} began in {{GEN-001}} with a single truck, and we still tell the story,
+        because it explains why nobody here is too important to carry a box. We also
+        explained our values, {{GEN-026}}, with an example for each from the last few
+        weeks. The examples were what people remembered.
+      - >-
+        We went through the main numbers that everybody needs: the main line at
+        {{GEN-005}}, the help desk at {{GEN-049}} and the incident line at {{GEN-061}}. We
+        asked them to save all of them right there, in the room. Half of the phones had no
+        battery left, which taught us something, too.
+      - >-
+        We explained how the {{GEN-025}} depend on each other by sending an imaginary
+        pallet around the room. It got lost between sales and dispatch, as in real life.
+        Everybody laughed, and then we talked about how to prevent it. That exercise stays
+        in the program.
+  - heading: Questions they asked
+    pool:
+      - >-
+        Can I change my shift later? Whom do I call if I am ill? Do I have to buy my own
+        boots? How long does my paid time off take to build up? We answered with
+        {{GEN-057}} for the first year and saw several people reach for a calendar at
+        once.
+      - >-
+        Most questions were about insurance. The company pays {{GEN-055}} of the premium,
+        and people wanted to know whether that includes their children. We are not good at
+        explaining this off the top of our heads. Next time somebody from payroll will be
+        there for the entire hour.
+      - >-
+        Somebody asked what happens if they make a mistake. We told them the truth: they
+        will make some, everybody has, and the only bad one is the one that nobody hears
+        about. The room became noticeably more relaxed after that. We should say it in the
+        first hour and not in the last.
+  - heading: What we will change
+    pool:
+      - >-
+        Fewer slides. We say this every time, and there are always more. The part on
+        computers could be a single page, since nobody remembers where to click a week
+        later. The part on safety needs more time and should take place on the dock, where
+        one can see what we are talking about.
+      - >-
+        We need name tags with large letters. We also need a list with the names of the
+        supervisors, so that nobody has to wander around at the end of the day. In
+        [[city]], a new colleague waited in the wrong office for a while and was too
+        polite to say so.
+      - >-
+        Lunch was too short. That is when people meet each other, and it is probably worth
+        more than the hour before it. We will cut the talk about the history of the
+        company in half and give the time to the meal. Whoever wants to know more can ask
+        in between.
+  - heading: Afterward
+    pool:
+      - >-
+        We called everybody a couple of weeks later. Most of them felt welcome. Some had
+        not received a login on time, and in one case the locker was missing its door. We
+        passed that on. The first days tell people what kind of place this is, and a
+        locker says more than a speech.
+      - >-
+        The supervisors told us that this group asked more questions than earlier ones,
+        and that they liked it. One of them suggested that new people should meet a driver
+        as well, since they will be working for them all day without ever seeing them. We
+        will arrange that for the next round.
+      - >-
+        A few of the new colleagues have already offered to help with the next welcome
+        day. They still know what confused them. We gladly accepted. If you have been here
+        for less than a year and would like to join in, tell us, and we will show you the
+        plan for [[city]].
