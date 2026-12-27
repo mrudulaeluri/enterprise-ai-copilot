@@ -464,3 +464,75 @@ facts:
     value: 'teal and slate'
     accepted: ['slate and teal']
     search_terms: ['teal and slate', 'slate and teal']
+
+  - id: GEN-054
+    label: general
+    topic: retirement plan match
+    statement: 'The company matches retirement contributions up to 4.25% of pay.'
+    value: '4.25%'
+    accepted: ['4.25 percent']
+    search_terms: ['4.25%', '4.25 percent']
+    earlier:
+      value: '3.75%'
+      changed_on: 2026-01-01
+      search_terms: ['3.75%', '3.75 percent']
+
+  - id: GEN-055
+    label: general
+    topic: health premium share
+    statement: 'The company pays 81.5% of the health insurance premium.'
+    value: '81.5%'
+    accepted: ['81.5 percent']
+    search_terms: ['81.5%', '81.5 percent']
+
+  - id: GEN-056
+    label: general
+    topic: tuition support
+    statement: 'Tuition support is capped at $4,350 per year.'
+    value: '$4,350'
+    accepted: ['$4350', '4,350 dollars', '4350 dollars']
+    search_terms: ['$4,350', '$4350', '4,350 dollars', '4350 dollars']
+
+  - id: GEN-057
+    label: general
+    topic: first-year paid time off
+    statement: 'Employees earn 17.5 days of paid time off in their first year.'
+    value: '17.5 days'
+    accepted: []
+    search_terms: ['17.5 days']
+
+  - id: GEN-058
+    label: general
+    topic: paid parental leave
+    statement: 'Paid parental leave lasts 10.5 weeks.'
+    value: '10.5 weeks'
+    accepted: []
+    search_terms: ['10.5 weeks']
+
+  - id: GEN-059
+    label: general
+    topic: bereavement policy name
+    statement: 'Time off after a death in the family is covered by the Compassion Days Policy.'
+    value: 'Compassion Days Policy'
+    accepted: ['Compassion Days']
+    search_terms: ['Compassion Days Policy', 'Compassion Days']
+
+  - id: GEN-060
+    label: general
+    topic: VPN address
+    statement: 'Remote staff connect through the VPN at vpn-east.larkfield.example.'
+    value: 'vpn-east.larkfield.example'
+    accepted: []
+    search_terms: ['vpn-east.larkfield.example']
+    earlier:
+      value: 'remote-gate.larkfield.example'
+      changed_on: 2026-02-17
+      search_terms: ['remote-gate.larkfield.example']
+
+  - id: GEN-061
+    label: general
+    topic: security incident phone line
+    statement: 'Security incidents are reported to the phone line 614-555-0188.'
+    value: '614-555-0188'
+    accepted: ['(614) 555-0188']
+    search_terms: ['614-555-0188', '(614) 555-0188']

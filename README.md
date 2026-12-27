@@ -56,7 +56,7 @@ admin user.
 Everything about Larkfield is invented. The data lives in
 `backend/src/larkfield/data`:
 
-- `company.yaml` and `facts/`: offices, employees and 280 facts, each with an access label
+- `company.yaml` and `facts/`: offices, employees and 292 facts, each with an access label
 - `unanswerable.yaml`: plausible topics that the data says nothing about
 - `customers.yaml`: the 60 customers of the orders database
 

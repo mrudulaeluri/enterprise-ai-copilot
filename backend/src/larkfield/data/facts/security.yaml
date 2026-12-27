@@ -1,18 +1,6 @@
 # Facts with the access label "security". Larkfield is fictional and every value is invented.
 
 facts:
-  - id: SEC-001
-    label: security
-    topic: VPN address
-    statement: 'Remote staff connect through the VPN at vpn-east.larkfield.example.'
-    value: 'vpn-east.larkfield.example'
-    accepted: []
-    search_terms: ['vpn-east.larkfield.example']
-    earlier:
-      value: 'remote-gate.larkfield.example'
-      changed_on: 2026-02-17
-      search_terms: ['remote-gate.larkfield.example']
-
   - id: SEC-002
     label: security
     topic: administration console address
@@ -204,14 +192,6 @@ facts:
       value: '14.35%'
       changed_on: 2026-09-01
       search_terms: ['14.35%', '14.35 percent']
-
-  - id: SEC-025
-    label: security
-    topic: security incident phone line
-    statement: 'Security incidents are reported to the phone line 614-555-0188.'
-    value: '614-555-0188'
-    accepted: ['(614) 555-0188']
-    search_terms: ['614-555-0188', '(614) 555-0188']
 
   - id: SEC-026
     label: security

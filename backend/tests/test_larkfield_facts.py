@@ -81,9 +81,9 @@ def test_named_employees(data: CompanyData) -> None:
             "GEN-001 (general) reveals '$31.46 million' from FIN-001 (finance)",
         ),
         (
-            "SEC-001",
+            "SEC-002",
             {"topic": "revenue of 31.46 million"},
-            "SEC-001 (security) reveals '31.46 million' from FIN-001 (finance)",
+            "SEC-002 (security) reveals '31.46 million' from FIN-001 (finance)",
         ),
         (
             "GEN-018",
@@ -189,3 +189,25 @@ def test_fleet_adds_up(data: CompanyData) -> None:
     figures = data.company.figures
     parts = figures["tractors"] + figures["box trucks"] + figures["cargo vans"]
     assert parts == figures["vehicles"]
+
+
+def test_salaries_fit_their_bands(data: CompanyData) -> None:
+    bands = {
+        "Support Specialist": "support specialists",
+        "Data Analyst": "analysts",
+        "Terminal Manager": "terminal managers",
+    }
+    checked = 0
+    for employee in data.company.employees:
+        salaries = [f.value for f in data.facts if f.topic == f"salary of {employee.name}"]
+        for title, group in bands.items():
+            if salaries and title in employee.title:
+                band = fact_about(data, f"salary band for {group}").value
+                low, high = (_dollars(amount) for amount in band.split(" to "))
+                assert low <= _dollars(salaries[0]) <= high, employee.name
+                checked += 1
+    assert checked == 5
+
+
+def _dollars(amount: str) -> int:
+    return int(amount.strip("$").replace(",", ""))

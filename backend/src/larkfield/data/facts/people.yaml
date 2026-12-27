@@ -129,58 +129,6 @@ facts:
     accepted: ['$3250', '3,250 dollars', '3250 dollars']
     search_terms: ['$3,250', '$3250', '3,250 dollars', '3250 dollars']
 
-  - id: PEO-015
-    label: people
-    topic: retirement plan match
-    statement: 'The company matches retirement contributions up to 4.25% of pay.'
-    value: '4.25%'
-    accepted: ['4.25 percent']
-    search_terms: ['4.25%', '4.25 percent']
-    earlier:
-      value: '3.75%'
-      changed_on: 2026-01-01
-      search_terms: ['3.75%', '3.75 percent']
-
-  - id: PEO-016
-    label: people
-    topic: health premium share
-    statement: 'The company pays 81.5% of the health insurance premium.'
-    value: '81.5%'
-    accepted: ['81.5 percent']
-    search_terms: ['81.5%', '81.5 percent']
-
-  - id: PEO-017
-    label: people
-    topic: tuition support
-    statement: 'Tuition support is capped at $4,350 per year.'
-    value: '$4,350'
-    accepted: ['$4350', '4,350 dollars', '4350 dollars']
-    search_terms: ['$4,350', '$4350', '4,350 dollars', '4350 dollars']
-
-  - id: PEO-018
-    label: people
-    topic: first-year paid time off
-    statement: 'Employees earn 17.5 days of paid time off in their first year.'
-    value: '17.5 days'
-    accepted: []
-    search_terms: ['17.5 days']
-
-  - id: PEO-019
-    label: people
-    topic: paid parental leave
-    statement: 'Paid parental leave lasts 10.5 weeks.'
-    value: '10.5 weeks'
-    accepted: []
-    search_terms: ['10.5 weeks']
-
-  - id: PEO-020
-    label: people
-    topic: bereavement policy name
-    statement: 'Time off after a death in the family is covered by the Compassion Days Policy.'
-    value: 'Compassion Days Policy'
-    accepted: ['Compassion Days']
-    search_terms: ['Compassion Days Policy', 'Compassion Days']
-
   - id: PEO-021
     label: people
     topic: top performance rating share
@@ -296,3 +244,99 @@ facts:
     value: '3.42 claims per 200,000 hours'
     accepted: ['3.42 claims per 200000 hours worked']
     search_terms: ['3.42 claims per 200,000 hours', '3.42 claims per 200000 hours worked']
+
+  - id: PEO-035
+    label: people
+    topic: salary of Tamsin Oyelaran
+    statement: 'Support Specialist Tamsin Oyelaran earns $48,650 per year.'
+    value: '$48,650'
+    accepted: ['$48650', '48,650 dollars', '48650 dollars']
+    search_terms: ['$48,650', '$48650', '48,650 dollars', '48650 dollars']
+
+  - id: PEO-036
+    label: people
+    topic: salary of Kenji Albright
+    statement: 'Senior Support Specialist Kenji Albright earns $57,350 per year.'
+    value: '$57,350'
+    accepted: ['$57350', '57,350 dollars', '57350 dollars']
+    search_terms: ['$57,350', '$57350', '57,350 dollars', '57350 dollars']
+
+  - id: PEO-037
+    label: people
+    topic: salary of Elliot Prendergast
+    statement: 'Data Analyst Elliot Prendergast earns $73,900 per year.'
+    value: '$73,900'
+    accepted: ['$73900', '73,900 dollars', '73900 dollars']
+    search_terms: ['$73,900', '$73900', '73,900 dollars', '73900 dollars']
+
+  - id: PEO-038
+    label: people
+    topic: salary of Yolanda Briscoe
+    statement: 'Indianapolis Terminal Manager Yolanda Briscoe earns $94,750 per year.'
+    value: '$94,750'
+    accepted: ['$94750', '94,750 dollars', '94750 dollars']
+    search_terms: ['$94,750', '$94750', '94,750 dollars', '94750 dollars']
+
+  - id: PEO-039
+    label: people
+    topic: salary of Gretchen Viklund
+    statement: 'Toledo Terminal Manager Gretchen Viklund earns $84,250 per year.'
+    value: '$84,250'
+    accepted: ['$84250', '84,250 dollars', '84250 dollars']
+    search_terms: ['$84,250', '$84250', '84,250 dollars', '84250 dollars']
+
+  - id: PEO-040
+    label: people
+    topic: salary of Jonah Stavros
+    statement: 'Warehouse Supervisor Jonah Stavros earns $61,480 per year.'
+    value: '$61,480'
+    accepted: ['$61480', '61,480 dollars', '61480 dollars']
+    search_terms: ['$61,480', '$61480', '61,480 dollars', '61480 dollars']
+
+  - id: PEO-041
+    label: people
+    topic: review rating of Winona Estrella
+    statement: 'Winona Estrella received a rating of 4.65 out of 5 in the 2025 review.'
+    value: '4.65 out of 5'
+    accepted: ['4.65/5']
+    search_terms: ['4.65 out of 5', '4.65/5']
+
+  - id: PEO-042
+    label: people
+    topic: review rating of Omar Rashidi
+    statement: 'Omar Rashidi received a rating of 3.95 out of 5 in the 2025 review.'
+    value: '3.95 out of 5'
+    accepted: ['3.95/5']
+    search_terms: ['3.95 out of 5', '3.95/5']
+
+  - id: PEO-043
+    label: people
+    topic: review rating of Hugh Abernethy
+    statement: 'Hugh Abernethy received a rating of 4.15 out of 5 in the 2025 review.'
+    value: '4.15 out of 5'
+    accepted: ['4.15/5']
+    search_terms: ['4.15 out of 5', '4.15/5']
+
+  - id: PEO-044
+    label: people
+    topic: review rating of Paloma Quintero
+    statement: 'Paloma Quintero received a rating of 2.85 out of 5 in the 2025 review.'
+    value: '2.85 out of 5'
+    accepted: ['2.85/5']
+    search_terms: ['2.85 out of 5', '2.85/5']
+
+  - id: PEO-045
+    label: people
+    topic: written warning for Jonah Stavros
+    statement: 'Jonah Stavros received a written warning for unlogged forklift repairs.'
+    value: 'unlogged forklift repairs'
+    accepted: ['an unlogged forklift repair', 'not logging forklift repairs']
+    search_terms: ['unlogged forklift repairs', 'an unlogged forklift repair', 'not logging forklift repairs']
+
+  - id: PEO-046
+    label: people
+    topic: planned promotion of Rosalind Umarov
+    statement: 'Rosalind Umarov is due to be promoted to Regional Support Lead in early 2027.'
+    value: 'Regional Support Lead'
+    accepted: ['the Regional Support Lead role']
+    search_terms: ['Regional Support Lead', 'the Regional Support Lead role']
