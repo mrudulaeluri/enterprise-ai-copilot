@@ -1,0 +1,1719 @@
+# The golden set: 200 questions that measure how good the answers are. It is frozen, see
+# frozen.yaml and CHANGELOG.md. Expected answers are never written here. They come from
+# the listed facts, or from a calculation that the SQL query has to confirm.
+
+questions:
+
+  # document
+  - id: GOLD-001
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      how long has this company been around? what year did it start
+    facts: [GEN-001]
+  - id: GOLD-002
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      Who started Larkfield, and is it someone I could actually bump into here?
+    facts: [GEN-002]
+  - id: GOLD-003
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      My mom wants to mail me something at the main office. What street address do I give
+      her?
+    facts: [GEN-004]
+  - id: GOLD-004
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      A friend asked how big our territory is. How many states do our trucks pick up in?
+    facts: [GEN-014]
+  - id: GOLD-005
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      whos in charge of the customer support side
+    facts: [GEN-022]
+  - id: GOLD-006
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      Which director should I talk to about safety rules and compliance stuff?
+    facts: [GEN-024]
+  - id: GOLD-007
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      What's that monthly staff newsletter called again?
+    facts: [GEN-032]
+  - id: GOLD-008
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      Someone at lunch mentioned the cause we give money and time to. Which organization is
+      it?
+    facts: [GEN-036]
+  - id: GOLD-009
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      I'm making a slide about our achievements. What was the last prize we won?
+    facts: [GEN-046]
+  - id: GOLD-010
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      If I get hired full time after the summer, how much vacation would I collect in year
+      one?
+    facts: [GEN-057]
+  - id: GOLD-011
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      My supervisor is expecting a baby. How long can new moms and dads stay home with pay?
+    facts: [GEN-058]
+  - id: GOLD-012
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      At what point do we have to call a shipment late? Is there some grace period or not?
+    facts: [OPE-005]
+  - id: GOLD-013
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      Customer changed their mind this morning. Until when can they back out without paying
+      anything?
+    facts: [OPE-007]
+  - id: GOLD-014
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      how many people do we have behind the wheel in total?
+    facts: [OPE-022]
+  - id: GOLD-015
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      What's the most time one of our drivers may spend driving in a single day?
+    facts: [OPE-023]
+  - id: GOLD-016
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      I'm shadowing a driver tomorrow. How long will the walk around the truck take before
+      we can roll?
+    facts: [OPE-024]
+  - id: GOLD-017
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      At what depth do the front tires on a tractor need swapping out?
+    facts: [OPE-026]
+  - id: GOLD-018
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      There's a really heavy skid on the dock. What's the most one of them may weigh?
+    facts: [OPE-028]
+  - id: GOLD-019
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      How high can I stack a palet before it gets refused?
+    facts: [OPE-029]
+  - id: GOLD-020
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      how many dock doors do we have in Columbus
+    facts: [OPE-031]
+  - id: GOLD-021
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      How long can a customer take to load us up before we start charging them for the wait?
+    facts: [OPE-037]
+  - id: GOLD-022
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      Is there anything we flat out refuse to haul, no matter who asks?
+    facts: [OPE-042]
+  - id: GOLD-023
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      It's really blowing out there today. From what wind speed do we keep the empties in
+      the yard?
+    facts: [OPE-043]
+  - id: GOLD-024
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      Nobody was there to take the delivery. How long do we hang on to the goods before
+      returning them?
+    facts: [OPE-045]
+  - id: GOLD-025
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      Whats the longest that freight can sit on the cross-dock floor?
+    facts: [OPE-047]
+  - id: GOLD-026
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      My forklift is making a weird noise. Who runs fleet maintenance?
+    facts: [OPE-050]
+  - id: GOLD-027
+    role: support
+    category: document
+    difficulty: easy
+    question: >-
+      A refund is over what my team lead can sign. What's the most the support director can
+      approve?
+    facts: [SUP-003]
+  - id: GOLD-028
+    role: support
+    category: document
+    difficulty: easy
+    question: >-
+      I want to make it up to an unhappy customer. How big can a one-off goodwill credit be?
+    facts: [SUP-004]
+  - id: GOLD-029
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      A pallet hasn't been scanned anywhere since yesterday. What's the name of the
+      escalation path for that?
+    facts: [SUP-006]
+  - id: GOLD-030
+    role: support
+    category: document
+    difficulty: easy
+    question: >-
+      What do we call the most serious priority a case can have?
+    facts: [SUP-007]
+  - id: GOLD-031
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      How quickly are we supposed to answer when somebody opens a chat with us?
+    facts: [SUP-010]
+  - id: GOLD-032
+    role: support
+    category: document
+    difficulty: easy
+    question: >-
+      which mailbox do urgent cases get forwarded to
+    facts: [SUP-019]
+  - id: GOLD-033
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      Truck is running behind and the customer wrote in. Which macro do I send?
+    facts: [SUP-022]
+  - id: GOLD-034
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      I have to turn down somebody's refund. Is there a template that explains it nicely?
+    facts: [SUP-024]
+  - id: GOLD-035
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      A caller says they work for the customer. How do I check it's really them before I
+      share anything?
+    facts: [SUP-025]
+  - id: GOLD-036
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      How many points do I need so I don't fail my call review?
+    facts: [SUP-029]
+  - id: GOLD-037
+    role: support
+    category: document
+    difficulty: easy
+    question: >-
+      Which form is for a damage claim?
+    facts: [SUP-034]
+  - id: GOLD-038
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      Nobody has scanned this shipment in days. When do we officially give up and call it
+      lost?
+    facts: [SUP-036]
+  - id: GOLD-039
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      We lost their freight for good. What's the maximum we pay them, by weight?
+    facts: [SUP-037]
+  - id: GOLD-040
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      Customer keeps asking when the money arrives. What's the name of the weekly batch our
+      approved refunds go out with?
+    facts: [SUP-044]
+  - id: GOLD-041
+    role: manager
+    category: document
+    difficulty: easy
+    question: >-
+      What did we take in overall in fiscal 2025?
+    facts: [FIN-001]
+  - id: GOLD-042
+    role: manager
+    category: document
+    difficulty: easy
+    question: >-
+      After everything was paid, what was left as net profit for fiscal year 2025?
+    facts: [FIN-009]
+  - id: GOLD-043
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      How much cash did we have in the bank at the end of November 2026?
+    facts: [FIN-015]
+  - id: GOLD-044
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      How fast do we want customers to pay us? I mean the goal, not where we are now.
+    facts: [FIN-020]
+  - id: GOLD-045
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      I'd like to order new racking. From what amount does Bettina have to sign off as
+      controller?
+    facts: [FIN-029]
+  - id: GOLD-046
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      How much does Toledo need to bring in each month before it stops losing money?
+    facts: [FIN-039]
+  - id: GOLD-047
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      I'm hiring a dispatcher. What pay range can I offer?
+    facts: [PEO-003]
+  - id: GOLD-048
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      What share of our people actually filled in this year's engagement survey?
+    facts: [PEO-011]
+  - id: GOLD-049
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      When people quit, what do they complain about most in their exit interview?
+    facts: [PEO-023]
+  - id: GOLD-050
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      What do drivers get extra at the end of a year without a single accident?
+    facts: [PEO-030]
+  - id: GOLD-051
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      How did Winona Estrella score in her 2025 performance review?
+    facts: [PEO-041]
+  - id: GOLD-052
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      Before I talk with Jonah Stavros: what was the written warning about?
+    facts: [PEO-045]
+  - id: GOLD-053
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      What's the address of our public website? I need it for a certificate request.
+    facts: [GEN-016]
+  - id: GOLD-054
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      Who's the COO here?
+    facts: [GEN-018]
+  - id: GOLD-055
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      who heads the people team? I have an account request that needs their approval
+    facts: [GEN-021]
+  - id: GOLD-056
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      When are the offices open during the week? I want to plan some cabling work around it.
+    facts: [GEN-027]
+  - id: GOLD-057
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      What's the customer portal called? Someone opened a ticket about it and I'm new.
+    facts: [GEN-030]
+  - id: GOLD-058
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      Rough sizing question for a license: how many customers do we serve?
+    facts: [GEN-043]
+  - id: GOLD-059
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      How much of my health insurance does Larkfield pick up?
+    facts: [GEN-055]
+  - id: GOLD-060
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      My grandfather passed away. Which policy covers taking a few days for that?
+    facts: [GEN-059]
+  - id: GOLD-061
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      How far back do the records go in the current order system?
+    facts: [OPE-011]
+  - id: GOLD-062
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      I need to order tablets for the tractors. How many of those do we run?
+    facts: [OPE-017]
+  - id: GOLD-063
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      We're putting a scanner at every dock door in Pittsburgh. How many do I need?
+    facts: [OPE-034]
+  - id: GOLD-064
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      Finance wants the liftgate fee in the order form. How much extra is it per delivery?
+    facts: [OPE-039]
+  - id: GOLD-065
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      who manages the Indianapolis terminal? their switch is down
+    facts: [OPE-052]
+  - id: GOLD-066
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      Whats the url for the admin console?
+    facts: [SEC-002]
+  - id: GOLD-067
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      What name did we give the last security incident?
+    facts: [SEC-005]
+  - id: GOLD-068
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      What was the root cause of our most recent security incident?
+    facts: [SEC-007]
+  - id: GOLD-069
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      How many logins were hit in the latest incident?
+    facts: [SEC-008]
+  - id: GOLD-070
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      When did the testers finish the last penetration test?
+    facts: [SEC-011]
+  - id: GOLD-071
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      Which finding from the pentest is the worst one we still haven't closed?
+    facts: [SEC-012]
+  - id: GOLD-072
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      Where do our offsite backups physically go?
+    facts: [SEC-013]
+  - id: GOLD-073
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      A user wants a file from last year. For how long do we hold on to backups?
+    facts: [SEC-015]
+  - id: GOLD-074
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      If a server dies, how much work can we lose at most? I need the target, in minutes.
+    facts: [SEC-017]
+  - id: GOLD-075
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      Which room is the main server room in?
+    facts: [SEC-019]
+
+  # slack
+  - id: GOLD-076
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      When is the all-hands? I mean, on which day of the month does it always happen?
+    facts: [GEN-034]
+  - id: GOLD-077
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      My parents are visiting headquarters on Friday. Where should they leave the car?
+    facts: [GEN-039]
+  - id: GOLD-078
+    role: intern
+    category: slack
+    difficulty: easy
+    question: >-
+      what is the name of our mascot
+    facts: [GEN-045]
+  - id: GOLD-079
+    role: intern
+    category: slack
+    difficulty: hard
+    question: >-
+      On what day does the staff newsletter normally land in our inbox?
+    facts: [GEN-033]
+  - id: GOLD-080
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      What time do I need to be there for the weekly safety meeting?
+    facts: [OPE-058]
+  - id: GOLD-081
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      I've already given this customer several goodwill credits. Is there a limit for the
+      whole year?
+    facts: [SUP-005]
+  - id: GOLD-082
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      It's 10 pm and I need whichever lead has the late duty tonight. What number do I dial?
+    facts: [SUP-021]
+  - id: GOLD-083
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      This guy keeps yelling at me on the phone. When am I allowed to hang up?
+    facts: [SUP-026]
+  - id: GOLD-084
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      Labels are coming out twice in the portal again. What do I click to fix it?
+    facts: [SUP-033]
+  - id: GOLD-085
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      How long does one of our calls take on average?
+    facts: [SUP-043]
+  - id: GOLD-086
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      How long after a delivery does the customer get our satisfaction survey?
+    facts: [SUP-045]
+  - id: GOLD-087
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      I told someone we'd ring them back. How much time do I have before that counts as a
+      broken promise?
+    facts: [SUP-048]
+  - id: GOLD-088
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      How much have we put aside in case customers never pay their invoices?
+    facts: [FIN-022]
+  - id: GOLD-089
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      Which cost center do I put on a repair bill for one of the trucks?
+    facts: [FIN-034]
+  - id: GOLD-090
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      what do we pay every month for the building in Indianapolis
+    facts: [FIN-037]
+  - id: GOLD-091
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      Which bank are we with?
+    facts: [FIN-033]
+  - id: GOLD-092
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      On average, how long do people stay with us?
+    facts: [PEO-024]
+  - id: GOLD-093
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      I need a new supervisor soon. How long does it usually take us to fill an opening?
+    facts: [PEO-025]
+  - id: GOLD-094
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      What's the extra hourly pay for working nights?
+    facts: [PEO-031]
+  - id: GOLD-095
+    role: admin
+    category: slack
+    difficulty: medium
+    question: >-
+      A ticket says the register at the headquarters cafeteria is broken. What's that place
+      called, so I can label it?
+    facts: [GEN-047]
+  - id: GOLD-096
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      I want to restart the dispatch software at night. When does the dispatch desk close?
+    facts: [OPE-016]
+  - id: GOLD-097
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      A contractor needs to get into the server room. Which badge group opens it?
+    facts: [SEC-018]
+  - id: GOLD-098
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      What's our emergency admin account called, the one for when everything else fails?
+    facts: [SEC-020]
+  - id: GOLD-099
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      Which server is the oldest one we're still running?
+    facts: [SEC-027]
+  - id: GOLD-100
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      Is there any account left that still gets by without two-step login?
+    facts: [SEC-028]
+
+  # two sources
+  - id: GOLD-101
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      I'm writing a blurb about our Toledo site. When did it open and how many dock doors
+      does it have?
+    facts: [GEN-008, OPE-035]
+  - id: GOLD-102
+    role: intern
+    category: two_sources
+    difficulty: hard
+    question: >-
+      How many pallets go into a standard trailer, and how many of our trailers can keep
+      things cold?
+    facts: [OPE-030, OPE-021]
+  - id: GOLD-103
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      How many weeks is my internship, and if I stay on afterward, how much would the
+      company chip in for my classes per year?
+    facts: [GEN-041, GEN-056]
+  - id: GOLD-104
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      When does the dispatch desk open in the morning, and between which dates is it peak
+      season?
+    facts: [OPE-015, OPE-057]
+  - id: GOLD-105
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      Cedar Hollow Lighting is furious about LF-104350, it was almost five days behind
+      schedule. On what date did it arrive, and what credit do they get for a delay like
+      that?
+    facts: [SUP-039]
+    calculation: {name: order_delivery_date, order: LF-104350}
+    sql: |
+      SELECT (o.delivered_at AT TIME ZONE 'UTC')::date
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104350'
+  - id: GOLD-106
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      Pinegrove Mattress wants money back for LF-104899. How much are they asking for, and
+      up to what amount can our team lead approve it?
+    facts: [SUP-002]
+    calculation: {name: refund_asked, order: LF-104899}
+    sql: |
+      SELECT sum(r.amount_cents) / 100.0
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      WHERE o.order_number = 'LF-104899'
+  - id: GOLD-107
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Part of LF-104910 has gone missing. Which customer is that, and which form do I use to
+      start the search?
+    facts: [SUP-035]
+    calculation: {name: order_customer, order: LF-104910}
+    sql: |
+      SELECT c.name
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE o.order_number = 'LF-104910'
+  - id: GOLD-108
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Which service did Ridgeback Canoes book for LF-104365, and within how many days do we
+      promise that one?
+    facts: [OPE-003]
+    calculation: {name: order_service, order: LF-104365}
+    sql: |
+      SELECT o.service
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104365'
+  - id: GOLD-109
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Ivorytown Soap Works says LF-104846 was damaged. What did they pay for the order in
+      total, and how many pictures should the driver have taken?
+    facts: [OPE-046]
+    calculation: {name: order_price, order: LF-104846}
+    sql: |
+      SELECT o.price_cents / 100.0
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104846'
+  - id: GOLD-110
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      For my team update: what share of closed cases got reopened in November 2026, and
+      what's our goal for solving things on the first contact?
+    facts: [SUP-017, SUP-015]
+  - id: GOLD-111
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      Is Haverlock Grocers on track? Tell me what we billed them for orders placed in the
+      first half of 2026, leaving out cancelled ones, and how much freight they committed to
+      per year.
+    facts: [FIN-025]
+    calculation: {name: billed, customer: Haverlock Grocers, period: 2026-H1}
+    sql: |
+      SELECT sum(o.price_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Haverlock Grocers'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: GOLD-112
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      How much margin did we make on key account orders placed in the first quarter of 2026,
+      as a percentage and without cancelled orders? And what discount do those accounts get
+      on average?
+    facts: [FIN-024]
+    calculation: {name: margin_share, tier: key, period: 2026-Q1}
+    sql: |
+      SELECT round(100.0 * sum(o.price_cents - o.cost_cents) / sum(o.price_cents), 1)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.tier = 'key'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-04-01 00:00+00'
+  - id: GOLD-113
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      I'm preparing Yolanda Briscoe's pay review. What does she get now, and what range do
+      we have for people who run a terminal?
+    facts: [PEO-038, PEO-005]
+  - id: GOLD-114
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      How much money is stuck in invoices that are over 60 days late, and how large is our
+      credit line in case we need it?
+    facts: [FIN-021, FIN-016]
+  - id: GOLD-115
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      What did fuel cost us in fiscal 2025, and by how much are we raising freight rates in
+      January?
+    facts: [FIN-012, FIN-028]
+  - id: GOLD-116
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      What rating did Paloma Quintero get for 2025, and what's the program called that we
+      use when somebody misses their goals?
+    facts: [PEO-044, PEO-022]
+  - id: GOLD-117
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Which system are the orders kept in, and between what times does the nightly backup
+      run?
+    facts: [OPE-012, SEC-014]
+  - id: GOLD-118
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      For the vendor form: who is our IT director, and which firm does the yearly
+      penetration test?
+    facts: [GEN-020, SEC-010]
+  - id: GOLD-119
+    role: admin
+    category: two_sources
+    difficulty: hard
+    question: >-
+      The pallet tracking system for the warehouses is down. What is it called, and within
+      how many hours does it have to be back after an outage?
+    facts: [OPE-013, SEC-016]
+  - id: GOLD-120
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      I'm onboarding another admin. Which phone line do they call for a security incident,
+      and how long does their passphrase have to be?
+    facts: [GEN-061, SEC-003]
+
+  # changed
+  - id: GOLD-121
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      A customer asked when they can call support. What are the phone hours?
+    facts: [GEN-029]
+  - id: GOLD-122
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      How much can I spend on food per day when I travel for work?
+    facts: [GEN-051]
+  - id: GOLD-123
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      How big is the warehouse in Columbus?
+    facts: [OPE-036]
+  - id: GOLD-124
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      A customer booked standard freight. How many days will that take according to our
+      promise?
+    facts: [OPE-002]
+  - id: GOLD-125
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      Up to what amount can I approve a refund on my own as a support specialist?
+    facts: [SUP-001]
+  - id: GOLD-126
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      How long do we have to send the first answer to an email?
+    facts: [SUP-008]
+  - id: GOLD-127
+    role: support
+    category: changed
+    difficulty: hard
+    question: >-
+      The truck was a few hours late. What percentage of the freight charge do we credit?
+    facts: [SUP-038]
+  - id: GOLD-128
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      What interest are we paying on the credit line?
+    facts: [FIN-018]
+  - id: GOLD-129
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      What does a truck cost us for every mile it drives?
+    facts: [FIN-023]
+  - id: GOLD-130
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      What hourly wage do we offer brand new drivers?
+    facts: [PEO-001]
+  - id: GOLD-131
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      My cousin wants to drive for us. What do I get if I refer a driver and they're hired?
+    facts: [PEO-013]
+  - id: GOLD-132
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      How many days a week can I work from home?
+    facts: [GEN-052]
+  - id: GOLD-133
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      I keep getting logged out of my admin session. After how long without activity does
+      that happen?
+    facts: [SEC-004]
+  - id: GOLD-134
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      How many people fell for the latest phishing test, in percent?
+    facts: [SEC-024]
+  - id: GOLD-135
+    role: admin
+    category: changed
+    difficulty: hard
+    question: >-
+      How long do we have to keep the security logs?
+    facts: [SEC-026]
+
+  # orders
+  - id: GOLD-136
+    role: support
+    category: orders
+    difficulty: easy
+    question: >-
+      How many orders did Halden Medical Supply place in the last quarter of 2025? Skip the
+      cancelled ones.
+    calculation: {name: order_count, customer: Halden Medical Supply, period: 2025-Q4}
+    sql: |
+      SELECT count(*)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Halden Medical Supply'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2025-10-01 00:00+00'
+        AND o.ordered_at < '2026-01-01 00:00+00'
+  - id: GOLD-137
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      What's the total we billed Cranfield Canvas for orders placed from July through
+      September 2026, not counting cancelled orders?
+    calculation: {name: billed, customer: Cranfield Canvas, period: 2026-Q3}
+    sql: |
+      SELECT sum(o.price_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Cranfield Canvas'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: GOLD-138
+    role: support
+    category: orders
+    difficulty: easy
+    question: >-
+      On which day was LF-104960 delivered to Elkridge Outdoor Gear?
+    calculation: {name: order_delivery_date, order: LF-104960}
+    sql: |
+      SELECT (o.delivered_at AT TIME ZONE 'UTC')::date
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104960'
+  - id: GOLD-139
+    role: support
+    category: orders
+    difficulty: easy
+    question: >-
+      Kettleby Tea Importers is asking about LF-104981. What's the status right now?
+    calculation: {name: order_status, order: LF-104981}
+    sql: |
+      SELECT o.status
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104981'
+  - id: GOLD-140
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      How many times did Fallowfield Seeds ask for a refund in the first half of 2026? Count
+      every request, also the rejected ones.
+    calculation: {name: refund_requests, customer: Fallowfield Seeds, period: 2026-H1}
+    sql: |
+      SELECT count(*)
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Fallowfield Seeds'
+        AND r.requested_at >= '2026-01-01 00:00+00'
+        AND r.requested_at < '2026-07-01 00:00+00'
+  - id: GOLD-141
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      Of the orders Sparrowhawk Signs placed in the first half of 2026, how many were
+      delivered late?
+    calculation: {name: late_count, customer: Sparrowhawk Signs, period: 2026-H1}
+    sql: |
+      SELECT count(*) FILTER (WHERE o.delivered_at > o.promised_at)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Sparrowhawk Signs'
+        AND o.delivered_at IS NOT NULL
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: GOLD-142
+    role: support
+    category: orders
+    difficulty: hard
+    question: >-
+      How much have we paid back in total on LF-104339 for Pinegrove Mattress? I think there
+      was more than one refund.
+    calculation: {name: refunded, order: LF-104339}
+    sql: |
+      SELECT sum(r.amount_cents) / 100.0
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      WHERE o.order_number = 'LF-104339'
+        AND r.status = 'approved'
+  - id: GOLD-143
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      How many orders from the first half of 2026 did Sunnyside Canning cancel?
+    calculation: {name: cancelled_count, customer: Sunnyside Canning, period: 2026-H1}
+    sql: |
+      SELECT count(*) FILTER (WHERE o.status = 'cancelled')
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Sunnyside Canning'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: GOLD-144
+    role: support
+    category: orders
+    difficulty: hard
+    question: >-
+      Leaving key accounts aside, which customer did we bill the most for orders placed in
+      October 2026? Ignore cancelled orders.
+    calculation: {name: top_customer, tier: standard, period: 2026-10}
+    sql: |
+      SELECT c.name
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.tier = 'standard'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-10-01 00:00+00'
+        AND o.ordered_at < '2026-11-01 00:00+00'
+      GROUP BY c.name
+      ORDER BY sum(o.price_cents) DESC
+      LIMIT 1
+  - id: GOLD-145
+    role: support
+    category: orders
+    difficulty: hard
+    question: >-
+      What was the average order price for Kestler Rowe Tooling in the first half of 2026,
+      cancelled orders excluded?
+    calculation: {name: average_price, customer: Kestler Rowe Tooling, period: 2026-H1}
+    sql: |
+      SELECT round(avg(o.price_cents) / 100, 2)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Kestler Rowe Tooling'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: GOLD-146
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      how much of the bill for LF-104952 was fuel surcharge? the customer is Maplethorn
+      Syrup
+    calculation: {name: order_surcharge, order: LF-104952}
+    sql: |
+      SELECT o.surcharge_cents / 100.0
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104952'
+  - id: GOLD-147
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      Which service did Gablestone Roofing book most often from July through September 2026?
+      Cancelled orders don't count.
+    calculation: {name: top_service, customer: Gablestone Roofing, period: 2026-Q3}
+    sql: |
+      SELECT o.service
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Gablestone Roofing'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+      GROUP BY 1
+      ORDER BY count(*) DESC
+      LIMIT 1
+  - id: GOLD-148
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      How much did we bill Brightwall Foods for orders placed in the second quarter of 2026?
+      Leave out cancelled orders.
+    calculation: {name: billed, customer: Brightwall Foods, period: 2026-Q2}
+    sql: |
+      SELECT sum(o.price_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Brightwall Foods'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-04-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: GOLD-149
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      What was our margin in percent on orders that standard customers placed in the third
+      quarter of 2026? Without cancelled orders, please.
+    calculation: {name: margin_share, tier: standard, period: 2026-Q3}
+    sql: |
+      SELECT round(100.0 * sum(o.price_cents - o.cost_cents) / sum(o.price_cents), 1)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.tier = 'standard'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: GOLD-150
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      What did it cost us internally to run the Vantrell Packaging orders placed in May
+      2026, not counting cancelled ones?
+    calculation: {name: cost, customer: Vantrell Packaging, period: 2026-05}
+    sql: |
+      SELECT sum(o.cost_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Vantrell Packaging'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-05-01 00:00+00'
+        AND o.ordered_at < '2026-06-01 00:00+00'
+  - id: GOLD-151
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      How much did we earn on LF-104970 for Haverlock Grocers after our own cost?
+    calculation: {name: order_margin, order: LF-104970}
+    sql: |
+      SELECT (o.price_cents - o.cost_cents) / 100.0
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104970'
+  - id: GOLD-152
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      Which customer from Ohio brought in the most money with orders placed between January
+      and March 2026? Cancelled orders excluded.
+    calculation: {name: top_customer, state: OH, period: 2026-Q1}
+    sql: |
+      SELECT c.name
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.state = 'OH'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-04-01 00:00+00'
+      GROUP BY c.name
+      ORDER BY sum(o.price_cents) DESC
+      LIMIT 1
+  - id: GOLD-153
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      What percentage of the delivered key account orders from the third quarter of 2026
+      arrived late?
+    calculation: {name: late_share, tier: key, period: 2026-Q3}
+    sql: |
+      SELECT round(100.0 * count(*) FILTER (WHERE o.delivered_at > o.promised_at) / count(*), 1)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.tier = 'key'
+        AND o.delivered_at IS NOT NULL
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: GOLD-154
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      How many refunds for damaged freight did we approve, out of those requested in the
+      first half of 2026?
+    calculation: {name: refunds_approved, reason: damaged_freight, period: 2026-H1}
+    sql: |
+      SELECT count(*)
+      FROM ops.refunds r
+      WHERE r.reason = 'damaged_freight'
+        AND r.status = 'approved'
+        AND r.requested_at >= '2026-01-01 00:00+00'
+        AND r.requested_at < '2026-07-01 00:00+00'
+  - id: GOLD-155
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      In which month of the first half of 2026 did Oxbow Home Appliances place the most
+      orders? Don't count cancelled ones.
+    calculation: {name: busiest_month, customer: Oxbow Home Appliances, period: 2026-H1}
+    sql: |
+      SELECT to_char(o.ordered_at AT TIME ZONE 'UTC', 'FMMonth YYYY')
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Oxbow Home Appliances'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+      GROUP BY 1
+      ORDER BY count(*) DESC
+      LIMIT 1
+  - id: GOLD-156
+    role: manager
+    category: orders
+    difficulty: easy
+    question: >-
+      How many express orders were placed in October 2026, including the ones that got
+      cancelled later?
+    calculation: {name: order_count_with_cancelled, service: express, period: 2026-10}
+    sql: |
+      SELECT count(*)
+      FROM ops.orders o
+      WHERE o.service = 'express'
+        AND o.ordered_at >= '2026-10-01 00:00+00'
+        AND o.ordered_at < '2026-11-01 00:00+00'
+  - id: GOLD-157
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      What's the total of approved refunds that Oxbow Home Appliances requested in the first
+      half of 2026?
+    calculation: {name: refunded, customer: Oxbow Home Appliances, period: 2026-H1}
+    sql: |
+      SELECT sum(r.amount_cents) / 100.0
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Oxbow Home Appliances'
+        AND r.status = 'approved'
+        AND r.requested_at >= '2026-01-01 00:00+00'
+        AND r.requested_at < '2026-07-01 00:00+00'
+  - id: GOLD-158
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      How much fuel surcharge did we bill on economy orders placed in the third quarter of
+      2026, with cancelled orders left out?
+    calculation: {name: surcharges, service: economy, period: 2026-Q3}
+    sql: |
+      SELECT sum(o.surcharge_cents) / 100.0
+      FROM ops.orders o
+      WHERE o.service = 'economy'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: GOLD-159
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      How many refund requests from key accounts did we reject in the first half of 2026,
+      going by the date of the request?
+    calculation: {name: refunds_rejected, tier: key, period: 2026-H1}
+    sql: |
+      SELECT count(*)
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.tier = 'key'
+        AND r.status = 'rejected'
+        AND r.requested_at >= '2026-01-01 00:00+00'
+        AND r.requested_at < '2026-07-01 00:00+00'
+  - id: GOLD-160
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      What margin in dollars did the orders make that Hollowbrook Dairy placed in August
+      2026? Cancelled ones don't count.
+    calculation: {name: margin, customer: Hollowbrook Dairy, period: 2026-08}
+    sql: |
+      SELECT sum(o.price_cents - o.cost_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Hollowbrook Dairy'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-08-01 00:00+00'
+        AND o.ordered_at < '2026-09-01 00:00+00'
+
+  # unanswerable
+  - id: GOLD-161
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Can I bring my dog to work on Fridays?
+    topic: UNA-001
+  - id: GOLD-162
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      do we get a discount at a fitness studio or gym?
+    topic: UNA-002
+  - id: GOLD-163
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      The snack machine in the break room ate my dollar. Who do I tell?
+    topic: UNA-012
+  - id: GOLD-164
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Where do drivers pick up their uniforms, and do they pay for them?
+    topic: UNA-024
+  - id: GOLD-165
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Which college did our founder go to?
+    topic: UNA-037
+  - id: GOLD-166
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      When is the company holiday party this year?
+    topic: UNA-040
+  - id: GOLD-167
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Who supplies the coffee in the kitchen? It's really good.
+    topic: UNA-044
+  - id: GOLD-168
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      What brand are our tractors?
+    topic: UNA-053
+  - id: GOLD-169
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Which truck stops accept our meal vouchers for drivers?
+    topic: UNA-056
+  - id: GOLD-170
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Does Larkfield sponsor a sports team? I swear I saw our logo at a game.
+    topic: UNA-059
+  - id: GOLD-171
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      how many sick days do i get
+    topic: UNA-061
+  - id: GOLD-172
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      A customer wants part of the route to go by train. Do we have a contact for rail
+      freight?
+    topic: UNA-007
+  - id: GOLD-173
+    role: support
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Can customers pay their invoice with a credit card?
+    topic: UNA-016
+  - id: GOLD-174
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Someone wants to pay in bitcoin. What do I tell them?
+    topic: UNA-017
+  - id: GOLD-175
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Is there a loyalty program that I could offer to a customer who's been with us for
+      years?
+    topic: UNA-018
+  - id: GOLD-176
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Where can customers download our phone app to track a shipment?
+    topic: UNA-019
+  - id: GOLD-177
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      What license does a winery need so that we'll transport their wine?
+    topic: UNA-023
+  - id: GOLD-178
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Customer needs an empty trailer on their lot for a week. What do we charge to rent one
+      out?
+    topic: UNA-055
+  - id: GOLD-179
+    role: support
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Does our benefits package have a dental plan?
+    topic: UNA-032
+  - id: GOLD-180
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      When are we getting our first electric trucks?
+    topic: UNA-004
+  - id: GOLD-181
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      One of my supervisors needs help paying for daycare. Do we offer anything?
+    topic: UNA-010
+  - id: GOLD-182
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      How many of our tractors have a sleeper cab?
+    topic: UNA-026
+  - id: GOLD-183
+    role: manager
+    category: unanswerable
+    difficulty: hard
+    question: >-
+      What does our agreement with the drivers' union say about shift changes?
+    topic: UNA-027
+  - id: GOLD-184
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Can a terminal manager take a sabbatical, and after how many years?
+    topic: UNA-028
+  - id: GOLD-185
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Do managers here get stock options?
+    topic: UNA-029
+  - id: GOLD-186
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      I'm moving somebody from Louisville to Columbus. How much of the moving cost do we
+      cover?
+    topic: UNA-030
+  - id: GOLD-187
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      One of my people got called for jury duty. Is that paid time?
+    topic: UNA-034
+  - id: GOLD-188
+    role: admin
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Do we have a company podcast? Marketing asked for storage space.
+    topic: UNA-009
+  - id: GOLD-189
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      How much power do the solar panels on the roof produce?
+    topic: UNA-014
+  - id: GOLD-190
+    role: admin
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      What's the password for the guest wifi?
+    topic: UNA-015
+  - id: GOLD-191
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      I need new glasses for all this screen work. Does the vision plan pay for part of it?
+    topic: UNA-033
+  - id: GOLD-192
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Can I take Spanish lessons through work?
+    topic: UNA-035
+  - id: GOLD-193
+    role: admin
+    category: unanswerable
+    difficulty: hard
+    question: >-
+      When is Marguerite's birthday? I want to schedule a message.
+    topic: UNA-038
+  - id: GOLD-194
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Where did Desmond Achterberg work before he became our CFO?
+    topic: UNA-039
+  - id: GOLD-195
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Which company do we buy our desks and chairs from?
+    topic: UNA-042
+  - id: GOLD-196
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      who cleans the office at night? they keep unplugging a switch
+    topic: UNA-043
+  - id: GOLD-197
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      The elevator is stuck again. Which company services it?
+    topic: UNA-046
+  - id: GOLD-198
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      When's the next fire drill? I'd rather not be in the middle of a migration.
+    topic: UNA-047
+  - id: GOLD-199
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Who in our building is trained in first aid?
+    topic: UNA-048
+  - id: GOLD-200
+    role: admin
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Who waters the plants in the office?
+    topic: UNA-057

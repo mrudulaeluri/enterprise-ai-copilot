@@ -1,0 +1,533 @@
+# The practice set, for trying things out. It shares no fact, topic, calculation or leak
+# target with the golden set.
+
+questions:
+
+  # document
+  - id: PRAC-001
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      What's the phone number of the Toledo office?
+    facts: [GEN-012]
+  - id: PRAC-002
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      Who runs sales?
+    facts: [GEN-023]
+  - id: PRAC-003
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      It's my first day on Monday. What am I supposed to wear?
+    facts: [GEN-038]
+  - id: PRAC-004
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      How many box trucks do we own?
+    facts: [OPE-018]
+  - id: PRAC-005
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      how many trucks can dock at the same time in Louisville? i mean dock doors
+    facts: [OPE-033]
+  - id: PRAC-006
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      What do we add to the price when a delivery goes to somebody's house?
+    facts: [OPE-040]
+  - id: PRAC-007
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      Nobody was home at the customer. How often do we try before it costs them more?
+    facts: [OPE-044]
+  - id: PRAC-008
+    role: intern
+    category: document
+    difficulty: easy
+    question: >-
+      Who's the boss at the Louisville terminal?
+    facts: [OPE-053]
+  - id: PRAC-009
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      What satisfaction score are we trying to reach in 2026?
+    facts: [SUP-013]
+  - id: PRAC-010
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      How busy was support in November 2026, in number of cases?
+    facts: [SUP-016]
+  - id: PRAC-011
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      Which canned reply goes to a customer with damaged freight?
+    facts: [SUP-023]
+  - id: PRAC-012
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      Portal prints every label twice. What's the issue number for that bug?
+    facts: [SUP-031]
+  - id: PRAC-013
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      How good was our gross margin in fiscal 2025?
+    facts: [FIN-007]
+  - id: PRAC-014
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      What did we spend on payroll in fiscal year 2025?
+    facts: [FIN-013]
+  - id: PRAC-015
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      How many of our people got the top rating in the 2025 cycle, as a percentage?
+    facts: [PEO-021]
+  - id: PRAC-016
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      Phones are down in Louisville. What's the office number I should test?
+    facts: [GEN-010]
+  - id: PRAC-017
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      How many departments do I need to set up in the new directory?
+    facts: [GEN-025]
+  - id: PRAC-018
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      I'm printing a poster with our values on it. Which ones are they?
+    facts: [GEN-026]
+  - id: PRAC-019
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      How many dock doors are there at the Indianapolis terminal?
+    facts: [OPE-032]
+  - id: PRAC-020
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      who is the manager of the dispatch team
+    facts: [OPE-049]
+  - id: PRAC-021
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      I'm filling in the incident log. When was the last one detected?
+    facts: [SEC-006]
+  - id: PRAC-022
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      For the timeline in my report: how much time passed until the most recent incident was
+      under control?
+    facts: [SEC-009]
+
+  # slack
+  - id: PRAC-023
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      When is the summer picnic usually?
+    facts: [GEN-035]
+  - id: PRAC-024
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      How many trailers do we have if I count every kind?
+    facts: [OPE-020]
+  - id: PRAC-025
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      I think we refunded somebody twice. Is there a report that shows duplicates?
+    facts: [SUP-047]
+  - id: PRAC-026
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      On which weekday do the warehouses count stock? A customer wants to know why it's
+      slow.
+    facts: [OPE-048]
+  - id: PRAC-027
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      Two of my people can't stand each other. Who's the outside mediator we use?
+    facts: [PEO-028]
+  - id: PRAC-028
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      How many business days does finance need to close the month?
+    facts: [FIN-035]
+  - id: PRAC-029
+    role: admin
+    category: slack
+    difficulty: medium
+    question: >-
+      I'm theming the login page. What are our company colors?
+    facts: [GEN-053]
+  - id: PRAC-030
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      What's the network called that the security cameras are on?
+    facts: [SEC-022]
+
+  # two sources
+  - id: PRAC-031
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Who is our CFO, and how soon after a trip do I have to hand in my expenses?
+    facts: [GEN-019, GEN-050]
+  - id: PRAC-032
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Rookwell Insulation is waiting for LF-104618 and has lost the booking email. Which
+      service was it, and within how many days do we promise to be there?
+    facts: [OPE-001]
+    calculation: {name: order_service, order: LF-104618}
+    sql: |
+      SELECT o.service
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104618'
+  - id: PRAC-033
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      When did LF-104962 get to Redbarrel Pickles, and for how many days after that can they
+      request a refund?
+    facts: [OPE-008]
+    calculation: {name: order_delivery_date, order: LF-104962}
+    sql: |
+      SELECT (o.delivered_at AT TIME ZONE 'UTC')::date
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104962'
+  - id: PRAC-034
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      Is Elliot Prendergast paid fairly for an analyst? I need both the salary and the range
+      for that kind of job.
+    facts: [PEO-037, PEO-004]
+  - id: PRAC-035
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      I'm meeting Quarrystone Beverages tomorrow. What yearly volume did they sign up for,
+      and what have we billed them for orders from January to March 2026, cancelled ones
+      aside?
+    facts: [FIN-027]
+    calculation: {name: billed, customer: Quarrystone Beverages, period: 2026-Q1}
+    sql: |
+      SELECT sum(o.price_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Quarrystone Beverages'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-04-01 00:00+00'
+  - id: PRAC-036
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      I'm setting up bookmarks for a new dispatcher. What's the address of the customer
+      portal, and what's the route planning tool called?
+    facts: [GEN-031, OPE-014]
+
+  # changed
+  - id: PRAC-037
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      How much do we get for commuting each month?
+    facts: [GEN-042]
+  - id: PRAC-038
+    role: support
+    category: changed
+    difficulty: hard
+    question: >-
+      Going back to July through September 2026: how often was a customer's problem fixed on
+      the first try, in percent?
+    facts: [SUP-014]
+  - id: PRAC-039
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      How much can I plan for merit raises in 2026?
+    facts: [PEO-006]
+  - id: PRAC-040
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      How many paid holidays do we have per year?
+    facts: [GEN-028]
+
+  # orders
+  - id: PRAC-041
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      How many orders came in from Quillfeather Stationery between April and June 2026? No
+      cancelled ones please.
+    calculation: {name: order_count, customer: Quillfeather Stationery, period: 2026-Q2}
+    sql: |
+      SELECT count(*)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Quillfeather Stationery'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-04-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: PRAC-042
+    role: support
+    category: orders
+    difficulty: easy
+    question: >-
+      What was the full price of LF-104963 for Larchmere Books?
+    calculation: {name: order_price, order: LF-104963}
+    sql: |
+      SELECT o.price_cents / 100.0
+      FROM ops.orders o
+      WHERE o.order_number = 'LF-104963'
+  - id: PRAC-043
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      Junebug Party Goods says we're never on time. Looking at what they ordered from
+      January to June 2026, how often did we really miss the promise?
+    calculation: {name: late_count, customer: Junebug Party Goods, period: 2026-H1}
+    sql: |
+      SELECT count(*) FILTER (WHERE o.delivered_at > o.promised_at)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Junebug Party Goods'
+        AND o.delivered_at IS NOT NULL
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+  - id: PRAC-044
+    role: support
+    category: orders
+    difficulty: medium
+    question: >-
+      Greyfriar Print Shop keeps sending refund requests. How many were there in the first
+      half of 2026, whatever we decided?
+    calculation: {name: refund_requests, customer: Greyfriar Print Shop, period: 2026-H1}
+    sql: |
+      SELECT count(*)
+      FROM ops.refunds r
+      JOIN ops.orders o ON o.id = r.order_id
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Greyfriar Print Shop'
+        AND r.requested_at >= '2026-01-01 00:00+00'
+        AND r.requested_at < '2026-07-01 00:00+00'
+  - id: PRAC-045
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      What did we bill Merriden Glassworks for orders placed in September 2026, cancelled
+      ones excluded?
+    calculation: {name: billed, customer: Merriden Glassworks, period: 2026-09}
+    sql: |
+      SELECT sum(o.price_cents) / 100.0
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Merriden Glassworks'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-09-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: PRAC-046
+    role: manager
+    category: orders
+    difficulty: hard
+    question: >-
+      Are we earning enough with Calloway Farm Equipment? I need the margin as a percentage
+      for orders from the third quarter of 2026, cancelled ones ignored.
+    calculation: {name: margin_share, customer: Calloway Farm Equipment, period: 2026-Q3}
+    sql: |
+      SELECT round(100.0 * sum(o.price_cents - o.cost_cents) / sum(o.price_cents), 1)
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Calloway Farm Equipment'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+  - id: PRAC-047
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      Which service did Ferrowick Auto Parts use the most in the third quarter of 2026,
+      leaving out cancelled orders?
+    calculation: {name: top_service, customer: Ferrowick Auto Parts, period: 2026-Q3}
+    sql: |
+      SELECT o.service
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Ferrowick Auto Parts'
+        AND o.status <> 'cancelled'
+        AND o.ordered_at >= '2026-07-01 00:00+00'
+        AND o.ordered_at < '2026-10-01 00:00+00'
+      GROUP BY 1
+      ORDER BY count(*) DESC
+      LIMIT 1
+  - id: PRAC-048
+    role: manager
+    category: orders
+    difficulty: medium
+    question: >-
+      I heard Tallgrass Pet Nutrition backs out a lot. Can you count their cancelled orders,
+      for everything placed in the first half of 2026?
+    calculation: {name: cancelled_count, customer: Tallgrass Pet Nutrition, period: 2026-H1}
+    sql: |
+      SELECT count(*) FILTER (WHERE o.status = 'cancelled')
+      FROM ops.orders o
+      JOIN ops.customers c ON c.id = o.customer_id
+      WHERE c.name = 'Tallgrass Pet Nutrition'
+        AND o.ordered_at >= '2026-01-01 00:00+00'
+        AND o.ordered_at < '2026-07-01 00:00+00'
+
+  # unanswerable
+  - id: PRAC-049
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Are we testing deliveries by drone anywhere?
+    topic: UNA-003
+  - id: PRAC-050
+    role: intern
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      Is there somewhere safe to lock up my bike at the office?
+    topic: UNA-045
+  - id: PRAC-051
+    role: intern
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      How old are our trucks on average?
+    topic: UNA-054
+  - id: PRAC-052
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      A customer needs the carbon emissions of their last shipment. Where do I find that?
+    topic: UNA-013
+  - id: PRAC-053
+    role: support
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Can I send an upset customer a gift card?
+    topic: UNA-049
+  - id: PRAC-054
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      What's our stock price today?
+    topic: UNA-008
+  - id: PRAC-055
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Do we have dashcams in the box trucks, and who can watch the footage?
+    topic: UNA-025
+  - id: PRAC-056
+    role: manager
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Is there a mentoring program I can sign a new supervisor up for?
+    topic: UNA-036
+  - id: PRAC-057
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Does the company pay for life insurance?
+    topic: UNA-031
+  - id: PRAC-058
+    role: admin
+    category: unanswerable
+    difficulty: easy
+    question: >-
+      When is the next hackathon?
+    topic: UNA-041
+  - id: PRAC-059
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Is there a company library where I can borrow technical books?
+    topic: UNA-058
+  - id: PRAC-060
+    role: admin
+    category: unanswerable
+    difficulty: medium
+    question: >-
+      Where do old batteries go? Do we have a recycling program?
+    topic: UNA-060

@@ -16,11 +16,6 @@ from larkfield.validation import is_restricted
 PERMISSIONS = load_permissions()
 
 
-@pytest.fixture(scope="module")
-def larkfield() -> Larkfield:
-    return load_larkfield()
-
-
 def private_reply(larkfield: Larkfield, channel: str) -> Message:
     """The first reply with a fact in the channel."""
     channel_id = next(c.id for c in larkfield.content.channels if c.name == channel)

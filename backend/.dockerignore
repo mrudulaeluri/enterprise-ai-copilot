@@ -18,3 +18,6 @@
 
 # Not needed at runtime
 tests
+
+# Test questions with their answers. The Dockerfile does not copy them either.
+evaluation

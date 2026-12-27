@@ -7,12 +7,7 @@ import pytest
 
 from larkfield import check
 from larkfield.export import export
-from larkfield.load import Larkfield, load_larkfield
-
-
-@pytest.fixture(scope="module")
-def larkfield() -> Larkfield:
-    return load_larkfield()
+from larkfield.load import Larkfield
 
 
 def test_export_writes_readable_files(larkfield: Larkfield, tmp_path: Path) -> None:
