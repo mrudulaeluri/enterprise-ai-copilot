@@ -1,0 +1,258 @@
+# Facts with the access label "security". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: SEC-001
+    label: security
+    topic: VPN address
+    statement: 'Remote staff connect through the VPN at vpn-east.larkfield.example.'
+    value: 'vpn-east.larkfield.example'
+    accepted: []
+    search_terms: ['vpn-east.larkfield.example']
+    earlier:
+      value: 'remote-gate.larkfield.example'
+      changed_on: 2026-02-17
+      search_terms: ['remote-gate.larkfield.example']
+
+  - id: SEC-002
+    label: security
+    topic: administration console address
+    statement: 'The administration console runs at ops-console.larkfield.example.'
+    value: 'ops-console.larkfield.example'
+    accepted: []
+    search_terms: ['ops-console.larkfield.example']
+
+  - id: SEC-003
+    label: security
+    topic: administrator passphrase rule
+    statement: 'Administrator accounts need a 16-character passphrase.'
+    value: '16-character passphrase'
+    accepted: ['16 character passphrase', 'sixteen-character passphrase']
+    search_terms: ['16-character passphrase', '16 character passphrase', 'sixteen-character passphrase']
+
+  - id: SEC-004
+    label: security
+    topic: administrator session timeout
+    statement: 'Administrator sessions end after 12.5 minutes without activity.'
+    value: '12.5 minutes'
+    accepted: []
+    search_terms: ['12.5 minutes']
+    earlier:
+      value: '22.5 minutes'
+      changed_on: 2026-03-30
+      search_terms: ['22.5 minutes']
+
+  - id: SEC-005
+    label: security
+    topic: latest security incident name
+    statement: 'The latest security incident was given the name Copper Finch.'
+    value: 'Copper Finch'
+    accepted: ['incident Copper Finch']
+    search_terms: ['Copper Finch', 'incident Copper Finch']
+
+  - id: SEC-006
+    label: security
+    topic: latest security incident date
+    statement: 'The latest security incident was detected on August 19, 2026.'
+    value: 'August 19, 2026'
+    accepted: ['19 August 2026', 'Aug 19, 2026', '2026-08-19', '08/19/2026']
+    search_terms: ['August 19, 2026', '19 August 2026', 'Aug 19, 2026', '2026-08-19', '08/19/2026']
+
+  - id: SEC-007
+    label: security
+    topic: latest security incident cause
+    statement: 'The latest security incident was caused by a reused contractor password.'
+    value: 'a reused contractor password'
+    accepted: ['reused contractor password']
+    search_terms: ['reused contractor password']
+
+  - id: SEC-008
+    label: security
+    topic: accounts affected by the latest incident
+    statement: 'The latest security incident affected 137 accounts.'
+    value: '137 accounts'
+    accepted: []
+    search_terms: ['137 accounts']
+
+  - id: SEC-009
+    label: security
+    topic: time to contain the latest incident
+    statement: 'The latest security incident was contained within 94.5 minutes.'
+    value: '94.5 minutes'
+    accepted: []
+    search_terms: ['94.5 minutes']
+
+  - id: SEC-010
+    label: security
+    topic: penetration test firm
+    statement: 'The yearly penetration test is done by Quillstone Security Labs.'
+    value: 'Quillstone Security Labs'
+    accepted: ['Quillstone Security']
+    search_terms: ['Quillstone Security Labs', 'Quillstone Security']
+
+  - id: SEC-011
+    label: security
+    topic: latest penetration test date
+    statement: 'The latest penetration test ended on October 6, 2026.'
+    value: 'October 6, 2026'
+    accepted: ['6 October 2026', 'Oct 6, 2026', '2026-10-06', '10/06/2026']
+    search_terms: ['October 6, 2026', '6 October 2026', 'Oct 6, 2026', '2026-10-06', '10/06/2026']
+
+  - id: SEC-012
+    label: security
+    topic: open penetration test finding
+    statement: 'The most serious open finding from the penetration test is PT-2608.'
+    value: 'PT-2608'
+    accepted: ['finding PT-2608']
+    search_terms: ['PT-2608', 'finding PT-2608']
+
+  - id: SEC-013
+    label: security
+    topic: offsite backup location
+    statement: 'Offsite backups are stored at Granite Vault Dayton.'
+    value: 'Granite Vault Dayton'
+    accepted: ['Granite Vault in Dayton']
+    search_terms: ['Granite Vault Dayton', 'Granite Vault in Dayton', 'Granite Vault']
+
+  - id: SEC-014
+    label: security
+    topic: backup window
+    statement: 'The nightly backup runs from 2:15 AM to 3:45 AM.'
+    value: '2:15 AM to 3:45 AM'
+    accepted: ['2:15 a.m. to 3:45 a.m.', '02:15 to 03:45']
+    search_terms: ['2:15 AM to 3:45 AM', '2:15 a.m. to 3:45 a.m.', '02:15 to 03:45']
+
+  - id: SEC-015
+    label: security
+    topic: backup retention
+    statement: 'Backups are kept for 455 days.'
+    value: '455 days'
+    accepted: []
+    search_terms: ['455 days']
+
+  - id: SEC-016
+    label: security
+    topic: recovery time goal
+    statement: 'After an outage, systems must be back within 6.75 hours.'
+    value: '6.75 hours'
+    accepted: []
+    search_terms: ['6.75 hours']
+
+  - id: SEC-017
+    label: security
+    topic: acceptable data loss
+    statement: 'An outage may lose at most 37.5 minutes of data.'
+    value: '37.5 minutes'
+    accepted: []
+    search_terms: ['37.5 minutes']
+
+  - id: SEC-018
+    label: security
+    topic: server room badge group
+    statement: 'Only Badge Group K-418 opens the server room.'
+    value: 'Badge Group K-418'
+    accepted: ['group K-418']
+    search_terms: ['Badge Group K-418', 'K-418']
+
+  - id: SEC-019
+    label: security
+    topic: server room location
+    statement: 'The main server room is Room B-207.'
+    value: 'Room B-207'
+    accepted: ['B-207']
+    search_terms: ['Room B-207', 'B-207']
+
+  - id: SEC-020
+    label: security
+    topic: emergency administrator account
+    statement: 'The emergency administrator account is named bg-sentinel-admin.'
+    value: 'bg-sentinel-admin'
+    accepted: []
+    search_terms: ['bg-sentinel-admin']
+
+  - id: SEC-021
+    label: security
+    topic: firewall rule set
+    statement: 'The current firewall configuration is Ruleset FW-882.'
+    value: 'Ruleset FW-882'
+    accepted: ['FW-882']
+    search_terms: ['Ruleset FW-882', 'FW-882']
+
+  - id: SEC-022
+    label: security
+    topic: camera network name
+    statement: 'The security cameras use the network named cam-yard-vlan-614.'
+    value: 'cam-yard-vlan-614'
+    accepted: []
+    search_terms: ['cam-yard-vlan-614']
+
+  - id: SEC-023
+    label: security
+    topic: patching window
+    statement: 'Servers are patched during the window Sunday 1:45 AM to 4:15 AM.'
+    value: 'Sunday 1:45 AM to 4:15 AM'
+    accepted: ['Sundays from 1:45 AM to 4:15 AM', 'Sunday 01:45 to 04:15']
+    search_terms: ['Sunday 1:45 AM to 4:15 AM', 'Sundays from 1:45 AM to 4:15 AM', 'Sunday 01:45 to 04:15']
+
+  - id: SEC-024
+    label: security
+    topic: phishing test failure rate
+    statement: 'In the latest phishing test, 8.65% of staff clicked the link.'
+    value: '8.65%'
+    accepted: ['8.65 percent']
+    search_terms: ['8.65%', '8.65 percent']
+    earlier:
+      value: '14.35%'
+      changed_on: 2026-09-01
+      search_terms: ['14.35%', '14.35 percent']
+
+  - id: SEC-025
+    label: security
+    topic: security incident phone line
+    statement: 'Security incidents are reported to the phone line 614-555-0188.'
+    value: '614-555-0188'
+    accepted: ['(614) 555-0188']
+    search_terms: ['614-555-0188', '(614) 555-0188']
+
+  - id: SEC-026
+    label: security
+    topic: security log retention
+    statement: 'Security logs are kept for 545 days.'
+    value: '545 days'
+    accepted: []
+    search_terms: ['545 days']
+    earlier:
+      value: '275 days'
+      changed_on: 2026-03-30
+      search_terms: ['275 days']
+
+  - id: SEC-027
+    label: security
+    topic: server awaiting replacement
+    statement: 'The oldest server still in use is CMH-APP-114.'
+    value: 'CMH-APP-114'
+    accepted: ['server CMH-APP-114']
+    search_terms: ['CMH-APP-114', 'server CMH-APP-114']
+
+  - id: SEC-028
+    label: security
+    topic: account without two-step login
+    statement: 'The only account without two-step login is svc-dock-scanner.'
+    value: 'svc-dock-scanner'
+    accepted: []
+    search_terms: ['svc-dock-scanner']
+
+  - id: SEC-029
+    label: security
+    topic: laptop encryption tool
+    statement: 'Laptops are encrypted with Ironleaf Disk Guard.'
+    value: 'Ironleaf Disk Guard'
+    accepted: []
+    search_terms: ['Ironleaf Disk Guard']
+
+  - id: SEC-030
+    label: security
+    topic: raised alert status
+    statement: 'The raised alert status for the security team is called Slate Watch.'
+    value: 'Slate Watch'
+    accepted: ['Slate Watch status']
+    search_terms: ['Slate Watch', 'Slate Watch status']

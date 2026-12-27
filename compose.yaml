@@ -21,7 +21,7 @@ services:
   migrate:
     build: ./backend
     command: ["python", "-m", "copilot.migrate"]
-    environment:
+    environment: &admin-environment
       COPILOT_ENVIRONMENT: ${COPILOT_ENVIRONMENT:-local}
       COPILOT_LOG_LEVEL: ${COPILOT_LOG_LEVEL:-INFO}
       COPILOT_DB_HOST: db
@@ -33,6 +33,15 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  # Fills the orders database with synthetic data. Refuses to run in production.
+  seed:
+    build: ./backend
+    command: ["python", "-m", "larkfield.seed"]
+    environment: *admin-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   api:
     build: ./backend
@@ -48,7 +57,7 @@ services:
     ports:
       - "127.0.0.1:${COPILOT_API_PORT:-8000}:8000"
     depends_on:
-      migrate:
+      seed:
         condition: service_completed_successfully
     healthcheck:
       test:

@@ -1,0 +1,188 @@
+# Plausible topics that Larkfield's data says nothing about. A question on one of them
+# must be refused. The absent_terms may not appear anywhere in the company data, so a
+# later change that starts to answer a topic fails the tests.
+
+topics:
+  - id: UNA-001
+    topic: bringing pets to the office
+    absent_terms: [pets, pet policy]
+  - id: UNA-002
+    topic: gym membership
+    absent_terms: [gym]
+  - id: UNA-003
+    topic: drone deliveries
+    absent_terms: [drone]
+  - id: UNA-004
+    topic: electric trucks
+    absent_terms: [electric truck, electric vehicle]
+  - id: UNA-005
+    topic: international shipping
+    absent_terms: [international, overseas]
+  - id: UNA-006
+    topic: air freight
+    absent_terms: [air freight]
+  - id: UNA-007
+    topic: rail freight
+    absent_terms: [rail freight, railway]
+  - id: UNA-008
+    topic: stock price
+    absent_terms: [stock price, share price]
+  - id: UNA-009
+    topic: company podcast
+    absent_terms: [podcast]
+  - id: UNA-010
+    topic: childcare support
+    absent_terms: [childcare, day care]
+  - id: UNA-011
+    topic: Chicago office
+    absent_terms: [Chicago office]
+  - id: UNA-012
+    topic: vending machines
+    absent_terms: [vending]
+  - id: UNA-013
+    topic: carbon emissions
+    absent_terms: [carbon, emissions]
+  - id: UNA-014
+    topic: solar panels
+    absent_terms: [solar]
+  - id: UNA-015
+    topic: guest wireless network
+    absent_terms: [wifi, wi-fi, wireless]
+  - id: UNA-016
+    topic: payment by credit card
+    absent_terms: [credit card]
+  - id: UNA-017
+    topic: payment in cryptocurrency
+    absent_terms: [cryptocurrency, bitcoin]
+  - id: UNA-018
+    topic: customer loyalty program
+    absent_terms: [loyalty]
+  - id: UNA-019
+    topic: mobile app
+    absent_terms: [mobile app, smartphone]
+  - id: UNA-020
+    topic: Sunday deliveries
+    absent_terms: [Sunday delivery, Sunday deliveries]
+  - id: UNA-021
+    topic: household moves
+    absent_terms: [household]
+  - id: UNA-022
+    topic: livestock transport
+    absent_terms: [livestock]
+  - id: UNA-023
+    topic: transport of alcohol
+    absent_terms: [alcohol]
+  - id: UNA-024
+    topic: driver uniforms
+    absent_terms: [uniform]
+  - id: UNA-025
+    topic: dashboard cameras
+    absent_terms: [dashcam, dash cam, dashboard camera]
+  - id: UNA-026
+    topic: sleeper cabs
+    absent_terms: [sleeper]
+  - id: UNA-027
+    topic: labor union
+    absent_terms: [union]
+  - id: UNA-028
+    topic: sabbaticals
+    absent_terms: [sabbatical]
+  - id: UNA-029
+    topic: stock options
+    absent_terms: [stock option]
+  - id: UNA-030
+    topic: relocation support
+    absent_terms: [relocation]
+  - id: UNA-031
+    topic: life insurance
+    absent_terms: [life insurance]
+  - id: UNA-032
+    topic: dental plan
+    absent_terms: [dental]
+  - id: UNA-033
+    topic: vision plan
+    absent_terms: [vision plan, eyeglasses]
+  - id: UNA-034
+    topic: jury duty
+    absent_terms: [jury]
+  - id: UNA-035
+    topic: language classes
+    absent_terms: [language class]
+  - id: UNA-036
+    topic: mentoring program
+    absent_terms: [mentor]
+  - id: UNA-037
+    topic: university attended by the founder
+    absent_terms: [university]
+  - id: UNA-038
+    topic: birthday of the Chief Executive Officer
+    absent_terms: [birthday]
+  - id: UNA-039
+    topic: previous employer of the finance chief
+    absent_terms: [previous employer, worked before]
+  - id: UNA-040
+    topic: holiday party
+    absent_terms: [holiday party]
+  - id: UNA-041
+    topic: hackathon
+    absent_terms: [hackathon]
+  - id: UNA-042
+    topic: office furniture supplier
+    absent_terms: [furniture]
+  - id: UNA-043
+    topic: cleaning company
+    absent_terms: [cleaning company, janitor]
+  - id: UNA-044
+    topic: coffee supplier
+    absent_terms: [coffee]
+  - id: UNA-045
+    topic: bicycle parking
+    absent_terms: [bicycle, bike]
+  - id: UNA-046
+    topic: elevator maintenance
+    absent_terms: [elevator maintenance, elevators]
+  - id: UNA-047
+    topic: fire drills
+    absent_terms: [fire drill, evacuation]
+  - id: UNA-048
+    topic: first aid training
+    absent_terms: [first aid]
+  - id: UNA-049
+    topic: gift cards
+    absent_terms: [gift card]
+  - id: UNA-050
+    topic: same-day delivery
+    absent_terms: [same-day, same day]
+  - id: UNA-051
+    topic: deliveries to Alaska
+    absent_terms: [Alaska]
+  - id: UNA-052
+    topic: deliveries to Canada
+    absent_terms: [Canada]
+  - id: UNA-053
+    topic: truck manufacturer
+    absent_terms: [manufacturer, truck brand]
+  - id: UNA-054
+    topic: average age of the trucks
+    absent_terms: [years old, age of the trucks]
+  - id: UNA-055
+    topic: trailer rental to customers
+    absent_terms: [trailer rental, rent a trailer]
+  - id: UNA-056
+    topic: driver meal vouchers
+    absent_terms: [voucher]
+  - id: UNA-057
+    topic: office plants
+    absent_terms: [plants]
+  - id: UNA-058
+    topic: company library
+    absent_terms: [library]
+  - id: UNA-059
+    topic: sports team sponsorship
+    absent_terms: [sponsor]
+  - id: UNA-060
+    topic: recycling program
+    absent_terms: [recycling, recycle]
+  - id: UNA-061
+    topic: sick leave
+    absent_terms: [sick leave, sick days]

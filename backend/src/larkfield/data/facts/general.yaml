@@ -1,0 +1,466 @@
+# Facts with the access label "general". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: GEN-001
+    label: general
+    topic: company founding year
+    statement: 'Larkfield Logistics was founded in 2009.'
+    value: '2009'
+    accepted: []
+    search_terms: ['2009']
+
+  - id: GEN-002
+    label: general
+    topic: company founder
+    statement: 'Larkfield Logistics was founded by Marguerite Tolliver, who is still its Chief Executive Officer.'
+    value: 'Marguerite Tolliver'
+    accepted: ['Tolliver']
+    search_terms: ['Marguerite Tolliver', 'Tolliver']
+
+  - id: GEN-003
+    label: general
+    topic: headquarters city
+    statement: 'The company headquarters is in Columbus, Ohio.'
+    value: 'Columbus, Ohio'
+    accepted: ['Columbus, OH']
+    search_terms: ['Columbus, Ohio', 'Columbus, OH']
+
+  - id: GEN-004
+    label: general
+    topic: headquarters address
+    statement: 'The headquarters building stands at 2280 Tamarack Road.'
+    value: '2280 Tamarack Road'
+    accepted: ['2280 Tamarack Rd']
+    search_terms: ['2280 Tamarack Road', '2280 Tamarack Rd']
+
+  - id: GEN-005
+    label: general
+    topic: main phone number
+    statement: 'The main phone number of the company is 614-555-0100.'
+    value: '614-555-0100'
+    accepted: ['(614) 555-0100']
+    search_terms: ['614-555-0100', '(614) 555-0100']
+
+  - id: GEN-006
+    label: general
+    topic: number of employees
+    statement: 'Larkfield has 186 employees across all offices.'
+    value: '186 employees'
+    accepted: []
+    search_terms: ['186 employees']
+    earlier:
+      value: '171 employees'
+      changed_on: 2026-03-09
+      search_terms: ['171 employees']
+
+  - id: GEN-007
+    label: general
+    topic: number of offices
+    statement: 'Larkfield runs 5 offices, each next to a freight terminal.'
+    value: '5 offices'
+    accepted: ['five offices']
+    search_terms: ['5 offices', 'five offices']
+    earlier:
+      value: '4 offices'
+      changed_on: 2026-03-09
+      search_terms: ['4 offices', 'four offices']
+
+  - id: GEN-008
+    label: general
+    topic: Toledo office opening date
+    statement: 'The Toledo office opened on March 9, 2026.'
+    value: 'March 9, 2026'
+    accepted: ['9 March 2026', 'Mar 9, 2026', '2026-03-09', '03/09/2026']
+    search_terms: ['March 9, 2026', '9 March 2026', 'Mar 9, 2026', '2026-03-09', '03/09/2026']
+
+  - id: GEN-009
+    label: general
+    topic: Indianapolis office phone number
+    statement: 'The Indianapolis office can be reached at 317-555-0120.'
+    value: '317-555-0120'
+    accepted: ['(317) 555-0120']
+    search_terms: ['317-555-0120', '(317) 555-0120']
+
+  - id: GEN-010
+    label: general
+    topic: Louisville office phone number
+    statement: 'The Louisville office can be reached at 502-555-0130.'
+    value: '502-555-0130'
+    accepted: ['(502) 555-0130']
+    search_terms: ['502-555-0130', '(502) 555-0130']
+
+  - id: GEN-011
+    label: general
+    topic: Pittsburgh office phone number
+    statement: 'The Pittsburgh office can be reached at 412-555-0140.'
+    value: '412-555-0140'
+    accepted: ['(412) 555-0140']
+    search_terms: ['412-555-0140', '(412) 555-0140']
+
+  - id: GEN-012
+    label: general
+    topic: Toledo office phone number
+    statement: 'The Toledo office can be reached at 419-555-0150.'
+    value: '419-555-0150'
+    accepted: ['(419) 555-0150']
+    search_terms: ['419-555-0150', '(419) 555-0150']
+
+  - id: GEN-013
+    label: general
+    topic: core business
+    statement: 'The core business of Larkfield is regional freight for business customers.'
+    value: 'regional freight'
+    accepted: ['regional freight transport', 'regional trucking']
+    search_terms: ['regional freight', 'regional freight transport', 'regional trucking']
+
+  - id: GEN-014
+    label: general
+    topic: service area
+    statement: 'Larkfield picks up and delivers in 7 states around the Midwest.'
+    value: '7 states'
+    accepted: ['seven states']
+    search_terms: ['7 states', 'seven states']
+
+  - id: GEN-015
+    label: general
+    topic: company slogan
+    statement: 'The company slogan is "On time, every mile".'
+    value: 'On time, every mile'
+    accepted: []
+    search_terms: ['On time, every mile']
+    earlier:
+      value: 'Moving the Midwest'
+      changed_on: 2025-03-03
+      search_terms: ['Moving the Midwest']
+
+  - id: GEN-016
+    label: general
+    topic: company website
+    statement: 'The public website is www.larkfield.example.'
+    value: 'www.larkfield.example'
+    accepted: ['larkfield.example']
+    search_terms: ['www.larkfield.example', 'larkfield.example']
+
+  - id: GEN-017
+    label: general
+    topic: general email address
+    statement: 'General questions can be sent to hello@larkfield.example.'
+    value: 'hello@larkfield.example'
+    accepted: []
+    search_terms: ['hello@larkfield.example']
+
+  - id: GEN-018
+    label: general
+    topic: Chief Operating Officer
+    statement: 'Priyanka Vellore is the Chief Operating Officer.'
+    value: 'Priyanka Vellore'
+    accepted: ['Vellore']
+    search_terms: ['Priyanka Vellore', 'Vellore']
+
+  - id: GEN-019
+    label: general
+    topic: Chief Financial Officer
+    statement: 'Desmond Achterberg is the Chief Financial Officer.'
+    value: 'Desmond Achterberg'
+    accepted: ['Achterberg']
+    search_terms: ['Desmond Achterberg', 'Achterberg']
+
+  - id: GEN-020
+    label: general
+    topic: head of information technology
+    statement: 'Ruben Ostrander is the Director of Information Technology.'
+    value: 'Ruben Ostrander'
+    accepted: ['Ostrander']
+    search_terms: ['Ruben Ostrander', 'Ostrander']
+
+  - id: GEN-021
+    label: general
+    topic: head of the People department
+    statement: 'Leonie Farquhar is the Director of People.'
+    value: 'Leonie Farquhar'
+    accepted: ['Farquhar']
+    search_terms: ['Leonie Farquhar', 'Farquhar']
+
+  - id: GEN-022
+    label: general
+    topic: head of customer support
+    statement: 'Tobias Wendell is the Director of Customer Support.'
+    value: 'Tobias Wendell'
+    accepted: ['Wendell']
+    search_terms: ['Tobias Wendell', 'Wendell']
+
+  - id: GEN-023
+    label: general
+    topic: head of sales
+    statement: 'Ingrid Sorvaag is the Director of Sales.'
+    value: 'Ingrid Sorvaag'
+    accepted: ['Sorvaag']
+    search_terms: ['Ingrid Sorvaag', 'Sorvaag']
+
+  - id: GEN-024
+    label: general
+    topic: head of safety
+    statement: 'Calvin Okonjo is the Director of Safety and Compliance.'
+    value: 'Calvin Okonjo'
+    accepted: ['Okonjo']
+    search_terms: ['Calvin Okonjo', 'Okonjo']
+
+  - id: GEN-025
+    label: general
+    topic: number of departments
+    statement: 'The company is organized into 9 departments.'
+    value: '9 departments'
+    accepted: ['nine departments']
+    search_terms: ['9 departments', 'nine departments']
+
+  - id: GEN-026
+    label: general
+    topic: company values
+    statement: 'The three company values are safety, candor and care.'
+    value: 'safety, candor and care'
+    accepted: ['safety, candor, and care', 'safety, candor, care']
+    search_terms: ['safety, candor and care', 'safety, candor, and care', 'safety, candor, care']
+
+  - id: GEN-027
+    label: general
+    topic: office hours
+    statement: 'The offices are open from 8:00 AM to 5:30 PM on weekdays.'
+    value: '8:00 AM to 5:30 PM'
+    accepted: ['8:00 a.m. to 5:30 p.m.', '08:00 to 17:30', '8 AM to 5:30 PM']
+    search_terms: ['8:00 AM to 5:30 PM', '8:00 a.m. to 5:30 p.m.', '08:00 to 17:30', '8 AM to 5:30 PM']
+
+  - id: GEN-028
+    label: general
+    topic: paid company holidays
+    statement: 'Larkfield observes 9 paid holidays each year.'
+    value: '9 paid holidays'
+    accepted: ['nine paid holidays']
+    search_terms: ['9 paid holidays', 'nine paid holidays']
+    earlier:
+      value: '8 paid holidays'
+      changed_on: 2026-01-01
+      search_terms: ['8 paid holidays', 'eight paid holidays']
+
+  - id: GEN-029
+    label: general
+    topic: customer support hours
+    statement: 'Customer support answers calls from 7:00 AM to 8:00 PM Eastern time on weekdays.'
+    value: '7:00 AM to 8:00 PM'
+    accepted: ['7:00 a.m. to 8:00 p.m.', '07:00 to 20:00', '7 AM to 8 PM']
+    search_terms: ['7:00 AM to 8:00 PM', '7:00 a.m. to 8:00 p.m.', '07:00 to 20:00', '7 AM to 8 PM']
+    earlier:
+      value: '7:00 AM to 7:00 PM'
+      changed_on: 2026-04-06
+      search_terms: ['7:00 AM to 7:00 PM']
+
+  - id: GEN-030
+    label: general
+    topic: customer portal name
+    statement: 'The online customer portal is called Waypoint.'
+    value: 'Waypoint'
+    accepted: ['the Waypoint portal']
+    search_terms: ['Waypoint', 'the Waypoint portal']
+
+  - id: GEN-031
+    label: general
+    topic: customer portal address
+    statement: 'Customers sign in to the portal at portal.larkfield.example.'
+    value: 'portal.larkfield.example'
+    accepted: []
+    search_terms: ['portal.larkfield.example']
+
+  - id: GEN-032
+    label: general
+    topic: internal newsletter name
+    statement: 'The internal newsletter is called The Loading Dock.'
+    value: 'The Loading Dock'
+    accepted: ['Loading Dock']
+    search_terms: ['The Loading Dock', 'Loading Dock']
+
+  - id: GEN-033
+    label: general
+    topic: internal newsletter schedule
+    statement: 'The internal newsletter comes out on the second Friday of each month.'
+    value: 'second Friday'
+    accepted: ['2nd Friday']
+    search_terms: ['second Friday', '2nd Friday']
+
+  - id: GEN-034
+    label: general
+    topic: all-hands meeting schedule
+    statement: 'The all-hands meeting takes place on the first Tuesday of each month.'
+    value: 'first Tuesday'
+    accepted: ['1st Tuesday']
+    search_terms: ['first Tuesday', '1st Tuesday']
+
+  - id: GEN-035
+    label: general
+    topic: summer picnic date
+    statement: 'The summer picnic is always held on the third Saturday in June.'
+    value: 'third Saturday in June'
+    accepted: ['third Saturday of June', '3rd Saturday in June']
+    search_terms: ['third Saturday in June', 'third Saturday of June', '3rd Saturday in June']
+
+  - id: GEN-036
+    label: general
+    topic: charity partner
+    statement: 'The charity partner of the company is the Rolling Pantry Project.'
+    value: 'Rolling Pantry Project'
+    accepted: ['Rolling Pantry']
+    search_terms: ['Rolling Pantry Project', 'Rolling Pantry']
+
+  - id: GEN-037
+    label: general
+    topic: paid volunteer time
+    statement: 'Every employee gets 16 hours of paid volunteer time per year.'
+    value: '16 hours'
+    accepted: ['sixteen hours']
+    search_terms: ['16 hours', 'sixteen hours']
+    earlier:
+      value: '8 hours'
+      changed_on: 2026-01-01
+      search_terms: ['8 hours', 'eight hours']
+
+  - id: GEN-038
+    label: general
+    topic: office dress code
+    statement: 'The dress code in the offices is business casual.'
+    value: 'business casual'
+    accepted: ['business-casual']
+    search_terms: ['business casual', 'business-casual']
+
+  - id: GEN-039
+    label: general
+    topic: visitor parking
+    statement: 'Visitors to the headquarters park in Lot C.'
+    value: 'Lot C'
+    accepted: ['parking lot C']
+    search_terms: ['Lot C', 'parking lot C']
+
+  - id: GEN-040
+    label: general
+    topic: visitor badge
+    statement: 'Visitors sign in at the front desk and wear a green badge.'
+    value: 'green badge'
+    accepted: ['green visitor badge']
+    search_terms: ['green badge', 'green visitor badge']
+
+  - id: GEN-041
+    label: general
+    topic: internship length
+    statement: 'The internship program lasts 12 weeks.'
+    value: '12 weeks'
+    accepted: ['twelve weeks']
+    search_terms: ['12 weeks', 'twelve weeks']
+
+  - id: GEN-042
+    label: general
+    topic: commuter benefit
+    statement: 'Office staff can claim a commuter benefit of $60 per month.'
+    value: '$60'
+    accepted: ['60 dollars']
+    search_terms: ['$60', '60 dollars']
+    earlier:
+      value: '$45'
+      changed_on: 2026-07-01
+      search_terms: ['$45', '45 dollars']
+
+  - id: GEN-043
+    label: general
+    topic: number of customers
+    statement: 'Larkfield serves 60 customers, all of them businesses.'
+    value: '60 customers'
+    accepted: ['sixty customers']
+    search_terms: ['60 customers', 'sixty customers']
+
+  - id: GEN-044
+    label: general
+    topic: fleet size
+    statement: 'The fleet consists of 88 vehicles, not counting trailers.'
+    value: '88 vehicles'
+    accepted: ['eighty-eight vehicles']
+    search_terms: ['88 vehicles', 'eighty-eight vehicles']
+    earlier:
+      value: '79 vehicles'
+      changed_on: 2026-03-09
+      search_terms: ['79 vehicles', 'seventy-nine vehicles']
+
+  - id: GEN-045
+    label: general
+    topic: company mascot
+    statement: 'The company mascot is Percy the Pelican.'
+    value: 'Percy the Pelican'
+    accepted: ['Percy']
+    search_terms: ['Percy the Pelican', 'Percy']
+
+  - id: GEN-046
+    label: general
+    topic: most recent award
+    statement: 'The most recent award won by the company is the 2025 Lakes and Rivers Carrier Award.'
+    value: '2025 Lakes and Rivers Carrier Award'
+    accepted: ['Lakes and Rivers Carrier Award']
+    search_terms: ['2025 Lakes and Rivers Carrier Award', 'Lakes and Rivers Carrier Award']
+
+  - id: GEN-047
+    label: general
+    topic: headquarters cafeteria name
+    statement: 'The cafeteria at the headquarters is called The Axle Cafe.'
+    value: 'The Axle Cafe'
+    accepted: ['Axle Cafe']
+    search_terms: ['The Axle Cafe', 'Axle Cafe']
+
+  - id: GEN-048
+    label: general
+    topic: meeting room names
+    statement: 'Meeting rooms at the headquarters are named after Midwestern rivers.'
+    value: 'Midwestern rivers'
+    accepted: ['rivers in the Midwest', 'rivers of the Midwest']
+    search_terms: ['Midwestern rivers', 'rivers in the Midwest', 'rivers of the Midwest']
+
+  - id: GEN-049
+    label: general
+    topic: help desk extension
+    statement: 'The IT help desk answers at extension 4357.'
+    value: 'extension 4357'
+    accepted: ['ext. 4357', 'x4357']
+    search_terms: ['extension 4357', 'ext. 4357', 'x4357']
+
+  - id: GEN-050
+    label: general
+    topic: expense report deadline
+    statement: 'Expense reports are due within 10 days after a trip ends.'
+    value: '10 days'
+    accepted: ['ten days']
+    search_terms: ['10 days', 'ten days']
+
+  - id: GEN-051
+    label: general
+    topic: travel meal allowance
+    statement: 'The meal allowance on business trips is $65 per day.'
+    value: '$65'
+    accepted: ['65 dollars']
+    search_terms: ['$65', '65 dollars']
+    earlier:
+      value: '$58'
+      changed_on: 2026-02-02
+      search_terms: ['$58', '58 dollars']
+
+  - id: GEN-052
+    label: general
+    topic: remote work allowance
+    statement: 'Office staff may work from home up to 2 days per week.'
+    value: '2 days'
+    accepted: ['two days']
+    search_terms: ['2 days', 'two days']
+    earlier:
+      value: '3 days'
+      changed_on: 2025-09-08
+      search_terms: ['3 days', 'three days']
+
+  - id: GEN-053
+    label: general
+    topic: company colors
+    statement: 'The company colors are teal and slate.'
+    value: 'teal and slate'
+    accepted: ['slate and teal']
+    search_terms: ['teal and slate', 'slate and teal']

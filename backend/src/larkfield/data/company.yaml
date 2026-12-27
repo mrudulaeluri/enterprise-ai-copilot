@@ -1,0 +1,77 @@
+# Basics about Larkfield Logistics, a fictional company. Everything here is invented.
+
+name: Larkfield Logistics
+website: www.larkfield.example
+description: >-
+  Larkfield Logistics is a regional freight carrier based in Columbus, Ohio. It moves
+  palletized freight for business customers in the Midwest and runs warehouses next to
+  its terminals.
+
+# "Today" for all of Larkfield's data. Nothing reads the real clock.
+as_of: 2026-12-15
+
+offices:
+  - {city: Columbus, state: OH, address: 2280 Tamarack Road, phone: 614-555-0100, employees: 82}
+  - {city: Indianapolis, state: IN, address: 915 Millrace Avenue, phone: 317-555-0120, employees: 41}
+  - {city: Louisville, state: KY, address: 460 Cooperage Lane, phone: 502-555-0130, employees: 27}
+  - {city: Pittsburgh, state: PA, address: 1731 Slagworks Drive, phone: 412-555-0140, employees: 22}
+  - {city: Toledo, state: OH, address: 58 Grain Elevator Way, phone: 419-555-0150, employees: 14}
+
+departments:
+  - {name: Executive Office, employees: 3}
+  - {name: Operations, employees: 94}
+  - {name: Customer Support, employees: 24}
+  - {name: Sales, employees: 14}
+  - {name: Finance, employees: 11}
+  - {name: People, employees: 7}
+  - {name: Information Technology, employees: 12}
+  - {name: Safety and Compliance, employees: 9}
+  - {name: Fleet Maintenance, employees: 12}
+
+# Company-wide counts. A fact that writes a number in front of one of these words must
+# use this number.
+figures:
+  employees: 186
+  offices: 5
+  departments: 9
+  customers: 60
+  key accounts: 12
+  vehicles: 88
+  tractors: 38
+  box trucks: 34
+  cargo vans: 16
+  drivers: 68
+
+# The named employees. The other employees are only counted.
+employees:
+  - {name: Marguerite Tolliver, title: Chief Executive Officer, department: Executive Office, office: Columbus}
+  - {name: Priyanka Vellore, title: Chief Operating Officer, department: Executive Office, office: Columbus}
+  - {name: Adaeze Nwosu, title: Executive Assistant, department: Executive Office, office: Columbus}
+  - {name: Desmond Achterberg, title: Chief Financial Officer, department: Finance, office: Columbus}
+  - {name: Bettina Kowalczyk, title: Controller, department: Finance, office: Columbus}
+  - {name: Omar Rashidi, title: Accounts Receivable Lead, department: Finance, office: Columbus}
+  - {name: Leonie Farquhar, title: Director of People, department: People, office: Columbus}
+  - {name: Felicity Nakagawa, title: Payroll Specialist, department: People, office: Columbus}
+  - {name: Mireille Fontaine, title: Recruiter, department: People, office: Indianapolis}
+  - {name: Ruben Ostrander, title: Director of Information Technology, department: Information Technology, office: Columbus}
+  - {name: Dominic Varga, title: Information Security Lead, department: Information Technology, office: Columbus}
+  - {name: Winona Estrella, title: Systems Administrator, department: Information Technology, office: Columbus}
+  - {name: Elliot Prendergast, title: Data Analyst, department: Information Technology, office: Indianapolis}
+  - {name: Tobias Wendell, title: Director of Customer Support, department: Customer Support, office: Columbus}
+  - {name: Rosalind Umarov, title: Support Team Lead, department: Customer Support, office: Columbus}
+  - {name: Kenji Albright, title: Senior Support Specialist, department: Customer Support, office: Louisville}
+  - {name: Tamsin Oyelaran, title: Support Specialist, department: Customer Support, office: Columbus}
+  - {name: Ingrid Sorvaag, title: Director of Sales, department: Sales, office: Columbus}
+  - {name: Victor Lindqvist, title: Key Account Manager, department: Sales, office: Indianapolis}
+  - {name: Paloma Quintero, title: Sales Representative, department: Sales, office: Pittsburgh}
+  - {name: Calvin Okonjo, title: Director of Safety and Compliance, department: Safety and Compliance, office: Columbus}
+  - {name: Hugh Abernethy, title: Safety Trainer, department: Safety and Compliance, office: Louisville}
+  - {name: Harriet Dunleavy, title: Fleet Maintenance Manager, department: Fleet Maintenance, office: Columbus}
+  - {name: Andre Lachapelle, title: Dispatch Manager, department: Operations, office: Columbus}
+  - {name: Marcus Pellegrin, title: Columbus Terminal Manager, department: Operations, office: Columbus}
+  - {name: Yolanda Briscoe, title: Indianapolis Terminal Manager, department: Operations, office: Indianapolis}
+  - {name: Silas Whitcombe, title: Louisville Terminal Manager, department: Operations, office: Louisville}
+  - {name: Noor Haddadin, title: Pittsburgh Terminal Manager, department: Operations, office: Pittsburgh}
+  - {name: Gretchen Viklund, title: Toledo Terminal Manager, department: Operations, office: Toledo}
+  - {name: Jonah Stavros, title: Warehouse Supervisor, department: Operations, office: Indianapolis}
+  - {name: Callum Redfern, title: Operations Intern, department: Operations, office: Columbus}

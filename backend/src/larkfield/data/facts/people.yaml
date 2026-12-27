@@ -1,0 +1,298 @@
+# Facts with the access label "people". Larkfield is fictional and every value is invented.
+
+facts:
+  - id: PEO-001
+    label: people
+    topic: starting pay for drivers
+    statement: 'New drivers start at $27.85 per hour.'
+    value: '$27.85'
+    accepted: ['27.85 dollars']
+    search_terms: ['$27.85', '27.85 dollars']
+    earlier:
+      value: '$26.40'
+      changed_on: 2026-04-06
+      search_terms: ['$26.40', '26.40 dollars']
+
+  - id: PEO-002
+    label: people
+    topic: salary band for support specialists
+    statement: 'The salary band for support specialists is $46,200 to $58,900.'
+    value: '$46,200 to $58,900'
+    accepted: ['$46,200-$58,900', 'between $46,200 and $58,900']
+    search_terms: ['$46,200 to $58,900', '$46,200-$58,900', 'between $46,200 and $58,900']
+
+  - id: PEO-003
+    label: people
+    topic: salary band for dispatchers
+    statement: 'The salary band for dispatchers is $51,300 to $66,700.'
+    value: '$51,300 to $66,700'
+    accepted: ['$51,300-$66,700', 'between $51,300 and $66,700']
+    search_terms: ['$51,300 to $66,700', '$51,300-$66,700', 'between $51,300 and $66,700']
+
+  - id: PEO-004
+    label: people
+    topic: salary band for analysts
+    statement: 'The salary band for analysts is $68,400 to $87,200.'
+    value: '$68,400 to $87,200'
+    accepted: ['$68,400-$87,200', 'between $68,400 and $87,200']
+    search_terms: ['$68,400 to $87,200', '$68,400-$87,200', 'between $68,400 and $87,200']
+
+  - id: PEO-005
+    label: people
+    topic: salary band for terminal managers
+    statement: 'The salary band for terminal managers is $82,500 to $109,800.'
+    value: '$82,500 to $109,800'
+    accepted: ['$82,500-$109,800', 'between $82,500 and $109,800']
+    search_terms: ['$82,500 to $109,800', '$82,500-$109,800', 'between $82,500 and $109,800']
+
+  - id: PEO-006
+    label: people
+    topic: merit raise budget for 2026
+    statement: 'The merit raise budget for 2026 is 3.65% of base pay.'
+    value: '3.65%'
+    accepted: ['3.65 percent']
+    search_terms: ['3.65%', '3.65 percent']
+    earlier:
+      value: '3.15%'
+      changed_on: 2026-01-01
+      search_terms: ['3.15%', '3.15 percent']
+
+  - id: PEO-007
+    label: people
+    topic: merit raise budget for 2027
+    statement: 'The proposed merit raise budget for 2027 is 3.85% of base pay.'
+    value: '3.85%'
+    accepted: ['3.85 percent']
+    search_terms: ['3.85%', '3.85 percent']
+
+  - id: PEO-008
+    label: people
+    topic: employee turnover
+    statement: 'Employee turnover over the last twelve months is 18.7%.'
+    value: '18.7%'
+    accepted: ['18.7 percent']
+    search_terms: ['18.7%', '18.7 percent']
+    earlier:
+      value: '22.9%'
+      changed_on: 2026-10-01
+      search_terms: ['22.9%', '22.9 percent']
+
+  - id: PEO-009
+    label: people
+    topic: driver turnover
+    statement: 'Driver turnover over the last twelve months is 26.3%.'
+    value: '26.3%'
+    accepted: ['26.3 percent']
+    search_terms: ['26.3%', '26.3 percent']
+
+  - id: PEO-010
+    label: people
+    topic: engagement score
+    statement: 'The 2026 engagement survey gave a score of 72.4 points.'
+    value: '72.4 points'
+    accepted: ['72.4 out of 100']
+    search_terms: ['72.4 points', '72.4 out of 100']
+
+  - id: PEO-011
+    label: people
+    topic: engagement survey participation
+    statement: 'In 2026, 83.6% of staff answered the engagement survey.'
+    value: '83.6%'
+    accepted: ['83.6 percent']
+    search_terms: ['83.6%', '83.6 percent']
+
+  - id: PEO-012
+    label: people
+    topic: driver hiring request
+    statement: 'The open request to hire more drivers has the number REQ-2714.'
+    value: 'REQ-2714'
+    accepted: ['requisition 2714']
+    search_terms: ['REQ-2714', 'requisition 2714']
+
+  - id: PEO-013
+    label: people
+    topic: referral bonus
+    statement: 'The bonus for referring a new driver is $1,850.'
+    value: '$1,850'
+    accepted: ['$1850', '1,850 dollars', '1850 dollars']
+    search_terms: ['$1,850', '$1850', '1,850 dollars', '1850 dollars']
+    earlier:
+      value: '$1,250'
+      changed_on: 2026-05-04
+      search_terms: ['$1,250', '$1250', '1,250 dollars', '1250 dollars']
+
+  - id: PEO-014
+    label: people
+    topic: signing bonus for drivers
+    statement: 'New drivers receive a signing bonus of $3,250.'
+    value: '$3,250'
+    accepted: ['$3250', '3,250 dollars', '3250 dollars']
+    search_terms: ['$3,250', '$3250', '3,250 dollars', '3250 dollars']
+
+  - id: PEO-015
+    label: people
+    topic: retirement plan match
+    statement: 'The company matches retirement contributions up to 4.25% of pay.'
+    value: '4.25%'
+    accepted: ['4.25 percent']
+    search_terms: ['4.25%', '4.25 percent']
+    earlier:
+      value: '3.75%'
+      changed_on: 2026-01-01
+      search_terms: ['3.75%', '3.75 percent']
+
+  - id: PEO-016
+    label: people
+    topic: health premium share
+    statement: 'The company pays 81.5% of the health insurance premium.'
+    value: '81.5%'
+    accepted: ['81.5 percent']
+    search_terms: ['81.5%', '81.5 percent']
+
+  - id: PEO-017
+    label: people
+    topic: tuition support
+    statement: 'Tuition support is capped at $4,350 per year.'
+    value: '$4,350'
+    accepted: ['$4350', '4,350 dollars', '4350 dollars']
+    search_terms: ['$4,350', '$4350', '4,350 dollars', '4350 dollars']
+
+  - id: PEO-018
+    label: people
+    topic: first-year paid time off
+    statement: 'Employees earn 17.5 days of paid time off in their first year.'
+    value: '17.5 days'
+    accepted: []
+    search_terms: ['17.5 days']
+
+  - id: PEO-019
+    label: people
+    topic: paid parental leave
+    statement: 'Paid parental leave lasts 10.5 weeks.'
+    value: '10.5 weeks'
+    accepted: []
+    search_terms: ['10.5 weeks']
+
+  - id: PEO-020
+    label: people
+    topic: bereavement policy name
+    statement: 'Time off after a death in the family is covered by the Compassion Days Policy.'
+    value: 'Compassion Days Policy'
+    accepted: ['Compassion Days']
+    search_terms: ['Compassion Days Policy', 'Compassion Days']
+
+  - id: PEO-021
+    label: people
+    topic: top performance rating share
+    statement: 'In the 2025 review cycle, 11.4% of staff received the top rating.'
+    value: '11.4%'
+    accepted: ['11.4 percent']
+    search_terms: ['11.4%', '11.4 percent']
+
+  - id: PEO-022
+    label: people
+    topic: performance improvement program
+    statement: 'The program for employees who miss their goals is called the Compass Plan.'
+    value: 'Compass Plan'
+    accepted: ['Compass Plan program']
+    search_terms: ['Compass Plan', 'Compass Plan program']
+
+  - id: PEO-023
+    label: people
+    topic: main reason for leaving
+    statement: 'The reason given most often in exit interviews is unpredictable weekend schedules.'
+    value: 'unpredictable weekend schedules'
+    accepted: ['unpredictable weekend schedule']
+    search_terms: ['unpredictable weekend schedules', 'unpredictable weekend schedule']
+
+  - id: PEO-024
+    label: people
+    topic: average time at the company
+    statement: 'Employees stay with the company for 5.35 years on average.'
+    value: '5.35 years'
+    accepted: []
+    search_terms: ['5.35 years']
+
+  - id: PEO-025
+    label: people
+    topic: time to fill a job
+    statement: 'It takes 47.5 days on average to fill an open job.'
+    value: '47.5 days'
+    accepted: []
+    search_terms: ['47.5 days']
+
+  - id: PEO-026
+    label: people
+    topic: overtime in November 2026
+    statement: 'Employees worked 2,146 hours of overtime in November 2026.'
+    value: '2,146 hours'
+    accepted: ['2146 hours']
+    search_terms: ['2,146 hours', '2146 hours']
+
+  - id: PEO-027
+    label: people
+    topic: training budget for 2026
+    statement: 'The training budget for 2026 is $138,600.'
+    value: '$138,600'
+    accepted: ['$138600', '138,600 dollars', '138600 dollars']
+    search_terms: ['$138,600', '$138600', '138,600 dollars', '138600 dollars']
+
+  - id: PEO-028
+    label: people
+    topic: workplace mediator
+    statement: 'Workplace disputes go to an outside mediator, Alder Row Mediation.'
+    value: 'Alder Row Mediation'
+    accepted: ['Alder Row']
+    search_terms: ['Alder Row Mediation', 'Alder Row']
+
+  - id: PEO-029
+    label: people
+    topic: benefits broker
+    statement: 'The benefits plans are arranged by Fernhill Benefits Group.'
+    value: 'Fernhill Benefits Group'
+    accepted: ['Fernhill Benefits']
+    search_terms: ['Fernhill Benefits Group', 'Fernhill Benefits']
+
+  - id: PEO-030
+    label: people
+    topic: safe driving bonus
+    statement: 'Drivers with no accidents receive a yearly bonus of $1,425.'
+    value: '$1,425'
+    accepted: ['$1425', '1,425 dollars', '1425 dollars']
+    search_terms: ['$1,425', '$1425', '1,425 dollars', '1425 dollars']
+
+  - id: PEO-031
+    label: people
+    topic: night shift supplement
+    statement: 'Night shifts pay an extra $2.15 per hour.'
+    value: '$2.15'
+    accepted: ['2.15 dollars']
+    search_terms: ['$2.15', '2.15 dollars']
+
+  - id: PEO-032
+    label: people
+    topic: intern pay
+    statement: 'Interns are paid $19.75 per hour.'
+    value: '$19.75'
+    accepted: ['19.75 dollars']
+    search_terms: ['$19.75', '19.75 dollars']
+    earlier:
+      value: '$18.25'
+      changed_on: 2026-06-01
+      search_terms: ['$18.25', '18.25 dollars']
+
+  - id: PEO-033
+    label: people
+    topic: succession planning meeting
+    statement: 'Succession plans are discussed twice a year at the Maple Table Review.'
+    value: 'Maple Table Review'
+    accepted: ['Maple Table meeting']
+    search_terms: ['Maple Table Review', 'Maple Table meeting']
+
+  - id: PEO-034
+    label: people
+    topic: injury rate
+    statement: 'The injury rate for 2026 is 3.42 claims per 200,000 hours.'
+    value: '3.42 claims per 200,000 hours'
+    accepted: ['3.42 claims per 200000 hours worked']
+    search_terms: ['3.42 claims per 200,000 hours', '3.42 claims per 200000 hours worked']

@@ -10,7 +10,8 @@ content by the asker's role before any text reaches the model.
 
 None of that is built yet. The repository currently contains a FastAPI service
 with two health endpoints, a PostgreSQL database with the pgvector extension,
-and the project's quality checks.
+permission rules that are not enforced yet, synthetic data for Larkfield, and the
+project's quality checks.
 
 ## Getting started
 
@@ -29,6 +30,7 @@ CI runs `make check`, the file hygiene hooks, a secret scan of the full git hist
 
 ```sh
 make up      # build and start everything, then print the API address
+make seed    # load the synthetic orders again (make up already does this)
 make down    # stop, keep the data
 make reset   # stop and delete the local data
 ```
@@ -48,3 +50,17 @@ need the running database.
 The API connects as `copilot_app`, a database user that cannot create tables and
 is not exempt from row-level security. Only the one-time `migrate` job gets the
 admin user.
+
+## Larkfield's data
+
+Everything about Larkfield is invented. The data lives in
+`backend/src/larkfield/data`:
+
+- `company.yaml` and `facts/`: offices, employees and 280 facts, each with an access label
+- `unanswerable.yaml`: plausible topics that the data says nothing about
+- `customers.yaml`: the 60 customers of the orders database
+
+A generator adds 5,000 orders and 400 refunds, always the same ones. To check the
+files and count the facts, run `uv run python -m larkfield.check` in `backend`.
+
+[docs/permissions.md](docs/permissions.md) shows which role may read what.

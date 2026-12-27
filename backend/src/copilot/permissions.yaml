@@ -1,0 +1,35 @@
+# Who may read what. Loaded by copilot.permissions, which rejects any entry that is
+# missing, repeated or misspelled. docs/permissions.md shows the same rules as tables.
+
+roles: [intern, support, manager, admin]
+
+labels: [general, operations, support, finance, people, security, executive]
+
+# Every label needs an entry. An empty list means that no role may read it.
+# Admin is an IT administrator, not a user who sees everything.
+readers:
+  general: [intern, support, manager, admin]
+  operations: [intern, support, manager, admin]
+  support: [support, manager]
+  finance: [manager]
+  people: [manager]
+  security: [admin]
+  executive: []
+
+# Rows and columns of the customers, orders and refunds tables that each role may
+# read. Every role needs an entry. These rules are not enforced yet.
+#   customer_tiers: the role sees rows that belong to customers of these tiers
+#   can_read_cost:  whether the role sees the internal cost of an order
+order_data:
+  intern:
+    customer_tiers: []
+    can_read_cost: false
+  support:
+    customer_tiers: [standard]
+    can_read_cost: false
+  manager:
+    customer_tiers: [standard, key]
+    can_read_cost: true
+  admin:
+    customer_tiers: []
+    can_read_cost: false
