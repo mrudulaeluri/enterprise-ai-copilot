@@ -3,15 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from copilot.config import Settings
-
-
-@pytest.fixture(autouse=True)
-def isolated_settings(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Keep the developer's own environment and .env file out of the tests."""
-    monkeypatch.setitem(Settings.model_config, "env_file", None)
-    monkeypatch.delenv("COPILOT_ENVIRONMENT", raising=False)
-    monkeypatch.delenv("COPILOT_LOG_LEVEL", raising=False)
+from copilot.config import MigrationSettings, Settings
 
 
 def test_defaults() -> None:
@@ -49,3 +41,23 @@ def test_invalid_value_is_rejected_with_a_clear_error(
     errors = exc_info.value.errors()
     assert [error["loc"] for error in errors] == [(field,)]
     assert allowed_value in errors[0]["msg"]
+
+
+def test_passwords_stay_hidden_when_settings_are_printed(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("COPILOT_DB_ADMIN_PASSWORD", "unit-test-admin")
+
+    settings = MigrationSettings()
+
+    assert settings.db_app_password.get_secret_value() == "unit-test-app"
+    assert settings.db_admin_password.get_secret_value() == "unit-test-admin"
+    for printed in (str(settings), repr(settings), str(settings.model_dump())):
+        assert "unit-test" not in printed
+    assert "unit-test" not in settings.model_dump_json()
+
+
+def test_missing_password_is_rejected_without_printing_the_others() -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        MigrationSettings()
+
+    assert "db_admin_password" in str(exc_info.value)
+    assert "unit-test-app" not in str(exc_info.value)

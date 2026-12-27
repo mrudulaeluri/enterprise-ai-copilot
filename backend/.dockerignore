@@ -1,0 +1,20 @@
+# Secrets and version control
+**/.env
+**/.env.*
+**/.git
+
+# Virtual environment, caches and build output
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/.coverage.*
+**/htmlcov
+**/build
+**/dist
+
+# Not needed at runtime
+tests
