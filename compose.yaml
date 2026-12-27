@@ -1,0 +1,66 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.6-pg18
+    environment:
+      POSTGRES_DB: ${COPILOT_DB_NAME:-copilot}
+      POSTGRES_USER: ${COPILOT_DB_ADMIN_USER:-copilot_admin}
+      POSTGRES_PASSWORD: ${COPILOT_DB_ADMIN_PASSWORD:?Set it in .env}
+    ports:
+      - "127.0.0.1:${COPILOT_DB_PORT:-5433}:5432"
+    volumes:
+      # PostgreSQL 18 images keep data in a version directory below this path.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Check over TCP. During first-time setup the image runs a temporary server
+      # that only listens on the socket, which would look healthy too early.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: ./backend
+    command: ["python", "-m", "copilot.migrate"]
+    environment:
+      COPILOT_ENVIRONMENT: ${COPILOT_ENVIRONMENT:-local}
+      COPILOT_LOG_LEVEL: ${COPILOT_LOG_LEVEL:-INFO}
+      COPILOT_DB_HOST: db
+      COPILOT_DB_PORT: "5432"
+      COPILOT_DB_NAME: ${COPILOT_DB_NAME:-copilot}
+      COPILOT_DB_APP_PASSWORD: ${COPILOT_DB_APP_PASSWORD:?Set it in .env}
+      COPILOT_DB_ADMIN_USER: ${COPILOT_DB_ADMIN_USER:-copilot_admin}
+      COPILOT_DB_ADMIN_PASSWORD: ${COPILOT_DB_ADMIN_PASSWORD:?Set it in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./backend
+    # Variables are listed one by one, instead of loading .env, so that the admin
+    # credentials never reach this container.
+    environment:
+      COPILOT_ENVIRONMENT: ${COPILOT_ENVIRONMENT:-local}
+      COPILOT_LOG_LEVEL: ${COPILOT_LOG_LEVEL:-INFO}
+      COPILOT_DB_HOST: db
+      COPILOT_DB_PORT: "5432"
+      COPILOT_DB_NAME: ${COPILOT_DB_NAME:-copilot}
+      COPILOT_DB_APP_PASSWORD: ${COPILOT_DB_APP_PASSWORD:?Set it in .env}
+    ports:
+      - "127.0.0.1:${COPILOT_API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/ready', timeout=4)"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+      start_interval: 1s
+
+volumes:
+  db-data:

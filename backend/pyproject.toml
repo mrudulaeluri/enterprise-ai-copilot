@@ -4,8 +4,13 @@ version = "0.1.0"
 description = "Backend for a permission-aware assistant for Larkfield Logistics, a fictional company."
 requires-python = "==3.12.*"
 dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.169.1",
+    "psycopg[binary,pool]>=3.3.11",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
 ]
 
 [build-system]
@@ -38,7 +43,14 @@ plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--strict-markers", "--strict-config", "--cov", "--cov-report=term-missing"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov",
+    "--cov-report=term-missing",
+    "-m=not integration",
+]
+markers = ["integration: needs the running local database (make test-integration)"]
 filterwarnings = ["error"]
 
 [tool.coverage.run]
@@ -47,6 +59,7 @@ branch = true
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.2",
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",

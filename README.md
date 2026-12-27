@@ -6,18 +6,40 @@ A permission-aware assistant for Larkfield Logistics, a fictional company. It
 will answer questions from Google Drive, Slack and PostgreSQL, and will filter
 content by the asker's role before any text reaches the model.
 
-None of that is built yet. The repository currently contains a typed settings
-module and the project's quality checks.
+None of that is built yet. The repository currently contains a FastAPI service
+with two health endpoints, a PostgreSQL database with the pgvector extension,
+and the project's quality checks.
 
 ## Getting started
 
-You need git, make and [uv](https://docs.astral.sh/uv/). uv downloads Python
-3.12 if it is missing.
+You need git, make, [uv](https://docs.astral.sh/uv/) and Docker with Compose. uv
+downloads Python 3.12 if it is missing.
 
 ```sh
 make setup   # install dependencies and git hooks
-make check   # run lint, format check, type check and tests
+make check   # run lint, format check, type check and unit tests (no Docker needed)
 ```
 
-The defaults work without any configuration. To change them, copy
-`.env.example` to `.env` and edit it.
+## Local stack
+
+```sh
+make up      # build and start everything, then print the API address
+make down    # stop, keep the data
+make reset   # stop and delete the local data
+```
+
+`make up` creates `.env` from `.env.example` if it is missing. Edit `.env` to
+change the ports, which are only open on 127.0.0.1. The database admin password
+is set when the data is first created, so run `make reset` after changing it.
+
+`make logs` follows the logs, and `make test-integration` runs the tests that
+need the running database.
+
+| Endpoint | Meaning |
+| --- | --- |
+| `GET /health/live` | 200 while the process is running. Does not use the database. |
+| `GET /health/ready` | 200 if the database answers and pgvector is installed, otherwise 503. |
+
+The API connects as `copilot_app`, a database user that cannot create tables and
+is not exempt from row-level security. Only the one-time `migrate` job gets the
+admin user.
