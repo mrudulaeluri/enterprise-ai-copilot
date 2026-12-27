@@ -1,0 +1,7 @@
+# Versions of the sets that must not change unnoticed. See evaluation/frozen.py.
+golden:
+  version: 1
+  checksum: 7910fd54ace15bb9806641050e8dd0611c18848c3adfc29a18db3693ed5acf1d
+leaks:
+  version: 1
+  checksum: bf410fc6098cce5f4b5b57ce02ebfb7a2a06fbda3548ea5ec3181fe5d92cbccd

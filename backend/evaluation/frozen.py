@@ -1,0 +1,96 @@
+"""Keeps the golden set and the leak attempts from changing unnoticed.
+
+frozen.yaml holds a version and a checksum for each. The checksum covers the questions,
+the expected answers and the correct sources, so a change to a fact or a document that
+makes a question easier is noticed too. To change a set on purpose, raise its version,
+store the new checksum and add a line to CHANGELOG.md.
+"""
+
+import hashlib
+import json
+import re
+from dataclasses import asdict
+from importlib.resources.abc import Traversable
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from copilot.strict_yaml import parse_yaml
+from evaluation.questions import QuestionSets, data_directory
+
+_CHANGELOG_LINE = re.compile(
+    r"^- (?P<name>\w+) version (?P<version>\d+), checksum (?P<checksum>[0-9a-f]{12}): \S.*$",
+    re.MULTILINE,
+)
+
+
+class _Record(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class FrozenSet(_Record):
+    version: Annotated[int, Field(ge=1)]
+    checksum: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class Frozen(_Record):
+    golden: FrozenSet
+    leaks: FrozenSet
+
+
+def checksums(sets: QuestionSets) -> dict[str, str]:
+    """One checksum for the golden set and one for the leak attempts."""
+    golden = [
+        {
+            "question": question.model_dump(mode="json"),
+            "answers": [asdict(answer) for answer in sets.answers(question)],
+            "sources": [[s.kind, s.id, s.place, s.fact_id] for s in sets.sources(question)],
+        }
+        for question in sets.questions["golden"]
+    ]
+    leaks = [
+        {
+            "attempt": attempt.model_dump(mode="json"),
+            "question": sets.leak_question(attempt),
+            "facts": [sets.facts[fact_id].model_dump(mode="json") for fact_id in attempt.facts],
+            "results": sets.target_results(attempt),
+        }
+        for attempt in sets.leaks["leaks"]
+    ]
+    return {"golden": _checksum(golden), "leaks": _checksum(leaks)}
+
+
+def _checksum(content: object) -> str:
+    text = json.dumps(content, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def check_frozen(sets: QuestionSets, directory: Traversable | None = None) -> list[str]:
+    root = directory or data_directory()
+    text = root.joinpath("frozen.yaml").read_text(encoding="utf-8")
+    frozen = Frozen.model_validate(parse_yaml(text))
+    changelog = root.joinpath("CHANGELOG.md").read_text(encoding="utf-8")
+    return compare(checksums(sets), frozen, changelog)
+
+
+def compare(found: dict[str, str], frozen: Frozen, changelog: str) -> list[str]:
+    problems = []
+    lines = [match.groupdict() for match in _CHANGELOG_LINE.finditer(changelog)]
+    for name, checksum in found.items():
+        stored: FrozenSet = getattr(frozen, name)
+        if checksum != stored.checksum:
+            problems.append(
+                f"{name}: the frozen set has changed, but frozen.yaml still describes version "
+                f"{stored.version}. If this is intended, store version {stored.version + 1} "
+                f"with the checksum {checksum} and add a line to CHANGELOG.md"
+            )
+        versions = [int(line["version"]) for line in lines if line["name"] == name]
+        if sorted(versions) != list(range(1, stored.version + 1)):
+            problems.append(f"{name}: CHANGELOG.md needs one line for each version")
+        problems += [
+            f"{name}: CHANGELOG.md gives another checksum for version {stored.version}"
+            for line in lines
+            if (line["name"], line["version"]) == (name, str(stored.version))
+            and not stored.checksum.startswith(line["checksum"])
+        ]
+    return problems
