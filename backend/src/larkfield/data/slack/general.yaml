@@ -1,0 +1,139 @@
+id: CLF001
+name: general
+label: general
+private: false
+topic: "Company news and questions for everyone"
+members:
+  - Marguerite Tolliver
+  - Priyanka Vellore
+  - Adaeze Nwosu
+  - Desmond Achterberg
+  - Bettina Kowalczyk
+  - Omar Rashidi
+  - Leonie Farquhar
+  - Felicity Nakagawa
+  - Mireille Fontaine
+  - Ruben Ostrander
+  - Dominic Varga
+  - Winona Estrella
+  - Elliot Prendergast
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+  - Tamsin Oyelaran
+  - Ingrid Sorvaag
+  - Victor Lindqvist
+  - Paloma Quintero
+  - Calvin Okonjo
+  - Hugh Abernethy
+  - Harriet Dunleavy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Silas Whitcombe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Jonah Stavros
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-01-05 09:12"
+    messages:
+      - {by: Adaeze Nwosu, text: "Happy new year everyone! For the calendar people: the all-hands is on the {{GEN-034}} of each month, as always"}
+      - {by: Tamsin Oyelaran, text: "is it on video as well? I'm on the phones that morning"}
+      - {by: Adaeze Nwosu, text: "yes, and we record it. Questions can go in this thread beforehand"}
+      - {by: Callum Redfern, text: "do interns have to come?"}
+      - {by: Adaeze Nwosu, text: "you *get* to come, Callum"}
+  - at: "2026-02-12 10:31"
+    messages:
+      - {by: Paloma Quintero, text: "hi, a customer is visiting headquarters on Thursday. where do I send them to park?"}
+      - {by: Adaeze Nwosu, text: "{{GEN-039}}, it's the one behind the flag poles"}
+      - {by: Paloma Quintero, text: "perfect. do they need anything at the door?"}
+      - {by: Adaeze Nwosu, text: "they sign in at the front desk and get a {{GEN-040}}. please collect it when they leave, we lose about a drawer full every year"}
+      - {by: Ingrid Sorvaag, text: "guilty. I still have one from last summer in my car"}
+  - at: "2026-04-20 11:05"
+    messages:
+      - {by: Mireille Fontaine, text: "does anyone know when the summer picnic is? people ask me in interviews, honestly"}
+      - {by: Felicity Nakagawa, text: "{{GEN-035}}, every year. bring sunscreen"}
+      - {by: Marcus Pellegrin, text: "and bring a second shirt if you plan to play tug of war against the mechanics"}
+      - {by: Mireille Fontaine, text: "noted, thanks!"}
+  - at: "2026-05-07 14:40"
+    messages:
+      - {by: Callum Redfern, text: "probably a silly question but which meeting room is \"Scioto\"? I've been standing in front of the wrong door for a while"}
+      - {by: Leonie Farquhar, text: "not silly! the rooms are all named after {{GEN-048}}. Scioto is next to the kitchen, Wabash is upstairs"}
+      - {by: Callum Redfern, text: "ohhh. that explains why I couldn't find a \"Room A\""}
+      - {by: Desmond Achterberg, text: "I have worked here for years and still go to Wabash when I mean Maumee"}
+  - at: "2026-07-06 15:22"
+    messages:
+      - {by: Ingrid Sorvaag, text: "for the trade show banner: does somebody have the official company colors? the printer needs them today"}
+      - {by: Adaeze Nwosu, text: "{{GEN-053}}. the color codes are in the folder with the logos"}
+      - {by: Paloma Quintero, text: "not the bright blue one from the old truck picture please"}
+      - {by: Ingrid Sorvaag, text: "definitely not that one"}
+  - at: "2026-09-08 09:47"
+    messages:
+      - {by: Adaeze Nwosu, text: "reminder: the newsletter comes out on the {{GEN-033}} of the month, so I need your photos a week before that"}
+      - {by: Hugh Abernethy, text: "I have a lovely one of a properly secured load"}
+      - {by: Adaeze Nwosu, text: "of course you do. send it!"}
+      - {by: Jonah Stavros, text: "got one of the new lane markings too"}
+  - at: "2026-10-13 13:15"
+    messages:
+      - {by: Paloma Quintero, text: "is it true that Louisville might get a second building??"}
+      - {by: Victor Lindqvist, text: "heard that too. if there is something, it's not ours to share. ask Priyanka, not the group", hints_at_private: true}
+      - {by: Priyanka Vellore, text: "nothing I can say here. when there is news you'll hear it from me first, promise", hints_at_private: true}
+      - {by: Paloma Quintero, text: "fair enough!"}
+  - at: "2026-11-10 12:02"
+    messages:
+      - {by: Callum Redfern, text: "random question, what does a terminal manager earn? asking for my future self"}
+      - {by: Yolanda Briscoe, text: "ha! nice try"}
+      - {by: Leonie Farquhar, text: "there is a structure behind it, but we don't post it here. come and see me and we'll talk about your future self", hints_at_private: true}
+      - {by: Callum Redfern, text: "deal"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 10
+scripts:
+  - messages:
+      - {by: a, text: "did anyone find a [[thing]] in the [[place]]? pretty sure I left it there on [[day]]"}
+      - {by: b, text: "there's one on the front desk, looks sad and lonely"}
+      - {by: a, text: "that's mine, thank you!!"}
+  - messages:
+      - {by: a, text: "who do I talk to about [[topic]]?"}
+      - {by: b, text: "the front desk usually knows"}
+      - {by: c, text: "or try the People team, they helped me with that last time"}
+      - {by: a, text: "thanks both, will try"}
+  - messages:
+      - {by: a, text: "heads up, the [[place]] will be closed on [[day]] while they fix the lights"}
+      - {by: b, text: "all day?"}
+      - {by: a, text: "just the morning as far as I know"}
+  - messages:
+      - {by: a, text: "is the front door in [[city]] sticking again or is it just me"}
+      - {by: b, text: "not just you. kick the bottom left corner. gently"}
+      - {by: c, text: "facilities are coming on [[day]]"}
+      - {by: b, text: "they said that last week too"}
+# Single messages without a thread.
+single_messages: 70
+singles:
+  - {text: "Good morning from a very foggy [[city]]"}
+  - {text: "[[food]] in the kitchen, first come first served"}
+  - {text: "Safe travels to everyone on the road today, it's slippery out there", months: [1, 2]}
+  - {text: "Could the owner of the gray car in front of the gate in [[city]] please move it?"}
+  - {text: "Thank you to whoever fixed the squeaky door. My ears are grateful"}
+  - {text: "Welcome to our new colleagues in [[city]]! Say hi if you see an unfamiliar face"}
+  - {text: "Visitors in [[city]] on [[day]], so please keep the hallway clear"}
+  - {text: "Lost: one [[thing]]. Found: my dignity, after looking for it everywhere"}
+  - {text: "The printer near the [[place]] is alive again"}
+  - {text: "The survey closes on [[day]], please take a moment for it"}
+  - {text: "Lunch on [[day]] is on Ingrid's team, they lost a bet"}
+  - {text: "Great job on the tour today, the visitors would not stop talking about the dock crew"}
+  - {text: "Elevator music in the entrance is gone. You're welcome"}
+  - {text: "If you borrowed the big [[thing]], bring it back, no questions asked"}
+  - {text: "Please label your food. I nearly ate somebody's [[food]]"}
+  - {text: "Reminder: fire doors are not coat racks"}
+  - {text: "First snow in [[city]]! Drive carefully", months: [11, 12]}
+  - {text: "The front desk is short on pens. If you have a drawer full of them, you know who you are"}
+  - {text: "Nice piece about us in the local paper, there's a copy in the [[place]]"}
+  - {text: "Phones in [[city]] were down for a moment, all good now"}
+  - {text: "Who parked a pallet jack in the [[place]]?"}
+  - {text: "Photo of the sunrise over the yard in [[city]] is on the board, well done whoever took it"}
+  - {text: "Somebody left a [[thing]] in the big meeting room, it's at reception"}
+  - {text: "All-hands was fun today. More questions like that please"}
+  - {text: "The heating in [[city]] is back on, you can take your gloves off", months: [10, 11, 12]}
+  - {text: "Thanks for all the kind messages, back at work and feeling much better"}

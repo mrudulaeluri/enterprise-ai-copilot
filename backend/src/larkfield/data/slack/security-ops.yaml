@@ -1,0 +1,64 @@
+id: CLF011
+name: security-ops
+label: security
+private: true
+topic: "Alerts, incidents and maintenance"
+members:
+  - Ruben Ostrander
+  - Dominic Varga
+  - Winona Estrella
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-19 08:51"
+    messages:
+      - {by: Ruben Ostrander, text: "my badge doesn't open the server room anymore. did you lock me out?"}
+      - {by: Winona Estrella, text: "you changed badges last week. the door only knows {{SEC-018}}"}
+      - {by: Dominic Varga, text: "we could leave it like that, it's been very quiet in there"}
+      - {by: Ruben Ostrander, text: "very funny. please add me back"}
+      - {by: Winona Estrella, text: "done, try again"}
+  - at: "2026-04-28 13:23"
+    messages:
+      - {by: Dominic Varga, text: "writing the emergency drill. what is the emergency admin account called again? I don't want to open the envelope just for that"}
+      - {by: Winona Estrella, text: "{{SEC-020}}. only the password is in the envelope"}
+      - {by: Dominic Varga, text: "thanks. deleting it from my notes right after the drill"}
+  - at: "2026-05-20 15:47"
+    messages:
+      - {by: Winona Estrella, text: "moving the cameras to the new switch tonight"}
+      - {by: Dominic Varga, text: "which network are they on? I want to watch the traffic"}
+      - {by: Winona Estrella, text: "{{SEC-022}}, nothing else lives in there"}
+      - {by: Dominic Varga, text: "perfect, will keep an eye on it"}
+  - at: "2026-07-22 10:39"
+    messages:
+      - {by: Ruben Ostrander, text: "budget question: what is the oldest server we still run, and how worried should I be?"}
+      - {by: Winona Estrella, text: "{{SEC-027}}. and: quite"}
+      - {by: Dominic Varga, text: "it's not reachable from outside at least"}
+      - {by: Ruben Ostrander, text: "ok, that one goes to the top of the wish list"}
+  - at: "2026-09-23 09:28"
+    messages:
+      - {by: Dominic Varga, text: "the report says one login still has no second step. which one is it?"}
+      - {by: Winona Estrella, text: "{{SEC-028}}. the devices can't do it"}
+      - {by: Dominic Varga, text: "then let's limit it to the scanner network and write down why"}
+      - {by: Winona Estrella, text: "already on it"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 5
+scripts:
+  - messages:
+      - {by: a, text: "alert from the [[city]] firewall, looks like a scan"}
+      - {by: b, text: "from outside?"}
+      - {by: a, text: "yes, blocked. just noisy"}
+      - {by: b, text: "ok, note it and move on"}
+  - messages:
+      - {by: a, text: "backup from last night is yellow"}
+      - {by: b, text: "which system?"}
+      - {by: a, text: "[[system]]. ran again, green now"}
+      - {by: b, text: "thanks, please check it again on [[day]]"}
+# Single messages without a thread.
+single_messages: 20
+singles:
+  - {text: "updates are done, all systems up"}
+  - {text: "restarting [[system]] tonight"}
+  - {text: "certificate for the portal renewed, one less thing"}
+  - {text: "nothing in the logs overnight, lovely"}
+  - {text: "if you hear a beep in the server room, that's the battery test"}
+  - {text: "new laptop images are ready"}
+  - {text: "visitor book checked, all fine"}

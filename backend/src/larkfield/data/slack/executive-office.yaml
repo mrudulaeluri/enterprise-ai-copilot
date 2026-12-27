@@ -1,0 +1,45 @@
+id: CLF012
+name: executive-office
+label: executive
+private: true
+topic: "For the executive team only"
+members:
+  - Marguerite Tolliver
+  - Priyanka Vellore
+  - Adaeze Nwosu
+  - Desmond Achterberg
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-09-02 17:26"
+    messages:
+      - {by: Marguerite Tolliver, text: "Adaeze, please set up the first call with the people who run the search for my successor"}
+      - {by: Adaeze Nwosu, text: "of course. which firm did you choose in the end?"}
+      - {by: Marguerite Tolliver, text: "{{EXE-009}}. they listened more than they talked, that settled it"}
+      - {by: Desmond Achterberg, text: "good choice"}
+  - at: "2026-10-14 08:14"
+    messages:
+      - {by: Priyanka Vellore, text: "a letter about the lawsuit has arrived at the front desk. who gets it?"}
+      - {by: Adaeze Nwosu, text: "I'll pick it up right away. where should it go?"}
+      - {by: Desmond Achterberg, text: "straight to {{EXE-017}}, unopened. they handle everything in that case"}
+      - {by: Adaeze Nwosu, text: "on its way by courier"}
+  - at: "2026-11-24 16:43"
+    messages:
+      - {by: Desmond Achterberg, text: "I need a name for the folder with the plans for the next office"}
+      - {by: Priyanka Vellore, text: "please not \"next office\""}
+      - {by: Marguerite Tolliver, text: "we call it {{EXE-018}}"}
+      - {by: Desmond Achterberg, text: "I won't ask where that comes from"}
+      - {by: Marguerite Tolliver, text: "a very old barn and a lot of blue paint"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 3
+scripts:
+  - messages:
+      - {by: a, text: "can we meet on [[day]] before the others arrive?"}
+      - {by: b, text: "yes, my office"}
+      - {by: c, text: "I'll be there, door closed please"}
+# Single messages without a thread.
+single_messages: 12
+singles:
+  - {text: "back from [[city]], good conversations there"}
+  - {text: "please call me when you have a moment, nothing bad"}
+  - {text: "slides for the board are in the usual folder"}
+  - {text: "agenda for [[day]] is out"}

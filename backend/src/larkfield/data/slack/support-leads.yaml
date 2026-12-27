@@ -1,0 +1,27 @@
+id: CLF008
+name: support-leads
+label: support
+private: true
+topic: "Planning for the support leads"
+members:
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+# Conversations with a fixed date, written one by one.
+threads: []
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 3
+scripts:
+  - messages:
+      - {by: a, text: "shifts for next week: we're thin on [[day]]"}
+      - {by: b, text: "I can move Tamsin, she offered"}
+      - {by: c, text: "or I start earlier, fine with me"}
+      - {by: a, text: "let's do that, thank you"}
+# Single messages without a thread.
+single_messages: 15
+singles:
+  - {text: "quality notes are ready, have a look before the meeting"}
+  - {text: "can we talk about the inbox on [[day]]?"}
+  - {text: "headcount question goes to Leonie, I'll ask her"}
+  - {text: "good week overall, tell the team"}
+  - {text: "moved our meeting to [[day]], calendar is updated"}

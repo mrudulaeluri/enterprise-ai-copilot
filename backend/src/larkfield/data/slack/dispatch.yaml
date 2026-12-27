@@ -1,0 +1,130 @@
+id: CLF004
+name: dispatch
+label: operations
+private: false
+topic: "Routes, trucks, delays"
+members:
+  - Priyanka Vellore
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+  - Tamsin Oyelaran
+  - Ingrid Sorvaag
+  - Victor Lindqvist
+  - Calvin Okonjo
+  - Hugh Abernethy
+  - Harriet Dunleavy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Silas Whitcombe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Jonah Stavros
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-10 16:35"
+    messages:
+      - {by: Kenji Albright, text: "customer wants to call dispatch tonight about a late truck. how long are you there?"}
+      - {by: Andre Lachapelle, text: "until {{OPE-016}}, every day. after that they get the voicemail and it's a very boring voicemail"}
+      - {by: Kenji Albright, text: "haha ok, passing it on"}
+  - at: "2026-03-24 10:44"
+    messages:
+      - {by: Callum Redfern, text: "for my project: how many trailers do we own? I counted the ones in Columbus and got lost"}
+      - {by: Harriet Dunleavy, text: "{{OPE-020}} of all types. and no, they are never all in the same place, don't try to count them"}
+      - {by: Callum Redfern, text: "I drew a map and everything :("}
+      - {by: Gretchen Viklund, text: "keep the map, we need one of the yard up here"}
+  - at: "2026-06-24 15:10"
+    messages:
+      - {by: Yolanda Briscoe, text: "customer is asking about the surcharge for an order next week. still the usual?"}
+      - {by: Andre Lachapelle, text: "careful, it changes on the first. for orders placed until the end of June it's {{OPE-004}}"}
+      - {by: Yolanda Briscoe, text: "and after that?"}
+      - {by: Andre Lachapelle, text: "memo comes out on the day itself, wait for that before you quote anything"}
+  - at: "2026-07-02 09:18"
+    messages:
+      - {by: Tamsin Oyelaran, text: "quick check, what's the fuel surcharge now? my cheat sheet says something else"}
+      - {by: Andre Lachapelle, text: "{{OPE-004}} since yesterday. please throw the cheat sheet away"}
+      - {by: Tamsin Oyelaran, text: "thrown. with style"}
+  - at: "2026-10-20 14:02"
+    messages:
+      - {by: Silas Whitcombe, text: "driver at a chilled pickup says the display shows a bit above the range. what do we do?"}
+      - {by: Marcus Pellegrin, text: "range is {{OPE-041}}. he should not load. have him call the customer's dock lead"}
+      - {by: Silas Whitcombe, text: "he's on it. they're cooling the trailer down first"}
+      - {by: Marcus Pellegrin, text: "good call by the driver"}
+  - at: "2026-11-05 07:55"
+    messages:
+      - {by: Silas Whitcombe, text: "Priyanka has been on the road east a lot lately, are we getting new lanes?"}
+      - {by: Noor Haddadin, text: "I wondered about that too"}
+      - {by: Andre Lachapelle, text: "no idea, and if there's more to it she'll tell us when she can. let's not guess in here", hints_at_private: true}
+      - {by: Silas Whitcombe, text: "fine, fine"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 16
+scripts:
+  - messages:
+      - {by: a, text: "anyone near [[city]] with an empty trailer? I need one for [[day]]"}
+      - {by: b, text: "I have one but it's got a flat"}
+      - {by: c, text: "mine is free from noon, take it"}
+      - {by: a, text: "you're the best, booking it"}
+  - messages:
+      - {by: a, text: "[[road]] is closed, big accident"}
+      - {by: b, text: "ugh. how long?"}
+      - {by: a, text: "police say a few hours"}
+      - {by: b, text: "ok rerouting everybody, customers first"}
+  - messages:
+      - {by: a, text: "where is the truck for [[customer]]? they're calling"}
+      - {by: b, text: "just left the gate, there was a queue"}
+      - {by: a, text: "ok so early afternoon?"}
+      - {by: b, text: "yes, tell them the driver calls ahead"}
+  - messages:
+      - {by: a, text: "driver for the late run to [[city]] called in sick"}
+      - {by: b, text: "I can ask around"}
+      - {by: c, text: "I've got somebody who wants the hours"}
+      - {by: a, text: "yes please!"}
+  - messages:
+      - {by: a, text: "who changed the plan for [[customer]]?"}
+      - {by: b, text: "me, they asked for an earlier window"}
+      - {by: a, text: "please leave a note next time, I just called the driver for nothing"}
+      - {by: b, text: "sorry!! will do"}
+  - messages:
+      - {by: a, text: "load for [[customer]] doesn't fit, they booked way less than what's standing here"}
+      - {by: b, text: "take what fits and I'll send a second truck"}
+      - {by: a, text: "they say they told us on the phone"}
+      - {by: b, text: "they always say that. photo please, then we sort it out with them"}
+# Single messages without a thread.
+single_messages: 100
+singles:
+  - {text: "all trucks out, on time, someone frame this"}
+  - {text: "wind picking up around [[city]], keep an eye on the empties"}
+  - {text: "[[customer]] moved their pickup to the afternoon"}
+  - {text: "gate in [[city]] is backed up, use the side entrance"}
+  - {text: "[[road]] is clear again"}
+  - {text: "driver found the missing pallet for [[customer]]. it was behind the other pallet. of course"}
+  - {text: "snow plows are out near [[city]], expect delays", months: [1, 2]}
+  - {text: "please update your arrival times, I'm flying blind here"}
+  - {text: "morning! board is up to date"}
+  - {text: "who has the keys to the spare van"}
+  - {text: "[[customer]] says thank you for the save on [[day]]"}
+  - {text: "late run to [[city]] is full, no more add-ons please"}
+  - {text: "early run to [[city]] has room for a couple more pallets"}
+  - {text: "detour sign on [[road]] is wrong, stay left"}
+  - {text: "if you call the driver, let it ring. he's got the radio on"}
+  - {text: "[[city]] is short a driver on [[day]], any volunteers?"}
+  - {text: "paperwork for [[customer]] is missing the second page"}
+  - {text: "done for today, handing over to the late desk"}
+  - {text: "quiet morning. suspicious"}
+  - {text: "the map says there's a road there. there is no road there"}
+  - {text: "reminder to park the empties on the far side in [[city]]"}
+  - {text: "returned load for [[customer]] just came in, where do we want it?"}
+  - {text: "road salt has arrived in [[city]]", months: [11, 12]}
+  - {text: "new driver on the [[city]] route today, be nice"}
+  - {text: "[[customer]] closes early on [[day]]"}
+  - {text: "trailer lights fixed, back in rotation"}
+  - {text: "nobody at [[customer]], driver is waiting. calling them now"}
+  - {text: "ok they're back, unloading"}
+  - {text: "plan for tomorrow is out, have a look before you go home"}
+  - {text: "great work today everyone, that was a rough one"}
+  - {text: "fog on [[road]], slow and steady please"}
+  - {text: "does [[customer]] have a liftgate note? can't see one on the order"}
+  - {text: "somebody please feed the printer in dispatch, it's hungry"}
+  - {text: "swap done, thanks [[city]]"}

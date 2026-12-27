@@ -1,0 +1,74 @@
+id: CLF009
+name: finance-close
+label: finance
+private: true
+topic: "Month end, invoices and the bank"
+members:
+  - Desmond Achterberg
+  - Bettina Kowalczyk
+  - Omar Rashidi
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-11 10:03"
+    messages:
+      - {by: Omar Rashidi, text: "the auditors' invoice is in. I nearly fell off my chair"}
+      - {by: Desmond Achterberg, text: "let me guess, more than the offer?"}
+      - {by: Omar Rashidi, text: "no, exactly the offer, I had just forgotten how much it was"}
+      - {by: Bettina Kowalczyk, text: "{{FIN-032}}. it was in the budget, please go ahead and pay it"}
+      - {by: Omar Rashidi, text: "paying. sitting down while I do it"}
+  - at: "2026-03-17 09:44"
+    messages:
+      - {by: Omar Rashidi, text: "customer wants to pay by wire and asks for the name of our bank for their form"}
+      - {by: Desmond Achterberg, text: "only give it to the known contact, by phone"}
+      - {by: Bettina Kowalczyk, text: "right. it's {{FIN-033}}, and please read the account details to them, don't email them"}
+      - {by: Omar Rashidi, text: "will do"}
+  - at: "2026-05-06 16:19"
+    messages:
+      - {by: Omar Rashidi, text: "where do I book the towing bill from last night?"}
+      - {by: Bettina Kowalczyk, text: "anything with wheels goes to {{FIN-034}}"}
+      - {by: Omar Rashidi, text: "even the van?"}
+      - {by: Bettina Kowalczyk, text: "does the van have wheels?"}
+      - {by: Omar Rashidi, text: "...fair"}
+  - at: "2026-06-08 17:02"
+    messages:
+      - {by: Desmond Achterberg, text: "the board will ask how fast we close the books these days. do we have a real number?"}
+      - {by: Omar Rashidi, text: "feels like forever"}
+      - {by: Bettina Kowalczyk, text: "it's {{FIN-035}} on average, I keep a list. it used to be a lot worse"}
+      - {by: Desmond Achterberg, text: "that's better than I feared. thank you"}
+  - at: "2026-08-05 11:27"
+    messages:
+      - {by: Desmond Achterberg, text: "preparing the talk with the landlord in Indianapolis. what are we paying right now?"}
+      - {by: Bettina Kowalczyk, text: "{{FIN-037}} a month. contract is in the blue folder"}
+      - {by: Desmond Achterberg, text: "and he wants more, I assume"}
+      - {by: Bettina Kowalczyk, text: "he always wants more"}
+  - at: "2026-10-07 14:36"
+    messages:
+      - {by: Omar Rashidi, text: "should we touch the reserve for unpaid invoices this quarter?"}
+      - {by: Desmond Achterberg, text: "what does it stand at?"}
+      - {by: Bettina Kowalczyk, text: "{{FIN-022}}. I would leave it, the overdue pile hasn't really changed"}
+      - {by: Omar Rashidi, text: "agreed, leaving it"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 5
+scripts:
+  - messages:
+      - {by: a, text: "month end checklist is up, please tick your boxes"}
+      - {by: b, text: "mine are done except the one that depends on [[city]]"}
+      - {by: c, text: "they promised it for [[day]]"}
+      - {by: a, text: "they always promise it for [[day]]"}
+  - messages:
+      - {by: a, text: "invoice from the [[supplier]] doesn't match the order"}
+      - {by: b, text: "by a lot?"}
+      - {by: a, text: "no, but it's the principle"}
+      - {by: b, text: "call them, they're nice about it"}
+# Single messages without a thread.
+single_messages: 26
+singles:
+  - {text: "bank file is out"}
+  - {text: "who has the stapler. this is not a drill"}
+  - {text: "all cash entries for the week are in"}
+  - {text: "please send me missing receipts by [[day]], I will chase you"}
+  - {text: "the big spreadsheet is locked, somebody has it open"}
+  - {text: "no jokes until the numbers match, please"}
+  - {text: "statement for the credit line is in the folder"}
+  - {text: "quiet please, I'm counting"}
+  - {text: "reconciled on the first try. I'd like that noted"}

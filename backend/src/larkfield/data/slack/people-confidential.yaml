@@ -1,0 +1,73 @@
+id: CLF010
+name: people-confidential
+label: people
+private: true
+topic: "People topics, not to be shared"
+members:
+  - Leonie Farquhar
+  - Felicity Nakagawa
+  - Mireille Fontaine
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-01-27 13:40"
+    messages:
+      - {by: Mireille Fontaine, text: "which request number do I use for the additional drivers? the agency needs it on the form"}
+      - {by: Leonie Farquhar, text: "the one that Priyanka signed last week, I think"}
+      - {by: Felicity Nakagawa, text: "that's {{PEO-012}}"}
+      - {by: Mireille Fontaine, text: "thanks, form is out"}
+  - at: "2026-03-05 15:16"
+    messages:
+      - {by: Leonie Farquhar, text: "preparing slides about how long people stay with us. do we have a current average?"}
+      - {by: Felicity Nakagawa, text: "give me a second"}
+      - {by: Felicity Nakagawa, text: "{{PEO-024}}, everybody included"}
+      - {by: Leonie Farquhar, text: "not bad at all for this industry"}
+  - at: "2026-04-16 10:58"
+    messages:
+      - {by: Leonie Farquhar, text: "how long does it take us to fill a job these days? Desmond asked"}
+      - {by: Mireille Fontaine, text: "honestly it feels like forever, but the average is {{PEO-025}}"}
+      - {by: Leonie Farquhar, text: "ok, that's something we can work on"}
+  - at: "2026-06-17 16:21"
+    messages:
+      - {by: Mireille Fontaine, text: "a pair of colleagues in the Pittsburgh office are not talking to each other anymore. I tried, it made it worse"}
+      - {by: Leonie Farquhar, text: "then we bring in somebody neutral"}
+      - {by: Mireille Fontaine, text: "do we have someone for that?"}
+      - {by: Leonie Farquhar, text: "{{PEO-028}}, we've used them before. discreet and good. please don't mention the name outside this channel"}
+  - at: "2026-08-12 09:36"
+    messages:
+      - {by: Mireille Fontaine, text: "candidate for the night shift asks what it pays on top"}
+      - {by: Felicity Nakagawa, text: "{{PEO-031}} per hour on top of the normal rate"}
+      - {by: Mireille Fontaine, text: "great, he'll be happy"}
+  - at: "2026-11-18 14:08"
+    messages:
+      - {by: Leonie Farquhar, text: "about Rosalind: Tobias and I have agreed on the next step for early 2027"}
+      - {by: Felicity Nakagawa, text: "do I need to prepare anything for payroll?"}
+      - {by: Leonie Farquhar, text: "yes, new title is {{PEO-046}}. not a word to anybody, she doesn't know yet"}
+      - {by: Felicity Nakagawa, text: "my lips are sealed. she deserves it"}
+  - at: "2026-12-04 11:49"
+    messages:
+      - {by: Leonie Farquhar, text: "overtime for November looks high. do we have the total?"}
+      - {by: Felicity Nakagawa, text: "just finished it: {{PEO-026}} across the company"}
+      - {by: Leonie Farquhar, text: "that's too much. I'll talk to Priyanka today"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 4
+scripts:
+  - messages:
+      - {by: a, text: "new starters for [[city]]: contracts are signed"}
+      - {by: b, text: "logins are ordered"}
+      - {by: a, text: "and lockers?"}
+      - {by: b, text: "...I'll call them"}
+  - messages:
+      - {by: a, text: "can one of you sit in on a talk in [[city]] on [[day]]?"}
+      - {by: b, text: "I can, is it a difficult one?"}
+      - {by: a, text: "not difficult, just sad"}
+      - {by: b, text: "ok, I'll drive over"}
+# Single messages without a thread.
+single_messages: 20
+singles:
+  - {text: "payroll is out, breathe"}
+  - {text: "please lock the cabinet when you leave, it was open this morning"}
+  - {text: "interviews in [[city]] went really well"}
+  - {text: "file is updated, nothing else open from my side"}
+  - {text: "could we move our weekly to [[day]]?"}
+  - {text: "reminder that names stay out of emails, please"}
+  - {text: "that talk went better than expected"}

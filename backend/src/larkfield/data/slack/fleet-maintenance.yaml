@@ -1,0 +1,79 @@
+id: CLF006
+name: fleet-maintenance
+label: operations
+private: false
+topic: "Workshop, repairs and vehicles"
+members:
+  - Calvin Okonjo
+  - Hugh Abernethy
+  - Harriet Dunleavy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Silas Whitcombe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-04-14 08:33"
+    messages:
+      - {by: Silas Whitcombe, text: "when is the next service for the van in Louisville? sticker is gone"}
+      - {by: Harriet Dunleavy, text: "goes by miles, not by date. {{OPE-025}} at the moment, but keep an eye out, I want to shorten that"}
+      - {by: Silas Whitcombe, text: "ok it's close then, sending it over"}
+  - at: "2026-05-11 11:20"
+    messages:
+      - {by: Yolanda Briscoe, text: "my list still shows the old service interval. what is it now?"}
+      - {by: Harriet Dunleavy, text: "{{OPE-025}} since last week. I'll fix the list"}
+      - {by: Yolanda Briscoe, text: "thanks, that moves a few of mine to the front"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 10
+scripts:
+  - messages:
+      - {by: a, text: "tractor from [[city]] pulls to the right"}
+      - {by: b, text: "tires or brakes?"}
+      - {by: a, text: "feels like tires"}
+      - {by: b, text: "bring it in on [[day]], I'll have a bay free"}
+    roles:
+      b: [Harriet Dunleavy]
+  - messages:
+      - {by: a, text: "check light on in the [[city]] van"}
+      - {by: b, text: "yellow or red?"}
+      - {by: a, text: "yellow"}
+      - {by: b, text: "fine for today, bring it in tomorrow. red means stop, always"}
+    roles:
+      b: [Harriet Dunleavy]
+  - messages:
+      - {by: a, text: "is the box truck for [[city]] done?"}
+      - {by: b, text: "waiting for a part, should be here on [[day]]"}
+      - {by: a, text: "need a plan b then"}
+      - {by: b, text: "take the spare, keys are with me"}
+    roles:
+      b: [Harriet Dunleavy]
+  - messages:
+      - {by: a, text: "who drives the van with the coat hanger antenna"}
+      - {by: b, text: "that's a feature"}
+      - {by: c, text: "it's not a feature. bring it in please"}
+    roles:
+      c: [Harriet Dunleavy]
+# Single messages without a thread.
+single_messages: 50
+single_authors: [Harriet Dunleavy, Harriet Dunleavy, Callum Redfern, Andre Lachapelle]
+singles:
+  - {text: "parts delivery is here"}
+  - {text: "bay by the door is free if anyone needs a quick look at something"}
+  - {text: "please empty the cab before you bring a truck in. I found a whole [[food]]"}
+  - {text: "wipers! check your wipers! it's that season again", months: [9, 10, 11]}
+  - {text: "trailer is back on the road, new brakes, treat it well"}
+  - {text: "if it rattles, tell me. if it stops rattling, tell me sooner"}
+  - {text: "big thanks to [[city]] for sending the photos, saved me a trip"}
+  - {text: "tow truck is on its way to [[road]]"}
+  - {text: "workshop closes early on [[day]], plan ahead"}
+  - {text: "the lift is fixed. nobody touch the green button"}
+  - {text: "someone returned my torque wrench. I may cry"}
+  - {text: "grease day, wear something ugly"}
+  - {text: "winter tires for the vans are here", months: [10, 11]}
+  - {text: "washed the trucks in [[city]], enjoy it while it lasts"}
+  - {text: "leaving the spare keys with dispatch tonight"}
+  - {text: "whoever fixed the door handle with tape: creative, but no"}
+  - {text: "old battery out, new battery in, van from [[city]] starts again"}

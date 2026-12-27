@@ -1,0 +1,86 @@
+id: CLF005
+name: warehouse
+label: operations
+private: false
+topic: "Docks, storage and everything on a pallet"
+members:
+  - Priyanka Vellore
+  - Elliot Prendergast
+  - Calvin Okonjo
+  - Hugh Abernethy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Silas Whitcombe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Jonah Stavros
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-17 13:26"
+    messages:
+      - {by: Callum Redfern, text: "why is there a crowd with clipboards in the last aisle?"}
+      - {by: Jonah Stavros, text: "counting. we do a part of the stock {{OPE-048}}"}
+      - {by: Callum Redfern, text: "every single week?"}
+      - {by: Jonah Stavros, text: "every single week. come and help, it builds character"}
+  - at: "2026-04-09 15:48"
+    messages:
+      - {by: Jonah Stavros, text: "new people for tomorrow's safety meeting: it starts at {{OPE-058}}, and that does not mean arriving then"}
+      - {by: Gretchen Viklund, text: "at what point does a morning become a night"}
+      - {by: Hugh Abernethy, text: "I bring donuts"}
+      - {by: Gretchen Viklund, text: "I withdraw my question"}
+  - at: "2026-09-17 10:05"
+    messages:
+      - {by: Noor Haddadin, text: "someone from finance was here counting forklifts. do we know what that's about?"}
+      - {by: Marcus Pellegrin, text: "no idea, and I'd leave it at that. ask finance about that one", hints_at_private: true}
+      - {by: Noor Haddadin, text: "ok ok"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 10
+scripts:
+  - messages:
+      - {by: a, text: "pallet by [[spot]] has no label, anyone?"}
+      - {by: b, text: "green film?"}
+      - {by: a, text: "yes"}
+      - {by: b, text: "that's the one for [[customer]], been looking for it since [[day]]"}
+  - messages:
+      - {by: a, text: "forklift by [[spot]] is making the noise again"}
+      - {by: b, text: "the squeak or the crunch"}
+      - {by: a, text: "new one. more of a sigh"}
+      - {by: c, text: "park it and tag it please, I'll get somebody to look"}
+  - messages:
+      - {by: a, text: "can we borrow a pallet jack from [[city]]?"}
+      - {by: b, text: "sure, can you pick it up?"}
+      - {by: a, text: "truck comes by on [[day]] anyway"}
+      - {by: b, text: "it'll be at the gate"}
+  - messages:
+      - {by: a, text: "dock is full, where do I put the load for [[customer]]?"}
+      - {by: b, text: "by [[spot]], leave the lane free"}
+      - {by: a, text: "done. it's cozy"}
+# Single messages without a thread.
+single_messages: 70
+singles:
+  - {text: "floor is wet by [[spot]], cone is out"}
+  - {text: "whoever stacked the load for [[customer]]: beautiful work"}
+  - {text: "we're out of film in [[city]], more coming on [[day]]"}
+  - {text: "please bring back my good broom"}
+  - {text: "new gloves are in, all sizes"}
+  - {text: "someone left the light on in the trailer again"}
+  - {text: "dock curtain by [[spot]] is torn, taped it for now"}
+  - {text: "all clear, everything for tonight is loaded"}
+  - {text: "found the label printer. it was under a label"}
+  - {text: "could someone take a photo of the damaged corner before we wrap it"}
+  - {text: "handover done, thanks late shift"}
+  - {text: "box of straps by [[spot]] is for everyone, take some"}
+  - {text: "returns corner is overflowing, help me sort it on [[day]]?"}
+  - {text: "the radio stays on this station until [[day]]. that was the deal"}
+  - {text: "somebody drew a face on the forklift. I love it"}
+  - {text: "heads up, big delivery from [[customer]] on [[day]]"}
+  - {text: "scanner number tape is peeling off, new stickers in the office"}
+  - {text: "counted it again, it's right this time"}
+  - {text: "water cooler in [[city]] is fixed"}
+  - {text: "the walkway by [[spot]] is icy, sand is on its way", months: [1, 2]}
+  - {text: "[[customer]] sent us a thank you card, it's on the board"}
+  - {text: "thanks for staying late yesterday, saved us"}
+  - {text: "pallet of [[customer]] is leaning, please don't walk behind it"}
+  - {text: "clean dock, happy dock"}

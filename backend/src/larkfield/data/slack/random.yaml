@@ -1,0 +1,124 @@
+id: CLF002
+name: random
+label: general
+private: false
+topic: "Everything that is not work"
+members:
+  - Adaeze Nwosu
+  - Omar Rashidi
+  - Leonie Farquhar
+  - Felicity Nakagawa
+  - Mireille Fontaine
+  - Dominic Varga
+  - Winona Estrella
+  - Elliot Prendergast
+  - Tobias Wendell
+  - Rosalind Umarov
+  - Kenji Albright
+  - Tamsin Oyelaran
+  - Ingrid Sorvaag
+  - Victor Lindqvist
+  - Paloma Quintero
+  - Hugh Abernethy
+  - Harriet Dunleavy
+  - Andre Lachapelle
+  - Marcus Pellegrin
+  - Yolanda Briscoe
+  - Noor Haddadin
+  - Gretchen Viklund
+  - Jonah Stavros
+  - Callum Redfern
+# Conversations with a fixed date, written one by one.
+threads:
+  - at: "2026-02-26 12:08"
+    messages:
+      - {by: Paloma Quintero, text: "ok who is the bird on the old truck picture in the entrance"}
+      - {by: Hugh Abernethy, text: "that's {{GEN-045}}! our mascot. show some respect"}
+      - {by: Paloma Quintero, text: "we have a MASCOT?"}
+      - {by: Hugh Abernethy, text: "there's a costume too. it smells of adventure"}
+      - {by: Yolanda Briscoe, text: "I wore it at the picnic once. never again"}
+  - at: "2026-03-18 11:52"
+    messages:
+      - {by: Kenji Albright, text: "visiting headquarters tomorrow. is lunch at {{GEN-047}} any good or should I bring something?"}
+      - {by: Tamsin Oyelaran, text: "go on a soup day. skip the salad bar after noon"}
+      - {by: Omar Rashidi, text: "the grilled cheese is the best thing in the building"}
+      - {by: Kenji Albright, text: "grilled cheese it is"}
+# Everyday conversations. Each one takes place a few times with other people and words.
+script_threads: 16
+scripts:
+  - messages:
+      - {by: a, text: "watching the [[game]] on [[day]], anyone in?"}
+      - {by: b, text: "me!! I'll bring [[food]]"}
+      - {by: c, text: "only if we don't talk about last season"}
+      - {by: b, text: "no promises"}
+  - messages:
+      - {by: a, text: "best place for [[food]] in [[city]]? go"}
+      - {by: b, text: "the little place by the river"}
+      - {by: c, text: "wrong, it's the truck behind the hardware store"}
+      - {by: a, text: "great, now I have to try both"}
+  - messages:
+      - {by: a, text: "my [[animal]] just walked across the keyboard and sent a message to a customer"}
+      - {by: b, text: "what did it say"}
+      - {by: a, text: "\"jjjjjjjjk\""}
+      - {by: c, text: "honestly clearer than some of my emails"}
+  - messages:
+      - {by: a, text: "recommend me a show please, I'm out of everything"}
+      - {by: b, text: "the one with the lighthouse"}
+      - {by: c, text: "second that, but don't watch the last episode late at night"}
+      - {by: a, text: "too late, started already"}
+  - messages:
+      - {by: a, text: "is it just me or has this week had several mondays in it"}
+      - {by: b, text: "today is [[day]]"}
+      - {by: a, text: "exactly my point"}
+  - messages:
+      - {by: a, text: "made [[food]] from the newsletter recipe. it's... orange?"}
+      - {by: b, text: "did you use the big pot"}
+      - {by: a, text: "there's a big pot?"}
+      - {by: b, text: "there's ALWAYS a big pot"}
+  - messages:
+      - {by: a, text: "anyone up for a walk around the block at noon? weather is great in [[city]]"}
+      - {by: b, text: "yes please, my chair and I need a break from each other"}
+      - {by: c, text: "in, if we pass the bakery"}
+# Single messages without a thread.
+single_messages: 120
+singles:
+  - {text: "friday friday friday"}
+  - {text: "my [[animal]] has decided that before sunrise is breakfast time"}
+  - {text: "[[food]] update: gone"}
+  - {text: "anyone else hear that thunder in [[city]]?"}
+  - {text: "new shoes, first puddle, of course"}
+  - {text: "I have been humming the hold music since [[day]]"}
+  - {text: "the clouds over [[city]] look like a pallet jack today. I need a vacation"}
+  - {text: "whoever left the [[food]] in the kitchen: marry me"}
+  - {text: "just saw a goose hold up a whole line of trucks. nobody dared to honk"}
+  - {text: "is it lunch yet"}
+  - {text: "ran into a customer at the grocery store and forgot how to speak"}
+  - {text: "my kid asked if I work with \"the big toys\". yes. yes I do"}
+  - {text: "that game last night though"}
+  - {text: "I'm not saying it's cold in [[city]] but my sandwich is frozen", months: [1, 2]}
+  - {text: "found a [[thing]] in my winter jacket, feels like the lottery", months: [10, 11, 12]}
+  - {text: "garden report: the tomatoes have won, I have lost", months: [7, 8, 9]}
+  - {text: "finished the puzzle. one piece missing. obviously"}
+  - {text: "today's playlist is brought to you by regret"}
+  - {text: "dog owners of [[city]], park walk on [[day]]?"}
+  - {text: "if you need me I'll be explaining memes to my dad"}
+  - {text: "someone tell the sun it's allowed to come out now", months: [1, 2, 3]}
+  - {text: "the word of the day is \"nap\""}
+  - {text: "spotted one of our trailers on vacation, waved like an idiot"}
+  - {text: "who else forgot about the clocks changing", months: [11]}
+  - {text: "my neighbor has bought a drum kit. send help"}
+  - {text: "the stream of wisdom continues: never trust a wet floor or a quiet toddler"}
+  - {text: "[[food]] or [[food]]? this is important"}
+  - {text: "tried yoga. the floor and I are closer now"}
+  - {text: "I would like to thank my alarm clock for nothing"}
+  - {text: "important announcement: homemade cinnamon rolls"}
+  - {text: "just learned that somebody in IT can juggle. what else are you hiding"}
+  - {text: "photo day tomorrow so naturally I cut my own hair"}
+  - {text: "rainbow over [[city]] right now, go look"}
+  - {text: "packed lunch, left it on the roof of the car, drove off. how's your day"}
+  - {text: "my [[animal]] has a better social life than I do"}
+  - {text: "beat my dad at chess for the first time. he says he let me"}
+  - {text: "does anyone want free zucchini. please. so much zucchini", months: [7, 8, 9]}
+  - {text: "that feeling when the pen you like is still there on [[day]]"}
+  - {text: "long weekend plans: horizontal"}
+  - {text: "the squirrel in the yard has stolen a glove and I respect it"}
