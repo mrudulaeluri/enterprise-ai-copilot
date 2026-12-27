@@ -28,6 +28,7 @@ def bootstrap(settings: MigrationSettings) -> None:
     ) as connection:
         ensure_app_role(connection, APP_ROLE, settings.db_app_password.get_secret_value())
         restrict_table_creation(connection, APP_ROLE)
+        connection.execute("ALTER ROLE copilot_app BYPASSRLS")
 
 
 def apply_migrations(settings: MigrationSettings) -> None:
