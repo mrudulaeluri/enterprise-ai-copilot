@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up down reset logs test-integration
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed down reset logs test-integration
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -52,6 +52,10 @@ scan-secrets:
 up: .env
 	docker compose up --build --detach --wait --wait-timeout 180
 	@echo "API: http://$$(docker compose port api 8000)"
+
+# Replace the orders in the local database with freshly generated, identical ones
+seed: .env
+	docker compose run --rm --build seed
 
 # Stop the local stack and keep its data
 down: .env
