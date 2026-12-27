@@ -1,5 +1,7 @@
 # Enterprise AI Copilot
 
+[![CI](https://github.com/mrudulaeluri/enterprise-ai-copilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mrudulaeluri/enterprise-ai-copilot/actions/workflows/ci.yml)
+
 Status: in progress
 
 A permission-aware assistant for Larkfield Logistics, a fictional company. It
@@ -19,6 +21,9 @@ downloads Python 3.12 if it is missing.
 make setup   # install dependencies and git hooks
 make check   # run lint, format check, type check and unit tests (no Docker needed)
 ```
+
+CI runs `make check`, the file hygiene hooks, a secret scan of the full git history
+(`make scan-secrets`) and the integration tests on every pull request.
 
 ## Local stack
 
