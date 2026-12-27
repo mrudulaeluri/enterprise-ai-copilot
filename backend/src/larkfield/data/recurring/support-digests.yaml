@@ -1,0 +1,204 @@
+first_id: DOC-SUP-101
+title: "Support digest, [[date]]"
+type: weekly report
+folder: Support/Digests
+label: support
+authors: [Rosalind Umarov, Kenji Albright, Tamsin Oyelaran]
+first: 2026-02-16
+every: two weeks
+count: 21
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+  day: [Monday, Tuesday, Wednesday, Thursday, Friday]
+  customer: [Applecrest Orchards, Birchline Cabinets, Bluestem Garden Centers, Cedar Hollow Lighting, Copperline Plumbing Supply, Dovetail Flooring, Elkridge Outdoor Gear, Fallowfield Seeds, Eastmoor Bakery Supply]
+sections:
+  - heading: What customers asked
+    pool:
+      - >-
+        Several people asked whether we could hold their freight for a day because their
+        own dock was full. We can, as long as we know before the truck leaves [[city]].
+        Please write the new date into the order while the customer is on the line, and
+        read it back to them.
+      - >-
+        Many callers wanted to know why the tracking had stopped. In nearly all cases the
+        freight was on its way, and only a scan was missing in [[city]]. We told them
+        where the truck was and passed the missing scans on. The calls were short and
+        friendly, but there were too many of them.
+      - >-
+        Invoices were the big topic. A change in the layout put the total on the back
+        page, and customers thought that something had been left out. Finance knows about
+        it. Until it is fixed, tell callers to turn the page, and say it with a smile.
+      - >-
+        We had a wave of questions about pickup times after a holiday. People assume that
+        we work when they do, and that we rest when they do. It would help to put the
+        times into the reminder email. I have asked Ingrid's team whether they can add a
+        line.
+      - >-
+        Several customers asked how to pack fragile goods. We do not have a good page on
+        that yet. [[customer]] sent us photos of a very clever box, and they are happy for
+        us to share them. I will turn it into an article as soon as I find a quiet hour.
+      - >-
+        Address changes after the order has been placed keep us busy. Some of them come in
+        when the truck is already on the road. Please ask on the phone whether the freight
+        is still at the terminal before you promise anything. If it is not, call dispatch
+        first.
+      - >-
+        Not much news from the phones. The most common question was how to add a colleague
+        to an account, and that takes less time to do than to explain. If you have a
+        caller on the line anyway, offer to do it together, step by step.
+      - >-
+        A new kind of question: customers want to know which truck will come and who is
+        driving it. We do not give out names. We can tell them when to expect it and what
+        it looks like. [[customer]] wanted it for their gate, and a license plate was
+        enough for them.
+  - heading: Cases worth reading
+    pool:
+      - >-
+        [[customer]] received somebody else's pallet and called to ask whether they could
+        keep it. They were joking, mostly. The agent arranged the exchange in a single
+        call by getting the driver on the line as well. Both customers were served before
+        the end of the week, and neither asked for a credit.
+      - >-
+        A pallet for [[customer]] went to [[city]] because of a smudged label. The agent
+        found it by asking for the color of the film. Read the notes, they are a good
+        example of how to search. The customer wrote afterward that it felt like a
+        detective story with a happy end.
+      - >-
+        [[customer]] called about damage that nobody else had seen. The photos from the
+        driver showed a clean pallet, and those from the customer showed a wet one. The
+        agent did not accuse anybody and asked about the storage room. The roof there had
+        a leak. Patience solved this one.
+      - >-
+        We refused a refund and the customer thanked us. It is worth a look. The agent
+        used {{SUP-024}}, but rewrote the middle part so that it fit the case, and
+        explained what would have made the difference. The next order came in a week
+        later.
+      - >-
+        A caller wanted information about somebody else's freight and knew nearly
+        everything about it. The agent asked for the {{SUP-025}}, and the caller hung up.
+        Well done. Please be as firm as that, even if the story is a good one and the
+        voice is a kind one.
+      - >-
+        A shipment stood still in [[city]] over a weekend, and we started {{SUP-006}} on
+        [[day]]. The freight was found behind a door that is hardly ever used. What went
+        well: a single person kept in touch with the customer all the time. What did not:
+        we should have begun a day earlier.
+      - >-
+        A customer received a credit from us and then again from a colleague. Both had
+        checked the order, but neither had written a note. It was not a large amount.
+        Still, please write the note first and give the credit afterward. The order of
+        these steps is the entire trick.
+      - >-
+        [[customer]] has complained several times since spring, each time about something
+        else. Put side by side, all of the cases come from the same delivery window. We
+        have started an {{SUP-040}}. The first call was a relief for both sides.
+  - heading: Tips from the team
+    pool:
+      - >-
+        Read your own email aloud before you send it. If you run out of breath, the
+        sentence is too long. If you would not say it to somebody's face, it is too harsh.
+        It feels silly in an open office for a day or so, and after that everybody does
+        it.
+      - >-
+        If a customer says "it is urgent", ask what happens if it arrives a day later. You
+        will get a real answer, and you will know whether to call the terminal now or
+        after lunch. It also shows the customer that you are thinking about their problem
+        and not about the clock.
+      - >-
+        Use the search in {{SUP-018}} with the name of the city and not only with the name
+        of the customer. Some names are so close to each other that even we mix them up.
+        The city is hardly ever the same. It takes a few seconds more and prevents a real
+        mess.
+      - >-
+        Send {{SUP-022}} while you are still on the phone and ask whether it has arrived.
+        If the address is wrong, you find out at once. Kenji has been doing this for a
+        while, and the number of customers who call to ask where our message is has gone
+        down.
+      - >-
+        Write down the first sentence that the customer says. It usually contains what
+        matters most, and it gets lost once we start to ask questions. At the end of the
+        call, look at it again and ask yourself whether you have answered it.
+      - >-
+        When you hand over a case, call it by its problem and not by its number. "The wet
+        pallet for the garden center" stays in people's heads. A row of digits does not.
+        The number belongs in the notes, where the computer can find it.
+      - >-
+        If a form comes back incomplete, do not send it back a second time. Call, and fill
+        in {{SUP-034}} together. The customer is glad, you save yourself days of waiting,
+        and you often learn something that would never have been written on the form.
+      - >-
+        Take the pause that you are entitled to after a hard call. Walk to the window. The
+        queue will survive it. Several of us thought that we were being strong when we
+        went on at once, and the next caller paid for it every single time.
+  - heading: From other departments
+    pool:
+      - >-
+        Fleet maintenance would like us to ask one more question when a customer complains
+        about a driver who arrived late: did the truck look or sound strange? Drivers do
+        not always mention it. A call last week led to a repair in [[city]] that would
+        otherwise have waited.
+      - >-
+        Dispatch asks us to stop promising exact times for deliveries in [[city]]. The
+        roads there are being repaired. Say morning or afternoon and add that the driver
+        will call ahead. I tried it, and nobody insisted on anything more precise.
+      - >-
+        Finance reminded us that approved refunds go out with the {{SUP-044}}. If you
+        approve something after it, the customer has to wait for the next one. Tell them
+        so. A person who knows the date does not call to ask about it.
+      - >-
+        The terminal in [[city]] has a new contact for us, and the name is pinned next to
+        the screen. Please use that person and do not call whoever picked up last time.
+        The dock has work to do as well, and they have noticed who calls the most.
+      - >-
+        Sales will visit [[customer]] on [[day]] and would like to know what is open
+        there. I sent them a list. If you have something that belongs on it, add it before
+        then. It is good for us when they arrive prepared and not surprised.
+      - >-
+        The help desk will update our phones on [[day]] after closing time. You may have
+        to log in again in the morning. Come a little earlier, please. Last time, the
+        first callers heard us discuss passwords, and it did not sound very professional.
+      - >-
+        Safety asked whether customers ever mention our drivers. They do, and nearly
+        always in a good way. From now on, please send such comments to Hugh. He reads
+        them aloud in the meetings, and I am told that grown men have looked at their
+        shoes.
+      - >-
+        Mechanics in [[city]] had to take a van off the road, so small deliveries there
+        may be slower for a few days. If a customer asks, say that a vehicle is being
+        repaired. That is true, and everybody understands it.
+  - heading: Around the team
+    pool:
+      - >-
+        Our corner has been painted, and the smell is nearly gone. Thank you to everybody
+        who took calls from the meeting room in the meantime. The echo in there made us
+        sound like a train station, and one customer asked which platform they were on.
+      - >-
+        Shifts for the coming weeks are in the calendar. Look at them today and not on the
+        evening before. If something does not fit, find somebody to swap with and tell me.
+        I only need to know who will be there, and not why somebody will not.
+      - >-
+        We welcomed a new colleague who used to work in a hotel and is not afraid of
+        anybody. For now, the plan is to listen and to take notes. Please let them hear a
+        difficult call as well as an easy one, and explain afterward what went on in your
+        head.
+      - >-
+        On [[day]] we tried a silent hour, without chat and without meetings, to clear the
+        oldest cases. It worked surprisingly well. We will do it again. If you need
+        something urgently during that time, stand up and walk over, which is healthy as
+        well.
+      - >-
+        Thank you for the many corrections in the {{SUP-046}}. Some articles had not been
+        touched for years. If you are not sure whether you are right, change it anyway and
+        leave a comment. Somebody will look at it, and a wrong article is already wrong.
+      - >-
+        The little cactus on the window sill is doing better since we stopped watering it
+        in turns without telling each other. This is a story about handovers, if you think
+        about it. One person is now in charge of it, and it has even started to flower.
+      - >-
+        Quality listened to a new set of calls. The best one was from a morning on which
+        nothing worked, and the agent simply told the customer so. No excuses, a clear
+        plan and a call back at the promised time. It is a pleasure to listen to it.
+      - >-
+        Several of you asked for better headsets, and they have been ordered. Until they
+        arrive, please take care of the old ones. Wrapping the cable around your hand
+        looks practical, but it is the reason why half of them crackle.

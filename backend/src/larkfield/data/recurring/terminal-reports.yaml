@@ -1,0 +1,163 @@
+first_id: DOC-OPE-131
+title: "Terminal report from [[terminal]], [[month]]"
+type: monthly report
+folder: Operations/Terminal reports
+label: operations
+authors: [Marcus Pellegrin, Yolanda Briscoe, Silas Whitcombe, Noor Haddadin, Gretchen Viklund]
+first: 2025-09-26
+every: month
+count: 15
+per_issue:
+  terminal: [Columbus, Indianapolis, Louisville, Pittsburgh, Toledo]
+slots:
+  spot: [the last aisle, the corner by the gate, the ramp, the back wall, the space under the stairs]
+  thing: [a torn curtain, a cracked window, a jammed roller, a leaking gutter, a loose railing, a broken lamp]
+  shift: [the early shift, the late shift, the evening crew, the weekend crew]
+sections:
+  - heading: Freight on the floor
+    pool:
+      - >-
+        The floor was busy but never blocked. What helped most was a simple change: we now
+        set down urgent freight on the left and everything else on the right. [[^shift]]
+        came up with it. New people understand it at once, which I cannot say of the
+        colored tape that we used before.
+      - >-
+        We had more small shipments than usual this month, and each of them needs as many
+        scans as a full trailer. That slows us down in the evening. I have moved a person
+        from storage to the dock for the last hours of the day, and the queue at the gate
+        has become shorter.
+      - >-
+        Some freight stayed longer than it should have. The rule is {{OPE-047}} at the
+        most, and we broke it a few times, always with goods that were waiting for papers.
+        From now on, freight without papers does not come in. It sounds strict, and it has
+        already worked.
+      - >-
+        Returned goods are taking up too much room. Some of them have been here for weeks,
+        because nobody could tell us where they belong. [[^shift]] sorted through the pile
+        and found the owners of most of it. I would like support to look at the rest with
+        us.
+      - >-
+        The mix has changed. We see fewer full pallets and more long, awkward things that
+        do not stack. They fill a trailer long before it is heavy. I have asked the
+        planners to pair them with dense freight, and the first tries looked promising.
+      - >-
+        A good month on the dock. The trailers left full, and the handover between the
+        shifts has improved a lot since both of them stand at the board together.
+        [[^shift]] still talks too long, but I would rather have that than silence.
+  - heading: The team
+    pool:
+      - >-
+        We are nearly complete again. The new colleagues are doing well, and one of them
+        already corrects my mistakes. I have asked [[shift]] to take turns in training
+        them, so that the work does not always fall on the most patient person in the
+        building.
+      - >-
+        Several people were ill at once, and [[shift]] carried the load without a word of
+        complaint. I have complained on their behalf, to make up for it. We got through
+        with help from the office, whose staff now know what a pallet jack does to an
+        untrained shin.
+      - >-
+        I had a long talk with [[shift]] about breaks. They skip them to finish earlier,
+        and then they are too tired to finish well. We agreed on fixed times, and I join
+        them, so that nobody can say that the boss does not take one either.
+      - >-
+        A loader passed the forklift test and a dispatcher learned to drive a van. I like
+        it when people try something new here, instead of somewhere else. If other
+        terminals want to swap somebody for a few weeks, I am open to it. Everybody
+        returns with ideas.
+      - >-
+        The mood is good, apart from the old argument about the radio. [[^shift]] has now
+        set up a list with a different station for each day. On Fridays there is silence,
+        by popular demand. I consider this my greatest success as a manager so far.
+      - >-
+        We said goodbye to a colleague who is moving away, and we will miss the quiet way
+        in which every problem on the late shift used to vanish. I have written down what
+        I know about that work. It was less than I had thought, and that worries me.
+  - heading: Safety
+    pool:
+      - >-
+        No injuries this month. There was a near miss at [[spot]], where a forklift and a
+        person met around a corner. We put up a mirror. The driver told me about it before
+        I had heard it from anybody else, and that matters more to me than the mirror.
+      - >-
+        Somebody slipped on wet film near [[spot]] and hurt a wrist. It is healing. Film
+        now goes straight into the bin, and [[shift]] walks the floor before every break.
+        I spoke with everybody, and nobody had seen the film, although all of us had
+        walked past it.
+      - >-
+        We practiced what to do when a trailer moves while somebody is inside. It was an
+        uncomfortable exercise, and a useful one. The wheel chocks are now chained to the
+        doors, so that they cannot wander off. Please copy this, it costs almost nothing.
+      - >-
+        The safety trainers visited us and found less than I feared and more than I had
+        hoped. Most of it was small: a missing sign, a blocked cabinet, [[thing]]. We
+        fixed what we could on the spot, and the rest is on the list with a name next to
+        it.
+      - >-
+        People still walk behind trailers that are backing up. I have seen it myself, and
+        I have done it myself. We painted a line that nobody crosses while the light is
+        on. [[^shift]] watches over it with great enthusiasm, and that includes watching
+        me.
+      - >-
+        A visitor walked onto the dock without a vest, talking on the phone. A loader
+        stopped him politely and walked him back. He turned out to be somebody important
+        from a customer. He thanked the loader, and so did I. There is now a chain across
+        that door.
+  - heading: Building and equipment
+    pool:
+      - >-
+        The heating works on one side only, so half of the team wears hats and the other
+        half opens the door. A repair has been ordered. In the meantime, [[thing]] at
+        [[spot]] has been taken care of. Whoever did it did not tell me, and I would like
+        to say thank you.
+      - >-
+        We cleaned out [[spot]] and found parts for machines that we no longer own. They
+        are gone, and we have gained room for the empty pallets. I took a photo of the
+        empty corner, because it will not look like this for very long.
+      - >-
+        A dock leveler gave up on a busy evening. The workshop came quickly and had it
+        running before the last departure. We were lucky. The other ones are just as old,
+        and I would like to have them looked at one by one, before they choose their own
+        moment.
+      - >-
+        The scanners lose their connection near [[spot]]. People have learned to walk a
+        few steps back and try again, which should not be anybody's job. I reported it to
+        the help desk with a drawing of the floor. They liked the drawing and will come to
+        measure.
+      - >-
+        Rain came in at [[spot]], and we moved the freight in time. The roofer says that
+        it is a small thing. I have heard that before, about [[thing]], and it was not.
+        Please keep the buckets where they are until the next heavy rain has proven him
+        right.
+      - >-
+        We now have better light over the packing tables. It sounds like a detail, but the
+        number of wrong labels went down at once. If you have dark corners in your
+        building, look into them, in both senses. The electrician is happy to do others.
+  - heading: What I need
+    pool:
+      - >-
+        More trailers toward the end of the week, please, and fewer at the start. I know
+        that everybody asks for this. I have added the times at which we ran out, so that
+        Andre can see that I am not making it up.
+      - >-
+        A clear answer on storage. Customers ask us whether they can leave goods here for
+        longer, and different people have told them different things. Sales and operations
+        should agree on a rule. I will gladly explain it to customers, as soon as I know
+        what it is.
+      - >-
+        Someone from support on our floor for a day. We talk on the phone all the time and
+        have never met. If they saw how we look for a pallet, and if we heard how they
+        talk to a customer, we would both stop sighing so much.
+      - >-
+        Nothing this month, and I am writing it down because it is so rare. If another
+        terminal needs a hand, we can spare somebody from [[shift]] for a few days. Ask
+        me, and do not ask them directly, because they would all say yes.
+      - >-
+        A second look at the pickup windows downtown. We arrive on time and wait, or we
+        arrive a little late and are sent away. Either the customers change the windows or
+        we change the route. Both would be fine, and the present arrangement is not.
+      - >-
+        Paint, brushes and permission. [[^shift]] would like to redo the lines on the
+        floor and would even do it on a quiet weekend. I am in favor. It looks better, it
+        is safer, and people are more careful with something that they have made on their
+        own.

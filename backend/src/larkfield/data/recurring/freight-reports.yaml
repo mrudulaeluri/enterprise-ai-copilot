@@ -1,0 +1,216 @@
+first_id: DOC-FIN-101
+title: "Freight report for [[last_month]]"
+type: monthly report
+folder: Finance/Freight reports
+label: finance
+authors: [Omar Rashidi, Elliot Prendergast, Bettina Kowalczyk]
+first: 2025-08-14
+every: month
+count: 17
+sections:
+  - heading: The month in figures
+    pool:
+      - >-
+        In [[last_month]], customers placed {{orders:[[last_month_key]].orders}} orders.
+        We billed {{orders:[[last_month_key]].billed}} for them, of which
+        {{orders:[[last_month_key]].surcharge}} was fuel surcharge. These figures come
+        straight from the order system and cover freight only. Warehousing and contract
+        services are not part of this report.
+      - >-
+        We billed {{orders:[[last_month_key]].billed}} for freight ordered in
+        [[last_month]]. That came from {{orders:[[last_month_key]].orders}} orders, and
+        {{orders:[[last_month_key]].cancelled}} more or less quiet cancellations are
+        already taken out of the amount. An average order was worth
+        {{orders:[[last_month_key]].average}}, surcharge included.
+      - >-
+        The order system shows {{orders:[[last_month_key]].orders}} orders for
+        [[last_month]]. After cancellations, they add up to
+        {{orders:[[last_month_key]].billed}}. The freight itself accounts for
+        {{orders:[[last_month_key]].freight}} and the surcharge for the rest. If your own
+        figure is different, you have probably counted the cancelled ones.
+      - >-
+        Freight ordered in [[last_month]] brought in {{orders:[[last_month_key]].billed}}.
+        Running it cost us {{orders:[[last_month_key]].cost}}, which leaves
+        {{orders:[[last_month_key]].margin}}. This margin covers only the cost of the
+        trips. The offices, the terminals and the people in them still have to be paid out
+        of it.
+      - >-
+        For [[last_month]] we count {{orders:[[last_month_key]].orders}} orders, and
+        {{orders:[[last_month_key]].cancelled}} of them were cancelled. The remaining ones
+        were billed at {{orders:[[last_month_key]].billed}}. As always, an order belongs
+        to the month in which it was placed, even if the truck arrived in the next one.
+      - >-
+        Let us begin with the total: {{orders:[[last_month_key]].billed}} billed for
+        orders from [[last_month]]. The margin on these trips was
+        {{orders:[[last_month_key]].margin_share}}. That is before rent, wages in the
+        offices and everything else that does not have wheels. The number of orders was
+        {{orders:[[last_month_key]].orders}}.
+      - >-
+        [[last_month_name]] ended with {{orders:[[last_month_key]].orders}} orders on the
+        books and {{orders:[[last_month_key]].billed}} billed. The average order came to
+        {{orders:[[last_month_key]].average}}. I took these figures from the system after
+        the last truck of the month had arrived, so they should not move anymore.
+  - heading: Service levels
+    pool:
+      - >-
+        Standard freight remains the backbone, with
+        {{orders:[[last_month_key]].standard_orders}} orders and
+        {{orders:[[last_month_key]].standard_billed}} billed. Economy brought in
+        {{orders:[[last_month_key]].economy_billed}} and express
+        {{orders:[[last_month_key]].express_billed}}. Express trucks still leave with too
+        much empty floor, and that is where the next gain is waiting.
+      - >-
+        Express orders were worth {{orders:[[last_month_key]].express_average}} on
+        average, compared with {{orders:[[last_month_key]].economy_average}} for economy.
+        There were {{orders:[[last_month_key]].express_orders}} of them. The price
+        difference looks generous until one sees how few pallets share the cost of an
+        express trip.
+      - >-
+        By service level, we billed {{orders:[[last_month_key]].economy_billed}} for
+        economy, {{orders:[[last_month_key]].standard_billed}} for standard and
+        {{orders:[[last_month_key]].express_billed}} for express. The balance between them
+        hardly moves from month to month. If it did, I would look for a mistake first and
+        for a trend afterward.
+      - >-
+        Economy accounted for {{orders:[[last_month_key]].economy_orders}} orders this
+        time. It fills the corners of trailers that would otherwise leave with air in
+        them. For this reason I defend it, although it brings in only
+        {{orders:[[last_month_key]].economy_billed}}. Without it, the standard trips would
+        be more expensive.
+      - >-
+        Customers chose standard {{orders:[[last_month_key]].standard_orders}} times,
+        economy {{orders:[[last_month_key]].economy_orders}} times and express
+        {{orders:[[last_month_key]].express_orders}} times. Sales has asked whether we
+        should offer something in between. From the finance side, I see no gap in these
+        figures that would call for it.
+      - >-
+        An average standard order was billed at
+        {{orders:[[last_month_key]].standard_average}}. For express it was
+        {{orders:[[last_month_key]].express_average}}. When a customer hesitates between
+        them, please point out what a late delivery would cost them. That is usually the
+        better argument, and it is an honest one.
+      - >-
+        Express brought in {{orders:[[last_month_key]].express_billed}} from only
+        {{orders:[[last_month_key]].express_orders}} orders. It is attractive, and it is
+        fragile: a single truck that breaks down eats the margin of many good trips. We
+        should grow it only as fast as the workshop can follow.
+  - heading: Key accounts
+    pool:
+      - >-
+        Key accounts brought in {{orders:[[last_month_key]].key_billed}}, which is
+        {{orders:[[last_month_key]].key_share}} of everything that we billed. The largest
+        was {{orders:[[last_month_key]].key1_name}} with
+        {{orders:[[last_month_key]].key1_billed}}, followed by
+        {{orders:[[last_month_key]].key2_name}} with
+        {{orders:[[last_month_key]].key2_billed}}.
+      - >-
+        At the top of the list is {{orders:[[last_month_key]].key1_name}}, with
+        {{orders:[[last_month_key]].key1_orders}} orders worth
+        {{orders:[[last_month_key]].key1_billed}}. The next places go to
+        {{orders:[[last_month_key]].key2_name}} and
+        {{orders:[[last_month_key]].key3_name}}. The order changes nearly every month, so
+        please do not read too much into it.
+      - >-
+        {{orders:[[last_month_key]].key_share}} of the billed amount came from key
+        accounts. That is a lot of weight on few shoulders.
+        {{orders:[[last_month_key]].key1_name}} alone stands for
+        {{orders:[[last_month_key]].key1_billed}}. If one of them left, we would notice it
+        within a week.
+      - >-
+        Our key accounts placed {{orders:[[last_month_key]].key_orders}} orders for
+        {{orders:[[last_month_key]].key_billed}}. I was glad to see
+        {{orders:[[last_month_key]].key3_name}} among the leading names, with
+        {{orders:[[last_month_key]].key3_billed}}. All other customers together came to
+        {{orders:[[last_month_key]].standard_customer_billed}}.
+      - >-
+        The customers without a special contract contributed
+        {{orders:[[last_month_key]].standard_customer_billed}}. The largest of them was
+        {{orders:[[last_month_key]].other1_name}} with
+        {{orders:[[last_month_key]].other1_billed}}. Sales might want to have a talk with
+        them. Among the key accounts, {{orders:[[last_month_key]].key1_name}} was in
+        front.
+      - >-
+        {{orders:[[last_month_key]].key1_name}} shipped the most, as measured by the
+        amount billed: {{orders:[[last_month_key]].key1_billed}}. At the other end of the
+        list, {{orders:[[last_month_key]].key12_name}} came to
+        {{orders:[[last_month_key]].key12_billed}}. That is no reason to worry, but the
+        account manager should ask how things are going.
+      - >-
+        There are names to mention: {{orders:[[last_month_key]].key1_name}} led the key
+        accounts with {{orders:[[last_month_key]].key1_billed}}, and
+        {{orders:[[last_month_key]].other1_name}} led everybody else with
+        {{orders:[[last_month_key]].other1_billed}}. Together, the key accounts stood for
+        {{orders:[[last_month_key]].key_share}} of the total.
+  - heading: Late deliveries
+    pool:
+      - >-
+        Of the orders from [[last_month]] that were delivered,
+        {{orders:[[last_month_key]].late}} came late, which is
+        {{orders:[[last_month_key]].late_share}}. Each of them can lead to a credit, a
+        refund and a phone call. The credit is the smallest part of the cost, and the
+        phone call is the one that nobody counts.
+      - >-
+        {{orders:[[last_month_key]].on_time_share}} of the deliveries arrived when they
+        should. Among express orders, {{orders:[[last_month_key]].express_late_share}}
+        were late. Those hurt the most, since the customer has paid extra for speed. I
+        have sent the list to dispatch, without comments, because they know the stories
+        behind it.
+      - >-
+        Late deliveries came to {{orders:[[last_month_key]].late_share}} this time. By
+        service level it was {{orders:[[last_month_key]].economy_late_share}} for economy,
+        {{orders:[[last_month_key]].standard_late_share}} for standard and
+        {{orders:[[last_month_key]].express_late_share}} for express. With so few orders
+        in each group, a single bad day is enough to move these shares.
+      - >-
+        We delivered {{orders:[[last_month_key]].delivered}} orders from [[last_month]],
+        and {{orders:[[last_month_key]].late}} of them missed the promise. A late order is
+        not automatically a loss. In most cases nobody complains, and the margin stays.
+        But customers remember it when the contract is up for renewal.
+      - >-
+        Punctuality matters to finance as well. {{orders:[[last_month_key]].late}} late
+        deliveries mean just as many customers who may hold back their payment until
+        somebody has called them. If {{orders:[[last_month_key]].late_share}} sounds small
+        to you, spend a morning on the phone with those who are waiting.
+      - >-
+        The share of deliveries that were on time was
+        {{orders:[[last_month_key]].on_time_share}}. Standard freight was late in
+        {{orders:[[last_month_key]].standard_late_share}} of the cases. The terminals have
+        the details. I only add up the result, and I know that it is easier to count
+        trucks than to move them.
+      - >-
+        Out of {{orders:[[last_month_key]].delivered}} deliveries,
+        {{orders:[[last_month_key]].late}} were late. Refunds for them will only show up
+        in the coming weeks, since customers have some time to ask. If you compare this
+        report with the one on refunds, keep that delay in mind.
+  - heading: Remarks
+    pool:
+      - >-
+        There was one correction to the previous report. An order had been cancelled after
+        I had pulled the data. The change is too small to matter, but I mention it because
+        somebody will compare both files one day and wonder whether we can count.
+      - >-
+        Please send me questions about single orders with the order number. I can answer
+        those in a minute. Questions such as "why is it so low" take me an afternoon, and
+        in the end we usually find out that somebody was looking at a different period.
+      - >-
+        The cost side is still based on averages, and it will remain so until the vehicles
+        report their fuel use directly. For the total this makes little difference. For a
+        single order it can be far off. Do not use it to argue with a customer.
+      - >-
+        I was asked whether we can have this report earlier. We can, but then it would be
+        wrong. The last deliveries of a month arrive in the first days of the next one. I
+        would rather be late than early and mistaken, although I know how that sounds in
+        this company.
+      - >-
+        Nothing unusual to report. The figures were checked by a second person, who found
+        a formula that pointed to the wrong column. It had no effect this time. We have
+        protected the sheet, and nobody can overwrite the formulas by accident any longer.
+      - >-
+        Sales would like to see the figures by region. The order system knows the city of
+        the customer, so it can be done. I will add it when I am sure that the cities have
+        been entered correctly. At the moment, some towns exist in several spellings.
+      - >-
+        If you forward this report, please check who is on the list. It contains the names
+        of customers and what they pay us. That is nobody's business outside finance and
+        the managers who work with it, not even that of colleagues whom you trust
+        completely.

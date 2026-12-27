@@ -1,0 +1,136 @@
+first_id: DOC-PEO-101
+title: "Hiring report, [[month]]"
+type: monthly report
+folder: People/Hiring reports
+label: people
+authors: [Mireille Fontaine]
+first: 2026-01-28
+every: month
+count: 11
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+  job: [a mechanic, a dispatcher, a night loader, a support specialist, an analyst, a yard supervisor]
+sections:
+  - heading: Open jobs
+    pool:
+      - >-
+        The hardest job to fill is still [[job]] in [[city]]. People come for the
+        interview and like us, and then they hear about the hours. We can either pay for
+        the inconvenience or plan it away. I have asked the terminal manager to think
+        about the latter first.
+      - >-
+        We filled more jobs than we opened this month. The search for [[job]] in [[city]]
+        ended with a candidate who had applied years ago and whom we had turned down. We
+        kept the notes from back then, and they were kind. That turned out to be a good
+        investment.
+      - >-
+        Several managers have asked for additional people for the busy season. I have
+        asked each of them what would happen if they did not get them. Some of the
+        requests disappeared. The rest are real, above all the one for [[job]] in
+        [[city]], and I would like to start there.
+      - >-
+        A strong month for applications and a weak one for decisions. For [[job]] in
+        [[city]] we had good people waiting while the calendar was full. One of them has
+        signed elsewhere. From now on, a manager who opens a job blocks the time for
+        interviews on that day.
+      - >-
+        Nobody applied for [[job]] in [[city]]. I read our ad again and would not have
+        applied either. It listed what we want and did not say a word about what we offer.
+        The new version starts with the going home part, and answers are coming in.
+  - heading: Drivers
+    pool:
+      - >-
+        Referrals still bring us the best drivers. Driver turnover is {{PEO-009}} a year,
+        but among those who came through a colleague it is far fewer. Please remind the
+        crews. A note on the wall does nothing, while a word from the supervisor does a
+        lot.
+      - >-
+        The signing bonus of {{PEO-014}} gets attention, but hardly anybody signs because
+        of it. When I ask new drivers what decided it, they say that they are home at
+        night. We should put that first and the money second, both in the ad and on the
+        phone.
+      - >-
+        We met drivers at an open evening in [[city]]. Our own people showed them the
+        trucks and told them what is good here and what is not. I was nervous about the
+        second part. It was the reason why several of them came back for an interview.
+      - >-
+        Fewer drivers applied than last month. The carrier across the river pays more, and
+        their trucks are newer. We cannot win on both, so we should win on schedules. If a
+        terminal has routes that are the same every week, I would like to know about them.
+      - >-
+        Our road test is too long, according to the candidates, and too short, according
+        to the trainers. We will split it. The first part takes place right after the
+        interview, while everybody is still there. That alone should save us days.
+  - heading: Interviews
+    pool:
+      - >-
+        I sat in on interviews in [[city]] and heard a question about children. It was
+        friendly, and it was not allowed. I spoke with the manager afterward. We will
+        repeat the short course for everybody who hires, and that includes those who have
+        been doing it for ever.
+      - >-
+        What worked: showing candidates for [[job]] a real problem and asking what they
+        would do. They relax as soon as they can talk about work. We learn more in that
+        time than from an entire page of questions about strengths and weaknesses.
+      - >-
+        Too many people decide in the first few minutes and use the rest to feel
+        confirmed. I do it as well. We have started to write down our impression only at
+        the end, and to compare notes only after that. The results have become more
+        surprising.
+      - >-
+        We now tell candidates at the start how long the process takes and when they will
+        hear from us. And then we keep to it. It sounds simple. A candidate for [[job]] in
+        [[city]] told me that no other company had done so, and that this had tipped the
+        scales.
+      - >-
+        Candidates told us that they had waited in the entrance in [[city]] without
+        anybody knowing about them. Please tell the front desk who is coming. The first
+        impression is not our logo. It is the face of the person who opens the door.
+  - heading: First months
+    pool:
+      - >-
+        I called everyone who started last quarter. Most of them would recommend us. The
+        rest said the same thing: they felt alone in the first week. A name on a list is
+        enough to change that. Every new person gets a colleague who eats lunch with them.
+      - >-
+        A new colleague left after a few days. I asked why, and the answer was that the
+        job was not the one from the interview. I compared the ad with the plan, and that
+        was right. We owe people an honest description, even when the job is not a pretty
+        one.
+      - >-
+        The welcome day was good, and then there was a gap. In [[city]], the login for
+        [[job]] arrived after a week. I have agreed with the help desk that we send them
+        the names earlier. If you hire somebody at short notice, call them as well.
+      - >-
+        Managers who talk with new people after the first month lose hardly any of them.
+        Those who do not find the time lose many. I have the figures by terminal and will
+        share them in private. They are not meant to embarrass anybody, but they are quite
+        clear.
+      - >-
+        The class that started in spring is doing well. One of them already trains others
+        in [[city]]. When I asked what had helped, the answer was a supervisor who had
+        said "I expect you to ask" on the first morning. It costs nothing, so let us all
+        say it.
+  - heading: Next steps
+    pool:
+      - >-
+        I will visit [[city]] and talk with the crews about what they would tell a friend
+        about us. Their words are better than ours. If there are things that they would
+        rather not tell a friend, I want to hear those first.
+      - >-
+        Before the next round, we will clean up our list of open jobs. Some of them have
+        been on it so long that nobody remembers why. If a manager cannot tell me what
+        would be different with that person on the team, the job comes off the list.
+      - >-
+        We will try a shorter form for applications. At the moment, people have to enter
+        by hand what is already in the file that they send us. Many of them stop halfway,
+        and I cannot blame them. I tried it myself and got stuck on the page about
+        hobbies.
+      - >-
+        Please send me the names of interns whom you would like to keep. I would rather
+        talk with them now than compete for them in spring. A short sentence about what
+        they did well is enough, and it also gives me something nice to tell them.
+      - >-
+        I need help with photos. Our ads show a truck in front of a mountain, and there is
+        no mountain anywhere near [[city]]. Real people at real docks would be much
+        better. If your team is willing, I will come by with a camera and a box of donuts.

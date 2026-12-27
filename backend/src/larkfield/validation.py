@@ -82,7 +82,7 @@ def contains_term(text: str, term: str) -> bool:
     return term in text and _term_pattern(term).search(text) is not None
 
 
-class _Corpus:
+class Corpus:
     """Many texts joined into one, to find the sources of a term with a single search."""
 
     def __init__(self, texts: Iterable[tuple[str, str]]) -> None:
@@ -223,7 +223,7 @@ def check_answers(data: CompanyData) -> list[str]:
 
 def check_restricted_terms(data: CompanyData, permissions: Permissions) -> list[str]:
     """Search terms of restricted facts are distinctive and appear in no other fact."""
-    corpus = _Corpus((fact.id, text) for fact in data.facts for text in fact.texts)
+    corpus = Corpus((fact.id, text) for fact in data.facts for text in fact.texts)
     problems = []
     for fact in data.facts:
         if not is_restricted(fact.label, permissions):
@@ -247,7 +247,7 @@ def check_no_reveals(data: CompanyData, permissions: Permissions) -> list[str]:
     }
     labels = {fact.id: fact.label for fact in data.facts}
     texts = [(fact.id, text) for fact in data.facts for text in fact.texts]
-    corpus = _Corpus(texts + [("company.yaml", text) for text in _company_texts(data)])
+    corpus = Corpus(texts + [("company.yaml", text) for text in _company_texts(data)])
     problems = []
     for secret in data.facts:
         if not is_restricted(secret.label, permissions):

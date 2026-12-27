@@ -1,0 +1,103 @@
+first_id: DOC-EXE-101
+title: "Leadership meeting notes, [[month]]"
+type: meeting notes
+folder: Executive/Leadership meetings
+label: executive
+authors: [Adaeze Nwosu]
+first: 2026-06-09
+every: month
+count: 7
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+sections:
+  - heading: Present and general
+    pool:
+      - >-
+        Marguerite, Priyanka and Desmond were present, and I took the notes. We met away
+        from the office, since some of the topics are not for the hallway. The notes from
+        last time were approved with a single correction, which concerned a comma and led
+        to a surprisingly long discussion.
+      - >-
+        Everybody was present, Desmond by phone from the road. The line was poor, so we
+        kept it short and moved the longer topics to next week. Marguerite reminded
+        everybody that these notes stay in this group and are not printed.
+      - >-
+        The meeting took place in [[city]], after a visit to the terminal. Priyanka had
+        asked the crew what they would change if they were in charge for a day. The
+        answers were better than some of our own agendas, and we will come back to them.
+  - heading: Lanternfish
+    pool:
+      - >-
+        Desmond reported on {{EXE-001}}. The talks are friendly and slow. The other side
+        has asked for more time to go through the list of vehicles. We agreed, because a
+        hurried buyer pays more. Nobody outside this group has asked us about it so far.
+      - >-
+        We discussed what would happen to the people at {{EXE-002}} if the deal goes
+        through. Priyanka would like to keep their dispatchers, who know the roads better
+        than we do. Marguerite wants to speak with them in person before anything is
+        signed.
+      - >-
+        There is little news about {{EXE-001}}. The lawyers are reading. Desmond has
+        warned that they can read for a long time. We decided not to push, and to use the
+        pause to look at how our own systems would cope with a further terminal.
+      - >-
+        Priyanka raised the question of what we will tell our own staff about {{EXE-001}}
+        and when. We agreed that they must not find out from a newspaper. Adaeze will
+        prepare a plan with an order in which people are told, beginning with those who
+        are most affected.
+  - heading: The business
+    pool:
+      - >-
+        The season is going well. Desmond is satisfied, which he expressed by not
+        frowning. The question is whether we can keep the quality while the volume grows.
+        Priyanka believes that we can, as long as nobody promises customers anything that
+        dispatch has not seen.
+      - >-
+        We looked at the terminals one by one. [[city]] stands out, in a good way, and
+        nobody could quite explain why. Before we copy anything, Priyanka will spend a day
+        there and simply watch. Success is harder to explain than failure, as she put it.
+      - >-
+        Costs were the main topic. Desmond would like to postpone some purchases, and
+        Priyanka would not. In the end we looked at each item on the list and asked what
+        would break if we waited. Most things can wait. The brakes cannot.
+      - >-
+        A large customer has asked for special terms. We discussed whether to agree.
+        Marguerite was against it: whoever gets a favor today will see it as a right
+        tomorrow. We will offer them something that we can offer to everyone.
+  - heading: People and culture
+    pool:
+      - >-
+        Marguerite is worried about how tired people look. We talked about what we could
+        stop doing, and not only about what we should add. The weekly report that nobody
+        reads will be dropped. If somebody complains, we will know that it had a reader.
+      - >-
+        Leonie joined us for this item. She reported what people say when they leave. It
+        was uncomfortable, and we thanked her for it. Each of us will speak with a manager
+        about it before the next meeting, and we will compare notes.
+      - >-
+        We talked about who could do our jobs one day. The list was short, and it was
+        longer than last year. Marguerite asked each of us to spend time with somebody on
+        it, without telling them why. She called it gardening.
+      - >-
+        An open letter from a dock crew in [[city]] was read aloud. It was fair, and it
+        hurt a little. Priyanka will drive there and answer in person. We agreed that a
+        written reply would only show that we had not understood the letter.
+  - heading: Decisions and tasks
+    pool:
+      - >-
+        Priyanka prepares a proposal for the winter plan. Desmond checks the figures for
+        it before the others see it. Adaeze finds a date on which all of us are in the
+        same city, which she described as the hardest task on the list. The board will be
+        informed after that.
+      - >-
+        We decided not to decide about the building question. More information is needed,
+        and nobody could say exactly which. Desmond will write down what we would have to
+        know in order to say yes. If he cannot, the answer is probably no.
+      - >-
+        Marguerite will call the members of the board one after the other. She prefers it
+        to a letter, because one can hear what people do not say. The rest of us will hold
+        back until she has finished, and will not answer questions on our own.
+      - >-
+        Nothing was decided that costs money, for the first time this year. The tasks are:
+        Desmond speaks with the bank, Priyanka with the terminal managers and Adaeze with
+        the printer, which has been sending confidential pages to the wrong tray.

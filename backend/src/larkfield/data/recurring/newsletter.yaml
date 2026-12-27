@@ -1,0 +1,184 @@
+first_id: DOC-GEN-101
+title: "Newsletter, [[month]]"
+type: newsletter
+folder: General/Newsletter
+label: general
+authors: [Adaeze Nwosu, Ingrid Sorvaag]
+first: 2025-07-11
+every: second Friday
+count: 18
+slots:
+  city: [Columbus, Indianapolis, Louisville, Pittsburgh]
+  crew: [the evening crew, the early shift, the yard team, the mechanics, the dispatch desk, the support team]
+  food: [chili, peach cobbler, smoked brisket, potato soup, cornbread, apple cake, pierogi, noodle salad]
+  weather: [a week of steady rain, a long stretch of sun, a stubborn fog, a few gray mornings, a windy week]
+sections:
+  - heading: From the terminals
+    pool:
+      - >-
+        In [[city]], [[crew]] found a kitten asleep in a glove compartment. It has since
+        moved in with a driver's sister and is said to run the house. The glove
+        compartment has been cleaned, the driver has new gloves, and nobody admits to
+        having fed the cat in the first place.
+      - >-
+        After [[weather]], [[crew]] in [[city]] pushed the water out of the yard with
+        brooms and a great deal of singing. The drains have been cleared since then. If
+        you see leaves on a grate, kick them aside, because it takes a moment and saves an
+        evening.
+      - >-
+        Visitors from a local school came to [[city]] and asked the best questions of the
+        month. Do trucks sleep? Who washes them? Why is everything square? [[^crew]] did
+        their best to answer, and the smallest visitor went home with a pair of gloves
+        that reached up to the elbows.
+      - >-
+        [[city]] has painted new walking lanes across the dock, in a yellow that can be
+        seen from space. [[^crew]] chose the route by watching where people really walk.
+        It is the first time that anybody has asked the feet and not the floor plan.
+      - >-
+        A farewell in [[city]]: one of our longest serving loaders has handed in the
+        gloves and gone fishing for good. [[^crew]] signed a pallet board and hung it over
+        the door. The first postcard has arrived. It shows a very small fish and a very
+        large smile.
+      - >-
+        [[^crew]] in [[city]] won the unofficial contest for the tidiest dock. The prize
+        is a golden broom, which is an ordinary broom and some spray paint. It must be
+        used, not only displayed, and it goes to another terminal as soon as somebody
+        spots a loose strap.
+      - >-
+        The old clock over the dock in [[city]] runs again. [[^crew]] took it apart during
+        a quiet shift and found a wasp nest inside. It is still a little slow, so please
+        keep trusting your phone. But it looks good, and it ticks.
+  - heading: People
+    pool:
+      - >-
+        Say hello to the new faces at [[city]]. They come from a bakery, a bus company and
+        a law office, and they already know more about our break room than some of us. If
+        you see somebody looking for the right door, walk with them and do not just point.
+      - >-
+        Every month we ask a colleague what they would do with a free day. This time the
+        answer came from [[city]]: drive somewhere without a delivery window, eat [[food]]
+        and turn the phone off. We think that this sounds perfect and slightly like work.
+      - >-
+        One of our dispatchers has run a first marathon, slowly and with great dignity.
+        [[^crew]] stood at the roadside with a sign that said "your window closes at
+        noon". It was the only delivery that week for which being late did not matter to
+        anyone.
+      - >-
+        Congratulations to the new parents in [[city]], who are getting less sleep than
+        our night drivers. If you are expecting, too, the policy on time away explains
+        your leave of {{GEN-058}}. The People team also keeps a box of tiny vests, which
+        look exactly like ours.
+      - >-
+        A mechanic in [[city]] has been restoring an old tractor on weekends, and it
+        finally started. The neighbors heard it as well. There are photos in the break
+        room, and there is talk of a small parade, in which the speed limit will not be a
+        problem.
+      - >-
+        Our support team has started to collect the kindest sentences from customers on a
+        wall. The favorite of the month: "I was angry when I called and now I would like
+        to know how you do that." If you hear something nice on the road, send it to them.
+      - >-
+        Do you play an instrument? A few people in [[city]] meet on Thursdays after work,
+        and they already have too many guitars. They are looking for somebody who can keep
+        time. Talent is welcome but not required, as one can hear through the wall.
+  - heading: Good to know
+    pool:
+      - >-
+        If you take a course that helps you in your work, tuition support pays up to
+        {{GEN-056}} a year. Very few people used it last season. Talk to your manager
+        first, keep your receipts and choose something that you will still find
+        interesting on a dark evening in winter.
+      - >-
+        You have a photo that shows what our work looks like? We are always short of good
+        pictures for {{GEN-032}}. Ask the people in it first, and look out for customer
+        labels in the background. The best one gets the last page and a place on the wall.
+      - >-
+        The help desk is at {{GEN-049}}. Calling is faster than writing, and writing is
+        faster than hoping. Have the number on the back of your device ready. If your
+        account is locked, please stop trying, since each new attempt makes the wait
+        longer.
+      - >-
+        Health insurance is easier than it looks. The company covers {{GEN-055}} of the
+        premium, and payroll takes care of the rest. If your family has grown or shrunk,
+        tell the People team soon, because changes are only possible for a while after the
+        event.
+      - >-
+        Questions from people outside the company go to {{GEN-017}}. That includes
+        journalists, students with a survey and the person who keeps offering us carpets.
+        Please do not give out the direct number of a colleague, however friendly the
+        caller sounds.
+      - >-
+        A reminder about expense reports: you have {{GEN-050}} after a trip. The most
+        common reason for a delay is a missing receipt, and the most common place for a
+        missing receipt is the door pocket of the truck. Take a picture right after you
+        pay.
+      - >-
+        Something strange in your inbox? Do not click, do not forward, just call
+        {{GEN-061}}. Our security team told us that they are never annoyed by such calls.
+        They are annoyed only when they find out about a problem from the news.
+  - heading: Safety corner
+    pool:
+      - >-
+        Gloves protect only the hands that are in them. During a walk through [[city]] the
+        safety team counted more gloves in back pockets than on fingers. Nobody wrote
+        names down. Next time, they will bring stickers, and they have promised that these
+        will be embarrassing.
+      - >-
+        Straps wear out from the edges. Run your thumb along the side before you use one,
+        and throw it away if it feels fuzzy. A new strap costs less than lunch. A load
+        that comes loose costs a great deal more, even when nobody gets hurt.
+      - >-
+        Have you looked at your boots lately? If the sole is smooth, they are slippers.
+        [[^crew]] in [[city]] held their shoes up for inspection, and there were some red
+        faces. New boots are paid for by the company, so all it takes is a word to your
+        supervisor.
+      - >-
+        Most injuries on the dock happen in the last hour of a shift. People are tired and
+        want to go home. So here is our request: when you feel the urge to hurry, take a
+        breath and look around once. The pallet does not know what time it is.
+      - >-
+        Do not step off a dock. Use the stairs. It looks like a small jump, and knees
+        remember it for years. [[^crew]] in [[city]] put a line of tape along the edge,
+        with a drawing of a knee that is not happy at all. It works better than any sign.
+      - >-
+        Thank you to the driver who reported a loose mirror in [[city]] before the trip
+        and not after it. The repair took a few minutes. We have {{OPE-024}} for the walk
+        around the truck for a reason, and this was a perfect example of it.
+      - >-
+        Heat and cold are both sneaky. Drink water before you are thirsty and put the
+        jacket on before you shiver. After [[weather]], several people told us that they
+        had felt dizzy at work and carried on. Please do not. Sit down, tell somebody and
+        take your time.
+  - heading: To finish
+    pool:
+      - >-
+        Recipe of the month: [[food]], as made by [[crew]] in [[city]]. The full version
+        hangs in the break room. The secret ingredient is patience, followed closely by
+        butter. Please return the big pot when you are done, since several departments
+        claim to own it.
+      - >-
+        Found in the lost and found box in [[city]]: a single shoe, a harmonica and a very
+        good umbrella. If one of them is yours, come and get it. Whatever is left at the
+        end of the month goes to charity, except for the shoe, which we will keep as a
+        riddle.
+      - >-
+        A word from the editors. We read every message that you send us, including the
+        ones about commas. If you would like to see something else in here, tell us. If
+        you would like to write it yourself, tell us even sooner. We have [[food]] at our
+        meetings.
+      - >-
+        Overheard on the dock in [[city]]: "I am not lost, I am taking the long lane." We
+        suggest that navigation systems adopt this sentence. Send us what you overhear, as
+        long as it is kind and nobody has to explain it to their family.
+      - >-
+        Last month we asked for your best tip for a long day. The winner, from [[crew]],
+        reads: "Put your lunch where you cannot reach it." The runner up was simply
+        "[[food]]". We tested both, and we recommend that you do not try them together.
+      - >-
+        Riddle: what has many doors, never goes out and is always hungry? The first right
+        answer from [[city]] gets a jar of homemade jam. Employees who work at the place
+        in question may take part, but they have to act surprised when we call them.
+      - >-
+        Coming up: a big cleanup of the shared folders, which is less fun than it sounds
+        and more necessary than you think. If you own a file whose name ends in "final new
+        really final", this is your moment. We will bring [[food]] for everyone who helps.

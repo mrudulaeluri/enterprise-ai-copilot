@@ -1,0 +1,129 @@
+first_id: DOC-SEC-101
+title: "Access review, [[month]]"
+type: monthly report
+folder: Security/Access reviews
+label: security
+authors: [Winona Estrella, Dominic Varga]
+first: 2025-11-24
+every: month
+count: 13
+slots:
+  dept: [finance, sales, dispatch, the workshop, customer support, the People team]
+  system: [the order system, the warehouse system, the shared drive, the phone system, the door system]
+sections:
+  - heading: Accounts
+    pool:
+      - >-
+        We compared the list of accounts with the list of employees. A few people had
+        left, and their accounts were still open, because [[dept]] had forgotten to tell
+        us. The accounts are closed now. None of them had been used after the last working
+        day, and we checked that first.
+      - >-
+        All accounts belong to somebody who works here. That has not happened for a while,
+        and it is thanks to the new form that the People team sends us. We still found a
+        test account in [[system]] that nobody remembered, and it is gone.
+      - >-
+        A shared login turned up in [[dept]]. The colleagues had set it up with good
+        intentions, so that somebody could cover for a person on vacation. We explained
+        why it is a problem and gave them a proper way to do the same thing. It took less
+        time than the argument would have.
+      - >-
+        Contractors were the focus. For each account we asked the owner of the contract
+        whether the person still works for us. Some of the answers took a while. Where
+        nobody answered, we locked the account and waited for a call. Hardly anybody
+        called.
+      - >-
+        There were several requests for more rights in [[system]]. We approved those with
+        a reason that we could understand and asked about the rest. "Because my colleague
+        has it" is not a reason. Often it is a sign that the colleague has too much.
+  - heading: Administrator rights
+    pool:
+      - >-
+        We went through every administrator account and asked what it had been used for.
+        One of them had not been used since summer. We removed it, with the consent of its
+        owner, who was quite relieved. Fewer keys mean fewer worries.
+      - >-
+        The passphrases follow the rule, which asks for a {{SEC-003}}. We cannot see them,
+        of course, but the system tells us their length and age. An old one belonged to
+        one of us. It has been changed, and there was cake as a punishment.
+      - >-
+        We checked the seal on the envelope with the emergency password. It was intact. We
+        also made sure that everybody on the team knows where the envelope is, without
+        writing it down here. One person did not know. That person now does.
+      - >-
+        Somebody had used an administrator account to read email. It was late, and it was
+        only once, but it is exactly what we ask others not to do. We talked about it
+        openly on the team. Rules that only apply to others are not worth much.
+      - >-
+        An administrator right in [[system]] had been given to [[dept]] for a project and
+        never taken back. From now on such rights end on their own after a set time. If
+        somebody still needs them, they can ask again, and we will gladly look at it.
+  - heading: Shared folders
+    pool:
+      - >-
+        Folders grow like weeds. In the area of [[dept]] we found files that everybody
+        could open and that should not have been open to everybody. Nobody had looked at
+        them, according to the logs. The owner has moved them and thanked us for being
+        discreet.
+      - >-
+        We asked [[dept]] to look at who may open their folders. The first reaction was a
+        sigh. The second was surprise, because there were names on the list whom nobody
+        knew anymore. The list is now short, and it has a date on it.
+      - >-
+        A folder with the name "temporary" turned out to be the most important one in
+        [[dept]]. It was not part of the backup. It is now, and it has a better name. If
+        you have something similar, tell us, and we promise not to laugh for very long.
+      - >-
+        No folder was open to everybody this month, apart from those that are meant to be.
+        The new default helps: a folder begins closed, and its owner opens it for those
+        who need it. It used to be the other way round.
+      - >-
+        Somebody had shared a folder through a private account, in order to work from home
+        over the weekend. There was nothing sensitive in it. We closed it and showed the
+        person how to reach [[system]] from home. They had simply not known that it was
+        possible.
+  - heading: Doors and devices
+    pool:
+      - >-
+        We compared the badges with the list of employees. A few badges had not been
+        returned. They no longer open anything. Access to {{SEC-019}} is still limited to
+        the team, and the visitor book matched the door system without any gaps.
+      - >-
+        Every laptop reported that {{SEC-029}} was active, except for one. It had been
+        lying in a drawer in [[dept]] with an empty battery. It has been charged and
+        updated, and it now belongs to somebody who will use it.
+      - >-
+        We looked for devices that nobody owns. In [[dept]] there was a printer that had
+        been answering questions from the network for years without being asked for a
+        page. It has been switched off. Nobody has noticed so far, and that says it all.
+      - >-
+        A door to the yard did not close properly, and the door system did not report it,
+        because it believed that the door was shut. A piece of metal had bent. It has been
+        repaired, and we now test the doors by hand once a month.
+      - >-
+        Phones that are used for the second login step were the topic this time. Some
+        people had a new phone and had forgotten to tell us. We went from desk to desk in
+        [[dept]] and fixed it. It was a good chance to talk, and we should do that more
+        often.
+  - heading: Open points
+    pool:
+      - >-
+        The rules on the firewall need a spring clean. {{^SEC-021}} has grown over the
+        years, and some of its entries refer to machines that no longer exist. Winona will
+        go through them line by line. Nothing is removed without a second pair of eyes.
+      - >-
+        We still do not know what happens to our data at some of our suppliers. We have
+        sent them a short list of questions. The answers were either very long or very
+        short, and both worry me. We will call them before the next review.
+      - >-
+        Restoring [[system]] from the backup worked, but it took a detour, since the
+        instructions described an older version. They have been corrected. The goal of
+        {{SEC-016}} was met, with less room to spare than I would like.
+      - >-
+        [[dept]] would like to use a new tool from the internet. We asked where the data
+        would be stored, and nobody knew. We are looking at it together. Our answer will
+        not be no. It will be a list of things that have to be settled first.
+      - >-
+        The rest of the list from last month has been dealt with. One item remains: the
+        old scanners. They work, they cannot be updated, and they are kept apart from
+        everything else. We will keep mentioning them here until they have been replaced.
