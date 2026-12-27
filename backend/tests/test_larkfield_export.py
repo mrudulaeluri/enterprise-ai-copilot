@@ -26,6 +26,8 @@ def test_export_writes_readable_files(larkfield: Larkfield, tmp_path: Path) -> N
     policy = (tmp_path / "documents" / "general" / "DOC-GEN-010.md").read_text(encoding="utf-8")
     assert policy.startswith("---\nid: DOC-GEN-010\n")
     assert "- id: GEN-051\n  state: earlier\n" in policy
+    # A date that appears twice is written twice, and not as a YAML alias.
+    assert not [file.name for file in files if "&id" in file.read_text(encoding="utf-8")]
     messages = json.loads((tmp_path / "slack" / "messages.json").read_text(encoding="utf-8"))
     assert len(messages) == len(larkfield.content.messages)
 

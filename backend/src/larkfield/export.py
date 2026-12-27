@@ -24,8 +24,8 @@ def document_as_markdown(document: Document) -> str:
         "folder": document.folder,
         "label": document.label,
         "author": document.author,
-        "created": document.created,
-        "updated": document.updated,
+        "created": document.created.isoformat(),
+        "updated": document.updated.isoformat(),
         "status": "superseded" if document.superseded_by else "active",
         **({"superseded_by": document.superseded_by} if document.superseded_by else {}),
         "facts": [
