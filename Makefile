@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall costs
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -89,6 +89,12 @@ review-sheet:
 # first run downloads the embedding model.
 recall: .env
 	cd backend && uv run --locked --extra embeddings python -m evaluation.recall
+
+# Ask a question: make ask Q="..." (needs "make up" and an API key in .env, and costs money).
+# It ignores permissions, see docs/answers.md.
+ask: .env
+	@test -n "$$Q" || { echo 'usage: make ask Q="your question"'; exit 1; }
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.naive_answer "$$Q"
 
 # Show what the model calls have cost
 costs:

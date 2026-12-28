@@ -8,6 +8,7 @@ the index, and nothing in the API may call this.
 
 import sys
 from dataclasses import dataclass
+from datetime import datetime
 
 from psycopg import Connection
 from psycopg.rows import class_row
@@ -19,7 +20,7 @@ from copilot.embeddings import Embedder, MiniLmEmbedder
 # <=> is the cosine distance. The chunk ID puts equally close chunks in a fixed order.
 _SEARCH = """
     SELECT c.id AS chunk_id, c.document_id, d.kind, d.title, d.container, d.authors, d.status,
-           c.heading, c.text, c.message_timestamps,
+           d.updated_at, c.heading, c.text, c.message_timestamps,
            1 - (c.embedding <=> %(question)s::vector) AS similarity
     FROM kb.chunks c
     JOIN kb.documents d ON d.external_id = c.document_id
@@ -38,6 +39,7 @@ class SearchResult:
     container: str
     authors: list[str]
     status: str
+    updated_at: datetime
     heading: str
     text: str
     message_timestamps: list[str]
