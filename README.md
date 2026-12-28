@@ -8,10 +8,10 @@ A permission-aware assistant for Larkfield Logistics, a fictional company. It
 will answer questions from Google Drive, Slack and PostgreSQL, and will filter
 content by the asker's role before any text reaches the model.
 
-None of that is built yet. The repository currently contains a FastAPI service
-with two health endpoints, a PostgreSQL database with the pgvector extension,
-permission rules that are not enforced yet, synthetic data for Larkfield, and the
-project's quality checks.
+The assistant itself is not built yet. The repository currently contains a FastAPI
+service with two health endpoints, a PostgreSQL database with the pgvector extension,
+a search index that only the command line can use, permission rules that are not
+enforced yet, synthetic data for Larkfield, and the project's quality checks.
 
 ## Getting started
 
@@ -31,6 +31,7 @@ CI runs `make check`, the file hygiene hooks, a secret scan of the full git hist
 ```sh
 make up      # build and start everything, then print the API address
 make seed    # load the synthetic orders again (make up already does this)
+make ingest  # update the search index (make up already does this)
 make down    # stop, keep the data
 make reset   # stop and delete the local data
 ```
@@ -48,8 +49,9 @@ need the running database.
 | `GET /health/ready` | 200 if the database answers and pgvector is installed, otherwise 503. |
 
 The API connects as `copilot_app`, a database user that cannot create tables and
-is not exempt from row-level security. Only the one-time `migrate` job gets the
-admin user.
+is not exempt from row-level security. Only the one-time jobs `migrate`, `seed` and
+`ingest` get the admin user. The first `make up` downloads PyTorch and an embedding
+model for the `ingest` image, so it takes a few minutes.
 
 ## Larkfield's data
 
@@ -70,11 +72,18 @@ documents and messages. To read them, run `make export-content` and open
 
 [docs/content.md](docs/content.md) explains how documents and messages refer to facts.
 
+## Search
+
+`make up` also splits the documents and messages into chunks, embeds them with a small
+model on the CPU and stores them in PostgreSQL. Search returns the closest chunks for a
+question. It does not know who is asking yet, so the API cannot use it.
+[docs/search.md](docs/search.md) explains how it works and how it is measured.
+
 ## Test questions
 
 `backend/evaluation` holds 200 questions with expected answers, 400 questions that must not be
-answered because the role lacks access, and a smaller practice set. They are data for a later
-evaluation, and nothing runs them against an assistant yet. [docs/questions.md](docs/questions.md)
+answered because the role lacks access, and a smaller practice set. `make recall` uses
+the practice set to measure search. Nothing measures answers yet. [docs/questions.md](docs/questions.md)
 explains them.
 
 [docs/permissions.md](docs/permissions.md) shows which role may read what.

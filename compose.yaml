@@ -43,6 +43,21 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # Writes the documents and messages without their access labels and recorded facts, and
+  # brings the search index up to date with them. The model is part of the image.
+  ingest:
+    build:
+      context: ./backend
+      target: embeddings
+    command:
+      - sh
+      - -c
+      - python -m larkfield.export --for-ingest /tmp/content && python -m copilot.ingest /tmp/content
+    environment: *admin-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   api:
     build: ./backend
     # Variables are listed one by one, instead of loading .env, so that the admin
@@ -58,6 +73,8 @@ services:
       - "127.0.0.1:${COPILOT_API_PORT:-8000}:8000"
     depends_on:
       seed:
+        condition: service_completed_successfully
+      ingest:
         condition: service_completed_successfully
     healthcheck:
       test:
