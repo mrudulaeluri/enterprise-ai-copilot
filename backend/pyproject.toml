@@ -5,6 +5,7 @@ description = "Backend for a permission-aware assistant for Larkfield Logistics,
 requires-python = "==3.12.*"
 dependencies = [
     "alembic>=1.20.1",
+    "anthropic>=2.25.0",
     "fastapi>=0.169.1",
     "psycopg[binary,pool]>=3.3.11",
     "pydantic>=2.14.4",
