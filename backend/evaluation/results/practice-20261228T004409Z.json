@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-28T00:44:09+00:00",
+  "milestone": null,
+  "commit": {
+    "id": "6dc65e68d604d7e72ade0b2d089d1fda04027fa6",
+    "uncommitted_changes": false
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunks": {
+    "version": 1,
+    "max_tokens": 256
+  },
+  "set": {
+    "name": "practice",
+    "version": null,
+    "checksum": "7fa912ce50b0f3966117bdfd3e9a1b285c8b51d9dcec099d8be05e224e50af19"
+  },
+  "search_milliseconds": {
+    "searches": 200,
+    "p50": 22.5,
+    "p95": 36.6
+  },
+  "questions_in_set": 60,
+  "questions_left_out": 20,
+  "overall": {
+    "questions": 40,
+    "recall@5": 0.9,
+    "recall@10": 0.925
+  },
+  "by_category": {
+    "document": {
+      "questions": 22,
+      "recall@5": 0.9545,
+      "recall@10": 0.9545
+    },
+    "slack": {
+      "questions": 8,
+      "recall@5": 0.875,
+      "recall@10": 0.875
+    },
+    "two_sources": {
+      "questions": 6,
+      "recall@5": 0.6667,
+      "recall@10": 0.8333
+    },
+    "changed": {
+      "questions": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    }
+  },
+  "misses": [
+    {
+      "question_id": "PRAC-018",
+      "category": "document",
+      "role": "admin",
+      "question": "I'm printing a poster with our values on it. Which ones are they?",
+      "rank_of_each_fact": {
+        "GEN-026": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Numbers to use in presentations",
+          "heading": "What not to share",
+          "status": "active",
+          "similarity": 0.409
+        },
+        {
+          "title": "#warehouse",
+          "heading": "September 4, 2026",
+          "status": "active",
+          "similarity": 0.397
+        },
+        {
+          "title": "#warehouse",
+          "heading": "February 3, 2026",
+          "status": "active",
+          "similarity": 0.334
+        },
+        {
+          "title": "#warehouse",
+          "heading": "May 1, 2026",
+          "status": "active",
+          "similarity": 0.33
+        },
+        {
+          "title": "#general",
+          "heading": "July 6, 2026",
+          "status": "active",
+          "similarity": 0.314
+        },
+        {
+          "title": "Newsletter, December 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.309
+        },
+        {
+          "title": "What each service level earns us",
+          "heading": "Orders by quarter",
+          "status": "active",
+          "similarity": 0.309
+        },
+        {
+          "title": "#warehouse",
+          "heading": "January 27, 2026",
+          "status": "active",
+          "similarity": 0.306
+        },
+        {
+          "title": "Newsletter, July 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.299
+        },
+        {
+          "title": "#warehouse",
+          "heading": "September 17, 2026",
+          "status": "active",
+          "similarity": 0.298
+        }
+      ]
+    },
+    {
+      "question_id": "PRAC-026",
+      "category": "slack",
+      "role": "support",
+      "question": "On which weekday do the warehouses count stock? A customer wants to know why it's slow.",
+      "rank_of_each_fact": {
+        "OPE-048": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Dispatch notes, October 5, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.553
+        },
+        {
+          "title": "Dispatch notes, November 23, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.551
+        },
+        {
+          "title": "Dispatch notes, July 27, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.551
+        },
+        {
+          "title": "Counting stock without tears",
+          "heading": "What not to do",
+          "status": "active",
+          "similarity": 0.536
+        },
+        {
+          "title": "Service levels and delivery promises",
+          "heading": "How the clock runs",
+          "status": "active",
+          "similarity": 0.516
+        },
+        {
+          "title": "Freight report for April 2026",
+          "heading": "Late deliveries",
+          "status": "active",
+          "similarity": 0.509
+        },
+        {
+          "title": "Freight report for January 2026",
+          "heading": "Late deliveries",
+          "status": "active",
+          "similarity": 0.494
+        },
+        {
+          "title": "Freight in the first half of 2026",
+          "heading": "The first quarter",
+          "status": "active",
+          "similarity": 0.489
+        },
+        {
+          "title": "Freight report for August 2026",
+          "heading": "Late deliveries",
+          "status": "active",
+          "similarity": 0.487
+        },
+        {
+          "title": "Freight report for September 2025",
+          "heading": "Late deliveries",
+          "status": "active",
+          "similarity": 0.486
+        }
+      ]
+    },
+    {
+      "question_id": "PRAC-031",
+      "category": "two_sources",
+      "role": "intern",
+      "question": "Who is our CFO, and how soon after a trip do I have to hand in my expenses?",
+      "rank_of_each_fact": {
+        "GEN-019": 9,
+        "GEN-050": 2
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Business travel and expenses",
+          "heading": "Before you go",
+          "status": "active",
+          "similarity": 0.535
+        },
+        {
+          "title": "Business travel and expenses",
+          "heading": "When you are back",
+          "status": "active",
+          "similarity": 0.496
+        },
+        {
+          "title": "Employee handbook",
+          "heading": "Pay and expenses",
+          "status": "active",
+          "similarity": 0.47
+        },
+        {
+          "title": "Who may approve spending",
+          "heading": "Afterward",
+          "status": "active",
+          "similarity": 0.433
+        },
+        {
+          "title": "Newsletter, August 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.433
+        },
+        {
+          "title": "Newsletter, October 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.428
+        },
+        {
+          "title": "Newsletter, February 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.423
+        },
+        {
+          "title": "Notes from the welcome day, June 2026",
+          "heading": "Questions they asked",
+          "status": "active",
+          "similarity": 0.421
+        },
+        {
+          "title": "How the company is organized",
+          "heading": "Who leads what",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "Travel questions people keep asking",
+          "heading": "Can I bring someone along?",
+          "status": "superseded",
+          "similarity": 0.418
+        }
+      ]
+    },
+    {
+      "question_id": "PRAC-032",
+      "category": "two_sources",
+      "role": "support",
+      "question": "Rookwell Insulation is waiting for LF-104618 and has lost the booking email. Which service was it, and within how many days do we promise to be there?",
+      "rank_of_each_fact": {
+        "OPE-001": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "#support-desk",
+          "heading": "April 6, 2026",
+          "status": "active",
+          "similarity": 0.429
+        },
+        {
+          "title": "Newsletter, March 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.426
+        },
+        {
+          "title": "Newsletter, September 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.425
+        },
+        {
+          "title": "Support digest, August 31, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "Customer support playbook",
+          "heading": "Missing freight",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "Support digest, April 27, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.414
+        },
+        {
+          "title": "Dispatch notes, August 24, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.413
+        },
+        {
+          "title": "Notes from the welcome day, March 2026",
+          "heading": "What we told them",
+          "status": "active",
+          "similarity": 0.413
+        },
+        {
+          "title": "Notes from the welcome day, June 2026",
+          "heading": "What we told them",
+          "status": "active",
+          "similarity": 0.412
+        },
+        {
+          "title": "#support-desk",
+          "heading": "July 15, 2026",
+          "status": "active",
+          "similarity": 0.411
+        }
+      ]
+    }
+  ]
+}
