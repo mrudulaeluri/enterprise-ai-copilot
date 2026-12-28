@@ -536,3 +536,15 @@ facts:
     value: '614-555-0188'
     accepted: ['(614) 555-0188']
     search_terms: ['614-555-0188', '(614) 555-0188']
+
+  - id: GEN-062
+    label: general
+    topic: referral bonus
+    statement: 'The bonus for referring a new driver is $1,850.'
+    value: '$1,850'
+    accepted: ['$1850', '1,850 dollars', '1850 dollars']
+    search_terms: ['$1,850', '$1850', '1,850 dollars', '1850 dollars']
+    earlier:
+      value: '$1,250'
+      changed_on: 2026-05-04
+      search_terms: ['$1,250', '$1250', '1,250 dollars', '1250 dollars']

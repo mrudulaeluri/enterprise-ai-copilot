@@ -109,18 +109,6 @@ facts:
     accepted: ['requisition 2714']
     search_terms: ['REQ-2714', 'requisition 2714']
 
-  - id: PEO-013
-    label: people
-    topic: referral bonus
-    statement: 'The bonus for referring a new driver is $1,850.'
-    value: '$1,850'
-    accepted: ['$1850', '1,850 dollars', '1850 dollars']
-    search_terms: ['$1,850', '$1850', '1,850 dollars', '1850 dollars']
-    earlier:
-      value: '$1,250'
-      changed_on: 2026-05-04
-      search_terms: ['$1,250', '$1250', '1,250 dollars', '1250 dollars']
-
   - id: PEO-014
     label: people
     topic: signing bonus for drivers

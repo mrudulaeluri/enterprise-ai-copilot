@@ -1012,7 +1012,7 @@ questions:
     difficulty: medium
     question: >-
       My cousin wants to drive for us. What do I get if I refer a driver and they're hired?
-    facts: [PEO-013]
+    facts: [GEN-062]
   - id: GOLD-132
     role: admin
     category: changed
@@ -1659,8 +1659,8 @@ questions:
     category: unanswerable
     difficulty: medium
     question: >-
-      Can I take Spanish lessons through work?
-    topic: UNA-035
+      The Louisville office is offline. Which company do we get our internet from there?
+    topic: UNA-062
   - id: GOLD-193
     role: admin
     category: unanswerable
@@ -1687,7 +1687,8 @@ questions:
     category: unanswerable
     difficulty: medium
     question: >-
-      who cleans the office at night? they keep unplugging a switch
+      what's the name of the company that cleans our offices? their people keep unplugging a
+      switch
     topic: UNA-043
   - id: GOLD-197
     role: admin

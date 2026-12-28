@@ -28,7 +28,7 @@ Never meet a candidate alone. Ask everybody the same questions, and write down w
 and not how you felt about it. Do not ask about age, family plans, health or faith, not even in
 a friendly way over lunch. If they bring it up themselves, move on.
 
-For drivers, use the referral program. A colleague who brings in a driver receives {{PEO-013}}.
+For drivers, use the referral program. A colleague who brings in a driver receives {{GEN-062}}.
 New drivers get a signing bonus of {{PEO-014}}, and starting pay is {{PEO-001}} an hour. Do not
 promise more than that. If you feel that you have to, call us first.
 
