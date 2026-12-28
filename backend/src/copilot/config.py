@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
 
 class MigrationSettings(Settings):
-    """Settings for the migrate job, the only process that gets the admin user."""
+    """Settings for the one-time jobs, which get the admin user. The API never does."""
 
     db_admin_user: str = "copilot_admin"
     db_admin_password: SecretStr = Field(min_length=1)

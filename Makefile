@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed down reset logs test-integration export-content review-sheet
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -57,6 +57,10 @@ up: .env
 seed: .env
 	docker compose run --rm --build seed
 
+# Bring the search index up to date with the documents and messages
+ingest: .env
+	docker compose run --rm --build ingest
+
 # Stop the local stack and keep its data
 down: .env
 	docker compose down
@@ -80,3 +84,8 @@ export-content:
 # Write a sample of the test questions to build/review-sheet.md, for a hand review
 review-sheet:
 	cd backend && uv run --locked python -m evaluation.review_sheet "$(CURDIR)/build/review-sheet.md"
+
+# Measure search on the practice questions and save the result (needs "make up"). The
+# first run downloads the embedding model.
+recall: .env
+	cd backend && uv run --locked --extra embeddings python -m evaluation.recall

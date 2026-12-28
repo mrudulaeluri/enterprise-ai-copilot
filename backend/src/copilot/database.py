@@ -1,11 +1,15 @@
-"""Connection pool used by the API, always as the restricted application user."""
+"""Database connections: a pool for the API, and one connection for the admin jobs.
 
+The API always connects as the restricted application user.
+"""
+
+import psycopg
 from fastapi import Request
-from psycopg import AsyncConnection
+from psycopg import AsyncConnection, Connection
 from psycopg.rows import TupleRow
 from psycopg_pool import AsyncConnectionPool
 
-from copilot.config import APP_ROLE, Settings
+from copilot.config import APP_ROLE, MigrationSettings, Settings
 
 type DatabasePool = AsyncConnectionPool[AsyncConnection[TupleRow]]
 
@@ -37,3 +41,16 @@ def get_pool(request: Request) -> DatabasePool:
     """FastAPI dependency that returns the pool opened at startup."""
     pool: DatabasePool = request.app.state.pool
     return pool
+
+
+def connect_as_admin(settings: MigrationSettings) -> Connection:
+    """For ingest and for measurements. The API never gets the settings for this."""
+    return psycopg.connect(
+        host=settings.db_host,
+        port=settings.db_port,
+        dbname=settings.db_name,
+        user=settings.db_admin_user,
+        password=settings.db_admin_password.get_secret_value(),
+        connect_timeout=10,
+        autocommit=True,
+    )

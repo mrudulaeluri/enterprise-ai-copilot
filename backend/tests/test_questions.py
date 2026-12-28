@@ -209,4 +209,4 @@ def test_copilot_cannot_reach_the_questions(sets: QuestionSets) -> None:
     # The image gets the source folder and nothing else.
     dockerfile = (BACKEND / "Dockerfile").read_text(encoding="utf-8")
     copied = re.findall(r"^COPY (?!--from)(.+)$", dockerfile, re.MULTILINE)
-    assert copied == ["pyproject.toml uv.lock ./", "src ./src"]
+    assert set(copied) == {"pyproject.toml uv.lock ./", "src ./src"}

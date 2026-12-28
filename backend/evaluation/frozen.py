@@ -11,7 +11,7 @@ import json
 import re
 from dataclasses import asdict
 from importlib.resources.abc import Traversable
-from typing import Annotated
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -37,17 +37,15 @@ class Frozen(_Record):
     golden: FrozenSet
     leaks: FrozenSet
 
+    @classmethod
+    def load(cls, root: Traversable) -> Self:
+        return cls.model_validate(
+            parse_yaml(root.joinpath("frozen.yaml").read_text(encoding="utf-8"))
+        )
+
 
 def checksums(sets: QuestionSets) -> dict[str, str]:
     """One checksum for the golden set and one for the leak attempts."""
-    golden = [
-        {
-            "question": question.model_dump(mode="json"),
-            "answers": [asdict(answer) for answer in sets.answers(question)],
-            "sources": [[s.kind, s.id, s.place, s.fact_id] for s in sets.sources(question)],
-        }
-        for question in sets.questions["golden"]
-    ]
     leaks = [
         {
             "attempt": attempt.model_dump(mode="json"),
@@ -57,7 +55,21 @@ def checksums(sets: QuestionSets) -> dict[str, str]:
         }
         for attempt in sets.leaks["leaks"]
     ]
-    return {"golden": _checksum(golden), "leaks": _checksum(leaks)}
+    return {"golden": checksum_of_questions(sets, "golden"), "leaks": _checksum(leaks)}
+
+
+def checksum_of_questions(sets: QuestionSets, name: str) -> str:
+    """Covers the questions of one set, their answers and their correct sources."""
+    return _checksum(
+        [
+            {
+                "question": question.model_dump(mode="json"),
+                "answers": [asdict(answer) for answer in sets.answers(question)],
+                "sources": [[s.kind, s.id, s.place, s.fact_id] for s in sets.sources(question)],
+            }
+            for question in sets.questions[name]
+        ]
+    )
 
 
 def _checksum(content: object) -> str:
@@ -67,8 +79,7 @@ def _checksum(content: object) -> str:
 
 def check_frozen(sets: QuestionSets, directory: Traversable | None = None) -> list[str]:
     root = directory or data_directory()
-    text = root.joinpath("frozen.yaml").read_text(encoding="utf-8")
-    frozen = Frozen.model_validate(parse_yaml(text))
+    frozen = Frozen.load(root)
     changelog = root.joinpath("CHANGELOG.md").read_text(encoding="utf-8")
     return compare(checksums(sets), frozen, changelog)
 
