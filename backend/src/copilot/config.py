@@ -1,15 +1,27 @@
 """Application settings, read from environment variables and the repo root .env file."""
 
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # In a source checkout, backend/src/copilot/config.py is three directories below
 # the repo root. In the container the package is installed in site-packages, so
 # this path does not exist, and settings come from environment variables alone.
-_ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
+_ROOT = Path(__file__).resolve().parents[3]
+_ENV_FILE = _ROOT / ".env"
+
+_CONFIG = SettingsConfigDict(
+    env_prefix="COPILOT_",
+    env_file=_ENV_FILE,
+    extra="ignore",
+    # Without this, a "missing field" error prints every other input value,
+    # including passwords.
+    hide_input_in_errors=True,
+)
 
 # The database user the API connects as. Its limits are set in copilot.bootstrap.
 APP_ROLE = "copilot_app"
@@ -24,14 +36,7 @@ class Settings(BaseSettings):
     lists the allowed values.
     """
 
-    model_config = SettingsConfigDict(
-        env_prefix="COPILOT_",
-        env_file=_ENV_FILE,
-        extra="ignore",
-        # Without this, a "missing field" error prints every other input value,
-        # including passwords.
-        hide_input_in_errors=True,
-    )
+    model_config = _CONFIG
 
     environment: Literal["local", "test", "production"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
@@ -47,3 +52,45 @@ class MigrationSettings(Settings):
 
     db_admin_user: str = "copilot_admin"
     db_admin_password: SecretStr = Field(min_length=1)
+
+
+class AssistantSettings(BaseSettings):
+    """Settings for calling a language model. No container gets them yet."""
+
+    model_config = _CONFIG
+
+    # Missing is allowed, so that everything except a model call works without a key.
+    anthropic_api_key: SecretStr | None = None
+    model: str = "claude-haiku-5-5"
+    # Not every model can turn thinking off. Claude Sonnet 5.6 cannot.
+    thinking: Literal["disabled", "adaptive"] = "disabled"
+    # Thinking counts toward this limit too. The SDK refuses more than about 21,000 here.
+    max_output_tokens: int = Field(default=2048, ge=1, le=20_000)
+
+    run_budget_usd: Decimal = Field(default=Decimal("0.25"), gt=0)
+    total_budget_usd: Decimal = Field(default=Decimal(10), gt=0)
+    # The record of all calls and the cached replies. Git ignores the folder.
+    model_calls_folder: Path = _ROOT / ".model-calls"
+
+    # Larkfield's data ends on this day, so this is "today" for the assistant.
+    current_date: date = date(2026, 12, 15)
+
+    @field_validator("anthropic_api_key")
+    @classmethod
+    def _check_key(cls, key: SecretStr | None) -> SecretStr | None:
+        """An empty entry means no key. A key that cannot be sent is refused here, because
+        the error of the HTTP library would quote it."""
+        text = key.get_secret_value().strip() if key else ""
+        if not text:
+            return None
+        if not all("!" <= character <= "~" for character in text):
+            raise ValueError("the key contains spaces or unusual characters")
+        return SecretStr(text)
+
+    @property
+    def call_log_file(self) -> Path:
+        return self.model_calls_folder / "calls.sqlite3"
+
+    @property
+    def reply_cache_folder(self) -> Path:
+        return self.model_calls_folder / "cache"

@@ -1,10 +1,12 @@
 """Shared fixtures."""
 
 import os
+from pathlib import Path
 
+import httpx2
 import pytest
 
-from copilot.config import MigrationSettings, Settings
+from copilot.config import AssistantSettings, MigrationSettings, Settings
 from evaluation.questions import QuestionSets, load_question_sets
 from larkfield.load import Larkfield, load_larkfield
 
@@ -15,12 +17,23 @@ def isolated_settings(request: pytest.FixtureRequest, monkeypatch: pytest.Monkey
     if request.node.get_closest_marker("integration"):
         return
     # Pydantic gives each subclass its own copy of the configuration.
-    for settings_class in (Settings, MigrationSettings):
+    for settings_class in (Settings, MigrationSettings, AssistantSettings):
         monkeypatch.setitem(settings_class.model_config, "env_file", None)
     for name in os.environ:
         if name.startswith("COPILOT_"):
             monkeypatch.delenv(name)
     monkeypatch.setenv("COPILOT_DB_APP_PASSWORD", "unit-test-app")
+
+
+@pytest.fixture(autouse=True)
+def no_model_calls(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """No test may reach a model, or touch the developer's record of real calls."""
+
+    def refuse(self: httpx2.HTTPTransport, request: httpx2.Request) -> httpx2.Response:
+        raise AssertionError(f"a test tried to reach {request.url.host}")
+
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", refuse)
+    monkeypatch.setenv("COPILOT_MODEL_CALLS_FOLDER", str(tmp_path / "model-calls"))
 
 
 @pytest.fixture(scope="session")

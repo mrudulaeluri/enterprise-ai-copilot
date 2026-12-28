@@ -1,5 +1,7 @@
 """Tests for the recall script, with made up search results."""
 
+from datetime import UTC, datetime
+
 import pytest
 
 from copilot.search import SearchResult
@@ -27,6 +29,7 @@ def result_for(source: Source, text: str | None = None) -> SearchResult:
         container=source.place.split(" ")[0] if is_message else "A folder",
         authors=["Ada"],
         status="active",
+        updated_at=datetime(2026, 3, 2, tzinfo=UTC),
         heading="March 2, 2026" if is_message else source.place,
         text=text or source.text,
         message_timestamps=[source.id] if is_message else [],

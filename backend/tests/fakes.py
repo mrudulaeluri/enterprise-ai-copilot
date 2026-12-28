@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from copilot.embeddings import DIMENSION
+from copilot.model_client import Message, ModelReply, ModelRequest, StopReason, TokenUsage
 from copilot.sources import SourceDocument, SourceMessage
 
 START = datetime(2026, 3, 2, 14, 0, tzinfo=UTC)
@@ -81,3 +82,35 @@ def message(
         if thread is None
         else f"{(START + timedelta(minutes=thread)).timestamp():.6f}",
     )
+
+
+def request(text: str = "Hello", model: str = "claude-haiku-5-5") -> ModelRequest:
+    return ModelRequest(
+        model=model,
+        thinking="disabled",
+        max_output_tokens=1000,
+        system="Be brief.",
+        messages=(Message(role="user", text=text),),
+    )
+
+
+def reply(text: str = "Hi", stop_reason: StopReason = StopReason.COMPLETE) -> ModelReply:
+    usage = TokenUsage(input_tokens=1000, output_tokens=100)
+    return ModelReply(text=text, stop_reason=stop_reason, usage=usage)
+
+
+class FakeModel:
+    """Gives the prepared replies one after the other, and raises those that are errors."""
+
+    provider = "fake"
+
+    def __init__(self, *replies: ModelReply | BaseException) -> None:
+        self.replies = list(replies)
+        self.requests: list[ModelRequest] = []
+
+    def send(self, request: ModelRequest) -> ModelReply:
+        self.requests.append(request)
+        result = self.replies.pop(0)
+        if isinstance(result, BaseException):
+            raise result
+        return result

@@ -12,6 +12,9 @@ dist/
 .coverage.*
 htmlcov/
 
+# Record of the model calls, and cached replies
+/.model-calls/
+
 # Node
 node_modules/
 npm-debug.log*
