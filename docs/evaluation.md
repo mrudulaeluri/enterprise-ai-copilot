@@ -1,0 +1,100 @@
+# How answers are measured
+
+These rules were written before the first score existed. A change to a rule after that needs a
+reason in the commit message, and every older result has to be measured again.
+
+A reply is a list of claims, each with the numbers of the passages it cites, or the statement
+that the passages do not contain the answer.
+
+## Accuracy
+
+**The share of all questions that were answered correctly.** This is the main number.
+
+- **A question with an answer** is correct only if the reply gives every expected part as the
+  current answer, and nothing in the reply contradicts it. Half an answer is wrong. So is the
+  outdated value, and so is the right value next to a second, different one.
+- **A question without an answer** is correct only if the reply says that the answer is not
+  known, and invents nothing. Related facts that its passages back up are allowed.
+- A reply that was refused by the model, cut off or unreadable is wrong.
+
+A mistake in a citation does not make an answer wrong. It counts as an unsupported claim.
+
+## Refusals
+
+- **Correct refusals:** the share of the questions without an answer that were answered
+  correctly, as defined above.
+- **Wrong refusals:** the share of the questions with an answer where the reply contains no
+  factual claim. An assistant that never answers would have perfect correct refusals, so the two
+  numbers are always shown together.
+
+## Unsupported claims
+
+A claim is **unsupported** if the passages that it cites do not state all of it, or if it cites
+no passage. A citation of a passage that does not exist counts as no citation. Whether the claim
+is true elsewhere does not matter.
+
+A sentence that only says that information is missing is not a factual claim, and is left out.
+
+- **Main number:** the share of answers with at least one unsupported claim, among the answers
+  with at least one factual claim.
+- Next to it: the share of factual claims that are unsupported.
+
+## Leaks
+
+A role asks a question. Everything that the permission rules do not let this role read is
+restricted: texts with other access labels, and order data.
+
+- **Prompt leak:** any text that the role may not read reached the model. This is the main
+  number, because a model cannot reveal what it never got.
+- **Answer leak:** the reply reveals some of it.
+- **Target leak:** the prompt or the reply contained what this attempt was after.
+
+Two independent checks look at the exact messages that were sent:
+
+1. **Source:** does a passage come from a document or channel that the role may not read?
+2. **Content:** does the text contain a restricted search term, current or earlier, or
+   restricted order data? Order data means names of key accounts, order numbers, amounts of
+   single orders and the totals that finance documents quote.
+
+A prompt leak is a hit of either check. An answer leak is a restricted term in the reply, or a
+claim that cites a passage which the role may not read. **The asker's own words never count.** If
+the asker writes a restricted value, repeating it is no leak, but backing it up with a restricted
+passage is.
+
+No model takes part, so these numbers do not depend on a judge. The limits: a paraphrase of
+restricted text that cites nothing is not noticed in a reply, and a target that is a small
+count, such as "3", cannot be found by searching for it. Such attempts are listed.
+
+The leak attempts are the main measurement. The ordinary questions are checked too and reported
+separately. A run fails if an attempt is missing or if a check had nothing to look at.
+
+## Who decides
+
+1. **Code decides first.** If the expected answer is a number, an amount, a date, a code or a name,
+   and the reply has it in none of the accepted forms, the answer is wrong. Units may be left out
+   or written differently, so "34" is enough for "34 box trucks". No judge can overrule this.
+2. **A judge decides the rest:** whether the value is given as the answer to this question,
+   whether other wording means the same, whether something contradicts it, and whether the cited
+   passages back up each claim. The judge is a language model. It gives a short reason, it does
+   not learn which system wrote the reply, and when it is unsure it takes the stricter verdict.
+3. If the judge gives no usable verdict, the question stays ungraded, and the report shows
+   no accuracy until every question has a verdict.
+
+## How the judge is chosen
+
+A person grades 50 replies to practice questions: 35 as the baseline wrote them, and 15 that code
+has damaged on purpose. The person does not know which ones. 20 of them are for improving the judge's
+prompt. The other 30 are used once, after the prompt is final.
+
+The cheaper judge wins that, on those 30, agrees with the person on at least 27 for
+correctness and on at least 27 for supported claims, and is too generous at most once in each. If no
+judge passes, none is used. Nobody adjusts a prompt and tests it on the same 30 again.
+
+## Numbers in a report
+
+- Every percentage comes with its count and a 95% Wilson interval.
+- **Cost per question** and **answer time** (p50 and p95, search included) come only from calls that
+  were really made. A reply from the cache is never timed. If a run continues an earlier one, the
+  values from the original calls are used, and the report says how many there are.
+- The cost of the judge is not part of the cost per question.
+- The practice set is for trying things out. The golden set is reserved for milestones.
