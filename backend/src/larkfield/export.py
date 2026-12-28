@@ -1,11 +1,18 @@
-"""Write Larkfield's documents and Slack data to a folder, to read them.
+"""Write Larkfield's documents and Slack data to a folder.
 
-Run with: python -m larkfield.export <folder>
+Run with: python -m larkfield.export [--for-ingest] <folder>
+
+The normal export is for people. It shows the access label and the recorded facts of each
+text, which are the answer key for measuring the assistant. --for-ingest leaves all of that
+out and writes only what Google Drive and Slack would know.
 """
 
+import hashlib
 import json
 import sys
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -37,18 +44,57 @@ def document_as_markdown(document: Document) -> str:
     return f"---\n{front_matter}---\n\n# {document.title}\n\n{document.body}"
 
 
-def export(larkfield: Larkfield, folder: Path) -> None:
+def external_id(document_id: str) -> str:
+    """An ID like Google Drive's, which says nothing about the document.
+
+    Larkfield's own IDs contain the access label, as in DOC-PEO-001.
+    """
+    return "drive-" + hashlib.sha256(document_id.encode()).hexdigest()[:24]
+
+
+def document_for_ingest(document: Document) -> str:
+    """The document with only the metadata that a file in Google Drive has."""
+    head = {
+        "id": external_id(document.id),
+        "title": document.title,
+        "folder": document.folder,
+        "author": document.author,
+        "created": document.created.isoformat(),
+        "updated": document.updated.isoformat(),
+        "status": "superseded" if document.superseded_by else "active",
+    }
+    front_matter = yaml.safe_dump(head, sort_keys=False, allow_unicode=True, width=100)
+    return f"---\n{front_matter}---\n\n{document.body}"
+
+
+def slack_for_ingest(slack: Mapping[str, Any]) -> dict[str, Any]:
+    """The Slack data without the two fields that Slack does not have, see to_slack_export."""
+    return {
+        name: [{k: v for k, v in item.items() if k not in ("label", "metadata")} for item in items]
+        for name, items in slack.items()
+    }
+
+
+def export(larkfield: Larkfield, folder: Path, *, for_ingest: bool = False) -> None:
     """Write one Markdown file per document and one JSON file per kind of Slack object.
 
     Files of an earlier export are replaced. Nothing else in the folder is touched.
     """
-    for old in (folder / "documents").glob("*/DOC-*.md"):
-        old.unlink()
+    for pattern in ("*/DOC-*.md", "drive-*.md"):
+        for old in (folder / "documents").glob(pattern):
+            old.unlink()
     for document in larkfield.content.documents:
-        path = folder / "documents" / document.label / f"{document.id}.md"
+        if for_ingest:
+            path = folder / "documents" / f"{external_id(document.id)}.md"
+            text = document_for_ingest(document)
+        else:
+            path = folder / "documents" / document.label / f"{document.id}.md"
+            text = document_as_markdown(document)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(document_as_markdown(document), encoding="utf-8")
+        path.write_text(text, encoding="utf-8")
     slack = to_slack_export(larkfield.data, larkfield.content.channels, larkfield.content.messages)
+    if for_ingest:
+        slack = slack_for_ingest(slack)
     (folder / "slack").mkdir(parents=True, exist_ok=True)
     for name, items in slack.items():
         text = json.dumps(items, indent=2, ensure_ascii=False)
@@ -56,16 +102,18 @@ def export(larkfield: Larkfield, folder: Path) -> None:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
-        print("usage: python -m larkfield.export <folder>")
+    arguments = sys.argv[1:]
+    for_ingest = arguments[:1] == ["--for-ingest"]
+    if len(arguments) != 1 + for_ingest or arguments[-1].startswith("-"):
+        print("usage: python -m larkfield.export [--for-ingest] <folder>")
         return 2
     larkfield = load_larkfield()
     problems = check_larkfield_content(larkfield, load_permissions())
     if problems:
         print(f"REJECTED: {len(problems)} problems, the first is: {problems[0]}")
         return 1
-    folder = Path(sys.argv[1])
-    export(larkfield, folder)
+    folder = Path(arguments[-1])
+    export(larkfield, folder, for_ingest=for_ingest)
     content = larkfield.content
     print(
         f"Wrote {len(content.documents)} documents and {len(content.messages)} messages "
