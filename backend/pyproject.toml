@@ -42,11 +42,12 @@ select = [
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "evaluation"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."] # evaluation is not installed, see its docstring
 addopts = [
     "--strict-markers",
     "--strict-config",
@@ -58,7 +59,7 @@ markers = ["integration: needs the running local database (make test-integration
 filterwarnings = ["error"]
 
 [tool.coverage.run]
-source = ["copilot", "larkfield"]
+source = ["copilot", "larkfield", "evaluation"]
 branch = true
 
 [dependency-groups]

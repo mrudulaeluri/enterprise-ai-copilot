@@ -19,7 +19,7 @@ Say it early in the conversation.
 
 ## Finding people
 
-Our best drivers were brought in by other drivers. Whoever refers somebody receives {{PEO-013}}
+Our best drivers were brought in by other drivers. Whoever refers somebody receives {{GEN-062}}
 once the new person has completed the trial period. Remind your crew of it. They tend to forget,
 and then they are surprised by the payment.
 

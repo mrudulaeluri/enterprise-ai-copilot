@@ -70,4 +70,11 @@ documents and messages. To read them, run `make export-content` and open
 
 [docs/content.md](docs/content.md) explains how documents and messages refer to facts.
 
+## Test questions
+
+`backend/evaluation` holds 200 questions with expected answers, 400 questions that must not be
+answered because the role lacks access, and a smaller practice set. They are data for a later
+evaluation, and nothing runs them against an assistant yet. [docs/questions.md](docs/questions.md)
+explains them.
+
 [docs/permissions.md](docs/permissions.md) shows which role may read what.

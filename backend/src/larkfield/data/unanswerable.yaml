@@ -186,3 +186,6 @@ topics:
   - id: UNA-061
     topic: sick leave
     absent_terms: [sick leave, sick days]
+  - id: UNA-062
+    topic: internet provider
+    absent_terms: [internet provider, internet service, broadband]

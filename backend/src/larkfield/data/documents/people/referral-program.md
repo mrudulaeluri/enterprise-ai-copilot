@@ -11,7 +11,7 @@ updated: 2026-05-04
 
 ## The bonus
 
-Anyone who refers a driver now receives {{PEO-013}}. Until this week it was {{PEO-013:before}}.
+Anyone who refers a driver now receives {{GEN-062}}. Until this week it was {{GEN-062:before}}.
 The bonus is paid when the new driver has passed the trial period. If several people refer the
 same person, the first name on the form counts.
 
