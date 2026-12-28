@@ -2,7 +2,7 @@
 
 `make up` fills a search index with Larkfield's documents and Slack messages, and
 `make ingest` brings it up to date after a change. Search returns the closest pieces of
-text. Nothing writes an answer from them yet.
+text. [answers.md](answers.md) explains how an answer is made from them.
 
 **Search does not look at who is asking.** Until it does, the API's database user has no
 access to the index, and nothing in the API may import the search code. Tests check both.

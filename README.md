@@ -9,9 +9,10 @@ will answer questions from Google Drive, Slack and PostgreSQL, and will filter
 content by the asker's role before any text reaches the model.
 
 The assistant itself is not built yet. The repository currently contains a FastAPI
-service with two health endpoints, a PostgreSQL database with the pgvector extension,
-a search index that only the command line can use, permission rules that are not
-enforced yet, synthetic data for Larkfield, and the project's quality checks.
+service with two health endpoints, a PostgreSQL database with the pgvector extension, a
+search index and a first version of answers with sources that only the command line can
+use, permission rules that are not enforced yet, synthetic data for Larkfield, and the
+project's quality checks.
 
 ## Getting started
 
@@ -78,6 +79,13 @@ documents and messages. To read them, run `make export-content` and open
 model on the CPU and stores them in PostgreSQL. Search returns the closest chunks for a
 question. It does not know who is asking yet, so the API cannot use it.
 [docs/search.md](docs/search.md) explains how it works and how it is measured.
+
+## Answers
+
+`make ask Q="..."` answers a question from the 5 closest chunks and names its sources. It is a
+baseline that ignores permissions, so the API cannot use it. It needs an Anthropic API key in
+`.env`, and it costs money. Each run and all runs together have a budget, and `make costs` shows
+what was spent. [docs/answers.md](docs/answers.md) explains it.
 
 ## Test questions
 
