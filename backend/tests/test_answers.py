@@ -25,6 +25,8 @@ def passage(number: int, text: str, status: str = "active") -> Passage:
     return Passage(
         number=number,
         chunk_id=f"chunk-{number}",
+        document_id=f"document-{number}",
+        container="Operations/Guides",
         title="Yard rules",
         heading="Speed",
         day=date(2026, 3, 2),
@@ -97,6 +99,7 @@ def test_invalid_and_missing_citations_stay_visible(tmp_path: Path) -> None:
     text = naive_answer.as_text(result)
     assert "- One. [1, 7 (no such passage), 0 (no such passage)]" in text
     assert "- Two. [no source]" in text
+    assert "* 1. Yard rules | Speed (Operations/Guides, 2026-03-02, active) chunk-1" in text
 
 
 @pytest.mark.parametrize(

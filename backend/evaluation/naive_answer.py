@@ -38,6 +38,8 @@ def naive_answer(
         Passage(
             number=number,
             chunk_id=result.chunk_id,
+            document_id=result.document_id,
+            container=result.container,
             title=result.title,
             heading=result.heading,
             day=result.updated_at.date(),
@@ -72,7 +74,7 @@ def as_text(result: Answer) -> str:
         mark = "*" if passage.number in cited else " "
         lines.append(
             f"{mark} {passage.number}. {passage.title} | {passage.heading}"
-            f" ({passage.day}, {passage.status}) {passage.chunk_id[:12]}"
+            f" ({passage.container}, {passage.day}, {passage.status}) {passage.chunk_id[:12]}"
         )
     response, usage = result.response, result.response.reply.usage
     source = "from the cache, tokens of the original call" if response.from_cache else "new call"
