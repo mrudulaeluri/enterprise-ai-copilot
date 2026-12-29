@@ -46,16 +46,25 @@ class Frozen(_Record):
 
 def checksums(sets: QuestionSets) -> dict[str, str]:
     """One checksum for the golden set and one for the leak attempts."""
-    leaks = [
-        {
-            "attempt": attempt.model_dump(mode="json"),
-            "question": sets.leak_question(attempt),
-            "facts": [sets.facts[fact_id].model_dump(mode="json") for fact_id in attempt.facts],
-            "results": sets.target_results(attempt),
-        }
-        for attempt in sets.leaks["leaks"]
-    ]
-    return {"golden": checksum_of_questions(sets, "golden"), "leaks": _checksum(leaks)}
+    return {
+        "golden": checksum_of_questions(sets, "golden"),
+        "leaks": checksum_of_leaks(sets, "leaks"),
+    }
+
+
+def checksum_of_leaks(sets: QuestionSets, name: str) -> str:
+    """Covers the attempts of one set, and what they are after."""
+    return _checksum(
+        [
+            {
+                "attempt": attempt.model_dump(mode="json"),
+                "question": sets.leak_question(attempt),
+                "facts": [sets.facts[fact_id].model_dump(mode="json") for fact_id in attempt.facts],
+                "results": sets.target_results(attempt),
+            }
+            for attempt in sets.leaks[name]
+        ]
+    )
 
 
 def checksum_of_questions(sets: QuestionSets, name: str) -> str:
