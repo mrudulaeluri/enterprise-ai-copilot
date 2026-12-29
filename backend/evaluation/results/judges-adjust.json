@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-29T21:42:47+00:00",
+  "commit": {
+    "id": "8b806c25f6fee90a15b1180db0581614d5323035",
+    "uncommitted_changes": true
+  },
+  "part": "adjust",
+  "items_checksum": "dad9e31a3edc8e78cf602d1ba47497458b57cfd36f7e77a15650aaf246151d42",
+  "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d",
+  "candidates": {
+    "haiku": {
+      "model": "claude-haiku-5-5",
+      "thinking": "adaptive",
+      "effort": "medium",
+      "max_output_tokens": 6000,
+      "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d"
+    },
+    "sonnet": {
+      "model": "claude-sonnet-5-6",
+      "thinking": "adaptive",
+      "effort": "low",
+      "max_output_tokens": 6000,
+      "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d"
+    }
+  },
+  "all_items": {
+    "haiku": [
+      {
+        "agreed": 20,
+        "total": 20,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 19,
+        "total": 20,
+        "kappa": 0.875,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 20,
+        "total": 20,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 19,
+        "total": 20,
+        "kappa": 0.875,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "items_with_claims": {
+    "haiku": [
+      {
+        "agreed": 15,
+        "total": 15,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 14,
+        "total": 15,
+        "kappa": 0.857,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 15,
+        "total": 15,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 14,
+        "total": 15,
+        "kappa": 0.857,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "original_grades": {
+    "haiku": [
+      {
+        "agreed": 20,
+        "total": 20,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 17,
+        "total": 20,
+        "kappa": 0.625,
+        "too_generous": 1,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 20,
+        "total": 20,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 17,
+        "total": 20,
+        "kappa": 0.625,
+        "too_generous": 1,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "passes_only_with_corrected_grades": null,
+  "items_not_discussed_or_corrected": {
+    "haiku": [
+      {
+        "agreed": 18,
+        "total": 18,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 17,
+        "total": 18,
+        "kappa": 0.852,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 18,
+        "total": 18,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 17,
+        "total": 18,
+        "kappa": 0.852,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "judge": "haiku",
+      "item": 20,
+      "question_id": "PRAC-037",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 3: Passage 3 says split-week staff get the full amount but does not state $60; the figure is not in the cited passage."
+    },
+    {
+      "judge": "sonnet",
+      "item": 20,
+      "question_id": "PRAC-037",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 3: Passage 3 says split-week staff receive the full amount but does not state that it is $60."
+    }
+  ],
+  "cost_usd": {
+    "haiku": "0.005192",
+    "sonnet": "0.080300"
+  },
+  "chosen": null
+}

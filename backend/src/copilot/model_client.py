@@ -13,6 +13,7 @@ from typing import Any, ClassVar, Literal, Protocol
 from pydantic import BaseModel, ConfigDict
 
 type Thinking = Literal["disabled", "adaptive"]
+type Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 class _Frozen(BaseModel):
@@ -29,6 +30,9 @@ class ModelRequest(_Frozen):
 
     model: str
     thinking: Thinking
+    # How much work the model puts into the reply. None means the default of the model.
+    effort: Effort | None = None
+    # Thinking counts toward this limit too.
     max_output_tokens: int
     system: str
     messages: tuple[Message, ...]

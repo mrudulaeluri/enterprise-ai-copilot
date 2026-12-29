@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-29T21:43:21+00:00",
+  "commit": {
+    "id": "9f6c7d1d476685a57018fe75d823e285efe2daa3",
+    "uncommitted_changes": false
+  },
+  "part": "test",
+  "items_checksum": "dad9e31a3edc8e78cf602d1ba47497458b57cfd36f7e77a15650aaf246151d42",
+  "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d",
+  "candidates": {
+    "haiku": {
+      "model": "claude-haiku-5-5",
+      "thinking": "adaptive",
+      "effort": "medium",
+      "max_output_tokens": 6000,
+      "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d"
+    },
+    "sonnet": {
+      "model": "claude-sonnet-5-6",
+      "thinking": "adaptive",
+      "effort": "low",
+      "max_output_tokens": 6000,
+      "prompt_checksum": "9b4302818a46072986d7d469fc9f61fb10a3fb7395c0dcdc23b604f7163d650d"
+    }
+  },
+  "all_items": {
+    "haiku": [
+      {
+        "agreed": 30,
+        "total": 30,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 28,
+        "total": 30,
+        "kappa": 0.842,
+        "too_generous": 0,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 30,
+        "total": 30,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 29,
+        "total": 30,
+        "kappa": 0.918,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "items_with_claims": {
+    "haiku": [
+      {
+        "agreed": 22,
+        "total": 22,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 20,
+        "total": 22,
+        "kappa": 0.814,
+        "too_generous": 0,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 22,
+        "total": 22,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 21,
+        "total": 22,
+        "kappa": 0.904,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "original_grades": {
+    "haiku": [
+      {
+        "agreed": 30,
+        "total": 30,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 25,
+        "total": 30,
+        "kappa": 0.595,
+        "too_generous": 1,
+        "too_strict": 4,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 30,
+        "total": 30,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 26,
+        "total": 30,
+        "kappa": 0.661,
+        "too_generous": 1,
+        "too_strict": 3,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "passes_only_with_corrected_grades": [
+    "haiku",
+    "sonnet"
+  ],
+  "items_not_discussed_or_corrected": {
+    "haiku": [
+      {
+        "agreed": 24,
+        "total": 24,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 22,
+        "total": 24,
+        "kappa": 0.75,
+        "too_generous": 0,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    ],
+    "sonnet": [
+      {
+        "agreed": 24,
+        "total": 24,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 23,
+        "total": 24,
+        "kappa": 0.864,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "judge": "haiku",
+      "item": 16,
+      "question_id": "PRAC-027",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 1: The passage says Larkfield has used Alder Row Mediation before, but it does not say the use was for workplace conflicts between colleagues."
+    },
+    {
+      "judge": "haiku",
+      "item": 47,
+      "question_id": "PRAC-030",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 1: The passage is dated May 20, 2026, so it supports the network only as of then, not the present-tense claim about the cameras being on it now."
+    },
+    {
+      "judge": "sonnet",
+      "item": 16,
+      "question_id": "PRAC-027",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 1: The passage says they used Alder Row before, but not that it was for conflicts between colleagues."
+    }
+  ],
+  "cost_usd": {
+    "haiku": "0.006904",
+    "sonnet": "0.110366"
+  },
+  "chosen": "haiku"
+}

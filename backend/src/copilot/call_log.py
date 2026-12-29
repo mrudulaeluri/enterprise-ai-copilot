@@ -159,6 +159,9 @@ def _insert(
     cost: Decimal,
     from_cache: bool = False,
 ) -> int:
+    thinking = (
+        f"{request.thinking}, {request.effort} effort" if request.effort else request.thinking
+    )
     row = connection.execute(
         """
         INSERT INTO calls (started_at, run_id, purpose, model, thinking, outcome,
@@ -167,7 +170,7 @@ def _insert(
         """,
         (
             *(datetime.now(UTC).isoformat(timespec="milliseconds"), run_id, purpose),
-            *(request.model, request.thinking, outcome, _nano(cost), from_cache),
+            *(request.model, thinking, outcome, _nano(cost), from_cache),
         ),
     ).fetchone()
     return int(row[0])

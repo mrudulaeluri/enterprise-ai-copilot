@@ -1,0 +1,30 @@
+{
+  "note": "A check for slips flagged these five grades after all 50 were given. They were discussed before the judges ran, and then the person decided on each. grades.json keeps the original grades. All corrections are about whether every claim is backed by its passages. No correctness grade changed.",
+  "corrections": [
+    {
+      "number": 13,
+      "backed": false,
+      "reason": "The claim says 8 paid holidays each year, but the passage says so only for 2025."
+    },
+    {
+      "number": 21,
+      "backed": false,
+      "reason": "The claim gives 3.15% for 2026, but the cited note is from January 2025 and is about that year."
+    },
+    {
+      "number": 27,
+      "backed": true,
+      "reason": "The two passages cited for the workaround back the claim together."
+    },
+    {
+      "number": 34,
+      "backed": false,
+      "reason": "The claim is about the third quarter of 2026, but the cited passage is from May 2026 and describes that time."
+    },
+    {
+      "number": 44,
+      "backed": true,
+      "reason": "The passages state 56 and 85 requests, and the claim only adds them up to 141."
+    }
+  ]
+}

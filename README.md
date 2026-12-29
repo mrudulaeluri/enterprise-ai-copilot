@@ -91,7 +91,10 @@ what was spent. [docs/answers.md](docs/answers.md) explains it.
 
 `backend/evaluation` holds 200 questions with expected answers, 400 questions that must not be
 answered because the role lacks access, and a smaller practice set. `make recall` uses
-the practice set to measure search. Nothing measures answers yet. [docs/questions.md](docs/questions.md)
-explains them.
+the practice set to measure search. [docs/questions.md](docs/questions.md) explains them.
+
+[docs/evaluation.md](docs/evaluation.md) defines how answers are measured: accuracy, correct
+refusals, unsupported claims and leaks. `make eval` does it, with code first and a language model as
+a judge for the rest. The document also shows how well the judge agrees with a person.
 
 [docs/permissions.md](docs/permissions.md) shows which role may read what.

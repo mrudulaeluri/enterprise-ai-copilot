@@ -1,7 +1,7 @@
 # Test questions
 
-These questions will measure the assistant later. For now, `make recall` measures search with
-the practice questions, see [search.md](search.md). The questions live in
+These questions measure the assistant. `make recall` measures search, see [search.md](search.md),
+and `make eval` measures answers, see [evaluation.md](evaluation.md). The questions live in
 `backend/evaluation`, outside the source folder, so they are not installed and not in the
 Docker image. A test makes sure that `copilot` cannot reach them.
 

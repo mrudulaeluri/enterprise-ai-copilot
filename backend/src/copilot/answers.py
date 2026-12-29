@@ -41,6 +41,9 @@ class _Draft(_Strict):
 class Passage(_Strict):
     number: int
     chunk_id: str
+    # Where the passage comes from. The model does not see these two.
+    document_id: str
+    container: str
     title: str
     heading: str
     day: date

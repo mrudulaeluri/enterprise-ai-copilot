@@ -36,7 +36,10 @@ class ReplyCache:
         folder.mkdir(parents=True, exist_ok=True)
 
     def _file(self, provider: str, request: ModelRequest) -> Path:
-        content = json.dumps([provider, request.model_dump(mode="json")], sort_keys=True)
+        fields = request.model_dump(mode="json")
+        if request.effort is None:
+            del fields["effort"]  # Added later. Older requests keep their key without it.
+        content = json.dumps([provider, fields], sort_keys=True)
         return self._folder / f"{hashlib.sha256(content.encode()).hexdigest()}.json"
 
     def get(self, provider: str, request: ModelRequest) -> ModelReply | None:
@@ -75,6 +78,10 @@ class MeteredModel:
         self._cache = cache
         self._budget = budget
         self._sleep = sleep
+
+    def spent(self) -> Decimal:
+        """What this run has cost so far."""
+        return self._log.spent(self.run_id)
 
     def send(self, request: ModelRequest, purpose: str) -> MeteredReply:
         started = time.perf_counter()

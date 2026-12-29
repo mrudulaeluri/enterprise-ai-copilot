@@ -52,5 +52,5 @@ on which they were checked. A model without a price is refused.
 
 ## The API key
 
-Only `make ask` needs a key. It reads `COPILOT_ANTHROPIC_API_KEY` from `.env`. No container and
+Only `make ask`, `make eval` and the comparison of the judges need a key. They read `COPILOT_ANTHROPIC_API_KEY` from `.env`. No container and
 no CI job gets it, and the tests never call a real model.
