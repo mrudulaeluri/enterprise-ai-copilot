@@ -5,8 +5,10 @@
     slack/channels.json
     slack/messages.json
 
-A field that is not listed here stops the ingest. An export that carries access labels or
-other notes about its content can therefore never slip into the search index.
+Documents and channels carry an access label, which stands for the sharing settings of a real
+source. A label that is missing or no text is passed on as it is, and ingest decides about it.
+Any other field that is not listed here stops the ingest, so notes about the content can never
+slip into the search index.
 """
 
 import json
@@ -39,6 +41,7 @@ class _FrontMatter(_Record):
     created: date
     updated: date
     status: Status
+    label: object = None
 
 
 class _Profile(_Record):
@@ -65,6 +68,7 @@ class _Channel(_Record):
     topic: _Topic
     members: tuple[str, ...]
     num_members: int
+    label: object = None
 
 
 class _Message(_Record):
@@ -100,25 +104,30 @@ class ExportedFiles:
                 updated_at=datetime.combine(head.updated, time(), UTC),
                 status=head.status,
                 text=text,
+                label=_as_label(head.label),
             )
 
     def messages(self) -> Iterator[SourceMessage]:
         users = {user.id: user.real_name for user in self._read("users", _User)}
-        channels = {channel.id: channel.name for channel in self._read("channels", _Channel)}
+        listed = self._read("channels", _Channel)
+        channels = {channel.id: channel for channel in listed}
+        if len(channels) != len(listed):
+            raise SourceError("a channel is listed more than once")
         for message in self._read("messages", _Message):
             if message.user not in users or message.channel not in channels:
                 raise SourceError(f"message {message.ts} has an unknown user or channel")
             sent_at = datetime.fromtimestamp(float(message.ts), UTC)
-            channel = f"#{channels[message.channel]}"
+            channel = channels[message.channel]
             yield SourceMessage(
                 external_id=f"{message.channel}:{message.ts}",
-                title=channel,
-                container=channel,
+                title=f"#{channel.name}",
+                container=f"#{channel.name}",
                 author=users[message.user],
                 created_at=sent_at,
                 updated_at=sent_at,
                 status="active",
                 text=message.text,
+                label=_as_label(channel.label),
                 channel_id=message.channel,
                 ts=message.ts,
                 thread_ts=message.thread_ts,
@@ -127,6 +136,11 @@ class ExportedFiles:
     def _read[T: _Record](self, name: str, record: type[T]) -> list[T]:
         items = json.loads((self._folder / "slack" / f"{name}.json").read_text(encoding="utf-8"))
         return TypeAdapter(list[record]).validate_python(items)  # type: ignore[valid-type]
+
+
+def _as_label(value: object) -> str | None:
+    """Something else than text becomes a label that no rule knows."""
+    return None if value is None else str(value)
 
 
 def _split_front_matter(path: Path) -> tuple[_FrontMatter, str]:

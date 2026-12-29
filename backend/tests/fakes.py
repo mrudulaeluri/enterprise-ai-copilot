@@ -49,7 +49,9 @@ class FakeSource:
         return self.chat
 
 
-def document(external_id: str, text: str, title: str = "Yard rules") -> SourceDocument:
+def document(
+    external_id: str, text: str, title: str = "Yard rules", label: str | None = "general"
+) -> SourceDocument:
     return SourceDocument(
         external_id=external_id,
         title=title,
@@ -59,11 +61,17 @@ def document(external_id: str, text: str, title: str = "Yard rules") -> SourceDo
         updated_at=START,
         status="active",
         text=text,
+        label=label,
     )
 
 
 def message(
-    minutes: float, text: str, thread: float | None = None, channel: str = "C1", by: str = "Ada"
+    minutes: float,
+    text: str,
+    thread: float | None = None,
+    channel: str = "C1",
+    by: str = "Ada",
+    label: str | None = "general",
 ) -> SourceMessage:
     """A message sent some minutes after START, in a thread that began at another minute."""
     sent_at = START + timedelta(minutes=minutes)
@@ -76,6 +84,7 @@ def message(
         updated_at=sent_at,
         status="active",
         text=text,
+        label=label,
         channel_id=channel,
         ts=f"{sent_at.timestamp():.6f}",
         thread_ts=None

@@ -2,9 +2,10 @@
 
 Run with: python -m larkfield.export [--for-ingest] <folder>
 
-The normal export is for people. It shows the access label and the recorded facts of each
-text, which are the answer key for measuring the assistant. --for-ingest leaves all of that
-out and writes only what Google Drive and Slack would know.
+The normal export is for people. It shows the recorded facts of each text, which are the
+answer key for measuring the assistant. --for-ingest leaves them out and writes only what
+Google Drive and Slack would know. That includes the access label of each document and channel,
+which stands for its sharing settings.
 """
 
 import hashlib
@@ -53,11 +54,12 @@ def external_id(document_id: str) -> str:
 
 
 def document_for_ingest(document: Document) -> str:
-    """The document with only the metadata that a file in Google Drive has."""
+    """The document with only the metadata that a file in Google Drive has, and its label."""
     head = {
         "id": external_id(document.id),
         "title": document.title,
         "folder": document.folder,
+        "label": document.label,
         "author": document.author,
         "created": document.created.isoformat(),
         "updated": document.updated.isoformat(),
@@ -68,9 +70,9 @@ def document_for_ingest(document: Document) -> str:
 
 
 def slack_for_ingest(slack: Mapping[str, Any]) -> dict[str, Any]:
-    """The Slack data without the two fields that Slack does not have, see to_slack_export."""
+    """The Slack data without the recorded facts, which to_slack_export keeps in metadata."""
     return {
-        name: [{k: v for k, v in item.items() if k not in ("label", "metadata")} for item in items]
+        name: [{k: v for k, v in item.items() if k != "metadata"} for item in items]
         for name, items in slack.items()
     }
 

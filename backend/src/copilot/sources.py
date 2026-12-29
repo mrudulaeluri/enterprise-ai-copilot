@@ -25,6 +25,8 @@ class SourceItem:
     updated_at: datetime
     status: Status
     text: str
+    # The access label, as the source reports its sharing settings. None if it reports none.
+    label: str | None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
