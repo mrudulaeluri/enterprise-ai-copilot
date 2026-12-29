@@ -2,20 +2,26 @@
 
 `make up` fills a search index with Larkfield's documents and Slack messages, and
 `make ingest` brings it up to date after a change. Search returns the closest pieces of
-text. [answers.md](answers.md) explains how an answer is made from them.
+text that the asker's role may read. [answers.md](answers.md) explains how an answer is made from them.
 
-**Search does not look at who is asking.** Until it does, the API's database user has no
-access to the index, and nothing in the API may import the search code. Tests check both.
+**Every search for a user needs a role.** [permissions.md](permissions.md) explains how it is
+enforced. Nothing in the API may import the search code before there is a login, because a role in
+a request could be made up. A test checks this.
+
+The naive baseline has a search of its own, which ignores permissions and connects as the admin
+user. It is in `backend/evaluation/naive_search.py`, a folder that no image contains.
 
 ## From a source to the index
 
 1. `larkfield.export --for-ingest` writes the texts with the metadata that Google Drive and
-   Slack would have. The normal export also shows access labels and recorded facts, which are
-   the answer key for the test questions. The reader refuses files that contain them.
+   Slack would have, and with the access label of each document and channel. The normal export also
+   shows the recorded facts, which are the answer key for the test questions. The reader refuses
+   files that contain them.
 2. `copilot.sources` defines what a source has to provide. `copilot.exported_files` reads the
    exported files. Connectors for Google Drive and Slack can implement the same interface.
 3. `copilot.ingest` compares the source with the index and works only on the differences. All
-   changes happen in one transaction, so a search never sees half of them.
+   changes happen in one transaction, so a search never sees half of them. A source without a
+   known label is left out, and the log names it.
 
 The tables are `kb.documents` and `kb.chunks`. A Slack thread is stored as a document, and so
 are the messages of one channel and day that belong to no thread. Days are counted in UTC.
@@ -37,15 +43,17 @@ revision is the baseline. It runs on the CPU, reads up to 256 tokens and returns
 is part of the `ingest` image, which needs no network access to use it.
 
 Search compares the question with every chunk and has no approximate index. With a few thousand
-chunks that is fast, and no result gets lost when filters are added later.
+chunks that is fast, and the filter for permissions loses no result.
 
 ```sh
-docker compose run --rm ingest python -m copilot.search "How long may freight stay on the dock?"
+docker compose run --rm ingest python -m copilot.search intern "How long may freight stay on the dock?"
 ```
 
 ## Recall
 
-`make recall` asks the practice questions, unless told otherwise, and reports recall@5 and recall@10. A question counts
+`make recall` asks the practice questions, unless told otherwise, and reports recall@5 and
+recall@10. It measures the naive search, and `make recall SYSTEM=permissions` measures the search
+as the role that each question names. A question counts
 as found if every fact it needs has a correct source among the results. Questions about orders
 alone and questions without an answer are left out. Each run is saved in
 `backend/evaluation/results`.
