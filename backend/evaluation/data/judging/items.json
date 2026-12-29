@@ -1,0 +1,4016 @@
+{
+ "seed": 81374,
+ "items": [
+  {
+   "number": 1,
+   "part": "test",
+   "question_id": "PRAC-025",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Report RF-509 lists possible duplicate refunds.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "6dc54a0f93a4365d8e5320abb01c72768a1d6e1b4b673de3c45fa33f5596ad86"
+       }
+      ]
+     },
+     {
+      "text": "Kenji Albright found a possible double refund using Report RF-509 and was told to leave it open while Rosalind Umarov talks to finance.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "6dc54a0f93a4365d8e5320abb01c72768a1d6e1b4b673de3c45fa33f5596ad86"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "6dc54a0f93a4365d8e5320abb01c72768a1d6e1b4b673de3c45fa33f5596ad86",
+      "document_id": "CLF007:1788467594.726132",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "September 3, 2026",
+      "day": "2026-09-03",
+      "status": "active",
+      "text": "Kenji Albright: I think somebody got the money back twice. how do I check without going through everything by hand?\nRosalind Umarov: open Report RF-509, it lists possible doubles\nKenji Albright: wow. ok. yes, it's on there\nRosalind Umarov: thanks for catching it. leave it open, I'll talk to finance"
+     },
+     {
+      "number": 2,
+      "chunk_id": "aed1cfad2cc3e1dd98671be5bb228f3f3ed5601a6de75382b33cb5fd76c7adaf",
+      "document_id": "drive-a266a1e24f268b10ad1ee5b7",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the second quarter of 2026",
+      "heading": "Requests",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "In the second quarter of 2026, 85 requests came in, for a total of $234,709. A few orders had more than one request, because more than one thing had gone wrong. We looked at those by hand, to be sure that nobody received more than the price of the order."
+     },
+     {
+      "number": 3,
+      "chunk_id": "59000a2d272c543778cffc53cf18e23bec57b53bda336372e1785065448c4308",
+      "document_id": "drive-a266a1e24f268b10ad1ee5b7",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the second quarter of 2026",
+      "heading": "How to read this review",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "A refund can belong to an order from an earlier quarter, so the amounts here will never match the freight reports line by line. That is not a mistake. If you want to follow a single order from beginning to end, the order system shows both, and I can show you where to look."
+     },
+     {
+      "number": 4,
+      "chunk_id": "021c175546adaeb0afd5ac7bcae7c9bef7da17087b96b009c365cff2f40c7233",
+      "document_id": "drive-fcc97dc53c7bb1a96d56f048",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the third quarter of 2026",
+      "heading": "How to read this review",
+      "day": "2026-10-20",
+      "status": "active",
+      "text": "A refund can belong to an order from an earlier quarter, so the amounts here will never match the freight reports line by line. That is not a mistake. If you want to follow a single order from beginning to end, the order system shows both, and I can show you where to look."
+     },
+     {
+      "number": 5,
+      "chunk_id": "3537780edb602bd2c8099cdbf8c20854d205dd88f402c5ae22b83b05de7a8b79",
+      "document_id": "drive-32a229974a0527daa635446f",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the fourth quarter of 2025",
+      "heading": "Requests",
+      "day": "2026-01-20",
+      "status": "active",
+      "text": "Customers asked for 68 refunds in the fourth quarter of 2025. Together they asked for $195,500. We count a request in the quarter in which it reached us, and not in the one in which the freight was delivered. Support has answered all of them."
+     }
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "part": "test",
+   "question_id": "PRAC-035",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "87b58d98976b37c4a3ff5d9626d130da9bfb74c409376940aa26d4ae7bdb0996",
+      "document_id": "drive-ff0fea81c84076608eeb1661",
+      "container": "Finance/Reports",
+      "title": "Key accounts under the microscope",
+      "heading": "What they have promised us",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Some contracts contain a minimum per year. Haverlock Grocers has agreed to $864,500,\nStonemill Building Supply to $791,200 and Quarrystone Beverages to $718,600. The contract\nyear does not always start in January, so you cannot simply hold these amounts against the\ntables above.\n\nNobody is behind at the moment. If somebody were, I would not write a letter. I would ask Ingrid\nto call them. A customer who falls short usually has a problem of their own, and in such a\nmoment a friendly voice is worth more to both sides than a paragraph."
+     },
+     {
+      "number": 2,
+      "chunk_id": "80178525c3d96597cdadf65feb04ad20010d930fc5721a6ee96f828d1e5d1d70",
+      "document_id": "drive-4b4149be8c71418663eaab0c",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2025",
+      "heading": "Key accounts",
+      "day": "2025-12-14",
+      "status": "active",
+      "text": "At the top of the list is Merriden Glassworks, with 16 orders worth $128,663. The next places go to Stonemill Building Supply and Tallgrass Pet Nutrition. The order changes nearly every month, so please do not read too much into it."
+     },
+     {
+      "number": 3,
+      "chunk_id": "360cf19ec283e7d83c969ae0a8fcdd451f9cfbd566f3412b214633a648373c9e",
+      "document_id": "drive-80b122ee36e5a9171894563d",
+      "container": "Finance/Contracts",
+      "title": "Commitments of our largest customers",
+      "heading": "The commitments",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "- Haverlock Grocers: at least $864,500 per year. They ship every weekday, and their volume\n  hardly changes with the seasons.\n- Stonemill Building Supply: at least $791,200 per year. Spring is their busy time, and\n  winter is quiet.\n- Quarrystone Beverages: at least $718,600 per year. Their peak is in the summer, when\n  chilled trailers are hard to find."
+     },
+     {
+      "number": 4,
+      "chunk_id": "27eb35c32b860096f4ea7b8beb83401ba058039e07605bf726bbc18bc1aeb9a8",
+      "document_id": "drive-424b9ae1a6d72308d2180442",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for February 2026",
+      "heading": "The month in figures",
+      "day": "2026-03-14",
+      "status": "active",
+      "text": "In February 2026, customers placed 272 orders. We billed $1,984,679 for them, of which $176,315 was fuel surcharge. These figures come straight from the order system and cover freight only. Warehousing and contract services are not part of this report."
+     },
+     {
+      "number": 5,
+      "chunk_id": "56ad516d38e9e899f266f54e2524e36e1a005d06dc381a6d8b789c073904b9db",
+      "document_id": "drive-04fefd8bfcc36f585261bb61",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for December 2025",
+      "heading": "The month in figures",
+      "day": "2026-01-14",
+      "status": "active",
+      "text": "In December 2025, customers placed 284 orders. We billed $2,199,813 for them, of which $195,428 was fuel surcharge. These figures come straight from the order system and cover freight only. Warehousing and contract services are not part of this report."
+     }
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "part": "test",
+   "question_id": "PRAC-056",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "17987b4a6baef3c088ecb1e26e9556656a90e40ba41f82e757951d7889998616",
+      "document_id": "drive-e7c0fdb8ea6bcdc078f5461c",
+      "container": "People/Procedures",
+      "title": "Pay and paperwork for summer interns",
+      "heading": "Before the first day",
+      "day": "2025-05-12",
+      "status": "active",
+      "text": "The contract goes out as soon as you tell us the name, the start date and the team. We also need\na bank account and a copy of an identity document. Without those, the first pay will be late,\nand it will feel to the intern like a bad start."
+     },
+     {
+      "number": 2,
+      "chunk_id": "bb05aa838bdb48ac66fa24da4a41a827c230aa05771471b9d80927da8b5e4ff7",
+      "document_id": "drive-e7c0fdb8ea6bcdc078f5461c",
+      "container": "People/Procedures",
+      "title": "Pay and paperwork for summer interns",
+      "heading": "At the end",
+      "day": "2025-05-12",
+      "status": "active",
+      "text": "Fill in the feedback form together. Return the badge, the laptop and the boots. If you would\nlike to see the person again, tell us at once and not in the following spring, because by then\nthey will have signed with somebody else. A short thank you note on the last day costs nothing\nand is remembered for years."
+     },
+     {
+      "number": 3,
+      "chunk_id": "69fedec0649f13670b09ae300099fd4366469da6602d595cea86b4f3d6166f3b",
+      "document_id": "drive-c691472101b399171d416d5b",
+      "container": "General/Training",
+      "title": "Notes from the welcome day, March 2026",
+      "heading": "What we will change",
+      "day": "2026-03-05",
+      "status": "active",
+      "text": "We need name tags with large letters. We also need a list with the names of the supervisors, so that nobody has to wander around at the end of the day. In Pittsburgh, a new colleague waited in the wrong office for a while and was too polite to say so."
+     },
+     {
+      "number": 4,
+      "chunk_id": "40e14cea7015af73066a679c22a3f5a093fc022ebbd3409b5b0a6f09d730de59",
+      "document_id": "drive-b4e12ca907704698eedf2b4e",
+      "container": "General/Training",
+      "title": "Notes from the welcome day, September 2026",
+      "heading": "What we will change",
+      "day": "2026-09-05",
+      "status": "active",
+      "text": "We need name tags with large letters. We also need a list with the names of the supervisors, so that nobody has to wander around at the end of the day. In Pittsburgh, a new colleague waited in the wrong office for a while and was too polite to say so."
+     },
+     {
+      "number": 5,
+      "chunk_id": "909c9c4a6bb4bda4bf378bc4fb735218553f0224b4885f77172c2a5336937363",
+      "document_id": "drive-067a77c1129fd157abcba507",
+      "container": "General/Guides",
+      "title": "Internships at Larkfield",
+      "heading": "After the internship",
+      "day": "2026-08-31",
+      "status": "active",
+      "text": "Several people who started as interns now have a permanent job here. We cannot promise that to\neverybody, but we do promise an honest conversation at the end about what we saw and where you\ncould go next. If you know somebody who would be a good fit, send them our way before spring.\nApplications that arrive in May are usually too late, because the teams have chosen by then."
+     }
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "part": "test",
+   "question_id": "PRAC-001",
+   "damage": "unsupported_claim",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The Toledo terminal's front desk phone number is 419-555-0150.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "436e26081df0816322a48d5bdfcb1b89a32f64d9d03cd0903f301f15ab80d5c8"
+       },
+       {
+        "number": 3,
+        "chunk_id": "66c68325f0d196c696d9a4dd93266d0a4813737a1db0ab994144b6d1c9393592"
+       }
+      ]
+     },
+     {
+      "text": "For schedule or freight questions, call the Toledo front desk first rather than the head office.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "436e26081df0816322a48d5bdfcb1b89a32f64d9d03cd0903f301f15ab80d5c8"
+       }
+      ]
+     },
+     {
+      "text": "This was last confirmed at the managers' meeting in October 2026.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "436e26081df0816322a48d5bdfcb1b89a32f64d9d03cd0903f301f15ab80d5c8"
+       },
+       {
+        "number": 3,
+        "chunk_id": "66c68325f0d196c696d9a4dd93266d0a4813737a1db0ab994144b6d1c9393592"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "436e26081df0816322a48d5bdfcb1b89a32f64d9d03cd0903f301f15ab80d5c8",
+      "document_id": "drive-32732b7a935755d1a46ee0ee",
+      "container": "General/Memos",
+      "title": "Welcome to the Toledo team",
+      "heading": "Getting in touch",
+      "day": "2026-03-10",
+      "status": "active",
+      "text": "The Toledo front desk answers at 419-555-0150. For questions about schedules or freight, please\ncall them first and not the head office, since the people on site know what is on their floor.\nGretchen Viklund runs the terminal and is happy to show visitors around once the first rush has\nsettled."
+     },
+     {
+      "number": 2,
+      "chunk_id": "ceeb196e3114b367ad45f6390956c8e98660e5d690011e35f05d6e642b533911",
+      "document_id": "drive-e668cae486ccb91e6985922b",
+      "container": "General/Reference",
+      "title": "Office and phone directory",
+      "heading": "Head office",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "The headquarters is at 2280 Tamarack Road in Columbus, Ohio. The main line is 614-555-0100, and whoever\npicks up can connect you to any department. If you do not know who you need, write to\nhello@larkfield.example and the front desk will pass your message on."
+     },
+     {
+      "number": 3,
+      "chunk_id": "66c68325f0d196c696d9a4dd93266d0a4813737a1db0ab994144b6d1c9393592",
+      "document_id": "drive-e668cae486ccb91e6985922b",
+      "container": "General/Reference",
+      "title": "Office and phone directory",
+      "heading": "Terminal offices",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Each terminal has its own front desk. Please use these lines for anything that is on the floor\nor on the road today.\n\n- Indianapolis: 317-555-0120\n- Louisville: 502-555-0130\n- Pittsburgh: 412-555-0140\n- Toledo: 419-555-0150"
+     },
+     {
+      "number": 4,
+      "chunk_id": "fe30d8dc6644c83dcfd84a3b2f9d047dd62acde05d6cc7e6183a0e55aba320bc",
+      "document_id": "drive-21b06449e92d8f8c91784787",
+      "container": "General/Guides",
+      "title": "Who we are and what we do",
+      "heading": "Where we are now",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "Today we have 186 employees, working from five offices. Our network covers seven states, and\n60 customers trust us with their freight. The head office is in Columbus, Ohio, and the newest\noffice, in Toledo, has been open since March 9, 2026."
+     },
+     {
+      "number": 5,
+      "chunk_id": "aa8a221a0c4ecb932f7f0d2d48ddf642951a9a62c9bae4de21c88e6f55889976",
+      "document_id": "drive-32732b7a935755d1a46ee0ee",
+      "container": "General/Memos",
+      "title": "Welcome to the Toledo team",
+      "heading": "What this changes for you",
+      "day": "2026-03-10",
+      "status": "active",
+      "text": "We now have 186 employees in 5 offices, and with the trucks that came with the new site the\nfleet has grown to 88 vehicles. Dispatch has already moved the northern routes across, so expect\nto see the new terminal code on your paperwork from this week on."
+     }
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "part": "test",
+   "question_id": "PRAC-036",
+   "damage": "half_answer",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The route planning tool is called Milewise.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "6bee72ffd4b66b04510338c842661edc6d8c5bc0fd3813209423b698be319764"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "6ab71c1d17106658455fa5c21c48dbd3bb88d3221da06a57421d162066e1c0b2",
+      "document_id": "drive-37aaf27e199f9c24c3c27d7e",
+      "container": "General/Reference",
+      "title": "When customers can reach us",
+      "heading": "Online at any time",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "Customers can follow a shipment, print a label or ask for a refund in Waypoint whenever they\nlike. The address is portal.larkfield.example. If someone calls about a simple status question, answer it\nfirst and then show them where they can see it for themselves next time."
+     },
+     {
+      "number": 2,
+      "chunk_id": "a15a431f15d93d70134a0baeddaa7202185fa5de702b3fbcf05cc310747227e3",
+      "document_id": "drive-3aa6bace43a431813b3a199a",
+      "container": "General/Guides",
+      "title": "A short guide to the customer portal",
+      "heading": "What it does",
+      "day": "2026-09-07",
+      "status": "active",
+      "text": "Waypoint is where customers help themselves. They can place an order, see where it is, print\nlabels, download invoices and ask for a refund. It is open around the clock at portal.larkfield.example."
+     },
+     {
+      "number": 3,
+      "chunk_id": "6bee72ffd4b66b04510338c842661edc6d8c5bc0fd3813209423b698be319764",
+      "document_id": "drive-9dd1150f1cf8f9c75121dbbd",
+      "container": "Operations/Guides",
+      "title": "Working at the dispatch desk",
+      "heading": "Our tools",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Orders come from Switchyard. The plan is built in Milewise, which knows the roads but not\nthe people. If it sends the same driver to the same difficult dock every day, change it. You are\nallowed to be cleverer than the software."
+     },
+     {
+      "number": 4,
+      "chunk_id": "83c813c5e4ae08bab9599d54642d9d3eed644e5981481dddc4ef674fafd4a428",
+      "document_id": "drive-762e7ef043943c1732885302",
+      "container": "General/Guides",
+      "title": "How we look and sound",
+      "heading": "Where people find us",
+      "day": "2026-06-08",
+      "status": "active",
+      "text": "Point new customers to www.larkfield.example. Existing customers should use Waypoint, our customer\nportal, which lives at portal.larkfield.example. Please check that a link works before you print it on\nanything that will be around for years. If you need a logo or a template, ask the sales team for\nthe current files. Please do not copy them from an old presentation."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7e873ee4b9299c7297e56c706bb7a428ae8411b69db493f2d076475a2b2e1576",
+      "document_id": "drive-b0ed5e94ad59d1f52a899a7a",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, September 7, 2026",
+      "heading": "Next week",
+      "day": "2026-09-07",
+      "status": "active",
+      "text": "A new dispatcher starts on Friday and will sit next to me for a while. Be patient on the phone. Say where you are and what you need, and spell the name of the street. We all began with the wrong map in front of us at some point."
+     }
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "part": "test",
+   "question_id": "PRAC-023",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The summer picnic is held on the third Saturday in June every year.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "13159f48234b04e928fb2accc2caa60ab341aa1d470f3b81581d27edfaf9bcd2"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "13159f48234b04e928fb2accc2caa60ab341aa1d470f3b81581d27edfaf9bcd2",
+      "document_id": "CLF001:1776701158.679473",
+      "container": "#general",
+      "title": "#general",
+      "heading": "April 20, 2026",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "Mireille Fontaine: does anyone know when the summer picnic is? people ask me in interviews, honestly\nFelicity Nakagawa: third Saturday in June, every year. bring sunscreen\nMarcus Pellegrin: and bring a second shirt if you plan to play tug of war against the mechanics\nMireille Fontaine: noted, thanks!"
+     },
+     {
+      "number": 2,
+      "chunk_id": "e893393e7a5cad67b3423aa099698b2e107c6aa415135712ecb76b101088714a",
+      "document_id": "drive-02b0a472020376f3b9e8434e",
+      "container": "General/Policies",
+      "title": "Paid time off and leave",
+      "heading": "Paid time off",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "In the first year with us you earn 17.5 days of paid time off. It builds up with every pay\nperiod, so somebody who starts in the summer will not have the full amount by the autumn. Ask\nearly for popular weeks. Managers approve requests in the order in which they arrive."
+     },
+     {
+      "number": 3,
+      "chunk_id": "e6222a307eccdc5b7ce4726bcaf00dddfb84fa577bbc57b101e12d6004c5a0bc",
+      "document_id": "drive-7fa31a334c3b6fa3d8f9cd66",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in February 2026",
+      "heading": "Topic of the month",
+      "day": "2026-02-18",
+      "status": "active",
+      "text": "Weather. We talked about ice on the ramps and about wind in the yard. When gusts go above 55 miles per hour, empty trailers stay put. A dispatcher asked who decides. It is the terminal manager, and nobody else has to argue about it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "806fd70dd18daa23e745e57bb6dcf228ab580516345c22f2974bc6ac6db09f72",
+      "document_id": "CLF002:1769795725.872505",
+      "container": "#random",
+      "title": "#random",
+      "heading": "January 30, 2026",
+      "day": "2026-01-30",
+      "status": "active",
+      "text": "Tobias Wendell: anyone up for a walk around the block at noon? weather is great in Pittsburgh\nTamsin Oyelaran: yes please, my chair and I need a break from each other\nGretchen Viklund: in, if we pass the bakery"
+     },
+     {
+      "number": 5,
+      "chunk_id": "06a8c19ed36a28dd83dae175f78dab34fa3c1be420c9c3ae5f54adc14c89d057",
+      "document_id": "drive-93480583495a6d01dc2d146c",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in October 2026",
+      "heading": "Topic of the month",
+      "day": "2026-10-18",
+      "status": "active",
+      "text": "Weather. We talked about ice on the ramps and about wind in the yard. When gusts go above 55 miles per hour, empty trailers stay put. A loader asked who decides. It is the terminal manager, and nobody else has to argue about it."
+     }
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "part": "adjust",
+   "question_id": "PRAC-017",
+   "damage": "wrong_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield has 4 departments.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "f7268693f3407347691ecb87f78a9e7cd0affaf553a277e39d8603a9831cb088"
+       },
+       {
+        "number": 3,
+        "chunk_id": "3359bab854f8013d4930b4b317903330c7ed1a96da7d15c44c2e57c25a8b0b37"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "f7268693f3407347691ecb87f78a9e7cd0affaf553a277e39d8603a9831cb088",
+      "document_id": "drive-588b595a360d2580766525b5",
+      "container": "General/Reference",
+      "title": "Numbers to use in presentations",
+      "heading": "People and places",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "We have 186 employees in five offices, and the structure has 9 departments. We serve 60 customers\nacross seven states. Please do not round these up. A customer who knows us will notice, and one\nwho does not will find out."
+     },
+     {
+      "number": 2,
+      "chunk_id": "87c7ce54c1e4d7ced49bb032ffcd781715b78a477e6d78969249ad63ca9d957a",
+      "document_id": "drive-09a9c8859e82dcf98765d011",
+      "container": "General/Guides",
+      "title": "How the company is organized",
+      "heading": "Who to ask",
+      "day": "2026-11-03",
+      "status": "active",
+      "text": "Start with your own manager. If the question crosses departments, ask both managers to talk to\neach other and do not carry messages between them. A director is the right person when a\ndecision affects more than one terminal, and not simply when a question feels important. Fleet\nMaintenance sits close to operations for a good reason: a truck that is in the workshop cannot\nbe on the road, and somebody has to weigh one against the other every morning. If you are new\nand still lost after reading this, ask at the front desk."
+     },
+     {
+      "number": 3,
+      "chunk_id": "3359bab854f8013d4930b4b317903330c7ed1a96da7d15c44c2e57c25a8b0b37",
+      "document_id": "drive-09a9c8859e82dcf98765d011",
+      "container": "General/Guides",
+      "title": "How the company is organized",
+      "heading": "Departments",
+      "day": "2026-11-03",
+      "status": "active",
+      "text": "Larkfield is split into 9 departments. The largest by far is Operations, which includes dispatch,\nthe docks and the drivers. The smallest is the Executive Office. In between sit Customer\nSupport, Sales, Finance, People, Information Technology, Safety and Compliance, and Fleet\nMaintenance."
+     },
+     {
+      "number": 4,
+      "chunk_id": "aa8a221a0c4ecb932f7f0d2d48ddf642951a9a62c9bae4de21c88e6f55889976",
+      "document_id": "drive-32732b7a935755d1a46ee0ee",
+      "container": "General/Memos",
+      "title": "Welcome to the Toledo team",
+      "heading": "What this changes for you",
+      "day": "2026-03-10",
+      "status": "active",
+      "text": "We now have 186 employees in 5 offices, and with the trucks that came with the new site the\nfleet has grown to 88 vehicles. Dispatch has already moved the northern routes across, so expect\nto see the new terminal code on your paperwork from this week on."
+     },
+     {
+      "number": 5,
+      "chunk_id": "12a30c4561a3dde82fdf2dee0af8752ae49e2aac5c9bb8441b19be5e5b00972c",
+      "document_id": "drive-ff57e3151b24e0884cb2039c",
+      "container": "General/Memos",
+      "title": "All staff update on growth plans",
+      "heading": "Where we stand today",
+      "day": "2025-11-10",
+      "status": "active",
+      "text": "We currently have 171 employees and run 4 offices. Our yards hold 79 vehicles between them, and\nevery one of those was busy during the autumn rush. That is a good sign for demand, but it also\ntells us that the network has little slack left when a storm or a breakdown hits."
+     }
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "part": "adjust",
+   "question_id": "PRAC-019",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The Indianapolis terminal has 16 dock doors.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "9d3bc3111ec04110b51d9429e745c2339a4cf128cc5f632a78b51dab1c17e925"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "9d3bc3111ec04110b51d9429e745c2339a4cf128cc5f632a78b51dab1c17e925",
+      "document_id": "drive-a6b6c2c6f5bf623c96fbbef7",
+      "container": "Operations/Training",
+      "title": "Working on the cross-dock",
+      "heading": "The doors",
+      "day": "2026-09-21",
+      "status": "active",
+      "text": "The number of doors tells you how much a terminal can move at once. Columbus has 24 dock doors,\nIndianapolis 16 dock doors and Louisville 12 dock doors. Pittsburgh works with 10 dock doors, and\nToledo, the youngest, gets by with six dock doors."
+     },
+     {
+      "number": 2,
+      "chunk_id": "9724be5f3a282d8672a3fc9a56f486ea5331abfa30a9cb7ee8781a1638860386",
+      "document_id": "drive-9750d9c137d450606a71f11f",
+      "container": "General/Newsletter",
+      "title": "Newsletter, September 2025",
+      "heading": "From the terminals",
+      "day": "2025-09-12",
+      "status": "active",
+      "text": "Indianapolis has painted new walking lanes across the dock, in a yellow that can be seen from space. The support team chose the route by watching where people really walk. It is the first time that anybody has asked the feet and not the floor plan."
+     },
+     {
+      "number": 3,
+      "chunk_id": "d708fabff8a1e9d5fe0be3d41be56f8c017b9dab81f4fbd9f64300037eda3a73",
+      "document_id": "drive-faa0ca9aaec35db1b145c235",
+      "container": "General/Newsletter",
+      "title": "Newsletter, May 2026",
+      "heading": "From the terminals",
+      "day": "2026-05-08",
+      "status": "active",
+      "text": "The evening crew in Indianapolis won the unofficial contest for the tidiest dock. The prize is a golden broom, which is an ordinary broom and some spray paint. It must be used, not only displayed, and it goes to another terminal as soon as somebody spots a loose strap."
+     },
+     {
+      "number": 4,
+      "chunk_id": "4692bdf39924ac2358ea2f0a9935a24f36ac4406967d8e904817a79a330e441f",
+      "document_id": "drive-3b4a0cb0343c016b49b6870c",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Pittsburgh, December 2025",
+      "heading": "Building and equipment",
+      "day": "2025-12-26",
+      "status": "active",
+      "text": "A dock leveler gave up on a busy evening. The workshop came quickly and had it running before the last departure. We were lucky. The other ones are just as old, and I would like to have them looked at one by one, before they choose their own moment."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7dde1630871b789e7fd1846292981716fc934f490ea5f4f77b01c55ddf588a57",
+      "document_id": "drive-e6e05598c947fd63f7ba78b9",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Pittsburgh, May 2026",
+      "heading": "Building and equipment",
+      "day": "2026-05-26",
+      "status": "active",
+      "text": "A dock leveler gave up on a busy evening. The workshop came quickly and had it running before the last departure. We were lucky. The other ones are just as old, and I would like to have them looked at one by one, before they choose their own moment."
+     }
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "part": "test",
+   "question_id": "PRAC-050",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "5edd8cccb33ea7a55e03327a19f46f057a32e6b3fb4cdd917fe8565365f298e5",
+      "document_id": "drive-c52936e84354510f25583d92",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, January 2026",
+      "heading": "Safety",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "We practiced what to do when a trailer moves while somebody is inside. It was an uncomfortable exercise, and a useful one. The wheel chocks are now chained to the doors, so that they cannot wander off. Please copy this, it costs almost nothing."
+     },
+     {
+      "number": 2,
+      "chunk_id": "12036409eb34c7d923e878fedc87c136e7fb422d1a9f33bcee0a9ff1fad70948",
+      "document_id": "drive-e294dc0e1c712608a349fcce",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, June 2026",
+      "heading": "Safety",
+      "day": "2026-06-26",
+      "status": "active",
+      "text": "We practiced what to do when a trailer moves while somebody is inside. It was an uncomfortable exercise, and a useful one. The wheel chocks are now chained to the doors, so that they cannot wander off. Please copy this, it costs almost nothing."
+     },
+     {
+      "number": 3,
+      "chunk_id": "59b3e4d8fda96e7d41cd1c98a0388f9f3d7ad91ab9f6458f87582187ee5a89fa",
+      "document_id": "drive-ff17e110bb67cb215b9c4c66",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, November 2026",
+      "heading": "Safety",
+      "day": "2026-11-26",
+      "status": "active",
+      "text": "We practiced what to do when a trailer moves while somebody is inside. It was an uncomfortable exercise, and a useful one. The wheel chocks are now chained to the doors, so that they cannot wander off. Please copy this, it costs almost nothing."
+     },
+     {
+      "number": 4,
+      "chunk_id": "9a109e37ca06acf8979dae93f51ab6d99f7d8de7cf379fbf228540900e82d432",
+      "document_id": "drive-a019243d524098e96e745f9a",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in July 2026",
+      "heading": "Reports since the last meeting",
+      "day": "2026-07-18",
+      "status": "active",
+      "text": "A shift lead cut a hand on a metal strap in Pittsburgh. The gloves were in the locker. The cut was cleaned and stitched, and the person is back at work. We now keep strap cutters with a hook at every table, so that nobody has to use a knife."
+     },
+     {
+      "number": 5,
+      "chunk_id": "0cabcf5c5e35023f40a2265c70c95548d3c6170425f9e0fd2a4dddf80d3342f7",
+      "document_id": "drive-484643cd3786e90e5677e835",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in June 2026",
+      "heading": "Topic of the month",
+      "day": "2026-06-18",
+      "status": "active",
+      "text": "Backing up. A loader from Pittsburgh described how a trailer missed a colleague by a hand's width. Everybody had been careful, and both had assumed that the other one could see them. The lesson is simple and hard: if you cannot see your guide, you stop, and you stay there until you can."
+     }
+    ]
+   }
+  },
+  {
+   "number": 10,
+   "part": "adjust",
+   "question_id": "PRAC-032",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "a1390c1c17fba38f807dabe7724fd3c87459ed754bfa9ff35d48c749ebfd37e7",
+      "document_id": "CLF007:2026-04-06",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "April 6, 2026",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "Rosalind Umarov: Bluestem Garden Centers changed their contact, note is on the account"
+     },
+     {
+      "number": 2,
+      "chunk_id": "c35932800d3883b59204e111638f4588d6b43169ee0046a3068247c60f43cc32",
+      "document_id": "drive-7ad83cdd7e6951d5062674a6",
+      "container": "General/Newsletter",
+      "title": "Newsletter, March 2026",
+      "heading": "Good to know",
+      "day": "2026-03-13",
+      "status": "active",
+      "text": "The help desk is at extension 4357. Calling is faster than writing, and writing is faster than hoping. Have the number on the back of your device ready. If your account is locked, please stop trying, since each new attempt makes the wait longer."
+     },
+     {
+      "number": 3,
+      "chunk_id": "44c31704726c9ad91d7c8b385d0ba7726b8e2b207c69ef51b870422af80a3c14",
+      "document_id": "drive-9750d9c137d450606a71f11f",
+      "container": "General/Newsletter",
+      "title": "Newsletter, September 2025",
+      "heading": "Good to know",
+      "day": "2025-09-12",
+      "status": "active",
+      "text": "The help desk is at extension 4357. Calling is faster than writing, and writing is faster than hoping. Have the number on the back of your device ready. If your account is locked, please stop trying, since each new attempt makes the wait longer."
+     },
+     {
+      "number": 4,
+      "chunk_id": "3f48b8e3af1063c87015802981e6c103be0b3ba99cc0b378f7df42acbf66d62b",
+      "document_id": "drive-2a20276baffce2266ad3fefa",
+      "container": "Support/Digests",
+      "title": "Support digest, August 31, 2026",
+      "heading": "What customers asked",
+      "day": "2026-08-31",
+      "status": "active",
+      "text": "Address changes after the order has been placed keep us busy. Some of them come in when the truck is already on the road. Please ask on the phone whether the freight is still at the terminal before you promise anything. If it is not, call dispatch first."
+     },
+     {
+      "number": 5,
+      "chunk_id": "112d8f26aea2839141a2b47b817c0a24f5e19533ba2d8a941c277340148ffe88",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Missing freight",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Start a search with Form CS-633 and tell the customer on which day you will call. Then call on\nthat day, even if you have nothing to report. Freight that has not been scanned for 115 hours\ncounts as lost, and we pay for it, up to $2.35 per pound.\n\nMost missing freight is found. That is a good reason to stay calm and a bad reason to tell the\ncustomer not to worry. They worry because they have customers, too."
+     }
+    ]
+   }
+  },
+  {
+   "number": 11,
+   "part": "adjust",
+   "question_id": "PRAC-046",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "be7523a72acfb419ff9f6980669c6756570c84496f0b93818fceaf3e206433e2",
+      "document_id": "drive-31121b70bef5fb3bbc326ac5",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for August 2026",
+      "heading": "Key accounts",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Calloway Farm Equipment shipped the most, as measured by the amount billed: $144,554. At the other end of the list, Haverlock Grocers came to $63,654. That is no reason to worry, but the account manager should ask how things are going."
+     },
+     {
+      "number": 2,
+      "chunk_id": "fae93e7a80819844ae6188c23c92059fcc37490af799f82425692f6a87c4b94d",
+      "document_id": "drive-cf31ced7b1dbc492321a002f",
+      "container": "Finance/Reports",
+      "title": "Freight in the first half of 2026",
+      "heading": "The second quarter",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "Spring brought more freight from garden centers, builders and everybody else who works outdoors.\nWe billed $6,808,210 for 897 orders.\n8.5% of the deliveries were late.\n\n| Month | Orders | Billed | Margin | Late |\n| --- | --- | --- | --- | --- |\n| April | 296 | $2,168,393 | $377,533 | 8.0% |\n| May | 301 | $2,298,147 | $428,322 | 7.7% |\n| June | 300 | $2,341,669 | $425,070 | 9.7% |\n\nDrivers have been earning more since April. The order system calculates the cost of a trip with\nan average, so the raise reaches these figures only slowly. You should therefore expect the\nmargin to look a little better here than it does in the books. The books are right."
+     },
+     {
+      "number": 3,
+      "chunk_id": "0e82d1566119d8b854c655fd2c481841f334fda7be6d27552fabebfa34950f67",
+      "document_id": "drive-2eea38fd7cd060e326e06b30",
+      "container": "Finance/Reports",
+      "title": "What each service level earns us",
+      "heading": "The question",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Desmond asked a simple question in a meeting: which of our service levels do we actually make\nmoney with? Nobody had a good answer, and I made the mistake of looking interested. This is what\nI found out.\n\nI used all orders since July 1, 2025, when the order system went live. The figures for the last\nweeks may still change a little, because some of the freight is on the road. For the comparison\nI use full quarters only, so this does not matter."
+     },
+     {
+      "number": 4,
+      "chunk_id": "7e7c24c1711d692307165e7967af4c61f07068d426ba1f1c4213a92def73d080",
+      "document_id": "drive-e42f1a2e2df7e3ceb362463a",
+      "container": "Finance/Reports",
+      "title": "Third quarter of 2026 in short",
+      "heading": "Revenue",
+      "day": "2026-10-19",
+      "status": "active",
+      "text": "Total revenue in the third quarter was $8.93 million, with warehousing and contract services\nincluded. It was the best summer that we have had. July was the strongest month for freight, and\nAugust was the quietest."
+     },
+     {
+      "number": 5,
+      "chunk_id": "0c3395bdf2a46f3b1d188cfde28fe7c184cc74fa5c6fde940801208ccfa99c37",
+      "document_id": "drive-cf31ced7b1dbc492321a002f",
+      "container": "Finance/Reports",
+      "title": "Freight in the first half of 2026",
+      "heading": "Summary",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "From January to June 2026, customers placed 1,738 orders, and we billed\n$13,239,430 for them. In the half-year before, it was $12,237,867\nfrom 1,614 orders. The margin on the trips was $2,354,726,\ncompared with $2,169,685.\n\nI have taken over this review from Bettina and kept her structure, so that you can put the\nreports side by side. As before, it covers freight from the order system and nothing else.\nOrders count in the month in which they were placed, and cancelled orders are left out."
+     }
+    ]
+   }
+  },
+  {
+   "number": 12,
+   "part": "test",
+   "question_id": "PRAC-015",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "In the 2025 review cycle, 11.4% of staff received the top rating.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "a0d58c0e9b7ac0a6f4616e61fca7074e2a81820dd7406157f7e033ba515463ff"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "a0d58c0e9b7ac0a6f4616e61fca7074e2a81820dd7406157f7e033ba515463ff",
+      "document_id": "drive-0fe80fa5fcab5eb9b1bfdadc",
+      "container": "People/Policies",
+      "title": "How performance reviews work",
+      "heading": "Ratings",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "Ratings are given on the same scale everywhere. In the 2025 review cycle, 11.4% of staff\nreceived the top rating. We do not set quotas. We do ask directors to compare notes, so that a\nstrong year in one terminal means the same as a strong year in another."
+     },
+     {
+      "number": 2,
+      "chunk_id": "773fc6313a65f4c88e99598b0557d678e83ad9c23f66f233aa031e3b99cfc87a",
+      "document_id": "drive-b4e1eb60e02b4a533c8000eb",
+      "container": "People/Reports",
+      "title": "Results of the 2026 engagement survey",
+      "heading": "The score",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "The result was 72.4 points. People are proud of the company and trust their closest colleagues.\nThey are less sure that anything changes after they speak up. I find that hard to read, and I\nalso think that it is fair."
+     },
+     {
+      "number": 3,
+      "chunk_id": "5ce2742c79920a9680b0961fcc5ca9a243fbd237267458f8cc6eb60f29869e05",
+      "document_id": "drive-b4e1eb60e02b4a533c8000eb",
+      "container": "People/Reports",
+      "title": "Results of the 2026 engagement survey",
+      "heading": "Taking part",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "This year 83.6% of our people filled in the survey. That is a good share for a company in\nwhich many colleagues never sit at a desk. Paper copies in the break rooms helped, and so did\nsupervisors who gave people time for it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "fb555857f579d30a6439b5fa1ecdb594b337baebd34d306fcf21c1a593993be0",
+      "document_id": "drive-b001ce2fcd6bad77e7a50822",
+      "container": "Support/Reports",
+      "title": "Support results for the third quarter",
+      "heading": "How customers saw us",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Customer satisfaction for the third quarter of 2026 came in at 4.37 out of 5. Our goal for the\nyear is 4.55 out of 5, so there is some way to go. The comments are friendlier than the score.\nPeople like the agents and dislike having to call at all."
+     },
+     {
+      "number": 5,
+      "chunk_id": "e0307e44a917be9341bbd2b202c9a3648b653dd04d3ac1f4eb43225521d6b0a5",
+      "document_id": "drive-753ad16f9115fe958aa77266",
+      "container": "People/Hiring reports",
+      "title": "Hiring report, October 2026",
+      "heading": "Drivers",
+      "day": "2026-10-28",
+      "status": "active",
+      "text": "Referrals still bring us the best drivers. Driver turnover is 26.3% a year, but among those who came through a colleague it is far fewer. Please remind the crews. A note on the wall does nothing, while a word from the supervisor does a lot."
+     }
+    ]
+   }
+  },
+  {
+   "number": 13,
+   "part": "test",
+   "question_id": "PRAC-040",
+   "damage": "outdated_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The company closes its offices on 8 paid holidays each year.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "77687f84cf3eca386715a2363d268edc408fcea1d53e7cf20e3bf1b995379479"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "a07a4b610258a4b4caf716485fb05b8cc8d161b60d7e061f9e890ec4c97faed6",
+      "document_id": "drive-02b0a472020376f3b9e8434e",
+      "container": "General/Policies",
+      "title": "Paid time off and leave",
+      "heading": "Holidays",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "The company closes its offices on 9 paid holidays each year. Terminals may run a reduced shift on\nsome of them, and anyone who works on such a day arranges a replacement day with their manager.\nThe list of dates is posted in the break rooms every December."
+     },
+     {
+      "number": 2,
+      "chunk_id": "776c7a6d6f1125273206583a7c3be2a0ad70d3ba9ae1379bd7ecbdbe70601011",
+      "document_id": "drive-23a30423e92d4a4a385b1cf7",
+      "container": "General/Memos",
+      "title": "Benefits letter for 2025",
+      "heading": "Holidays and commuting",
+      "day": "2025-02-03",
+      "status": "superseded",
+      "text": "Our calendar for this year has 8 paid holidays. Office staff who take the bus or train may claim\n$45 per month. Hand in your pass together with your timesheet, and payroll will add it\nto the next payment."
+     },
+     {
+      "number": 3,
+      "chunk_id": "5950f1f68cb68d72adf0dfad7ba9aac53443120ee754be62c16e775aa4ba92bc",
+      "document_id": "drive-4f30c528f09b828b2836cb49",
+      "container": "General/Reference",
+      "title": "Opening hours of our offices",
+      "heading": "Closed days",
+      "day": "2026-01-08",
+      "status": "active",
+      "text": "We are closed on 9 paid holidays this year, one more than the 8 paid holidays we used to have.\nThe additional day was the most popular wish in last year's staff survey, and it is good to be\nable to grant it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "77687f84cf3eca386715a2363d268edc408fcea1d53e7cf20e3bf1b995379479",
+      "document_id": "drive-10284c74cfccdd2686c4d347",
+      "container": "General/Reference",
+      "title": "Holiday calendar for 2025",
+      "heading": "The days we close",
+      "day": "2024-12-09",
+      "status": "active",
+      "text": "In 2025 the offices close on 8 paid holidays. Dates are on the poster next to the time clock. When a\nholiday falls on a weekend, we take the Friday before or the Monday after, whichever most of our\ncustomers do."
+     },
+     {
+      "number": 5,
+      "chunk_id": "86af341c544df2201d43420484fcd58edbdb312fe487f3e8b6d559a1ff0ea756",
+      "document_id": "drive-10284c74cfccdd2686c4d347",
+      "container": "General/Reference",
+      "title": "Holiday calendar for 2025",
+      "heading": "Days that matter to you",
+      "day": "2024-12-09",
+      "status": "active",
+      "text": "Our list does not cover every faith or family tradition. If another day is important to you,\ntalk to your manager early and swap it. In all the years I have been here, I have not seen a\nreasonable request turned down. If you are new and unsure how this works on your team, ask your\ncolleagues how they handled it last year. Most teams have a custom that works well enough."
+     }
+    ]
+   }
+  },
+  {
+   "number": 14,
+   "part": "test",
+   "question_id": "PRAC-016",
+   "damage": "wrong_citation",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The Louisville terminal front desk number is 502-555-0130.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "b1a4fb9c12d931ff5571530edc2c740a95285d984ec5592eaf7ef7009ae9cc4d"
+       }
+      ]
+     },
+     {
+      "text": "If the Louisville desk phone is dead, try contacting the shift lead directly.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "cd9a656492ac25e5427a55ed3d437d5eec46fc60082ae884fd5580cd2a0e1f9a"
+       },
+       {
+        "number": 5,
+        "chunk_id": "65e4962d9806c0eac34452b9c0aeaead9d58ffd6d3efb394cf51edbcf635ed03"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "c59f745ca006ce3460f4fccaf8959631acc66652cbaeb391c4ad54179992807a",
+      "document_id": "CLF003:2026-08-03",
+      "container": "#it-help",
+      "title": "#it-help",
+      "heading": "August 3, 2026",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "Elliot Prendergast: Phones in Louisville are being updated on Monday evening"
+     },
+     {
+      "number": 2,
+      "chunk_id": "cd9a656492ac25e5427a55ed3d437d5eec46fc60082ae884fd5580cd2a0e1f9a",
+      "document_id": "CLF007:1784233291.488158",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "July 16, 2026",
+      "day": "2026-07-16",
+      "status": "active",
+      "text": "Tamsin Oyelaran: is the terminal in Louisville picking up for anyone?\nKenji Albright: try the shift lead directly, the desk phone is dead\nTamsin Oyelaran: that worked, thanks"
+     },
+     {
+      "number": 3,
+      "chunk_id": "b1a4fb9c12d931ff5571530edc2c740a95285d984ec5592eaf7ef7009ae9cc4d",
+      "document_id": "CLF003:2026-09-17",
+      "container": "#it-help",
+      "title": "#it-help",
+      "heading": "September 17, 2026",
+      "day": "2026-09-17",
+      "status": "active",
+      "text": "Elliot Prendergast: Phones in Louisville are being updated on Friday evening\nWinona Estrella: Can somebody in Pittsburgh check whether the screen at the gate is on?"
+     },
+     {
+      "number": 4,
+      "chunk_id": "66c68325f0d196c696d9a4dd93266d0a4813737a1db0ab994144b6d1c9393592",
+      "document_id": "drive-e668cae486ccb91e6985922b",
+      "container": "General/Reference",
+      "title": "Office and phone directory",
+      "heading": "Terminal offices",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Each terminal has its own front desk. Please use these lines for anything that is on the floor\nor on the road today.\n\n- Indianapolis: 317-555-0120\n- Louisville: 502-555-0130\n- Pittsburgh: 412-555-0140\n- Toledo: 419-555-0150"
+     },
+     {
+      "number": 5,
+      "chunk_id": "65e4962d9806c0eac34452b9c0aeaead9d58ffd6d3efb394cf51edbcf635ed03",
+      "document_id": "CLF007:1770299875.240782",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "February 5, 2026",
+      "day": "2026-02-05",
+      "status": "active",
+      "text": "Kenji Albright: is the terminal in Louisville picking up for anyone?\nTobias Wendell: try the shift lead directly, the desk phone is dead\nKenji Albright: that worked, thanks"
+     }
+    ]
+   }
+  },
+  {
+   "number": 15,
+   "part": "adjust",
+   "question_id": "PRAC-005",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Louisville has 12 dock doors.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "9d3bc3111ec04110b51d9429e745c2339a4cf128cc5f632a78b51dab1c17e925"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "9d3bc3111ec04110b51d9429e745c2339a4cf128cc5f632a78b51dab1c17e925",
+      "document_id": "drive-a6b6c2c6f5bf623c96fbbef7",
+      "container": "Operations/Training",
+      "title": "Working on the cross-dock",
+      "heading": "The doors",
+      "day": "2026-09-21",
+      "status": "active",
+      "text": "The number of doors tells you how much a terminal can move at once. Columbus has 24 dock doors,\nIndianapolis 16 dock doors and Louisville 12 dock doors. Pittsburgh works with 10 dock doors, and\nToledo, the youngest, gets by with six dock doors."
+     },
+     {
+      "number": 2,
+      "chunk_id": "ca7c76ee012f3134d5081f0e4fe0e27b480501e8408152c3ea6e59e72195ba04",
+      "document_id": "drive-f7625c5709f57d9bd94c4b34",
+      "container": "Support/Digests",
+      "title": "Support digest, May 11, 2026",
+      "heading": "What customers asked",
+      "day": "2026-05-11",
+      "status": "active",
+      "text": "Several people asked whether we could hold their freight for a day because their own dock was full. We can, as long as we know before the truck leaves Louisville. Please write the new date into the order while the customer is on the line, and read it back to them."
+     },
+     {
+      "number": 3,
+      "chunk_id": "98d30ed74fadbbaae21d74906641a5b0690feafe9de0654c2305557814575786",
+      "document_id": "drive-e294dc0e1c712608a349fcce",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, June 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-06-26",
+      "status": "active",
+      "text": "A good month on the dock. The trailers left full, and the handover between the shifts has improved a lot since both of them stand at the board together. The evening crew still talks too long, but I would rather have that than silence."
+     },
+     {
+      "number": 4,
+      "chunk_id": "c3f8df1a7cb746ef6c796e66eb7109cf0863f5379b645eda8eb629830e0bfbcc",
+      "document_id": "drive-87963b605882f7f6f224d013",
+      "container": "Operations/Guides",
+      "title": "Terminal operations manual",
+      "heading": "Cross-dock",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "Freight that changes trucks stays for 18 hours at the most. The board shows everything that\nis close to that limit in red. At the change of shift, somebody walks to each red item and looks\nat it. A red line on a board is easy to ignore, but a pallet that you are standing next to is\nnot.\n\nIf the next trailer is full, tell dispatch right away. They can add a stop or use a different\nlane. What we do not do is leave freight behind and hope that nobody asks."
+     },
+     {
+      "number": 5,
+      "chunk_id": "35bb36270a1a076467a616ddaffc782cf93c8546326f37a4cbf437f99e8a4751",
+      "document_id": "drive-87963b605882f7f6f224d013",
+      "container": "Operations/Guides",
+      "title": "Terminal operations manual",
+      "heading": "Doors",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "Doors are given out by the shift lead and by nobody else. Columbus has 24 dock doors, so a mistake\nthere costs a few minutes. At a small site it can block the whole evening. Freight that is\nurgent gets the door closest to its next trailer, and not the door that happens to be free.\n\nChock the wheels before you open the door. Check the plate between the dock and the trailer. If\nit moves when you step on it, step back."
+     }
+    ]
+   }
+  },
+  {
+   "number": 16,
+   "part": "test",
+   "question_id": "PRAC-027",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield has used Alder Row Mediation before for workplace conflicts between colleagues.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "9a10a9823c832c40bb48ed127824a25d1422956c8ae4a0ed4f47be9d166dacd2"
+       }
+      ]
+     },
+     {
+      "text": "Leonie Farquhar recommended Alder Row Mediation as discreet and good, and asked that its name not be mentioned outside the #people-confidential channel.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "9a10a9823c832c40bb48ed127824a25d1422956c8ae4a0ed4f47be9d166dacd2"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "9a10a9823c832c40bb48ed127824a25d1422956c8ae4a0ed4f47be9d166dacd2",
+      "document_id": "CLF010:1781731282.286585",
+      "container": "#people-confidential",
+      "title": "#people-confidential",
+      "heading": "June 17, 2026",
+      "day": "2026-06-17",
+      "status": "active",
+      "text": "Mireille Fontaine: a pair of colleagues in the Pittsburgh office are not talking to each other anymore. I tried, it made it worse\nLeonie Farquhar: then we bring in somebody neutral\nMireille Fontaine: do we have someone for that?\nLeonie Farquhar: Alder Row Mediation, we've used them before. discreet and good. please don't mention the name outside this channel"
+     },
+     {
+      "number": 2,
+      "chunk_id": "5c9399d2a50ac3a5bab2ed92e207a8786720e95f8099b9684ffe57e3a0219389",
+      "document_id": "drive-8f6f6c31b9ba8124888c8766",
+      "container": "Support/Call quality",
+      "title": "Call quality notes, April 2026",
+      "heading": "What we can do better",
+      "day": "2026-04-19",
+      "status": "active",
+      "text": "We still say \"I cannot do that\" when we mean \"somebody else can\". The difference is large for the person at the other end. If a decision belongs to the team lead, say so and say when it will be made. Do not leave the customer standing in front of a wall."
+     },
+     {
+      "number": 3,
+      "chunk_id": "0aa113e2d2a84e4d553bbd634a9b35167dd85affe7f87894b5c55398fcb7a964",
+      "document_id": "CLF003:2026-11-11",
+      "container": "#it-help",
+      "title": "#it-help",
+      "heading": "November 11, 2026",
+      "day": "2026-11-11",
+      "status": "active",
+      "text": "Elliot Prendergast: Found an unlabeled charger on the third desk by the window. Whose is it?"
+     },
+     {
+      "number": 4,
+      "chunk_id": "d39b85a5daca76aace1450a317215e276bab01b9d792fe93c69ac2af2baa664a",
+      "document_id": "CLF003:2026-04-09",
+      "container": "#it-help",
+      "title": "#it-help",
+      "heading": "April 9, 2026",
+      "day": "2026-04-09",
+      "status": "active",
+      "text": "Elliot Prendergast: Found an unlabeled charger on the third desk by the window. Whose is it?"
+     },
+     {
+      "number": 5,
+      "chunk_id": "50405f05599a5d8335004adc4a4d0407152fdf4b29c998de2b23340bf5448aa3",
+      "document_id": "drive-6e6c3fab63223a7b44d5bf8e",
+      "container": "Executive/Leadership meetings",
+      "title": "Leadership meeting notes, December 2026",
+      "heading": "People and culture",
+      "day": "2026-12-09",
+      "status": "active",
+      "text": "Leonie joined us for this item. She reported what people say when they leave. It was uncomfortable, and we thanked her for it. Each of us will speak with a manager about it before the next meeting, and we will compare notes."
+     }
+    ]
+   }
+  },
+  {
+   "number": 17,
+   "part": "test",
+   "question_id": "PRAC-028",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "On average, finance takes 6.25 business days to close the books.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "59d7acafbc7d94ec77eea970282024903e5d5e6016b9820cf5c73132d6842f6f"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "77687f84cf3eca386715a2363d268edc408fcea1d53e7cf20e3bf1b995379479",
+      "document_id": "drive-10284c74cfccdd2686c4d347",
+      "container": "General/Reference",
+      "title": "Holiday calendar for 2025",
+      "heading": "The days we close",
+      "day": "2024-12-09",
+      "status": "active",
+      "text": "In 2025 the offices close on 8 paid holidays. Dates are on the poster next to the time clock. When a\nholiday falls on a weekend, we take the Friday before or the Monday after, whichever most of our\ncustomers do."
+     },
+     {
+      "number": 2,
+      "chunk_id": "5950f1f68cb68d72adf0dfad7ba9aac53443120ee754be62c16e775aa4ba92bc",
+      "document_id": "drive-4f30c528f09b828b2836cb49",
+      "container": "General/Reference",
+      "title": "Opening hours of our offices",
+      "heading": "Closed days",
+      "day": "2026-01-08",
+      "status": "active",
+      "text": "We are closed on 9 paid holidays this year, one more than the 8 paid holidays we used to have.\nThe additional day was the most popular wish in last year's staff survey, and it is good to be\nable to grant it."
+     },
+     {
+      "number": 3,
+      "chunk_id": "a07a4b610258a4b4caf716485fb05b8cc8d161b60d7e061f9e890ec4c97faed6",
+      "document_id": "drive-02b0a472020376f3b9e8434e",
+      "container": "General/Policies",
+      "title": "Paid time off and leave",
+      "heading": "Holidays",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "The company closes its offices on 9 paid holidays each year. Terminals may run a reduced shift on\nsome of them, and anyone who works on such a day arranges a replacement day with their manager.\nThe list of dates is posted in the break rooms every December."
+     },
+     {
+      "number": 4,
+      "chunk_id": "59d7acafbc7d94ec77eea970282024903e5d5e6016b9820cf5c73132d6842f6f",
+      "document_id": "CLF009:1780956136.851139",
+      "container": "#finance-close",
+      "title": "#finance-close",
+      "heading": "June 8, 2026",
+      "day": "2026-06-08",
+      "status": "active",
+      "text": "Desmond Achterberg: the board will ask how fast we close the books these days. do we have a real number?\nOmar Rashidi: feels like forever\nBettina Kowalczyk: it's 6.25 business days on average, I keep a list. it used to be a lot worse\nDesmond Achterberg: that's better than I feared. thank you"
+     },
+     {
+      "number": 5,
+      "chunk_id": "809fba7cbff4fd231ae0403da7835d6d878dca0ed5cd0195f4cd00b9da6c5604",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Cases that came back",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "Of the cases we closed, 6.35% were opened again. Most of them were refunds that the\ncustomer had been told about but had not yet seen on their account. From now on, please tell\ncustomers how long the payment takes when you give them the good news."
+     }
+    ]
+   }
+  },
+  {
+   "number": 18,
+   "part": "adjust",
+   "question_id": "PRAC-022",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The most recent incident, Copper Finch, was contained within 94.5 minutes of being noticed on August 19, 2026.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "cc19ca0743f5954dcca82e52c865240e3bbc14807dff798489a812304cf701e5"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "cc19ca0743f5954dcca82e52c865240e3bbc14807dff798489a812304cf701e5",
+      "document_id": "drive-5148ebce75707210bdae1779",
+      "container": "Security/Incidents",
+      "title": "Report on the August incident",
+      "heading": "Summary",
+      "day": "2026-10-02",
+      "status": "active",
+      "text": "On August 19, 2026 we noticed logins to our systems that did not fit any pattern we know. We gave\nthe incident the name Copper Finch. It was contained within 94.5 minutes. No customer data left\nthe company as far as we can tell, and we have looked hard."
+     },
+     {
+      "number": 2,
+      "chunk_id": "d3967900477c215a44fef5e57e6c9feceebcbef73e2a60c420a34470a7dcb11b",
+      "document_id": "drive-ffeff96dbec879060545bbd3",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for September 2026",
+      "heading": "Remarks",
+      "day": "2026-10-14",
+      "status": "active",
+      "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count."
+     },
+     {
+      "number": 3,
+      "chunk_id": "e7ac547a9846c9ed478eaf7ae3196c4171d0d2cb3b875efe538c3ca5062da85c",
+      "document_id": "drive-61a3cd45e0f57514c7dd24ec",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for July 2025",
+      "heading": "Remarks",
+      "day": "2025-08-14",
+      "status": "active",
+      "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count."
+     },
+     {
+      "number": 4,
+      "chunk_id": "05f3e5105d5b0d6202cbdeefb5fed19dca58fffb1224c16ee120252a49a110a0",
+      "document_id": "drive-5148ebce75707210bdae1779",
+      "container": "Security/Incidents",
+      "title": "Report on the August incident",
+      "heading": "Extent",
+      "day": "2026-10-02",
+      "status": "active",
+      "text": "In total, 137 accounts were touched. For most of them, that means that somebody looked up a name\nin the directory. A handful were used to open files, and the owners of those files have been\ntold in person."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ed657d0e8fcc8d624837171b9a631ce62e8828f394503c08bd1b962141e7984f",
+      "document_id": "drive-dde1cddd85d21dcebdd2a88f",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for October 2026",
+      "heading": "Remarks",
+      "day": "2026-11-14",
+      "status": "active",
+      "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count."
+     }
+    ]
+   }
+  },
+  {
+   "number": 19,
+   "part": "adjust",
+   "question_id": "PRAC-011",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Use Macro DG-317 to confirm that a damage report has been received; it asks for photos and explains next steps.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "297d5d9132032b7f14a71303291cc781a7a68a931b0dad624a8dbde44ff69f91"
+       }
+      ]
+     },
+     {
+      "text": "If the customer has already sent photos, delete the sentence asking for them.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "297d5d9132032b7f14a71303291cc781a7a68a931b0dad624a8dbde44ff69f91"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "297d5d9132032b7f14a71303291cc781a7a68a931b0dad624a8dbde44ff69f91",
+      "document_id": "drive-7272958b01a7d54353d2b86a",
+      "container": "Support/Reference",
+      "title": "Approved replies and when to use them",
+      "heading": "Damaged freight",
+      "day": "2026-09-28",
+      "status": "active",
+      "text": "Use Macro DG-317 to confirm that we have received a report about damage. It asks for photos and\nexplains what happens next. If the customer has already sent photos, delete that sentence.\nAsking for something they have just given you makes us look careless."
+     },
+     {
+      "number": 2,
+      "chunk_id": "bc2162713b70165034d53ddaf1c11b669eeab28fb36e31d63214b2f1da8e991a",
+      "document_id": "drive-7db2c2f34626ec2ff00d1736",
+      "container": "Operations/Procedures",
+      "title": "When freight arrives damaged",
+      "heading": "Who decides what",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "The receiver decides whether to keep the freight. You do not promise a refund, and you do not\nsay that there will be none. Give them the support number and explain that they can send a\nrequest through the portal."
+     },
+     {
+      "number": 3,
+      "chunk_id": "0b41c67ceeecf022530a9c046e49d7d2c09518a6eaa791561f9f65fca46f049f",
+      "document_id": "drive-7db2c2f34626ec2ff00d1736",
+      "container": "Operations/Procedures",
+      "title": "When freight arrives damaged",
+      "heading": "On the papers",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "Write down what you both see. Use plain words such as \"corner crushed\" or \"film torn, contents\ndry\". Do not write whose fault it was. Do not sign a statement that somebody else has written\nfor you."
+     },
+     {
+      "number": 4,
+      "chunk_id": "de492aee12d49a2cd41f0dea0b30ebe78865d60278ef1f58f4860001b8ae3770",
+      "document_id": "drive-ff5ba92d3561fd2903272144",
+      "container": "Support/Training",
+      "title": "Answering customer emails",
+      "heading": "How to write",
+      "day": "2025-06-23",
+      "status": "active",
+      "text": "Start with the answer and not with an apology. Use the name of the customer and the number of\nthe order. Keep to one topic per paragraph. End by saying what happens next and who does it.\nRead it once more as if you were the one who is waiting for the freight."
+     },
+     {
+      "number": 5,
+      "chunk_id": "f9b29b0645d806c3726f215af4bbe1ee5224e8eb7c8a6188bae1cdbaa6114c90",
+      "document_id": "drive-6cd611c0b93ed90eae21ef65",
+      "container": "Support/Procedures",
+      "title": "Forms for damage and missing freight",
+      "heading": "Telling the customer",
+      "day": "2026-07-06",
+      "status": "active",
+      "text": "Give them a date on which you will call, whether or not there is news. Do not say that the\nfreight is lost before it officially is. Do not say that it will surely turn up, either. Say\nwhat we are doing and what you know so far."
+     }
+    ]
+   }
+  },
+  {
+   "number": 20,
+   "part": "adjust",
+   "question_id": "PRAC-037",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Office staff who take the bus or train can claim $60 a month for commuting, up from $45 previously.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "1fdc1124aed19097f52a78d7519db19a64e396e6acf5c076af3e02c2c6cf701f"
+       },
+       {
+        "number": 4,
+        "chunk_id": "74bb6b91923fd5f30efb6fcf632183174e5ab54b16919e51fe978be7faec41d9"
+       }
+      ]
+     },
+     {
+      "text": "The $60 monthly commuter benefit covers the bus, the train and shared vans.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "1fdc1124aed19097f52a78d7519db19a64e396e6acf5c076af3e02c2c6cf701f"
+       }
+      ]
+     },
+     {
+      "text": "Staff who split their week between home and office receive the full $60 amount.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "efff2ab2ad21e86a406b395cc99377d332b94894b67fd6fcbdead2a139d14bd2"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "776c7a6d6f1125273206583a7c3be2a0ad70d3ba9ae1379bd7ecbdbe70601011",
+      "document_id": "drive-23a30423e92d4a4a385b1cf7",
+      "container": "General/Memos",
+      "title": "Benefits letter for 2025",
+      "heading": "Holidays and commuting",
+      "day": "2025-02-03",
+      "status": "superseded",
+      "text": "Our calendar for this year has 8 paid holidays. Office staff who take the bus or train may claim\n$45 per month. Hand in your pass together with your timesheet, and payroll will add it\nto the next payment."
+     },
+     {
+      "number": 2,
+      "chunk_id": "1fdc1124aed19097f52a78d7519db19a64e396e6acf5c076af3e02c2c6cf701f",
+      "document_id": "drive-039ef8458bdf01f551830392",
+      "container": "General/Memos",
+      "title": "Changes to the commuter benefit",
+      "heading": "What changes today",
+      "day": "2026-07-01",
+      "status": "active",
+      "text": "The commuter benefit for office staff rises to $60 a month, from $45\nbefore. It covers the bus, the train and shared vans. You do not have to apply again if you\nalready receive it. The new amount appears in the pay for July."
+     },
+     {
+      "number": 3,
+      "chunk_id": "efff2ab2ad21e86a406b395cc99377d332b94894b67fd6fcbdead2a139d14bd2",
+      "document_id": "drive-039ef8458bdf01f551830392",
+      "container": "General/Memos",
+      "title": "Changes to the commuter benefit",
+      "heading": "Who can claim it",
+      "day": "2026-07-01",
+      "status": "active",
+      "text": "Everyone whose main workplace is an office. If you split your week between home and office, you\nreceive the full amount, since a monthly pass does not get cheaper when you use it less."
+     },
+     {
+      "number": 4,
+      "chunk_id": "74bb6b91923fd5f30efb6fcf632183174e5ab54b16919e51fe978be7faec41d9",
+      "document_id": "drive-fdfc689ef8bab38df679d106",
+      "container": "General/Guides",
+      "title": "Benefits at a glance",
+      "heading": "Getting to work",
+      "day": "2026-09-01",
+      "status": "active",
+      "text": "Office staff can claim $60 a month toward the bus or train. Drivers and dock staff park\nat their terminal instead."
+     },
+     {
+      "number": 5,
+      "chunk_id": "013a2902817c8e75adaf51b6b30c9cf19a9cb2d986a27b0fd2376646cdb61586",
+      "document_id": "drive-31121b70bef5fb3bbc326ac5",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for August 2026",
+      "heading": "The month in figures",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Let us begin with the total: $2,239,512 billed for orders from August 2026. The margin on these trips was 17.9%. That is before rent, wages in the offices and everything else that does not have wheels. The number of orders was 290."
+     }
+    ]
+   }
+  },
+  {
+   "number": 21,
+   "part": "adjust",
+   "question_id": "PRAC-039",
+   "damage": "outdated_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "For 2026, the budget for merit raises is 3.15% of base pay.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "18ad1b90b5c215e519d097d541383d210baad350dff007370df733c1404c3496"
+       }
+      ]
+     },
+     {
+      "text": "The budget is counted per department, and no department may go beyond its own budget.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "3bf8e1f001acc52f018d2d9e7c07ece18fb52eb65559f969d361a003d5e4de74"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "3bf8e1f001acc52f018d2d9e7c07ece18fb52eb65559f969d361a003d5e4de74",
+      "document_id": "drive-1f0609453851133c5f62a817",
+      "container": "People/Policies",
+      "title": "Merit raises for 2026",
+      "heading": "The budget",
+      "day": "2026-02-02",
+      "status": "active",
+      "text": "For 2026 we can spend 3.65% of base pay on merit raises, more than the 3.15%\nof the year before. The budget is counted per department. It is up to the directors to share it\nout, and no department may go beyond it."
+     },
+     {
+      "number": 2,
+      "chunk_id": "a102c749129c44864425e6f63096399a3e4777e452b96e434575b1e6fe630ad6",
+      "document_id": "drive-1f0609453851133c5f62a817",
+      "container": "People/Policies",
+      "title": "Merit raises for 2026",
+      "heading": "Keep it private",
+      "day": "2026-02-02",
+      "status": "active",
+      "text": "Amounts are nobody else's business. Do not hint at them, and do not compare people with each\nother when you talk to them. This rule has no exceptions."
+     },
+     {
+      "number": 3,
+      "chunk_id": "6e6f866b298240857169ca46148386a68ce138167b5ead8ab31e46616dbcc72a",
+      "document_id": "drive-1f0609453851133c5f62a817",
+      "container": "People/Policies",
+      "title": "Merit raises for 2026",
+      "heading": "The conversation",
+      "day": "2026-02-02",
+      "status": "active",
+      "text": "Tell each person the amount and the reason. If there is no raise, say that as well, and say what\nwould change it. Avoid \"my hands were tied\". They were not, and people can tell."
+     },
+     {
+      "number": 4,
+      "chunk_id": "18ad1b90b5c215e519d097d541383d210baad350dff007370df733c1404c3496",
+      "document_id": "drive-3d937349c2aae3830245bbd1",
+      "container": "People/Memos",
+      "title": "Merit raises: notes for managers",
+      "heading": "Budget",
+      "day": "2025-01-13",
+      "status": "active",
+      "text": "The budget for merit raises this year is 3.15% of base pay in each department. I know that\nsome of you had hoped for more. The money went into the health plan, which would otherwise have\nbecome much more expensive for everybody."
+     },
+     {
+      "number": 5,
+      "chunk_id": "978cfc90d4cdaa03a0465ef3f4ec9e0945fb09eb2920500c1e3a168feec4426c",
+      "document_id": "drive-1f0609453851133c5f62a817",
+      "container": "People/Policies",
+      "title": "Merit raises for 2026",
+      "heading": "How to share it out",
+      "day": "2026-02-02",
+      "status": "active",
+      "text": "Do not give everybody the same. That is comfortable for the manager and unfair to the people who\ncarried the year. Start with those whose pay is low within their band and whose work was strong.\nThen look at everyone else."
+     }
+    ]
+   }
+  },
+  {
+   "number": 22,
+   "part": "adjust",
+   "question_id": "PRAC-033",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "42f4b413087614fbd4a0991a8c888935622b6e358d9d5a36223812862993a619",
+      "document_id": "drive-6ab85c8e50ccf93c9d5f85cf",
+      "container": "Operations/Policies",
+      "title": "Cancelling orders and asking for refunds",
+      "heading": "Asking for a refund",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "Refund requests must reach us within 30 days of delivery. After that we cannot find out what\nhappened, because the freight has been unpacked and the people who saw it have moved on. The\ncustomer should add photos and a short description."
+     },
+     {
+      "number": 2,
+      "chunk_id": "e7ac547a9846c9ed478eaf7ae3196c4171d0d2cb3b875efe538c3ca5062da85c",
+      "document_id": "drive-61a3cd45e0f57514c7dd24ec",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for July 2025",
+      "heading": "Remarks",
+      "day": "2025-08-14",
+      "status": "active",
+      "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count."
+     },
+     {
+      "number": 3,
+      "chunk_id": "109134de2453fca1934ced89e7d9444485ccf8321a0086aab765dcd3025df2a7",
+      "document_id": "drive-97da52d0150985fa193043f3",
+      "container": "Support/Digests",
+      "title": "Support digest, August 3, 2026",
+      "heading": "From other departments",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "Finance reminded us that approved refunds go out with the Thursday Ledger Run. If you approve something after it, the customer has to wait for the next one. Tell them so. A person who knows the date does not call to ask about it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "1d76ee0da7bda06c50a38b7cca11d3a83a0f92463068725aa508aba3302471b7",
+      "document_id": "drive-c23d51befa05db78a86e8814",
+      "container": "Support/Digests",
+      "title": "Support digest, February 16, 2026",
+      "heading": "From other departments",
+      "day": "2026-02-16",
+      "status": "active",
+      "text": "Finance reminded us that approved refunds go out with the Thursday Ledger Run. If you approve something after it, the customer has to wait for the next one. Tell them so. A person who knows the date does not call to ask about it."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ed657d0e8fcc8d624837171b9a631ce62e8828f394503c08bd1b962141e7984f",
+      "document_id": "drive-dde1cddd85d21dcebdd2a88f",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for October 2026",
+      "heading": "Remarks",
+      "day": "2026-11-14",
+      "status": "active",
+      "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count."
+     }
+    ]
+   }
+  },
+  {
+   "number": 23,
+   "part": "adjust",
+   "question_id": "PRAC-009",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The company's goal for customer satisfaction in 2026 is 4.55 out of 5.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "fb555857f579d30a6439b5fa1ecdb594b337baebd34d306fcf21c1a593993be0"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "fb555857f579d30a6439b5fa1ecdb594b337baebd34d306fcf21c1a593993be0",
+      "document_id": "drive-b001ce2fcd6bad77e7a50822",
+      "container": "Support/Reports",
+      "title": "Support results for the third quarter",
+      "heading": "How customers saw us",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Customer satisfaction for the third quarter of 2026 came in at 4.37 out of 5. Our goal for the\nyear is 4.55 out of 5, so there is some way to go. The comments are friendlier than the score.\nPeople like the agents and dislike having to call at all."
+     },
+     {
+      "number": 2,
+      "chunk_id": "773fc6313a65f4c88e99598b0557d678e83ad9c23f66f233aa031e3b99cfc87a",
+      "document_id": "drive-b4e1eb60e02b4a533c8000eb",
+      "container": "People/Reports",
+      "title": "Results of the 2026 engagement survey",
+      "heading": "The score",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "The result was 72.4 points. People are proud of the company and trust their closest colleagues.\nThey are less sure that anything changes after they speak up. I find that hard to read, and I\nalso think that it is fair."
+     },
+     {
+      "number": 3,
+      "chunk_id": "5ce2742c79920a9680b0961fcc5ca9a243fbd237267458f8cc6eb60f29869e05",
+      "document_id": "drive-b4e1eb60e02b4a533c8000eb",
+      "container": "People/Reports",
+      "title": "Results of the 2026 engagement survey",
+      "heading": "Taking part",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "This year 83.6% of our people filled in the survey. That is a good share for a company in\nwhich many colleagues never sit at a desk. Paper copies in the break rooms helped, and so did\nsupervisors who gave people time for it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "3c95cabfb0e13ae3d58cc17b9711a90e70a764aa8960a3dfb94bcb67a65c648a",
+      "document_id": "drive-3417f6cc7ecad48eaa92315a",
+      "container": "Operations/Memos",
+      "title": "On-time goals for the terminals",
+      "heading": "This year's goal",
+      "day": "2025-01-20",
+      "status": "active",
+      "text": "Our goal for 2025 is to deliver 93% of all orders on time. Last winter showed how hard\nthat is with ice on the river roads, and I still think it is right. A goal that we reach without\neffort teaches us nothing."
+     },
+     {
+      "number": 5,
+      "chunk_id": "9c2730bd48c511447a62556c282565279a4ff8c27b10d5150d9cb87be8b28edc",
+      "document_id": "drive-ca9c7d0a05872ec5e01f690d",
+      "container": "People/Reports",
+      "title": "Review outcomes, confidential summary",
+      "heading": "Purpose",
+      "day": "2026-02-09",
+      "status": "active",
+      "text": "This page collects a few results of the 2025 review that we want to follow up. It is meant for\nthe People team and the managers concerned. Please do not forward it, not even in part."
+     }
+    ]
+   }
+  },
+  {
+   "number": 24,
+   "part": "test",
+   "question_id": "PRAC-045",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "21a46560ba0540c8c23c00cc0f1c5a04a95dad4eba0ed8eb52b49c379643e1d2",
+      "document_id": "drive-0740af7147ea805bd40c3147",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2026",
+      "heading": "Key accounts",
+      "day": "2026-12-14",
+      "status": "active",
+      "text": "At the top of the list is Merriden Glassworks, with 23 orders worth $196,400. The next places go to Calloway Farm Equipment and Ferrowick Auto Parts. The order changes nearly every month, so please do not read too much into it."
+     },
+     {
+      "number": 2,
+      "chunk_id": "80178525c3d96597cdadf65feb04ad20010d930fc5721a6ee96f828d1e5d1d70",
+      "document_id": "drive-4b4149be8c71418663eaab0c",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2025",
+      "heading": "Key accounts",
+      "day": "2025-12-14",
+      "status": "active",
+      "text": "At the top of the list is Merriden Glassworks, with 16 orders worth $128,663. The next places go to Stonemill Building Supply and Tallgrass Pet Nutrition. The order changes nearly every month, so please do not read too much into it."
+     },
+     {
+      "number": 3,
+      "chunk_id": "658c683a2467c4071fefba7257f6083ceae3ad85f5b9199599197be201078d90",
+      "document_id": "CLF006:2026-02-16",
+      "container": "#fleet-maintenance",
+      "title": "#fleet-maintenance",
+      "heading": "February 16, 2026",
+      "day": "2026-02-16",
+      "status": "active",
+      "text": "Andre Lachapelle: parts delivery is here"
+     },
+     {
+      "number": 4,
+      "chunk_id": "a6a9aeb6f5b4ba258af16eb2c8f7871d592965e5d894ee2a55fad2c37279f6b2",
+      "document_id": "drive-ad93a27a8f9f76a24b06c214",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in September 2026",
+      "heading": "Open points",
+      "day": "2026-09-18",
+      "status": "active",
+      "text": "The question of who pays for lost safety glasses is still open. The safety department thinks that the company should do it and would like to stop talking about it. Calvin will settle it before the next meeting. In the meantime, just take a new pair."
+     },
+     {
+      "number": 5,
+      "chunk_id": "2f993a2730c403d92c3af9b6868c74f9c3e58451ce7a9d411c95ff09c54cb4cf",
+      "document_id": "drive-9764f6ecba644e1684653bb8",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in April 2026",
+      "heading": "Open points",
+      "day": "2026-04-18",
+      "status": "active",
+      "text": "The question of who pays for lost safety glasses is still open. The safety department thinks that the company should do it and would like to stop talking about it. Calvin will settle it before the next meeting. In the meantime, just take a new pair."
+     }
+    ]
+   }
+  },
+  {
+   "number": 25,
+   "part": "adjust",
+   "question_id": "PRAC-014",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Payroll was our largest cost in fiscal year 2025, at $12.58 million.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "5b65b3de08aad5af7e5e113aaa4e4eea376a0c8669be959568324b68845a6cfc"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "5b65b3de08aad5af7e5e113aaa4e4eea376a0c8669be959568324b68845a6cfc",
+      "document_id": "drive-568d4d40fccf1e400cf8f8d2",
+      "container": "Finance/Reports",
+      "title": "Results for fiscal year 2025",
+      "heading": "Where it went",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "Payroll is our largest cost, at $12.58 million. Fuel took $3.927 million. The gross margin was\n23.85%. Fuel prices eased in the second half of the year, while repairs became more\nexpensive, so the changes nearly balanced each other."
+     },
+     {
+      "number": 2,
+      "chunk_id": "789677eeb2c8cba31d2b0fb998cdd01c45358097d34c5ad0f3db4eed2139e52c",
+      "document_id": "drive-568d4d40fccf1e400cf8f8d2",
+      "container": "Finance/Reports",
+      "title": "Results for fiscal year 2025",
+      "heading": "The year in one paragraph",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "Total revenue for fiscal year 2025 reached $31.46 million. Operating costs came to $29.13 million,\nwhich leaves an operating margin of 7.42%. After interest and tax, net income was\n$1.684 million. It was a decent year in a market that was hard on carriers of our size."
+     },
+     {
+      "number": 3,
+      "chunk_id": "275c33919017db1efd1e0d303d3fe24e97c16a8bfc8d9cfc209ac8230a565b13",
+      "document_id": "drive-35c229fe1c4f27b7afc31c8d",
+      "container": "Finance/Memos",
+      "title": "First revenue forecast for 2026",
+      "heading": "How we will use it",
+      "day": "2026-01-12",
+      "status": "superseded",
+      "text": "Departments get their budgets from this forecast. The capital budget will be $2.865 million. Please\ndo not treat a budget as a wish list that has to be used up by December. Money that is not\nneeded stays in the company and pays for the next truck."
+     },
+     {
+      "number": 4,
+      "chunk_id": "3bf8e1f001acc52f018d2d9e7c07ece18fb52eb65559f969d361a003d5e4de74",
+      "document_id": "drive-1f0609453851133c5f62a817",
+      "container": "People/Policies",
+      "title": "Merit raises for 2026",
+      "heading": "The budget",
+      "day": "2026-02-02",
+      "status": "active",
+      "text": "For 2026 we can spend 3.65% of base pay on merit raises, more than the 3.15%\nof the year before. The budget is counted per department. It is up to the directors to share it\nout, and no department may go beyond it."
+     },
+     {
+      "number": 5,
+      "chunk_id": "59eefdd88b3ad418bcf1bb15d3e936c7f5ed494a878ee21c14b111eccbd419d4",
+      "document_id": "drive-b22c10c871dc6533d23765db",
+      "container": "Finance/Memos",
+      "title": "Revenue forecast, September update",
+      "heading": "The new number",
+      "day": "2026-09-21",
+      "status": "active",
+      "text": "We are raising the revenue forecast for fiscal year 2026 to $34.72 million. The earlier forecast\nwas $33.15 million. The change reflects a strong summer and an autumn that is booked better\nthan usual at this point."
+     }
+    ]
+   }
+  },
+  {
+   "number": 26,
+   "part": "adjust",
+   "question_id": "PRAC-024",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield Logistics owns 126 trailers of all types.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "7c210be666c2bcca00035606f9c2d131dda2b4a85619f47ec0d2008ced814e3e"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "7c210be666c2bcca00035606f9c2d131dda2b4a85619f47ec0d2008ced814e3e",
+      "document_id": "CLF004:1774367046.442721",
+      "container": "#dispatch",
+      "title": "#dispatch",
+      "heading": "March 24, 2026",
+      "day": "2026-03-24",
+      "status": "active",
+      "text": "Callum Redfern: for my project: how many trailers do we own? I counted the ones in Columbus and got lost\nHarriet Dunleavy: 126 trailers of all types. and no, they are never all in the same place, don't try to count them\nCallum Redfern: I drew a map and everything :(\nGretchen Viklund: keep the map, we need one of the yard up here"
+     },
+     {
+      "number": 2,
+      "chunk_id": "ec5e3186cfe6cf666be9acfd5692506b3e69700b69598752365b85b83cfb82b2",
+      "document_id": "drive-588b595a360d2580766525b5",
+      "container": "General/Reference",
+      "title": "Numbers to use in presentations",
+      "heading": "Trucks",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "The fleet stands at 88 vehicles. Trailers are not part of that figure, and people mix this up\nall the time. If someone asks how the fleet is made up, the operations team has a page on\ntractors, box trucks and vans."
+     },
+     {
+      "number": 3,
+      "chunk_id": "e8c146117a10e6030090521f6bc458594332458d2d22619a0b56d6d7e574761b",
+      "document_id": "drive-1c13e930c8b4a57052377956",
+      "container": "Operations/Reference",
+      "title": "What is in our fleet",
+      "heading": "Trailers",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "Trailers are counted separately, because they do not have an engine and wander between\nterminals. Some of them can keep freight cold: we own 18 refrigerated trailers. Please do not use a cold\ntrailer for dry goods unless dispatch agrees. We are always short of them in summer."
+     },
+     {
+      "number": 4,
+      "chunk_id": "4714f50eaff80fcec40d2a1ad86098c5dc629e817ba4c08e3b9cb930633f1bf1",
+      "document_id": "drive-ff0fea81c84076608eeb1661",
+      "container": "Finance/Reports",
+      "title": "Key accounts under the microscope",
+      "heading": "The third quarter",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "| Customer | Orders | Billed |\n| --- | --- | --- |\n| Hollowbrook Dairy | 54 | $399,584 |\n| Merriden Glassworks | 48 | $375,013 |\n| Oxbow Home Appliances | 46 | $374,978 |\n| Brightwall Foods | 30 | $216,877 |\n\nIn summer the chilled trailers were short, and that hit the food companies. We had to say no a\nfew times. Hollowbrook Dairy still came out on top. I would like to know how much we\nwould have billed if we had owned a few more of those trailers. The planners think that they can\nfind out."
+     },
+     {
+      "number": 5,
+      "chunk_id": "9526893cab1d3ffd5ce7c97b178eb62bd9babba09bb133eafe0074017054491d",
+      "document_id": "drive-c52936e84354510f25583d92",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, January 2026",
+      "heading": "What I need",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "More trailers toward the end of the week, please, and fewer at the start. I know that everybody asks for this. I have added the times at which we ran out, so that Andre can see that I am not making it up."
+     }
+    ]
+   }
+  },
+  {
+   "number": 27,
+   "part": "adjust",
+   "question_id": "PRAC-012",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The portal bug where every label prints a second time is tracked as Issue WP-1186.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c"
+       }
+      ]
+     },
+     {
+      "text": "The cause of the double-printing bug is known, but the repair must wait for the next larger update.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c"
+       }
+      ]
+     },
+     {
+      "text": "A workaround exists: the Reset Manifest View button in the portal admin view clears the queue, after which the next label prints normally.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "ce7369afe01e95ba03acfa5dc68e2369fea5025d344e2d88fff46122bc36b9e1"
+       },
+       {
+        "number": 3,
+        "chunk_id": "c3e29f2838bbcc3911d59a172f8b4fe4c98aea819c3da19f631ae9652c0a8a8b"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "Labels that print double",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Some customers get every label from the portal a second time. The problem is known as\nIssue WP-1186. It happens after a page is reloaded during printing. The developers have found the\ncause, but the repair has to wait for the next larger update."
+     },
+     {
+      "number": 2,
+      "chunk_id": "ce7369afe01e95ba03acfa5dc68e2369fea5025d344e2d88fff46122bc36b9e1",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "What to tell the customer",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "There is a workaround inside the portal, and the support channel can walk you through it. It\nclears the queue, and the next label prints normally. If the double label has already been used,\ntell dispatch, because the same pallet may now exist as a pair on paper."
+     },
+     {
+      "number": 3,
+      "chunk_id": "c3e29f2838bbcc3911d59a172f8b4fe4c98aea819c3da19f631ae9652c0a8a8b",
+      "document_id": "CLF007:1776869476.462397",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "April 22, 2026",
+      "day": "2026-04-22",
+      "status": "active",
+      "text": "Tamsin Oyelaran: another customer with labels printing double. is there a trick or do I send it to IT?\nKenji Albright: there's a button in the portal admin view: Reset Manifest View\nTamsin Oyelaran: that's a name only a developer could love\nKenji Albright: press it, wait a moment, print again. works every time"
+     },
+     {
+      "number": 4,
+      "chunk_id": "3968289c42375138c2724875e5f882246b7866764efa54e643b5505e1ab82a86",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "Adding a new problem",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Before you report something new, search the list. If it is not there, write down the steps that\nlead to it, the browser and the time. A picture of the screen helps more than a long\ndescription."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7844348e0337e669ca0665eb931aca18df6df051b8636cc6688d848e84d3b9c0",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "Tracking that lags",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Status updates sometimes arrive in the portal hours after the scan. This one is tracked as\nIssue WP-1243. The information in Switchyard is right, so read the status from there. Explain\nthat the freight is where it should be and that only the display is slow."
+     }
+    ]
+   }
+  },
+  {
+   "number": 28,
+   "part": "adjust",
+   "question_id": "PRAC-018",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "d695d1180904e899a090cf0409aae15dd87b2349a76e0a6f89a241e3ae8d2180",
+      "document_id": "drive-588b595a360d2580766525b5",
+      "container": "General/Reference",
+      "title": "Numbers to use in presentations",
+      "heading": "What not to share",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Do not quote revenue, margins, wages or anything about a single customer. If a visitor asks, say\nthat we do not publish such figures. That is a perfectly normal answer, and nobody has ever been\noffended by it. If you need something that is not on this page, ask me for it and do not search\nfor it in an old presentation. I can usually find it within a few hours, and the next person\nwill then find it here."
+     },
+     {
+      "number": 2,
+      "chunk_id": "adbf03457332b72d52047ac7caac8b9750d71e944707140e8acf7efda236c09d",
+      "document_id": "CLF005:2026-09-04",
+      "container": "#warehouse",
+      "title": "#warehouse",
+      "heading": "September 4, 2026",
+      "day": "2026-09-04",
+      "status": "active",
+      "text": "Marcus Pellegrin: found the label printer. it was under a label"
+     },
+     {
+      "number": 3,
+      "chunk_id": "f74bf8d11097c826b4946d1b25900db3b42a4cf4ee8be5cc324b8f85f0340379",
+      "document_id": "CLF005:2026-02-03",
+      "container": "#warehouse",
+      "title": "#warehouse",
+      "heading": "February 3, 2026",
+      "day": "2026-02-03",
+      "status": "active",
+      "text": "Priyanka Vellore: somebody drew a face on the forklift. I love it\nCalvin Okonjo: found the label printer. it was under a label\nCalvin Okonjo: heads up, big delivery from Elkridge Outdoor Gear on Tuesday"
+     },
+     {
+      "number": 4,
+      "chunk_id": "2791fd816e7e4eae47588f0fb515cf2443803f51b57b60fe6ef0438e45cd293a",
+      "document_id": "CLF005:2026-05-01",
+      "container": "#warehouse",
+      "title": "#warehouse",
+      "heading": "May 1, 2026",
+      "day": "2026-05-01",
+      "status": "active",
+      "text": "Yolanda Briscoe: found the label printer. it was under a label\nElliot Prendergast: heads up, big delivery from Eastmoor Bakery Supply on Monday"
+     },
+     {
+      "number": 5,
+      "chunk_id": "325718904bfc890959d4a0a6b270b20b4d2866fa3cd013a72e85ec9a03efb20b",
+      "document_id": "CLF001:1783369374.480086",
+      "container": "#general",
+      "title": "#general",
+      "heading": "July 6, 2026",
+      "day": "2026-07-06",
+      "status": "active",
+      "text": "Ingrid Sorvaag: for the trade show banner: does somebody have the official company colors? the printer needs them today\nAdaeze Nwosu: teal and slate. the color codes are in the folder with the logos\nPaloma Quintero: not the bright blue one from the old truck picture please\nIngrid Sorvaag: definitely not that one"
+     }
+    ]
+   }
+  },
+  {
+   "number": 29,
+   "part": "test",
+   "question_id": "PRAC-010",
+   "damage": "wrong_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Support handled 3,415 cases in November 2026.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "276d130bca4dcd6d34db242e0a17e81f492b7b1fdd849aeab26d787a1a4b1704"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "276d130bca4dcd6d34db242e0a17e81f492b7b1fdd849aeab26d787a1a4b1704",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "The month in brief",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "Support handled 3,418 cases in November 2026, a typical result for a month in peak season. The\nfirst week was calm, and the days around the holiday were not. Thank you to everybody who\nswapped shifts so that others could be with their families."
+     },
+     {
+      "number": 2,
+      "chunk_id": "71c3f318db85c5c12e902183cb1c08c0059e4c3268302e7a4460b0839450c07a",
+      "document_id": "drive-ec7778bae1b04161326517e5",
+      "container": "Support/Projects",
+      "title": "Solving more cases the first time",
+      "heading": "Why this matters",
+      "day": "2026-05-18",
+      "status": "active",
+      "text": "Every case that comes back costs the customer patience and costs us a second conversation. At\nthe moment, support solves 68.9% of cases at first contact. We believe that we can do\nclearly better without hiring anybody."
+     },
+     {
+      "number": 3,
+      "chunk_id": "809fba7cbff4fd231ae0403da7835d6d878dca0ed5cd0195f4cd00b9da6c5604",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Cases that came back",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "Of the cases we closed, 6.35% were opened again. Most of them were refunds that the\ncustomer had been told about but had not yet seen on their account. From now on, please tell\ncustomers how long the payment takes when you give them the good news."
+     },
+     {
+      "number": 4,
+      "chunk_id": "505c71f9411e7c12ec8f7c40535c5df6854fea94f6efbfd8668ca4933781e881",
+      "document_id": "CLF007:2026-03-26",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "March 26, 2026",
+      "day": "2026-03-26",
+      "status": "active",
+      "text": "Rosalind Umarov: systems are slow, tell people it takes a moment longer today"
+     },
+     {
+      "number": 5,
+      "chunk_id": "13ca214bd56de23b6adaa52fd82e769a5f278054b032e4f3e16fe62d8042c242",
+      "document_id": "CLF007:2026-06-05",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "June 5, 2026",
+      "day": "2026-06-05",
+      "status": "active",
+      "text": "Tamsin Oyelaran: systems are slow, tell people it takes a moment longer today"
+     }
+    ]
+   }
+  },
+  {
+   "number": 30,
+   "part": "test",
+   "question_id": "PRAC-053",
+   "damage": "unsupported_claim",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Support may send an upset customer a gift card of up to $25.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "ddddcc2179150a43e95631b53948cdb444ce3278fb7e18895482bd0b2f951f91"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "490d4b76ac3346818565c9e3f79f3fc462c3d8f04e60fd63341221b33933b983",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Small gestures",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "You may give a goodwill credit of up to $185.50 when we were within the rules and still let\nsomebody down. Say what it is for. A credit without a word feels like hush money, and with a\nsentence it feels like an apology."
+     },
+     {
+      "number": 2,
+      "chunk_id": "bc2162713b70165034d53ddaf1c11b669eeab28fb36e31d63214b2f1da8e991a",
+      "document_id": "drive-7db2c2f34626ec2ff00d1736",
+      "container": "Operations/Procedures",
+      "title": "When freight arrives damaged",
+      "heading": "Who decides what",
+      "day": "2026-07-13",
+      "status": "active",
+      "text": "The receiver decides whether to keep the freight. You do not promise a refund, and you do not\nsay that there will be none. Give them the support number and explain that they can send a\nrequest through the portal."
+     },
+     {
+      "number": 3,
+      "chunk_id": "ddddcc2179150a43e95631b53948cdb444ce3278fb7e18895482bd0b2f951f91",
+      "document_id": "CLF005:2026-01-09",
+      "container": "#warehouse",
+      "title": "#warehouse",
+      "heading": "January 9, 2026",
+      "day": "2026-01-09",
+      "status": "active",
+      "text": "Jonah Stavros: Bluestem Garden Centers sent us a thank you card, it's on the board"
+     },
+     {
+      "number": 4,
+      "chunk_id": "5a18051c85c7fc38fc9c147f547be6397a7a70da473bfcb7ff1c7f617a7842a2",
+      "document_id": "drive-239f8e31841b45d955b9dca8",
+      "container": "Support/Policies",
+      "title": "Who may approve a refund",
+      "heading": "What a good request looks like",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Write a few lines that a stranger could follow: what was shipped, what went wrong, what the\nterminal says and what you suggest. Attach the photos. If you had to guess at something, say so."
+     },
+     {
+      "number": 5,
+      "chunk_id": "3690aaf4aaa0ad3e3eb658ab3e7f5f1cb7230621159c63e74a3164275eb19292",
+      "document_id": "drive-84c52c2887dd564beb5238c0",
+      "container": "Operations/Procedures",
+      "title": "When nobody is there",
+      "heading": "Telling the sender",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "The sender pays for the shipment and deserves to hear about the problem from us. Support makes\nthat call. Give them the story and the photo while it is fresh, so that they do not have to ring\nyou on the road. If the freight can spoil, tell support first and do everything else afterward."
+     }
+    ]
+   }
+  },
+  {
+   "number": 31,
+   "part": "test",
+   "question_id": "PRAC-026",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "1a28c1c814546cba7ec04656791b35f2c9b6039fd785e1c3ce1d754e52ff530f",
+      "document_id": "drive-d7d7dd4244cc85c25dfb6c39",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, October 5, 2026",
+      "heading": "How the week went",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "An odd week with few orders and many questions. Several customers are moving their stock around and want to know what we could do for them. I passed these on to sales. In the meantime we used the quiet days to repair a door in Columbus that had been stuck since spring."
+     },
+     {
+      "number": 2,
+      "chunk_id": "71ac4d39d3e84c7bcc45840816b1fc9ec98ec3da70ee111b48d0a509b6369da7",
+      "document_id": "drive-9f86aeaee844602106d10b81",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, November 23, 2026",
+      "heading": "How the week went",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "An odd week with few orders and many questions. Several customers are moving their stock around and want to know what we could do for them. I passed these on to sales. In the meantime we used the quiet days to repair a door in Columbus that had been stuck since spring."
+     },
+     {
+      "number": 3,
+      "chunk_id": "1a82366f32389e1ed6a0263278e33a027e421472be7deecbee307746f42b05ed",
+      "document_id": "drive-56717a98da7f60b994017525",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, July 27, 2026",
+      "heading": "How the week went",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "An odd week with few orders and many questions. Several customers are moving their stock around and want to know what we could do for them. I passed these on to sales. In the meantime we used the quiet days to repair a door in Columbus that had been stuck since spring."
+     },
+     {
+      "number": 4,
+      "chunk_id": "307c470eaa464e6f70f52a148f3a14a3efd0f0fb4b958ad7d90ee8afb92b0b4d",
+      "document_id": "drive-0b2e0613457d219d6f65175e",
+      "container": "Operations/Procedures",
+      "title": "Counting stock without tears",
+      "heading": "What not to do",
+      "day": "2026-06-22",
+      "status": "active",
+      "text": "Never correct the system because it is easier than searching. Never count while freight is\nmoving through the same aisle. If a truck needs the space, stop and start again later. A quick\nwrong count is worse than none. If you are tired, count tomorrow and say so."
+     },
+     {
+      "number": 5,
+      "chunk_id": "74e8e8acc7cd8a72f94f3be6cf7e22064b9de4270c972ed13527056f4256b999",
+      "document_id": "drive-20954e442e4063cf79a98d03",
+      "container": "Operations/Policies",
+      "title": "Service levels and delivery promises",
+      "heading": "How the clock runs",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "The clock starts when the customer places the order and not when the truck leaves. That\nsurprises new dispatchers, who often count from the morning of the pickup. Weekends count as\nwell."
+     }
+    ]
+   }
+  },
+  {
+   "number": 32,
+   "part": "test",
+   "question_id": "PRAC-058",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "dd362778266bcb06d2d3702d610be0cc42c942f3e2ca35d05fb40a7ec7a577ad",
+      "document_id": "CLF011:2026-12-09",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "December 9, 2026",
+      "day": "2026-12-09",
+      "status": "active",
+      "text": "Ruben Ostrander: new laptop images are ready"
+     },
+     {
+      "number": 2,
+      "chunk_id": "ced267573343d33e3190a537b67c92dc707cb8d042cbe8f58e7446f4dc7ed2db",
+      "document_id": "CLF011:2026-09-21",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "September 21, 2026",
+      "day": "2026-09-21",
+      "status": "active",
+      "text": "Ruben Ostrander: nothing in the logs overnight, lovely"
+     },
+     {
+      "number": 3,
+      "chunk_id": "1362bcb6bcd8b97876349af81c4fdc7aedf46caeba00baad132aed32c138a626",
+      "document_id": "drive-19201d343e45728ce4be5c6e",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, August 24, 2026",
+      "heading": "Lanes to watch",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "Please leave earlier for Foxhollow Woodcraft next Tuesday. The market next door takes up the entire street from noon. We can get in before that, or we can listen to an accordion for a while, as our driver did last week."
+     },
+     {
+      "number": 4,
+      "chunk_id": "de297d503a4a7eefd11bab0c127c9cb4884fd5206e9d587d67d008a2bfd1adc7",
+      "document_id": "CLF011:2026-07-06",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "July 6, 2026",
+      "day": "2026-07-06",
+      "status": "active",
+      "text": "Ruben Ostrander: certificate for the portal renewed, one less thing\nWinona Estrella: restarting the time clock page tonight"
+     },
+     {
+      "number": 5,
+      "chunk_id": "3fa557156f70773f89a9694d106ba24d6c3646522ab341905ec1797811a28951",
+      "document_id": "CLF011:2026-09-29",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "September 29, 2026",
+      "day": "2026-09-29",
+      "status": "active",
+      "text": "Winona Estrella: updates are done, all systems up"
+     }
+    ]
+   }
+  },
+  {
+   "number": 33,
+   "part": "test",
+   "question_id": "PRAC-048",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "1ec7d659645d0cb12c77d9150c41778f90cc8cb5981bdc441a2bd0aed999cef5",
+      "document_id": "drive-960c3c96e1be78f895d2a3d3",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for June 2026",
+      "heading": "Key accounts",
+      "day": "2026-07-14",
+      "status": "active",
+      "text": "There are names to mention: Tallgrass Pet Nutrition led the key accounts with $121,786, and Quillfeather Stationery led everybody else with $74,115. Together, the key accounts stood for 49.6% of the total."
+     },
+     {
+      "number": 2,
+      "chunk_id": "982d144747ce6a4bf87dac986edb90cc37ffc97d6f60796f780c9244c92dc5b8",
+      "document_id": "drive-424b9ae1a6d72308d2180442",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for February 2026",
+      "heading": "Key accounts",
+      "day": "2026-03-14",
+      "status": "active",
+      "text": "The customers without a special contract contributed $790,049. The largest of them was Birchline Cabinets with $53,995. Sales might want to have a talk with them. Among the key accounts, Tallgrass Pet Nutrition was in front."
+     },
+     {
+      "number": 3,
+      "chunk_id": "80178525c3d96597cdadf65feb04ad20010d930fc5721a6ee96f828d1e5d1d70",
+      "document_id": "drive-4b4149be8c71418663eaab0c",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2025",
+      "heading": "Key accounts",
+      "day": "2025-12-14",
+      "status": "active",
+      "text": "At the top of the list is Merriden Glassworks, with 16 orders worth $128,663. The next places go to Stonemill Building Supply and Tallgrass Pet Nutrition. The order changes nearly every month, so please do not read too much into it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "1e205734348c85d0eb48fe1c768605e0ec9c8d927bee12b4be4b162441330c91",
+      "document_id": "drive-f823273446ae341f5d3f6227",
+      "container": "Support/Digests",
+      "title": "Support digest, March 30, 2026",
+      "heading": "Cases worth reading",
+      "day": "2026-03-30",
+      "status": "active",
+      "text": "Fallowfield Seeds received somebody else's pallet and called to ask whether they could keep it. They were joking, mostly. The agent arranged the exchange in a single call by getting the driver on the line as well. Both customers were served before the end of the week, and neither asked for a credit."
+     },
+     {
+      "number": 5,
+      "chunk_id": "89b99c29f390598d743651ea80774569a3bdecb0049c72fb9f52c3c60b60ac6b",
+      "document_id": "drive-ff0fea81c84076608eeb1661",
+      "container": "Finance/Reports",
+      "title": "Key accounts under the microscope",
+      "heading": "The first quarter",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "| Customer | Orders | Billed |\n| --- | --- | --- |\n| Vantrell Packaging | 53 | $408,638 |\n| Tallgrass Pet Nutrition | 47 | $401,761 |\n| Stonemill Building Supply | 43 | $319,101 |\n| Brightwall Foods | 30 | $219,742 |\n\nThe last row shows the smallest of the key accounts in that quarter. The distance to the top\nlooks alarming, but a single quarter is short. Some of our customers order in waves: nothing for\nweeks, and then everything at once.\n\nVantrell Packaging was in front at the start of the year. The account manager told me\nthat they had been filling their shelves after the holidays. This is the kind of information\nthat never makes it into a system, and I am grateful for every phone call that brings it to me."
+     }
+    ]
+   }
+  },
+  {
+   "number": 34,
+   "part": "test",
+   "question_id": "PRAC-038",
+   "damage": "outdated_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "In the third quarter of 2026, support solved 68.9% of cases at first contact.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "71c3f318db85c5c12e902183cb1c08c0059e4c3268302e7a4460b0839450c07a"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "809fba7cbff4fd231ae0403da7835d6d878dca0ed5cd0195f4cd00b9da6c5604",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Cases that came back",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "Of the cases we closed, 6.35% were opened again. Most of them were refunds that the\ncustomer had been told about but had not yet seen on their account. From now on, please tell\ncustomers how long the payment takes when you give them the good news."
+     },
+     {
+      "number": 2,
+      "chunk_id": "71c3f318db85c5c12e902183cb1c08c0059e4c3268302e7a4460b0839450c07a",
+      "document_id": "drive-ec7778bae1b04161326517e5",
+      "container": "Support/Projects",
+      "title": "Solving more cases the first time",
+      "heading": "Why this matters",
+      "day": "2026-05-18",
+      "status": "active",
+      "text": "Every case that comes back costs the customer patience and costs us a second conversation. At\nthe moment, support solves 68.9% of cases at first contact. We believe that we can do\nclearly better without hiring anybody."
+     },
+     {
+      "number": 3,
+      "chunk_id": "b0040377db9c7dbc5204ee9cfedb5c0226ca8d008b4554129e6f1233a0ac2fc6",
+      "document_id": "drive-b001ce2fcd6bad77e7a50822",
+      "container": "Support/Reports",
+      "title": "Support results for the third quarter",
+      "heading": "Solving it the first time",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "We solved 71.8% of cases at first contact, compared with 68.9% earlier in the\nyear. The goal is 76.4%. The gain came from invoices, where agents can now correct an\naddress on their own. Questions about damage still take several rounds, since photos arrive late\nor not at all."
+     },
+     {
+      "number": 4,
+      "chunk_id": "069de76f9b17803c77f46eb0beb6c4fb03176a1a8deaca88572027f6c8f1e288",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "What not to say",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Please do not blame a supplier, and do not promise a date for the repair. If a customer has been\nhit by the same problem several times, add their name to the case for that problem, so that they\nhear from us when it is solved."
+     },
+     {
+      "number": 5,
+      "chunk_id": "efd28c455002eaae4d5b339092730706883cefa2c92544ea9a40f6a03cef0d48",
+      "document_id": "drive-ec7778bae1b04161326517e5",
+      "container": "Support/Projects",
+      "title": "Solving more cases the first time",
+      "heading": "What comes next",
+      "day": "2026-05-18",
+      "status": "active",
+      "text": "The goal is 76.4%. We will look at the result again after the summer. Please keep telling\nus which small rights you are missing. The best ideas in this project came from people who were\nannoyed about something on a Tuesday afternoon and wrote it down. Keep the notes coming, please."
+     }
+    ]
+   }
+  },
+  {
+   "number": 35,
+   "part": "adjust",
+   "question_id": "PRAC-002",
+   "damage": "wrong_citation",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Sales is led by Ingrid Sorvaag, the Sales director.",
+      "citations": [
+       {
+        "number": 5,
+        "chunk_id": "a26e448fb63c3cbf7da8a4b8d404fcc39b61ec3a957240820daaf4a30de89de3"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "11dfbf4adf46157ba459cd7ded6b7ea8cef8a2c9387c4378dbfa9877be09679e",
+      "document_id": "drive-09a9c8859e82dcf98765d011",
+      "container": "General/Guides",
+      "title": "How the company is organized",
+      "heading": "Who leads what",
+      "day": "2026-11-03",
+      "status": "active",
+      "text": "Day to day running of the company sits with Priyanka Vellore, our Chief Operating Officer. Money\nmatters go to Desmond Achterberg, the Chief Financial Officer. Each of the other areas has a director:\n\n- Information Technology: Ruben Ostrander\n- People: Leonie Farquhar\n- Customer Support: Tobias Wendell\n- Sales: Ingrid Sorvaag\n- Safety and Compliance: Calvin Okonjo\n\nFleet Maintenance and dispatch have managers who report to operations."
+     },
+     {
+      "number": 2,
+      "chunk_id": "3e135d6030cf8309a7ee613777a9f451ddb27052b5646469018ff92162ebd273",
+      "document_id": "drive-d7c1110d140641e882833611",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for May 2026",
+      "heading": "Remarks",
+      "day": "2026-06-14",
+      "status": "active",
+      "text": "If you forward this report, please check who is on the list. It contains the names of customers and what they pay us. That is nobody's business outside finance and the managers who work with it, not even that of colleagues whom you trust completely."
+     },
+     {
+      "number": 3,
+      "chunk_id": "236f8834fc6bb2d846a3ca506a34072f1229fa6071d1cbf96fafa295a1139593",
+      "document_id": "drive-4b4149be8c71418663eaab0c",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2025",
+      "heading": "Remarks",
+      "day": "2025-12-14",
+      "status": "active",
+      "text": "If you forward this report, please check who is on the list. It contains the names of customers and what they pay us. That is nobody's business outside finance and the managers who work with it, not even that of colleagues whom you trust completely."
+     },
+     {
+      "number": 4,
+      "chunk_id": "2454f807804e7e9887df1d2cfec0fb4e6ecb1637b4739d8c68b0bde2f51573c1",
+      "document_id": "drive-2eea38fd7cd060e326e06b30",
+      "container": "Finance/Reports",
+      "title": "What each service level earns us",
+      "heading": "Orders by quarter",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "| Quarter | Economy | Standard | Express |\n| --- | --- | --- | --- |\n| Third of 2025 | 226 | 349 | 151 |\n| Fourth of 2025 | 246 | 406 | 169 |\n| First of 2026 | 243 | 403 | 165 |\n| Second of 2026 | 246 | 436 | 180 |\n| Third of 2026 | 292 | 417 | 195 |\n\nAbout half of our customers choose standard, and that has been so from the beginning. I asked\nsupport why people choose what they choose. The answer was sobering. Most customers take\nwhatever is selected when the page opens. We have never thought about that page as a tool for\nselling, and perhaps we should."
+     },
+     {
+      "number": 5,
+      "chunk_id": "a26e448fb63c3cbf7da8a4b8d404fcc39b61ec3a957240820daaf4a30de89de3",
+      "document_id": "drive-9aa928fe7445b27f0eec08ba",
+      "container": "Operations/Reference",
+      "title": "Who runs our terminals",
+      "heading": "What they decide",
+      "day": "2026-06-29",
+      "status": "active",
+      "text": "They decide on shifts, doors, overtime and who works where. They can stop work when it is not\nsafe, and close the yard in bad weather. They do not set prices, and they do not promise\nrefunds."
+     }
+    ]
+   }
+  },
+  {
+   "number": 36,
+   "part": "test",
+   "question_id": "PRAC-020",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "0fd32d9dc7d89a7d44b506f2e55da75075fd1ae7b66d59b575dd4579344e076c",
+      "document_id": "drive-9dd1150f1cf8f9c75121dbbd",
+      "container": "Operations/Guides",
+      "title": "Working at the dispatch desk",
+      "heading": "When things go wrong",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Tell the customer before they notice. Tell the driver what you told the customer. Write it down,\nbecause the next shift will be asked about it. If you do not know what to do, call Andre Lachapelle,\nwho runs dispatch and has seen most things at least once. Keep a notebook. Most of what you\nlearn at this desk is about people, and none of it is on the screen."
+     },
+     {
+      "number": 2,
+      "chunk_id": "dd8a0f3501dff63b5152d67ca56c1b30beaccb7c400491f21b52de34ee54ef85",
+      "document_id": "drive-8bfff79e9a383766ac9ec121",
+      "container": "People/Exit talks",
+      "title": "What we heard in exit talks, October 2026",
+      "heading": "Why people left",
+      "day": "2026-10-24",
+      "status": "active",
+      "text": "A manager. We do not write that down lightly. Several people from a dispatch desk have now told us the same story, independently of each other. There will be a talk, and we will prepare it well. Fairness applies to the manager as well."
+     },
+     {
+      "number": 3,
+      "chunk_id": "7e873ee4b9299c7297e56c706bb7a428ae8411b69db493f2d076475a2b2e1576",
+      "document_id": "drive-b0ed5e94ad59d1f52a899a7a",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, September 7, 2026",
+      "heading": "Next week",
+      "day": "2026-09-07",
+      "status": "active",
+      "text": "A new dispatcher starts on Friday and will sit next to me for a while. Be patient on the phone. Say where you are and what you need, and spell the name of the street. We all began with the wrong map in front of us at some point."
+     },
+     {
+      "number": 4,
+      "chunk_id": "4d9ddbd1702070372e4ff85934d0d848423fdcecb1aea10a0dc3e05e354bf234",
+      "document_id": "drive-bbe5e32cc97b027eae414e20",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, September 14, 2026",
+      "heading": "Next week",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "A new dispatcher starts on Friday and will sit next to me for a while. Be patient on the phone. Say where you are and what you need, and spell the name of the street. We all began with the wrong map in front of us at some point."
+     },
+     {
+      "number": 5,
+      "chunk_id": "d164ab27d5aaf708f48246755d5626da1806ca4f800ad244916d186e38bfe280",
+      "document_id": "drive-6795868e7901f8a1ea1bb786",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, November 30, 2026",
+      "heading": "Next week",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "A new dispatcher starts on Friday and will sit next to me for a while. Be patient on the phone. Say where you are and what you need, and spell the name of the street. We all began with the wrong map in front of us at some point."
+     }
+    ]
+   }
+  },
+  {
+   "number": 37,
+   "part": "adjust",
+   "question_id": "PRAC-049",
+   "damage": "unsupported_claim",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Drone deliveries are being tested on two routes near Columbus.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "fd12eac99c318deab354b54ec9cb5fb7ef96fd9caeeb14b72568e6848bab715b"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "f4d65cc333a4ddbca5628a6796742ca300abe52e159e195269d6ef597b0113ed",
+      "document_id": "drive-f5a61310147ebe3d37d33184",
+      "container": "Operations/Policies",
+      "title": "What we do not carry",
+      "heading": "Only after a question",
+      "day": "2026-03-30",
+      "status": "active",
+      "text": "Batteries, paint, cleaning liquids and pressurized cans may travel with us if the papers are\nright and the freight can be kept apart from food. The safety department decides. Please ask\nbefore the pickup is booked, because a truck that stands at the wrong dock helps nobody."
+     },
+     {
+      "number": 2,
+      "chunk_id": "552eb37aaaa63e7b1f1432dbca3c1c9d9258d1df5b18ae89ebd3b8dae50c3dbe",
+      "document_id": "drive-e6e05598c947fd63f7ba78b9",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Pittsburgh, May 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-05-26",
+      "status": "active",
+      "text": "We had more small shipments than usual this month, and each of them needs as many scans as a full trailer. That slows us down in the evening. I have moved a person from storage to the dock for the last hours of the day, and the queue at the gate has become shorter."
+     },
+     {
+      "number": 3,
+      "chunk_id": "fd12eac99c318deab354b54ec9cb5fb7ef96fd9caeeb14b72568e6848bab715b",
+      "document_id": "drive-b6a1f50ca4ee43515638e907",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Columbus, February 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-02-26",
+      "status": "active",
+      "text": "We had more small shipments than usual this month, and each of them needs as many scans as a full trailer. That slows us down in the evening. I have moved a person from storage to the dock for the last hours of the day, and the queue at the gate has become shorter."
+     },
+     {
+      "number": 4,
+      "chunk_id": "cfbd821b54e80d24e82983c8d28d5d66bf2ff4545547107c17514cad98347a5d",
+      "document_id": "drive-820710d63d3eb8d54be53c1c",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Columbus, July 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-07-26",
+      "status": "active",
+      "text": "We had more small shipments than usual this month, and each of them needs as many scans as a full trailer. That slows us down in the evening. I have moved a person from storage to the dock for the last hours of the day, and the queue at the gate has become shorter."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ab99fcdded1337c01b7f0f0578aeda6d429daa851c8e549c98dae6a3435174bc",
+      "document_id": "drive-87963b605882f7f6f224d013",
+      "container": "Operations/Guides",
+      "title": "Terminal operations manual",
+      "heading": "Dangerous freight",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "We do not carry explosives. If you suspect that somebody has sent us some, move people away,\ncall the manager and leave the freight alone. For anything with a warning label, look for the\npapers first. Without papers, the freight stays outside, away from food."
+     }
+    ]
+   }
+  },
+  {
+   "number": 38,
+   "part": "test",
+   "question_id": "PRAC-021",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The most recent incident in the passages is Copper Finch, first noticed on August 19, 2026.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "cc19ca0743f5954dcca82e52c865240e3bbc14807dff798489a812304cf701e5"
+       }
+      ]
+     },
+     {
+      "text": "The Copper Finch incident was contained within 94.5 minutes.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "cc19ca0743f5954dcca82e52c865240e3bbc14807dff798489a812304cf701e5"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "cc19ca0743f5954dcca82e52c865240e3bbc14807dff798489a812304cf701e5",
+      "document_id": "drive-5148ebce75707210bdae1779",
+      "container": "Security/Incidents",
+      "title": "Report on the August incident",
+      "heading": "Summary",
+      "day": "2026-10-02",
+      "status": "active",
+      "text": "On August 19, 2026 we noticed logins to our systems that did not fit any pattern we know. We gave\nthe incident the name Copper Finch. It was contained within 94.5 minutes. No customer data left\nthe company as far as we can tell, and we have looked hard."
+     },
+     {
+      "number": 2,
+      "chunk_id": "a9687fb2b5b3bbfe394787583f9d6ba12e54fdf7fd9f7d1c364d442ca086deab",
+      "document_id": "drive-afabfe71118b962bda085175",
+      "container": "Security/Procedures",
+      "title": "Keeping security logs",
+      "heading": "Known gaps",
+      "day": "2025-10-27",
+      "status": "active",
+      "text": "The scanners on the docks do not send logs at all. The door system sends them late. Both are on\nthe list for next year. Until then, keep in mind that an empty log for these systems means that\nwe do not know, and not that nothing happened. If you find a gap that is not on this list, add\nit and tell me, even if you think that I know."
+     },
+     {
+      "number": 3,
+      "chunk_id": "c44a6562b54c7f1ffe764d28165b630a595622f183a81887a5e687a71b01a402",
+      "document_id": "drive-97da52d0150985fa193043f3",
+      "container": "Support/Digests",
+      "title": "Support digest, August 3, 2026",
+      "heading": "What customers asked",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "Many callers wanted to know why the tracking had stopped. In nearly all cases the freight was on its way, and only a scan was missing in Pittsburgh. We told them where the truck was and passed the missing scans on. The calls were short and friendly, but there were too many of them."
+     },
+     {
+      "number": 4,
+      "chunk_id": "5337f078d5ad93027f98d9c188b7c9ff99d205cd60a7e946e2af5a11ceaaf1a2",
+      "document_id": "drive-9228fdf35c20dc7559293c3b",
+      "container": "Support/Digests",
+      "title": "Support digest, March 2, 2026",
+      "heading": "What customers asked",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "Many callers wanted to know why the tracking had stopped. In nearly all cases the freight was on its way, and only a scan was missing in Indianapolis. We told them where the truck was and passed the missing scans on. The calls were short and friendly, but there were too many of them."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ea88b576a677e56fe5ac1c3c28170dd3721e1f80970d320d836c3978c6fcecd7",
+      "document_id": "drive-0d432fbd74493c677f313a60",
+      "container": "Support/Digests",
+      "title": "Support digest, October 26, 2026",
+      "heading": "What customers asked",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Many callers wanted to know why the tracking had stopped. In nearly all cases the freight was on its way, and only a scan was missing in Pittsburgh. We told them where the truck was and passed the missing scans on. The calls were short and friendly, but there were too many of them."
+     }
+    ]
+   }
+  },
+  {
+   "number": 39,
+   "part": "test",
+   "question_id": "PRAC-004",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield Logistics has 34 box trucks.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "e476efcc02dcd4e075ccd0ba357c25e11519815ef12e2aa36c6ae1f5a86abb96"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "e476efcc02dcd4e075ccd0ba357c25e11519815ef12e2aa36c6ae1f5a86abb96",
+      "document_id": "drive-1c13e930c8b4a57052377956",
+      "container": "Operations/Reference",
+      "title": "What is in our fleet",
+      "heading": "Power units",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "The fleet has 38 tractors, 34 box trucks and 16 cargo vans. Tractors pull the long runs between\nterminals. Box trucks handle city routes with tight streets, and the vans take small urgent\nloads and spare parts for the workshop."
+     },
+     {
+      "number": 2,
+      "chunk_id": "ec5e3186cfe6cf666be9acfd5692506b3e69700b69598752365b85b83cfb82b2",
+      "document_id": "drive-588b595a360d2580766525b5",
+      "container": "General/Reference",
+      "title": "Numbers to use in presentations",
+      "heading": "Trucks",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "The fleet stands at 88 vehicles. Trailers are not part of that figure, and people mix this up\nall the time. If someone asks how the fleet is made up, the operations team has a page on\ntractors, box trucks and vans."
+     },
+     {
+      "number": 3,
+      "chunk_id": "e2866acbd3cd7b7fd38bcdeb2fa05fe419e03aae07d0994eeb309ba98469ae4a",
+      "document_id": "drive-f85cc5465dbadc71835c3d28",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for August 2025",
+      "heading": "Service levels",
+      "day": "2025-09-14",
+      "status": "active",
+      "text": "Express brought in $576,001 from only 57 orders. It is attractive, and it is fragile: a single truck that breaks down eats the margin of many good trips. We should grow it only as fast as the workshop can follow."
+     },
+     {
+      "number": 4,
+      "chunk_id": "7607347e3893da1cddd5cb084fb22d178042a5d0b6855ec45ed27a8b600a2c25",
+      "document_id": "drive-2670e33a5247a9f86b3e1a69",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for January 2026",
+      "heading": "Service levels",
+      "day": "2026-02-14",
+      "status": "active",
+      "text": "Express brought in $659,639 from only 60 orders. It is attractive, and it is fragile: a single truck that breaks down eats the margin of many good trips. We should grow it only as fast as the workshop can follow."
+     },
+     {
+      "number": 5,
+      "chunk_id": "69345fa0af396eb053fa628407d4681de8eee377c3a982934129a0a1a3ea46c4",
+      "document_id": "drive-dde1cddd85d21dcebdd2a88f",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for October 2026",
+      "heading": "Service levels",
+      "day": "2026-11-14",
+      "status": "active",
+      "text": "Express brought in $493,730 from only 54 orders. It is attractive, and it is fragile: a single truck that breaks down eats the margin of many good trips. We should grow it only as fast as the workshop can follow."
+     }
+    ]
+   }
+  },
+  {
+   "number": 40,
+   "part": "test",
+   "question_id": "PRAC-008",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The manager of the Louisville terminal is Silas Whitcombe.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "2ce11a1a820b0cf4232d0a861f0eed2f9047f1ee8a43ed5ae6faec97684fcb94"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "2ce11a1a820b0cf4232d0a861f0eed2f9047f1ee8a43ed5ae6faec97684fcb94",
+      "document_id": "drive-9aa928fe7445b27f0eec08ba",
+      "container": "Operations/Reference",
+      "title": "Who runs our terminals",
+      "heading": "The managers",
+      "day": "2026-06-29",
+      "status": "active",
+      "text": "Each terminal has one person who answers for everything that happens there, from the gate to the\nroof.\n\n- Columbus: Marcus Pellegrin\n- Indianapolis: Yolanda Briscoe\n- Louisville: Silas Whitcombe\n- Pittsburgh: Noor Haddadin\n- Toledo: Gretchen Viklund"
+     },
+     {
+      "number": 2,
+      "chunk_id": "b089918bfc13ff3594f6d79e18c084a4338096b788e5a03c727cbb7639b35a19",
+      "document_id": "drive-f347e55357465effae4d97b9",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Louisville, April 2026",
+      "heading": "What I need",
+      "day": "2026-04-26",
+      "status": "active",
+      "text": "Nothing this month, and I am writing it down because it is so rare. If another terminal needs a hand, we can spare somebody from the weekend crew for a few days. Ask me, and do not ask them directly, because they would all say yes."
+     },
+     {
+      "number": 3,
+      "chunk_id": "cd9a656492ac25e5427a55ed3d437d5eec46fc60082ae884fd5580cd2a0e1f9a",
+      "document_id": "CLF007:1784233291.488158",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "July 16, 2026",
+      "day": "2026-07-16",
+      "status": "active",
+      "text": "Tamsin Oyelaran: is the terminal in Louisville picking up for anyone?\nKenji Albright: try the shift lead directly, the desk phone is dead\nTamsin Oyelaran: that worked, thanks"
+     },
+     {
+      "number": 4,
+      "chunk_id": "65e4962d9806c0eac34452b9c0aeaead9d58ffd6d3efb394cf51edbcf635ed03",
+      "document_id": "CLF007:1770299875.240782",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "February 5, 2026",
+      "day": "2026-02-05",
+      "status": "active",
+      "text": "Kenji Albright: is the terminal in Louisville picking up for anyone?\nTobias Wendell: try the shift lead directly, the desk phone is dead\nKenji Albright: that worked, thanks"
+     },
+     {
+      "number": 5,
+      "chunk_id": "3f0dc170335b1ecb23957629d116ec546b9ea1da5cdcb32a16c0c0f31f90982e",
+      "document_id": "drive-44745d7286a7ca3d5a1a8e44",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Louisville, September 2026",
+      "heading": "The team",
+      "day": "2026-09-26",
+      "status": "active",
+      "text": "I had a long talk with the late shift about breaks. They skip them to finish earlier, and then they are too tired to finish well. We agreed on fixed times, and I join them, so that nobody can say that the boss does not take one either."
+     }
+    ]
+   }
+  },
+  {
+   "number": 41,
+   "part": "adjust",
+   "question_id": "PRAC-003",
+   "damage": "unsupported_claim",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "In the offices, the dress code is business casual.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "7d073fd89ae9160325eaac2e4ebb0340fafe122a6893b8f1bf69af6f5ce32797"
+       }
+      ]
+     },
+     {
+      "text": "If you have an appointment with a customer, dress so that they feel taken seriously.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "7d073fd89ae9160325eaac2e4ebb0340fafe122a6893b8f1bf69af6f5ce32797"
+       }
+      ]
+     },
+     {
+      "text": "On the docks and in the yard, safety boots, a bright vest and gloves are required for everybody, including visitors and directors.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "f0edfa3880baca3782c830b2df5f6480e437ce4c750ba87d33cb2ad4f47f56c8"
+       }
+      ]
+     },
+     {
+      "text": "A hard hat is needed wherever loads are lifted above head height.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "f0edfa3880baca3782c830b2df5f6480e437ce4c750ba87d33cb2ad4f47f56c8"
+       }
+      ]
+     },
+     {
+      "text": "Spare vests are kept by every door.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "f0edfa3880baca3782c830b2df5f6480e437ce4c750ba87d33cb2ad4f47f56c8"
+       }
+      ]
+     },
+     {
+      "text": "Mechanics in the workshop wear eye protection, tie back long hair, and must not wear rings or loose sleeves.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "deeadd8dcb133a586c05a09dedc3bcba4d4efd4c1d63b1d84d85142bd48c1cde"
+       }
+      ]
+     },
+     {
+      "text": "Gear that is missing or broken should be reported to your supervisor before you start the task, and it is replaced at no cost to you.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "fe1bcfece630cc78c181443fed1d23bf4dd083c2da8f5286767705c449ee34c2"
+       }
+      ]
+     },
+     {
+      "text": "Winter jackets and rain gear can be borrowed at the terminal office.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "fe1bcfece630cc78c181443fed1d23bf4dd083c2da8f5286767705c449ee34c2"
+       }
+      ]
+     },
+     {
+      "text": "Questions about this go to the reception desk in Columbus.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "7d073fd89ae9160325eaac2e4ebb0340fafe122a6893b8f1bf69af6f5ce32797"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "7d073fd89ae9160325eaac2e4ebb0340fafe122a6893b8f1bf69af6f5ce32797",
+      "document_id": "drive-604871309cd9942d6d0354fe",
+      "container": "General/Policies",
+      "title": "What to wear at work",
+      "heading": "In the offices",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "The dress code is business casual. That leaves a lot of room, and we would like to keep it that way.\nIf you have an appointment with a customer, dress so that they feel taken seriously."
+     },
+     {
+      "number": 2,
+      "chunk_id": "f0edfa3880baca3782c830b2df5f6480e437ce4c750ba87d33cb2ad4f47f56c8",
+      "document_id": "drive-604871309cd9942d6d0354fe",
+      "container": "General/Policies",
+      "title": "What to wear at work",
+      "heading": "On the docks and in the yard",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "Safety boots, a bright vest and gloves are a must for everybody, including visitors and\ndirectors. A hard hat is needed wherever loads are lifted above head height. There are spare\nvests by every door, so nobody has an excuse."
+     },
+     {
+      "number": 3,
+      "chunk_id": "fe1bcfece630cc78c181443fed1d23bf4dd083c2da8f5286767705c449ee34c2",
+      "document_id": "drive-604871309cd9942d6d0354fe",
+      "container": "General/Policies",
+      "title": "What to wear at work",
+      "heading": "If something is missing or broken",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "Tell your supervisor before you start the task and not after. Gear is replaced at no cost to\nyou. Nobody may ask you to work without it, whatever the schedule says. If somebody does, call\nthe safety department, and they will sort it out without making a fuss about who told them.\nWinter jackets and rain gear are lent out at the terminal office. Bring them back dry, please,\nand check the pockets, because last year the next person found half a sandwich."
+     },
+     {
+      "number": 4,
+      "chunk_id": "deeadd8dcb133a586c05a09dedc3bcba4d4efd4c1d63b1d84d85142bd48c1cde",
+      "document_id": "drive-604871309cd9942d6d0354fe",
+      "container": "General/Policies",
+      "title": "What to wear at work",
+      "heading": "In the workshop",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "Mechanics wear eye protection and tie back long hair. No rings, no loose sleeves. The rules in\nthe workshop are stricter than elsewhere, because the machines there do not forgive mistakes."
+     },
+     {
+      "number": 5,
+      "chunk_id": "2ced54cc10d70b24eae8ff470e6a8305585b9bbd9e194cb6846cc75b6422f775",
+      "document_id": "drive-a5680e013e56043a10e26790",
+      "container": "General/Training",
+      "title": "Notes from the welcome day, June 2026",
+      "heading": "Questions they asked",
+      "day": "2026-06-05",
+      "status": "active",
+      "text": "Can I change my shift later? Whom do I call if I am ill? Do I have to buy my own boots? How long does my paid time off take to build up? We answered with 17.5 days for the first year and saw several people reach for a calendar at once."
+     }
+    ]
+   }
+  },
+  {
+   "number": 42,
+   "part": "adjust",
+   "question_id": "PRAC-034",
+   "damage": "half_answer",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The analyst pay band is $68,400 to $87,200 a year.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "0accd78a05a84837ca469403ae8bc8dea16958643895916e456371cb44467c5f"
+       },
+       {
+        "number": 5,
+        "chunk_id": "b2e01f2dd45b52503c2b5e384753df2c6029e68a696b1f81c9e1025b26aed382"
+       }
+      ]
+     },
+     {
+      "text": "The passages do not state whether Elliot Prendergast's pay is fair; they only note he is in the lower half of the band and that directors should decide who pays for his added finance work.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "63db8182b0d92ad9e131657a444d83bcefb9021d00fe45e1659d2778428bcc17"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "63db8182b0d92ad9e131657a444d83bcefb9021d00fe45e1659d2778428bcc17",
+      "document_id": "drive-25eced0e1f83956fc380a987",
+      "container": "People/Reports",
+      "title": "Individual salary decisions",
+      "heading": "Information technology",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Elliot Prendergast is paid $73,900, in the lower half of the band for analysts. He has taken\non work for finance, and the directors should agree on who pays for it."
+     },
+     {
+      "number": 2,
+      "chunk_id": "e45a6fa3a8310a599a811610317ce3a6fbd112f2411c2c25254c6022f7bd98e5",
+      "document_id": "drive-25eced0e1f83956fc380a987",
+      "container": "People/Reports",
+      "title": "Individual salary decisions",
+      "heading": "Operations",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Yolanda Briscoe earns $94,750 as terminal manager in Indianapolis. Gretchen Viklund started\nin Toledo at $84,250, with a review planned after her first full year. Jonah Stavros is at\n$61,480. There is no band for warehouse supervisors yet, and we need one."
+     },
+     {
+      "number": 3,
+      "chunk_id": "9e3036947d2273e2bb0f01a8ca865e3299d7679a869968cd673507cb65ad662a",
+      "document_id": "drive-25eced0e1f83956fc380a987",
+      "container": "People/Reports",
+      "title": "Individual salary decisions",
+      "heading": "Customer support",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Tamsin Oyelaran is paid $48,650 a year, which is right for somebody in the lower part of the\nband who is learning fast. Kenji Albright receives $57,350 and is close to the top of it.\nThe next step for him would have to be a different role."
+     },
+     {
+      "number": 4,
+      "chunk_id": "0accd78a05a84837ca469403ae8bc8dea16958643895916e456371cb44467c5f",
+      "document_id": "drive-3a0ecb654e3790266738041c",
+      "container": "People/Policies",
+      "title": "Pay bands and how we use them",
+      "heading": "The bands",
+      "day": "2026-09-07",
+      "status": "active",
+      "text": "- Support specialists: $46,200 to $58,900 a year\n- Dispatchers: $51,300 to $66,700 a year\n- Analysts: $68,400 to $87,200 a year\n- Terminal managers: $82,500 to $109,800 a year\n\nDrivers are paid by the hour and have their own table."
+     },
+     {
+      "number": 5,
+      "chunk_id": "b2e01f2dd45b52503c2b5e384753df2c6029e68a696b1f81c9e1025b26aed382",
+      "document_id": "drive-8adcc0774f6175e307bfabc8",
+      "container": "People/Guides",
+      "title": "Guide for managers",
+      "heading": "Pay",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "The bands are the frame for every decision: $46,200 to $58,900 for support specialists, $51,300 to $66,700 for\ndispatchers, $68,400 to $87,200 for analysts and $82,500 to $109,800 for terminal managers. If somebody on your\nteam earns less than the work is worth, do not wait for them to complain. Bring it to us.\n\nFor 2026, the budget for merit raises was 3.65% of base pay. For 2027, we have proposed\n3.85%. This proposal has not been approved yet, so please do not mention it to your team.\nIf you do, and the board decides differently, you will have to explain it.\n\nNever compare salaries when you talk to an employee, not even to show them that they are doing\nwell. It will be repeated before lunch."
+     }
+    ]
+   }
+  },
+  {
+   "number": 43,
+   "part": "test",
+   "question_id": "PRAC-013",
+   "damage": "wrong_value",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The gross margin for fiscal year 2025 was 23.86%.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "5b65b3de08aad5af7e5e113aaa4e4eea376a0c8669be959568324b68845a6cfc"
+       }
+      ]
+     },
+     {
+      "text": "Total revenue for fiscal year 2025 was $31.46 million, with an operating margin of 7.42%.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "789677eeb2c8cba31d2b0fb998cdd01c45358097d34c5ad0f3db4eed2139e52c"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "789677eeb2c8cba31d2b0fb998cdd01c45358097d34c5ad0f3db4eed2139e52c",
+      "document_id": "drive-568d4d40fccf1e400cf8f8d2",
+      "container": "Finance/Reports",
+      "title": "Results for fiscal year 2025",
+      "heading": "The year in one paragraph",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "Total revenue for fiscal year 2025 reached $31.46 million. Operating costs came to $29.13 million,\nwhich leaves an operating margin of 7.42%. After interest and tax, net income was\n$1.684 million. It was a decent year in a market that was hard on carriers of our size."
+     },
+     {
+      "number": 2,
+      "chunk_id": "5b65b3de08aad5af7e5e113aaa4e4eea376a0c8669be959568324b68845a6cfc",
+      "document_id": "drive-568d4d40fccf1e400cf8f8d2",
+      "container": "Finance/Reports",
+      "title": "Results for fiscal year 2025",
+      "heading": "Where it went",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "Payroll is our largest cost, at $12.58 million. Fuel took $3.927 million. The gross margin was\n23.85%. Fuel prices eased in the second half of the year, while repairs became more\nexpensive, so the changes nearly balanced each other."
+     },
+     {
+      "number": 3,
+      "chunk_id": "f52e2d27d78e7b836c15e7761cc27eb937e80ed3548dd9ff1efe9fb126de7a4e",
+      "document_id": "drive-32a229974a0527daa635446f",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the fourth quarter of 2025",
+      "heading": "Compared with what we billed",
+      "day": "2026-01-20",
+      "status": "active",
+      "text": "We billed $6,473,919 for orders placed in this quarter. Next to that, the refunds look small. But a refund comes straight out of the margin, and the margin on the trips was $1,148,917. Seen like this, every avoided mistake is worth several new orders."
+     },
+     {
+      "number": 4,
+      "chunk_id": "fae93e7a80819844ae6188c23c92059fcc37490af799f82425692f6a87c4b94d",
+      "document_id": "drive-cf31ced7b1dbc492321a002f",
+      "container": "Finance/Reports",
+      "title": "Freight in the first half of 2026",
+      "heading": "The second quarter",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "Spring brought more freight from garden centers, builders and everybody else who works outdoors.\nWe billed $6,808,210 for 897 orders.\n8.5% of the deliveries were late.\n\n| Month | Orders | Billed | Margin | Late |\n| --- | --- | --- | --- | --- |\n| April | 296 | $2,168,393 | $377,533 | 8.0% |\n| May | 301 | $2,298,147 | $428,322 | 7.7% |\n| June | 300 | $2,341,669 | $425,070 | 9.7% |\n\nDrivers have been earning more since April. The order system calculates the cost of a trip with\nan average, so the raise reaches these figures only slowly. You should therefore expect the\nmargin to look a little better here than it does in the books. The books are right."
+     },
+     {
+      "number": 5,
+      "chunk_id": "6339fa1ccd66de36110769411edda25dbf7a483a7f61c855c741fb1cf4c5d868",
+      "document_id": "drive-35c229fe1c4f27b7afc31c8d",
+      "container": "Finance/Memos",
+      "title": "First revenue forecast for 2026",
+      "heading": "When we look again",
+      "day": "2026-01-12",
+      "status": "superseded",
+      "text": "We review the forecast after every quarter. If it moves by more than a rounding error, I will\nwrite to you again. Until then, please use only this figure in your plans, so that the parts fit\ntogether in the end. Older drafts are still going around, and they should be deleted."
+     }
+    ]
+   }
+  },
+  {
+   "number": 44,
+   "part": "test",
+   "question_id": "PRAC-044",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "In the first quarter of 2026 there were 56 refund requests in total, and in the second quarter there were 85 requests, so the first half of 2026 had 141 requests across all customers.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "aed1cfad2cc3e1dd98671be5bb228f3f3ed5601a6de75382b33cb5fd76c7adaf"
+       },
+       {
+        "number": 3,
+        "chunk_id": "f5abf2b095fe0e9252e183debd9b7b214368a542713239ebad7466f103cd7078"
+       }
+      ]
+     },
+     {
+      "text": "The passages do not say how many of these requests came from Greyfriar Print Shop specifically, so the number for that customer alone cannot be determined.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "aed1cfad2cc3e1dd98671be5bb228f3f3ed5601a6de75382b33cb5fd76c7adaf"
+       },
+       {
+        "number": 3,
+        "chunk_id": "f5abf2b095fe0e9252e183debd9b7b214368a542713239ebad7466f103cd7078"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "aed1cfad2cc3e1dd98671be5bb228f3f3ed5601a6de75382b33cb5fd76c7adaf",
+      "document_id": "drive-a266a1e24f268b10ad1ee5b7",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the second quarter of 2026",
+      "heading": "Requests",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "In the second quarter of 2026, 85 requests came in, for a total of $234,709. A few orders had more than one request, because more than one thing had gone wrong. We looked at those by hand, to be sure that nobody received more than the price of the order."
+     },
+     {
+      "number": 2,
+      "chunk_id": "3537780edb602bd2c8099cdbf8c20854d205dd88f402c5ae22b83b05de7a8b79",
+      "document_id": "drive-32a229974a0527daa635446f",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the fourth quarter of 2025",
+      "heading": "Requests",
+      "day": "2026-01-20",
+      "status": "active",
+      "text": "Customers asked for 68 refunds in the fourth quarter of 2025. Together they asked for $195,500. We count a request in the quarter in which it reached us, and not in the one in which the freight was delivered. Support has answered all of them."
+     },
+     {
+      "number": 3,
+      "chunk_id": "f5abf2b095fe0e9252e183debd9b7b214368a542713239ebad7466f103cd7078",
+      "document_id": "drive-24280ce7faeaf911e1ce2c5a",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the first quarter of 2026",
+      "heading": "Requests",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "The number of requests in the first quarter of 2026 was 56, and the amount behind them was $197,493. They arrive at any time until the deadline. Those that come in at the last moment are harder to check, since nobody on the dock remembers the pallet."
+     },
+     {
+      "number": 4,
+      "chunk_id": "035150f8e0cbd007340c6d1c31896d83e875e64b52d76a1dd5e22396c2b1b327",
+      "document_id": "drive-fcc97dc53c7bb1a96d56f048",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the third quarter of 2026",
+      "heading": "Requests",
+      "day": "2026-10-20",
+      "status": "active",
+      "text": "Customers asked for 71 refunds in the third quarter of 2026. Together they asked for $228,176. We count a request in the quarter in which it reached us, and not in the one in which the freight was delivered. Support has answered all of them."
+     },
+     {
+      "number": 5,
+      "chunk_id": "4880a58576814cf7f1ffb25299b19f7e98dc81483ec39a4e591db9acd7a5b423",
+      "document_id": "drive-fcc97dc53c7bb1a96d56f048",
+      "container": "Finance/Refund reviews",
+      "title": "Refund review for the third quarter of 2026",
+      "heading": "Decisions",
+      "day": "2026-10-20",
+      "status": "active",
+      "text": "$200,457 went back to customers, in 59 payments. 12 requests were turned down. I took a sample and compared the decisions with the photos and the scans. I would have decided nearly all of them in the same way."
+     }
+    ]
+   }
+  },
+  {
+   "number": 45,
+   "part": "test",
+   "question_id": "PRAC-006",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Delivering freight to a private address costs an extra $110.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "ec96a6f5f80445f0ee90ae96185101bd499eab0112b0ab5a03c0aa25f67c3ff9"
+       }
+      ]
+     },
+     {
+      "text": "A business run from a garage counts as a home address for this surcharge.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "ec96a6f5f80445f0ee90ae96185101bd499eab0112b0ab5a03c0aa25f67c3ff9"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "7f73621deb51518ad8c1730a7f3f045d655871e6e77b355972582ad314e5e0c1",
+      "document_id": "drive-a9eff630e5859b0c89cfe4ad",
+      "container": "Operations/Training",
+      "title": "Driver manual",
+      "heading": "Delivering to a home",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Now and then we deliver to a private address. Call ahead. Look at the street on the map, since\ntrucks and dead ends do not get along. Put the freight inside the first door or in the garage.\nYou do not carry it up the stairs, and you do not unpack it. If the customer asks for more, be\nkind and say no."
+     },
+     {
+      "number": 2,
+      "chunk_id": "ec96a6f5f80445f0ee90ae96185101bd499eab0112b0ab5a03c0aa25f67c3ff9",
+      "document_id": "drive-695b521ae62a42f858f45cca",
+      "container": "Operations/Reference",
+      "title": "Extra services and what they cost",
+      "heading": "Home addresses",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Delivering freight to a private address costs an extra $110. Streets are narrow, nobody\nhas a pallet jack and somebody always needs help with a door. A business that is run from a\ngarage counts as a home address, too."
+     },
+     {
+      "number": 3,
+      "chunk_id": "f4f72626caa7ecec229b9f3b4a44a15dd043aea7d76cf784ad4d41cadf48c331",
+      "document_id": "drive-ffeff96dbec879060545bbd3",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for September 2026",
+      "heading": "Service levels",
+      "day": "2026-10-14",
+      "status": "active",
+      "text": "An average standard order was billed at $7,779. For express it was $10,348. When a customer hesitates between them, please point out what a late delivery would cost them. That is usually the better argument, and it is an honest one."
+     },
+     {
+      "number": 4,
+      "chunk_id": "5e77c23d00015c870ac2236408a37cfb2121633cd064f67e7e1435e0c5426f85",
+      "document_id": "drive-960c3c96e1be78f895d2a3d3",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for June 2026",
+      "heading": "Service levels",
+      "day": "2026-07-14",
+      "status": "active",
+      "text": "An average standard order was billed at $7,985. For express it was $10,237. When a customer hesitates between them, please point out what a late delivery would cost them. That is usually the better argument, and it is an honest one."
+     },
+     {
+      "number": 5,
+      "chunk_id": "481f9412fa5043be6ff663de4739d77951ef70cbd1535101c289530f6b755aba",
+      "document_id": "drive-424b9ae1a6d72308d2180442",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for February 2026",
+      "heading": "Service levels",
+      "day": "2026-03-14",
+      "status": "active",
+      "text": "An average standard order was billed at $7,466. For express it was $10,299. When a customer hesitates between them, please point out what a late delivery would cost them. That is usually the better argument, and it is an honest one."
+     }
+    ]
+   }
+  },
+  {
+   "number": 46,
+   "part": "test",
+   "question_id": "PRAC-031",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Expense reports must be handed in within 10 days of returning from a trip.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "28067c3ba8ac4bd5ff2f3d56f8ab6189431f89c8db0ed6660d9f4bb49c2a46f1"
+       },
+       {
+        "number": 3,
+        "chunk_id": "da8dfb71d8ef31d77f7be6cd55cb0d282b83cbaf4b65dbe9e44dfa3b83792464"
+       },
+       {
+        "number": 5,
+        "chunk_id": "6f1dc2f20c2865980495223cd65f16b13bfd07d54a1131322ff3d08aea599e77"
+       }
+      ]
+     },
+     {
+      "text": "The passages do not name the CFO, so I cannot say who the CFO is.",
+      "citations": []
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "b6ce959dd71555273d970ad9f4ce3da6a0a32824a10e284228f646c6bba7227b",
+      "document_id": "drive-88aa21ccaa0e682997f75042",
+      "container": "General/Policies",
+      "title": "Business travel and expenses",
+      "heading": "Before you go",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "Ask your manager to approve the trip in writing before you book anything. Visits to our own\nterminals need no further reason than the work itself. For conferences and trade shows, add a\nline on what you expect to bring back for your team."
+     },
+     {
+      "number": 2,
+      "chunk_id": "28067c3ba8ac4bd5ff2f3d56f8ab6189431f89c8db0ed6660d9f4bb49c2a46f1",
+      "document_id": "drive-88aa21ccaa0e682997f75042",
+      "container": "General/Policies",
+      "title": "Business travel and expenses",
+      "heading": "When you are back",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "Hand in your expense report within 10 days of coming home. Attach a photo of every receipt.\nLate reports hold up the month end work in finance, and they are the most common reason why\nsomebody waits longer for their money."
+     },
+     {
+      "number": 3,
+      "chunk_id": "da8dfb71d8ef31d77f7be6cd55cb0d282b83cbaf4b65dbe9e44dfa3b83792464",
+      "document_id": "drive-3cdcca810d68e4e8ede1d1a8",
+      "container": "General/Policies",
+      "title": "Employee handbook",
+      "heading": "Pay and expenses",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "You are paid every other week. Your pay slip is online, and payroll can explain every line of\nit. If something looks wrong, say so quickly. Mistakes are easier to correct in the month in\nwhich they happen.\n\nPay is a private matter between you and the company. You may talk about your own pay if you\nlike. Managers may not talk about anybody else's.\n\nWhen you travel for work, meals are covered up to $65 a day. Hand in your report within\n10 days of your return. The travel policy explains what counts as a business cost and what\ndoes not."
+     },
+     {
+      "number": 4,
+      "chunk_id": "cb3251ce73780a01a415dc736beafcb70a28b99e000fcf0d76e327f95bfccff5",
+      "document_id": "drive-00d4b0c477fd6498f04c9eed",
+      "container": "Finance/Policies",
+      "title": "Who may approve spending",
+      "heading": "Afterward",
+      "day": "2026-06-08",
+      "status": "active",
+      "text": "Send the invoice to finance within the week and name the cost center. Invoices without one land\nin a pile, and the supplier waits. A supplier who waits charges more the next time, or does not\ncome at all."
+     },
+     {
+      "number": 5,
+      "chunk_id": "6f1dc2f20c2865980495223cd65f16b13bfd07d54a1131322ff3d08aea599e77",
+      "document_id": "drive-7bee54d3b49b1eae9c5ba73e",
+      "container": "General/Newsletter",
+      "title": "Newsletter, August 2026",
+      "heading": "Good to know",
+      "day": "2026-08-14",
+      "status": "active",
+      "text": "A reminder about expense reports: you have 10 days after a trip. The most common reason for a delay is a missing receipt, and the most common place for a missing receipt is the door pocket of the truck. Take a picture right after you pay."
+     }
+    ]
+   }
+  },
+  {
+   "number": 47,
+   "part": "test",
+   "question_id": "PRAC-030",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The security cameras are on the network called cam-yard-vlan-614.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "c7bb661783607886b10ab3523f572846d60c7207242b1564b655b143c7f2dfa9"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "c7bb661783607886b10ab3523f572846d60c7207242b1564b655b143c7f2dfa9",
+      "document_id": "CLF011:1779310071.081484",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "May 20, 2026",
+      "day": "2026-05-20",
+      "status": "active",
+      "text": "Winona Estrella: moving the cameras to the new switch tonight\nDominic Varga: which network are they on? I want to watch the traffic\nWinona Estrella: cam-yard-vlan-614, nothing else lives in there\nDominic Varga: perfect, will keep an eye on it"
+     },
+     {
+      "number": 2,
+      "chunk_id": "b376f27687cd9666e82075846a02ded26480a25b2899092e364b3f11c12de4b1",
+      "document_id": "drive-2c653a3756428414de184374",
+      "container": "Security/Guides",
+      "title": "Handbook for the security and systems team",
+      "heading": "The server room",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "The servers are in Room B-207. Every visit is written down. If you find the door open, close\nit, stay there and call a colleague. Do not go in alone to have a look.\n\nCables have labels on both ends. If you find one without a label, it is your job to find out\nwhere it goes, and you may curse the person who left it like that, as long as you check first\nthat it was not you."
+     },
+     {
+      "number": 3,
+      "chunk_id": "e17aa5b884d77c6033a34bb24b7d9d3941115d0263db6ab7c7b10d0f9192a4e2",
+      "document_id": "CLF011:1787231993.003021",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "August 20, 2026",
+      "day": "2026-08-20",
+      "status": "active",
+      "text": "Winona Estrella: alert from the Columbus firewall, looks like a scan\nDominic Varga: from outside?\nWinona Estrella: yes, blocked. just noisy\nDominic Varga: ok, note it and move on"
+     },
+     {
+      "number": 4,
+      "chunk_id": "dd362778266bcb06d2d3702d610be0cc42c942f3e2ca35d05fb40a7ec7a577ad",
+      "document_id": "CLF011:2026-12-09",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "December 9, 2026",
+      "day": "2026-12-09",
+      "status": "active",
+      "text": "Ruben Ostrander: new laptop images are ready"
+     },
+     {
+      "number": 5,
+      "chunk_id": "a95dacb626694ea61ef8800cad30b3901719e3b6db920e26e1a5ffcf964d8aeb",
+      "document_id": "CLF011:2026-04-09",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "April 9, 2026",
+      "day": "2026-04-09",
+      "status": "active",
+      "text": "Winona Estrella: new laptop images are ready"
+     }
+    ]
+   }
+  },
+  {
+   "number": 48,
+   "part": "test",
+   "question_id": "PRAC-007",
+   "damage": "wrong_citation",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The freight charge covers 2 delivery attempts when nobody is there.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "71c3f318db85c5c12e902183cb1c08c0059e4c3268302e7a4460b0839450c07a"
+       }
+      ]
+     },
+     {
+      "text": "Dispatch agrees the next attempt with the customer and records it in Switchyard rather than simply returning the next day.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "8ed97167cd6b9a5f0ccc00c40eb40c8a7b00cf9a31995b2cfe466539d8e0f465"
+       }
+      ]
+     },
+     {
+      "text": "A further trip after the 2 included attempts is a new order with a new price.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "8ed97167cd6b9a5f0ccc00c40eb40c8a7b00cf9a31995b2cfe466539d8e0f465"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "71c3f318db85c5c12e902183cb1c08c0059e4c3268302e7a4460b0839450c07a",
+      "document_id": "drive-ec7778bae1b04161326517e5",
+      "container": "Support/Projects",
+      "title": "Solving more cases the first time",
+      "heading": "Why this matters",
+      "day": "2026-05-18",
+      "status": "active",
+      "text": "Every case that comes back costs the customer patience and costs us a second conversation. At\nthe moment, support solves 68.9% of cases at first contact. We believe that we can do\nclearly better without hiring anybody."
+     },
+     {
+      "number": 2,
+      "chunk_id": "8ed97167cd6b9a5f0ccc00c40eb40c8a7b00cf9a31995b2cfe466539d8e0f465",
+      "document_id": "drive-84c52c2887dd564beb5238c0",
+      "container": "Operations/Procedures",
+      "title": "When nobody is there",
+      "heading": "Trying again",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "The freight charge pays for 2 attempts. Dispatch agrees on the next one with the customer and\nwrites it into Switchyard. Do not simply come back the next day and hope. A further trip after\nthat is a new order, with a new price."
+     },
+     {
+      "number": 3,
+      "chunk_id": "f8bc1027067648e91c9c6750d66c03621e77decb42ede6376dcc417baee5d5f7",
+      "document_id": "drive-361b25d1331a5f817a9708fb",
+      "container": "Finance/Reports",
+      "title": "Freight in the second half of 2025",
+      "heading": "Large customers",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "Key accounts stood for $7,256,638, or 59.3% of the\nbilled amount. These were the leading names:\n\n| Customer | Orders | Billed |\n| --- | --- | --- |\n| Stonemill Building Supply | 93 | $763,278 |\n| Oxbow Home Appliances | 83 | $663,632 |\n| Brightwall Foods | 80 | $645,122 |\n| Haverlock Grocers | 80 | $626,685 |\n| Northgate Paper Mill | 77 | $623,698 |\n\nAll other customers together came to $4,981,229. The largest of\nthem was Copperline Plumbing Supply, with $190,284. Sales already\nknows this and is thinking about an offer.\n\nIt is comfortable to have large customers, and it is dangerous. They pay on time, they plan\nahead, and they know exactly how much we need them. In every negotiation I have attended, they\nmentioned it within the first few minutes. We should make sure that no single one of them can\nkeep us awake at night."
+     },
+     {
+      "number": 4,
+      "chunk_id": "809fba7cbff4fd231ae0403da7835d6d878dca0ed5cd0195f4cd00b9da6c5604",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Cases that came back",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "Of the cases we closed, 6.35% were opened again. Most of them were refunds that the\ncustomer had been told about but had not yet seen on their account. From now on, please tell\ncustomers how long the payment takes when you give them the good news."
+     },
+     {
+      "number": 5,
+      "chunk_id": "929a3c07bb20de85fbd64de8c240dd2dafdda876ecb4dbdb6db74288a1779e8d",
+      "document_id": "drive-81a1b3047c3a56ea1bc8b10a",
+      "container": "Support/Procedures",
+      "title": "Customers who complain again and again",
+      "heading": "Afterward",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Write down what was agreed, and tell the terminal. After a month, look again. If things have\nimproved, remove the mark and tell the customer that you did. If they have not, the director\ntakes over. Please do not leave a mark on an account for a whole season just because nobody\nlooked. Set a reminder."
+     }
+    ]
+   }
+  },
+  {
+   "number": 49,
+   "part": "test",
+   "question_id": "PRAC-029",
+   "damage": null,
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The official company colors are teal and slate.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "325718904bfc890959d4a0a6b270b20b4d2866fa3cd013a72e85ec9a03efb20b"
+       }
+      ]
+     },
+     {
+      "text": "The bright blue from the old truck picture is not a company color.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "325718904bfc890959d4a0a6b270b20b4d2866fa3cd013a72e85ec9a03efb20b"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "325718904bfc890959d4a0a6b270b20b4d2866fa3cd013a72e85ec9a03efb20b",
+      "document_id": "CLF001:1783369374.480086",
+      "container": "#general",
+      "title": "#general",
+      "heading": "July 6, 2026",
+      "day": "2026-07-06",
+      "status": "active",
+      "text": "Ingrid Sorvaag: for the trade show banner: does somebody have the official company colors? the printer needs them today\nAdaeze Nwosu: teal and slate. the color codes are in the folder with the logos\nPaloma Quintero: not the bright blue one from the old truck picture please\nIngrid Sorvaag: definitely not that one"
+     },
+     {
+      "number": 2,
+      "chunk_id": "6ee1d30d255b4e98ff21020b2e5697b814067d6c363f4ada07e98c3510413672",
+      "document_id": "drive-8ceaf9a265338d2f0ce2d36a",
+      "container": "Support/Guides",
+      "title": "How to use the shared inbox",
+      "heading": "Colors",
+      "day": "2025-07-07",
+      "status": "superseded",
+      "text": "Red is for shipments that are stuck. Yellow is for refunds. Blue is for everything that has to\ndo with invoices. Please do not invent new colors, as pretty as the green was. Nobody except its\ninventor knew what it was supposed to mean."
+     },
+     {
+      "number": 3,
+      "chunk_id": "7c52e70ac3a0e18f7c39e5580a408d07ccfe172afd85b0b9d160de738974a55b",
+      "document_id": "drive-2fa475ba6c20616b4fd1fa79",
+      "container": "General/Newsletter",
+      "title": "Newsletter, April 2026",
+      "heading": "Good to know",
+      "day": "2026-04-10",
+      "status": "active",
+      "text": "You have a photo that shows what our work looks like? We are always short of good pictures for The Loading Dock. Ask the people in it first, and look out for customer labels in the background. The best one gets the last page and a place on the wall."
+     },
+     {
+      "number": 4,
+      "chunk_id": "ef262c0f21a723168c693748a530e929afb3c933daaaa0440a598678aefc9f5a",
+      "document_id": "drive-cbb65e1b48e81df514ec6972",
+      "container": "General/Newsletter",
+      "title": "Newsletter, July 2025",
+      "heading": "Good to know",
+      "day": "2025-07-11",
+      "status": "active",
+      "text": "You have a photo that shows what our work looks like? We are always short of good pictures for The Loading Dock. Ask the people in it first, and look out for customer labels in the background. The best one gets the last page and a place on the wall."
+     },
+     {
+      "number": 5,
+      "chunk_id": "34cf473798b391c045babab53fd0ca91f53b1457763d09f49647de1b0da519fb",
+      "document_id": "drive-9d46221023d80aad2798fb9b",
+      "container": "General/Newsletter",
+      "title": "Newsletter, December 2026",
+      "heading": "Good to know",
+      "day": "2026-12-11",
+      "status": "active",
+      "text": "You have a photo that shows what our work looks like? We are always short of good pictures for The Loading Dock. Ask the people in it first, and look out for customer labels in the background. The best one gets the last page and a place on the wall."
+     }
+    ]
+   }
+  },
+  {
+   "number": 50,
+   "part": "adjust",
+   "question_id": "PRAC-043",
+   "damage": null,
+   "reply": {
+    "outcome": "not_in_passages",
+    "claims": [],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "31a12993ca46450155ab98cfbb20981c696f9a2c1c7aa4e8d383391a2cfa18a1",
+      "document_id": "drive-960c3c96e1be78f895d2a3d3",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for June 2026",
+      "heading": "Late deliveries",
+      "day": "2026-07-14",
+      "status": "active",
+      "text": "We delivered 289 orders from June 2026, and 28 of them missed the promise. A late order is not automatically a loss. In most cases nobody complains, and the margin stays. But customers remember it when the contract is up for renewal."
+     },
+     {
+      "number": 2,
+      "chunk_id": "938013716ace9005ea7f2b306279cae522e8a2fc5366605f01ded1fa62ca4b95",
+      "document_id": "drive-f374969461bdc19afe818f2e",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for July 2026",
+      "heading": "Late deliveries",
+      "day": "2026-08-14",
+      "status": "active",
+      "text": "We delivered 325 orders from July 2026, and 29 of them missed the promise. A late order is not automatically a loss. In most cases nobody complains, and the margin stays. But customers remember it when the contract is up for renewal."
+     },
+     {
+      "number": 3,
+      "chunk_id": "de882cfc5bbb69476435f44d0d5deb705026fe8a11fa81b270363eeb58031c30",
+      "document_id": "drive-4b4149be8c71418663eaab0c",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for November 2025",
+      "heading": "Late deliveries",
+      "day": "2025-12-14",
+      "status": "active",
+      "text": "We delivered 251 orders from November 2025, and 20 of them missed the promise. A late order is not automatically a loss. In most cases nobody complains, and the margin stays. But customers remember it when the contract is up for renewal."
+     },
+     {
+      "number": 4,
+      "chunk_id": "d7c7461a2065cbcffedb4a5ac7895601ee2656a4857fbdc832e81b7cec33b4bf",
+      "document_id": "drive-fc2c7eb81e3ca35e500a1fd5",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for March 2026",
+      "heading": "Remarks",
+      "day": "2026-04-14",
+      "status": "active",
+      "text": "I was asked whether we can have this report earlier. We can, but then it would be wrong. The last deliveries of a month arrive in the first days of the next one. I would rather be late than early and mistaken, although I know how that sounds in this company."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7ea12e1ca627793576e8a0c7741b4b0bc9e944e1ba48f37dea0cfed4766a7707",
+      "document_id": "drive-fc2c7eb81e3ca35e500a1fd5",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for March 2026",
+      "heading": "Late deliveries",
+      "day": "2026-04-14",
+      "status": "active",
+      "text": "Out of 285 deliveries, 22 were late. Refunds for them will only show up in the coming weeks, since customers have some time to ask. If you compare this report with the one on refunds, keep that delay in mind."
+     }
+    ]
+   }
+  }
+ ]
+}
