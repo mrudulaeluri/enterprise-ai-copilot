@@ -76,6 +76,23 @@ Added after a person had graded the 50 replies, and before any judge saw them:
 2. Several cited passages can back one claim together.
 3. Simple adding or subtracting of numbers that the cited passages state counts as backed.
 
+## Clarifications before the first golden run
+
+Added after the first practice results. **No golden score existed yet.** The practice set had shown
+that the judge rejected a network name because its passage was a few months old, and called a
+right answer wrong because the reply said more than was asked.
+
+4. A lasting fact, such as a name, a place, a phone number or a rule, stays backed by an older
+   passage, unless another passage that the reply cites shows that it changed. Figures tied to a
+   period, such as budgets, rates and results, must still match their period.
+5. Extra details do not make a reply wrong if it clearly gives the expected answer to the question
+   and nothing contradicts it. Unsupported extras count only as unsupported claims. For a question
+   without an answer nothing changes: a reply that invents something is wrong.
+
+The judge's prompt was then refined with these rules. All 50 graded replies and the practice results
+were used for that, so **they no longer count as a test of the judge**. The practice set was graded
+again with the new prompt, and the older result file is kept.
+
 ## Who decides
 
 1. **Code decides first.** If the expected answer is a number, an amount, a date, a code or a name,

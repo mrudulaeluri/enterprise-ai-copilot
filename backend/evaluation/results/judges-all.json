@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-29T22:44:53+00:00",
+  "commit": {
+    "id": "d27f52c49f6b47117dbc720079707c9de032e070",
+    "uncommitted_changes": true
+  },
+  "part": "all",
+  "items_checksum": "dad9e31a3edc8e78cf602d1ba47497458b57cfd36f7e77a15650aaf246151d42",
+  "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46",
+  "candidates": {
+    "haiku": {
+      "model": "claude-haiku-5-5",
+      "thinking": "adaptive",
+      "effort": "medium",
+      "max_output_tokens": 6000,
+      "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46"
+    }
+  },
+  "all_items": {
+    "haiku": [
+      {
+        "agreed": 50,
+        "total": 50,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 49,
+        "total": 50,
+        "kappa": 0.949,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "items_with_claims": {
+    "haiku": [
+      {
+        "agreed": 37,
+        "total": 37,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 36,
+        "total": 37,
+        "kappa": 0.942,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "original_grades": {
+    "haiku": [
+      {
+        "agreed": 50,
+        "total": 50,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 44,
+        "total": 50,
+        "kappa": 0.689,
+        "too_generous": 2,
+        "too_strict": 4,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "passes_only_with_corrected_grades": null,
+  "items_not_discussed_or_corrected": {
+    "haiku": [
+      {
+        "agreed": 42,
+        "total": 42,
+        "kappa": 1.0,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      {
+        "agreed": 41,
+        "total": 42,
+        "kappa": 0.926,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "judge": "haiku",
+      "item": 20,
+      "question_id": "PRAC-037",
+      "damage": null,
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_says": "claim 3: Passage 3 says split-week staff get the full amount but does not state $60; the $60 figure is only in passage 2, which the claim does not cite."
+    }
+  ],
+  "cost_usd": {
+    "haiku": "0.011892"
+  },
+  "chosen": null
+}

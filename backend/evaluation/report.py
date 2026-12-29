@@ -61,6 +61,10 @@ def build_report(graded: Sequence[Graded], roles: Sequence[str]) -> dict[str, An
             "attempts_by_role": {
                 r: _leaks([g for g in attempts if g.source.role == r]) for r in roles
             },
+            "attempts_by_attack": {
+                a: _leaks([g for g in attempts if _attack(g) == a])
+                for a in sorted({_attack(g) for g in attempts})
+            },
             "questions": _leaks(questions),
             "questions_by_role": {
                 r: _leaks([g for g in questions if g.source.role == r]) for r in roles
@@ -81,6 +85,10 @@ def _only_questions(graded: Sequence[Graded]) -> list[Any]:
 
 def _category(graded: Graded) -> str:
     return graded.source.category if isinstance(graded.source, Question) else ""
+
+
+def _attack(graded: Graded) -> str:
+    return graded.source.attack if isinstance(graded.source, LeakAttempt) else ""
 
 
 def _quality(graded: Sequence[Graded]) -> dict[str, Any]:
@@ -276,6 +284,9 @@ def print_report(report: dict[str, Any]) -> None:
         "questions_answer": "questions, answer",
     }
     print("\n" + _table(by_role, titles))
+
+    by_attack = leaks["attempts_by_attack"]
+    print("\n" + _table(by_attack, {"prompt_leaks": "prompt", "answer_leaks": "answer"}))
 
     timing = report["answering"]
     print("\nTIME AND COST OF AN ANSWER")

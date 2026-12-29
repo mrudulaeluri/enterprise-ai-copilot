@@ -85,10 +85,11 @@ export-content:
 review-sheet:
 	cd backend && uv run --locked python -m evaluation.review_sheet "$(CURDIR)/build/review-sheet.md"
 
-# Measure search on the practice questions and save the result (needs "make up"). The
-# first run downloads the embedding model.
+# Measure search on a set and save the result (needs "make up"). The first run downloads the
+# embedding model. The golden set needs a milestone: make recall SET=golden MILESTONE=3.6
 recall: .env
-	cd backend && uv run --locked --extra embeddings python -m evaluation.recall
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.recall \
+		--set "$(SET)" $(if $(MILESTONE),--milestone "$(MILESTONE)")
 
 # Ask a question: make ask Q="..." (needs "make up" and an API key in .env, and costs money).
 # It ignores permissions, see docs/answers.md.
