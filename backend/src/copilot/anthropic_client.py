@@ -58,9 +58,11 @@ class AnthropicClient:
         thinking: ThinkingConfigParam = (
             {"type": "disabled"} if request.thinking == "disabled" else {"type": "adaptive"}
         )
-        output_config: OutputConfigParam | anthropic.Omit = anthropic.omit
+        output_config: OutputConfigParam = {}
         if request.output_schema is not None:
-            output_config = {"format": {"type": "json_schema", "schema": request.output_schema}}
+            output_config["format"] = {"type": "json_schema", "schema": request.output_schema}
+        if request.effort is not None:
+            output_config["effort"] = request.effort
         # The current models reject temperature, top_p and top_k, so they are never sent.
         try:
             message = self._client.messages.create(
@@ -69,7 +71,7 @@ class AnthropicClient:
                 system=request.system,
                 messages=messages,
                 thinking=thinking,
-                output_config=output_config,
+                output_config=output_config or anthropic.omit,
             )
         except anthropic.APIError as error:
             # "from None", because the SDK's error holds the request with the key in a header.

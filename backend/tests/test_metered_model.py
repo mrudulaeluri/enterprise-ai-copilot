@@ -1,5 +1,7 @@
 """Tests for the prices, the budgets, the record of calls and the cache."""
 
+import hashlib
+import json
 import sqlite3
 from decimal import Decimal
 from pathlib import Path
@@ -236,6 +238,7 @@ def test_identical_request_is_free(tmp_path: Path) -> None:
     [
         {"model": "claude-sonnet-5-6"},
         {"thinking": "adaptive"},
+        {"effort": "low"},
         {"max_output_tokens": 1001},
         {"system": "Be kind."},
         {"messages": request("Other").messages},
@@ -243,13 +246,25 @@ def test_identical_request_is_free(tmp_path: Path) -> None:
     ],
 )
 def test_any_change_to_the_request_is_a_new_call(tmp_path: Path, change: dict[str, object]) -> None:
-    assert len(ModelRequest.model_fields) == 6  # A new field needs a case here.
+    assert len(ModelRequest.model_fields) == 7  # A new field needs a case here.
     run = Run(tmp_path, FakeModel(reply("one"), reply("two")))
     run.model.send(request(), "test")
 
     result = run.model.send(request().model_copy(update=change), "test")
 
     assert not result.from_cache and result.reply.text == "two"
+
+
+def test_effort_is_part_of_the_cache_key(tmp_path: Path) -> None:
+    cache = ReplyCache(tmp_path)
+    plain, low = request(), request().model_copy(update={"effort": "low"})
+    cache.put("fake", plain, reply("one"))
+
+    assert cache.get("fake", low) is None
+    # The key from before the setting existed, so that older replies are still found.
+    fields = plain.model_dump(mode="json", exclude={"effort"})
+    content = json.dumps(["fake", fields], sort_keys=True)
+    assert (tmp_path / f"{hashlib.sha256(content.encode()).hexdigest()}.json").exists()
 
 
 def test_schema_failure_is_not_cached(tmp_path: Path) -> None:

@@ -92,6 +92,22 @@ def test_request_and_reply() -> None:
     }
 
 
+def test_effort_is_only_sent_when_it_is_set() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def answer(sent: httpx2.Request) -> httpx2.Response:
+        bodies.append(json.loads(sent.content))
+        return httpx2.Response(200, json=message())
+
+    client = client_for(answer)
+    client.send(request())
+    client.send(request().model_copy(update={"effort": "low", "thinking": "adaptive"}))
+
+    assert "output_config" not in bodies[0]
+    assert bodies[1]["output_config"] == {"effort": "low"}
+    assert bodies[1]["thinking"] == {"type": "adaptive"}
+
+
 @pytest.mark.parametrize(
     ("raw", "details", "expected", "detail"),
     [

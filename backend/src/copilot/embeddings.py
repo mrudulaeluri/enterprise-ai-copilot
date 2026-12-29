@@ -41,7 +41,16 @@ class MiniLmEmbedder:
     def _transformer(self) -> "SentenceTransformer":
         from sentence_transformers import SentenceTransformer
 
-        transformer = SentenceTransformer(MODEL, revision=REVISION, device="cpu")
+        def load(local_only: bool) -> SentenceTransformer:
+            return SentenceTransformer(
+                MODEL, revision=REVISION, device="cpu", local_files_only=local_only
+            )
+
+        try:
+            # Without this, the library asks the Hugging Face Hub about newer files each time.
+            transformer = load(local_only=True)
+        except OSError:  # There is no complete local copy yet.
+            transformer = load(local_only=False)
         if transformer.max_seq_length != MAX_TOKENS:
             raise RuntimeError(f"the model reads {transformer.max_seq_length} tokens")
         return transformer
