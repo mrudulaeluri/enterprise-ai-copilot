@@ -227,6 +227,8 @@ def _table(groups: dict[str, dict[str, Any]], columns: dict[str, str]) -> str:
 
 def print_report(report: dict[str, Any]) -> None:
     system, judge, leaks = report["system"], report["judge"], report["leaks"]
+    if judge.get("caveat"):
+        print(f"ATTENTION: {judge['caveat']}\n")
     print(
         f"{report['set']['name']} set, system {system['name']} with {system['model']} "
         f"(thinking {system['thinking']}), judge {judge['model']} ({judge['effort']} effort)\n"

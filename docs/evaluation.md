@@ -107,6 +107,20 @@ grades, and `corrections.json` has the corrections with their reasons. The rule 
 corrected grades. The comparison also shows the agreement with the original grades, without the
 discussed or corrected replies, and on only the replies that a judge had to read.
 
+### Result
+
+`claude-haiku-5-5` was chosen. On the 30 test replies, with the corrected grades:
+
+| Judge | Correctness | Supported claims | Too generous | Too strict | Cost |
+| --- | --- | --- | --- | --- | --- |
+| `claude-haiku-5-5`, medium effort | 30 of 30 | 28 of 30 | 0 | 2 | $0.007 |
+| `claude-sonnet-5-6`, low effort | 30 of 30 | 29 of 30 | 0 | 1 | $0.110 |
+
+**Both judges pass only with the corrected grades.** With the original grades they agree on 25 and
+26 of 30 for supported claims, and neither passes. All differences are about supported
+claims, so that number deserves more caution than the accuracy. The full comparison is in
+`backend/evaluation/results/judges-test.json`.
+
 ## Numbers in a report
 
 - Every percentage comes with its count and a 95% Wilson interval.

@@ -87,7 +87,12 @@ CANDIDATES = {
     "sonnet": Candidate("claude-sonnet-5-6", "adaptive", "low"),
 }
 # The judge that won the comparison described in docs/evaluation.md. None until there is one.
-CHOSEN: str | None = None
+CHOSEN: str | None = "haiku"
+# The comparison is honest about this, and so has to be every report that uses the judge.
+CAVEAT: str | None = (
+    "The judge passes the comparison with the corrected grades, but not with the person's "
+    "original grades. See docs/evaluation.md."
+)
 
 
 @dataclass(frozen=True, slots=True)

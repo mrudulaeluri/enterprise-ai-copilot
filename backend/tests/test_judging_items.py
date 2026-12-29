@@ -17,7 +17,7 @@ from evaluation.correctness import decide_by_code
 from evaluation.damage import _ADDITIONS, _INVENTIONS
 from evaluation.grading_page import page
 from evaluation.human_grades import GradesError, HumanGrades, parse
-from evaluation.judge import CHOSEN, ClaimVerdict, Verdict
+from evaluation.judge import CAVEAT, CHOSEN, ClaimVerdict, Verdict
 from evaluation.judging_items import Item, ItemFile, task_of
 from evaluation.questions import QuestionSets, data_directory
 from larkfield.validation import contains_term
@@ -227,6 +227,12 @@ def test_a_judge_is_only_used_after_the_comparison(file: ItemFile) -> None:
         assert CHOSEN is None
     else:
         assert json.loads(results.read_text(encoding="utf-8"))["chosen"] == CHOSEN
+
+
+def test_every_report_says_if_the_judge_depends_on_the_corrections() -> None:
+    path = data_directory().joinpath("..", "results", "judges-test.json")
+    depends = json.loads(path.read_text(encoding="utf-8"))["passes_only_with_corrected_grades"]
+    assert (CHOSEN in depends) == (CAVEAT is not None)
 
 
 def test_model_of_an_item_has_no_hint_for_the_judge(file: ItemFile, sets: QuestionSets) -> None:

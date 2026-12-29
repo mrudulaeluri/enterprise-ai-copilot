@@ -216,7 +216,7 @@ def main() -> int:
     winner = choose(scores, costs) if part == "test" else None
     depends = [n for n in scores if passes(scores[n]) and not passes(original[n])]
     if part == "test" and depends:
-        print(f"\nATTENTION: {', '.join(depends)} passes only with the corrected grades.")
+        print(f"\nATTENTION: only with the corrected grades, these pass: {', '.join(depends)}")
     head = f"{'agreed':>10}{'kappa':>8}{'too generous':>14}{'too strict':>12}{'no verdict':>12}"
     for title, group in (
         (f"All {len(items)} items, corrected grades (the rule uses these)", scores),

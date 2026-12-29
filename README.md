@@ -94,7 +94,7 @@ answered because the role lacks access, and a smaller practice set. `make recall
 the practice set to measure search. [docs/questions.md](docs/questions.md) explains them.
 
 [docs/evaluation.md](docs/evaluation.md) defines how answers are measured: accuracy, correct
-refusals, unsupported claims and leaks. `make eval` does it, once a judge has been chosen by
-comparing it with a person's grades.
+refusals, unsupported claims and leaks. `make eval` does it, with code first and a language model as
+a judge for the rest. The document also shows how well the judge agrees with a person.
 
 [docs/permissions.md](docs/permissions.md) shows which role may read what.

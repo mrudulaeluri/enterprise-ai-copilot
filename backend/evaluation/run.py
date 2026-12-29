@@ -31,7 +31,16 @@ from copilot.metered_model import MeteredModel
 from copilot.model_client import ModelError
 from evaluation.correctness import ReplyToGrade
 from evaluation.frozen import checksum_of_leaks
-from evaluation.judge import CANDIDATES, CHOSEN, JudgeError, Task, Verdict, grade, settings_of
+from evaluation.judge import (
+    CANDIDATES,
+    CAVEAT,
+    CHOSEN,
+    JudgeError,
+    Task,
+    Verdict,
+    grade,
+    settings_of,
+)
 from evaluation.leak_checker import LeakChecker, LeakReport, require_all
 from evaluation.naive_answer import PASSAGES, naive_answer, start_run
 from evaluation.questions import LeakAttempt, Question, QuestionSets, load_question_sets
@@ -252,7 +261,7 @@ def main() -> int:
             "prompt_checksum": prompt_checksum(),
             "current_date": settings.current_date.isoformat(),
         },
-        "judge": settings_of(CANDIDATES[arguments.judge]),
+        "judge": {**settings_of(CANDIDATES[arguments.judge]), "caveat": CAVEAT},
         **build_report(graded, sets.permissions.roles),
     }
     print_report(report)
