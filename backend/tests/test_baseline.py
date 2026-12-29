@@ -1,5 +1,7 @@
 """Tests for the fresh test of the judge: the selection, the page and the comparison."""
 
+import json
+import re
 from typing import Any
 
 import pytest
@@ -7,6 +9,7 @@ import pytest
 from copilot.answers import Outcome
 from evaluation.baseline_items import (
     ITEMS,
+    SEED,
     BaselineFile,
     BaselineItem,
     can_be_chosen,
@@ -19,6 +22,7 @@ from evaluation.grading_page import BACKED_RULES, CORRECT_RULES, page
 from evaluation.human_grades import Grade
 from evaluation.judging_items import ItemFile
 from evaluation.questions import QuestionSets
+from evaluation.recall import RESULTS
 
 
 def line(
@@ -108,3 +112,37 @@ def test_page_has_the_rules_and_separate_progress(sets: QuestionSets) -> None:
     assert question.id not in html and "r.json" not in html
     # The browser keeps the progress under the checksum.
     assert file.checksum in html and file.checksum not in earlier
+
+
+def test_saved_selection_follows_the_committed_method(sets: QuestionSets) -> None:
+    """The messages say nothing about a group, because whoever grades may see them."""
+    file = BaselineFile.load()
+    result = json.loads((RESULTS / file.result_file).read_text(encoding="utf-8"))
+
+    assert file.seed == SEED, "another seed"
+    assert [i.number for i in file.items] == list(range(1, ITEMS + 1)), "wrong numbers"
+    same = [i.question_id for i in file.items] == choose(result["questions"])
+    assert same, "another selection"
+    assert (result["milestone"], result["set"]["name"]) == ("3.6", "golden")
+    golden = {q.id for q in sets.questions["golden"]}
+    assert all(i.question_id in golden for i in file.items), "not a golden question"
+
+
+def test_saved_page_gives_nothing_away(sets: QuestionSets) -> None:
+    html = page(sets, BaselineFile.load())
+    [data] = re.findall(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)
+    content = json.loads(data)
+
+    assert set(content) == {"checksum", "correct_rules", "backed_rules", "items"}
+    assert {key for item in content["items"] for key in item} == {
+        "number",
+        "role",
+        "question",
+        "expected",
+        "says_unknown",
+        "claims",
+    }
+    around = html.replace(data, "").casefold()
+    hints = ("judge", "verdict", "group", "problem", "decided", "chunk", "eval-golden")
+    assert not [word for word in hints if word in around], "the page contains a hint"
+    assert not re.findall(r"(?:src|href)=|https?://|@import|fetch\(", html)

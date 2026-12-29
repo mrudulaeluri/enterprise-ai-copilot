@@ -1,0 +1,2696 @@
+{
+ "seed": 36001,
+ "result_file": "eval-golden-naive-20261229T225105Z.json",
+ "items": [
+  {
+   "number": 1,
+   "question_id": "GOLD-092",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "As of March 5, 2026, the average tenure across all employees is 5.35 years.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "0a70acc9d2739eaa17c35b665cbbaa22a5016a1f75bf4662f934dc17d46a26e3"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "0a70acc9d2739eaa17c35b665cbbaa22a5016a1f75bf4662f934dc17d46a26e3",
+      "document_id": "CLF010:1772741817.618394",
+      "container": "#people-confidential",
+      "title": "#people-confidential",
+      "heading": "March 5, 2026",
+      "day": "2026-03-05",
+      "status": "active",
+      "text": "Leonie Farquhar: preparing slides about how long people stay with us. do we have a current average?\nFelicity Nakagawa: give me a second\nFelicity Nakagawa: 5.35 years, everybody included\nLeonie Farquhar: not bad at all for this industry"
+     },
+     {
+      "number": 2,
+      "chunk_id": "c6903ed942cda65c55ce20909a1b752e6ade263d21eafcaf3c82234d68bf48bd",
+      "document_id": "drive-c7e0f9399f352fad83ea1891",
+      "container": "People/Reports",
+      "title": "Why people leave us",
+      "heading": "What people tell us",
+      "day": "2026-11-09",
+      "status": "active",
+      "text": "We talk to everyone who leaves. The reason that comes up most is unpredictable weekend schedules. People can live\nwith working on a Saturday. What they cannot live with is finding out about it on a Thursday,\nfor the third time in a month."
+     },
+     {
+      "number": 3,
+      "chunk_id": "51638c539acd9833d4a139064e79e182e2087e30c07997720f2c453cbb592e34",
+      "document_id": "CLF010:1776355124.670998",
+      "container": "#people-confidential",
+      "title": "#people-confidential",
+      "heading": "April 16, 2026",
+      "day": "2026-04-16",
+      "status": "active",
+      "text": "Leonie Farquhar: how long does it take us to fill a job these days? Desmond asked\nMireille Fontaine: honestly it feels like forever, but the average is 47.5 days\nLeonie Farquhar: ok, that's something we can work on"
+     },
+     {
+      "number": 4,
+      "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "Our targets",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "For the phone, we want to pick up within 42.5 seconds. In the chat, a customer should see the\nfirst reply from a person within 87.5 seconds. Emails get a first real answer within 135 minutes.\nIt used to be 165 minutes, and the shorter time became possible when we began to sort the\nqueue by age."
+     },
+     {
+      "number": 5,
+      "chunk_id": "5572e44df7a0feb7669c023a64a680e8eb7b1877f12e881a15b17c019d882891",
+      "document_id": "drive-062c75b2248f4a0ba369a5ff",
+      "container": "General/Newsletter",
+      "title": "Newsletter, June 2026",
+      "heading": "People",
+      "day": "2026-06-12",
+      "status": "active",
+      "text": "Congratulations to the new parents in Pittsburgh, who are getting less sleep than our night drivers. If you are expecting, too, the policy on time away explains your leave of 10.5 weeks. The People team also keeps a box of tiny vests, which look exactly like ours."
+     }
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "question_id": "GOLD-102",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "A standard trailer takes 26 pallets side by side in a single layer.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "4f83c289744fb1d01f30cabbf425dc82a8b3605656cdf3b9fe8aa7f74cd2cb30"
+       }
+      ]
+     },
+     {
+      "text": "Larkfield Logistics owns 18 refrigerated trailers that can keep freight cold.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "e8c146117a10e6030090521f6bc458594332458d2d22619a0b56d6d7e574761b"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "e8c146117a10e6030090521f6bc458594332458d2d22619a0b56d6d7e574761b",
+      "document_id": "drive-1c13e930c8b4a57052377956",
+      "container": "Operations/Reference",
+      "title": "What is in our fleet",
+      "heading": "Trailers",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "Trailers are counted separately, because they do not have an engine and wander between\nterminals. Some of them can keep freight cold: we own 18 refrigerated trailers. Please do not use a cold\ntrailer for dry goods unless dispatch agrees. We are always short of them in summer."
+     },
+     {
+      "number": 2,
+      "chunk_id": "4f83c289744fb1d01f30cabbf425dc82a8b3605656cdf3b9fe8aa7f74cd2cb30",
+      "document_id": "drive-13cf13c13caa8346b4807adb",
+      "container": "Operations/Training",
+      "title": "How to build a good pallet",
+      "heading": "Loading a trailer",
+      "day": "2026-06-15",
+      "status": "active",
+      "text": "A standard trailer takes 26 pallets side by side in a single layer. Put weight over the axles\nand leave no gaps in the middle. If you have to leave a gap, block it with an empty pallet."
+     },
+     {
+      "number": 3,
+      "chunk_id": "8076f994a173cce5156ac46621dd7d67d5de88f8c643e2d8ba179757ec7ed998",
+      "document_id": "drive-568d4d40fccf1e400cf8f8d2",
+      "container": "Finance/Reports",
+      "title": "Results for fiscal year 2025",
+      "heading": "What to take from it",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "We earn our money with full trailers. Whenever a trailer leaves with empty floor, the margin of\nthat trip is gone. The most valuable thing that a planner can do for the result is to wait a\nlittle longer for the last pallet, as long as the promise to the customer holds."
+     },
+     {
+      "number": 4,
+      "chunk_id": "d2ab51afeb9ad2f54aad16f0b470b798da75938a9a6fdca4f6ed4ea352203225",
+      "document_id": "drive-e337e6af55392dcc877c90fb",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Indianapolis, October 2025",
+      "heading": "Freight on the floor",
+      "day": "2025-10-26",
+      "status": "active",
+      "text": "The mix has changed. We see fewer full pallets and more long, awkward things that do not stack. They fill a trailer long before it is heavy. I have asked the planners to pair them with dense freight, and the first tries looked promising."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7c210be666c2bcca00035606f9c2d131dda2b4a85619f47ec0d2008ced814e3e",
+      "document_id": "CLF004:1774367046.442721",
+      "container": "#dispatch",
+      "title": "#dispatch",
+      "heading": "March 24, 2026",
+      "day": "2026-03-24",
+      "status": "active",
+      "text": "Callum Redfern: for my project: how many trailers do we own? I counted the ones in Columbus and got lost\nHarriet Dunleavy: 126 trailers of all types. and no, they are never all in the same place, don't try to count them\nCallum Redfern: I drew a map and everything :(\nGretchen Viklund: keep the map, we need one of the yard up here"
+     }
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "question_id": "GOLD-084",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The double-printing labels problem is a known issue, Issue WP-1186, that happens after a page is reloaded during printing.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c"
+       }
+      ]
+     },
+     {
+      "text": "The permanent repair has not shipped yet and must wait for the next larger update.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c"
+       }
+      ]
+     },
+     {
+      "text": "As a workaround, press the 'Reset Manifest View' button in the portal admin view, wait a moment, then print again.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "c3e29f2838bbcc3911d59a172f8b4fe4c98aea819c3da19f631ae9652c0a8a8b"
+       }
+      ]
+     },
+     {
+      "text": "The reset clears the queue so the next label prints normally.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "ce7369afe01e95ba03acfa5dc68e2369fea5025d344e2d88fff46122bc36b9e1"
+       }
+      ]
+     },
+     {
+      "text": "If a double label has already been used, tell dispatch, because the same pallet may now exist as a pair on paper.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "ce7369afe01e95ba03acfa5dc68e2369fea5025d344e2d88fff46122bc36b9e1"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "ab6df470c40f949eec2d7c74d29e9ee6cf04f53b1df65473b5ca3ca43810709c",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "Labels that print double",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Some customers get every label from the portal a second time. The problem is known as\nIssue WP-1186. It happens after a page is reloaded during printing. The developers have found the\ncause, but the repair has to wait for the next larger update."
+     },
+     {
+      "number": 2,
+      "chunk_id": "c3e29f2838bbcc3911d59a172f8b4fe4c98aea819c3da19f631ae9652c0a8a8b",
+      "document_id": "CLF007:1776869476.462397",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "April 22, 2026",
+      "day": "2026-04-22",
+      "status": "active",
+      "text": "Tamsin Oyelaran: another customer with labels printing double. is there a trick or do I send it to IT?\nKenji Albright: there's a button in the portal admin view: Reset Manifest View\nTamsin Oyelaran: that's a name only a developer could love\nKenji Albright: press it, wait a moment, print again. works every time"
+     },
+     {
+      "number": 3,
+      "chunk_id": "ce7369afe01e95ba03acfa5dc68e2369fea5025d344e2d88fff46122bc36b9e1",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "What to tell the customer",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "There is a workaround inside the portal, and the support channel can walk you through it. It\nclears the queue, and the next label prints normally. If the double label has already been used,\ntell dispatch, because the same pallet may now exist as a pair on paper."
+     },
+     {
+      "number": 4,
+      "chunk_id": "3968289c42375138c2724875e5f882246b7866764efa54e643b5505e1ab82a86",
+      "document_id": "drive-df449b844f74d32296f36403",
+      "container": "Support/Incidents",
+      "title": "Known problems in the customer portal",
+      "heading": "Adding a new problem",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Before you report something new, search the list. If it is not there, write down the steps that\nlead to it, the browser and the time. A picture of the screen helps more than a long\ndescription."
+     },
+     {
+      "number": 5,
+      "chunk_id": "96d2ee926e96bae0c464ffd648af203f6e91f8456e5d425fa1e119bf6fae8ed5",
+      "document_id": "drive-a79c080aa265e33f3c060ee8",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Louisville, November 2025",
+      "heading": "Building and equipment",
+      "day": "2025-11-26",
+      "status": "active",
+      "text": "We now have better light over the packing tables. It sounds like a detail, but the number of wrong labels went down at once. If you have dark corners in your building, look into them, in both senses. The electrician is happy to do others."
+     }
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "question_id": "GOLD-036",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "A call review is passed with 87.5 points or more.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "dc7a31ad553490f161f96a2836b53068cc10d39e5a14f0e55c5e30d2ed601960"
+       },
+       {
+        "number": 4,
+        "chunk_id": "8e4d9536b535015d41cc0393f49b2193ebfabeeb3e52b6b1cf9259dd1f4bf08d"
+       }
+      ]
+     },
+     {
+      "text": "Scoring below 87.5 points leads to a personal talk, not job loss; nobody loses their job over a single bad call.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "dc7a31ad553490f161f96a2836b53068cc10d39e5a14f0e55c5e30d2ed601960"
+       },
+       {
+        "number": 2,
+        "chunk_id": "cde62ce89f7335c9ad3d0a462a837fcf9cd849ecc9341348295d05b5b63af2ee"
+       },
+       {
+        "number": 3,
+        "chunk_id": "a177147aeaeb7ea5290ce800c2edbc3f3b25305b5a70f4d3716a947c1b27e32b"
+       },
+       {
+        "number": 4,
+        "chunk_id": "8e4d9536b535015d41cc0393f49b2193ebfabeeb3e52b6b1cf9259dd1f4bf08d"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "dc7a31ad553490f161f96a2836b53068cc10d39e5a14f0e55c5e30d2ed601960",
+      "document_id": "drive-f6295eccf1e99a8cdca1a035",
+      "container": "Support/Policies",
+      "title": "How we review calls",
+      "heading": "The score",
+      "day": "2026-06-29",
+      "status": "active",
+      "text": "A review is passed with 87.5 points or more. Nobody loses their job over a single bad call. If\nthe same weakness shows up several times, the team lead plans some training with the agent and\nlistens again after a month."
+     },
+     {
+      "number": 2,
+      "chunk_id": "cde62ce89f7335c9ad3d0a462a837fcf9cd849ecc9341348295d05b5b63af2ee",
+      "document_id": "drive-c17b24d3d16973e42a18cbfb",
+      "container": "Support/Call quality",
+      "title": "Call quality notes, December 2025",
+      "heading": "Training",
+      "day": "2025-12-19",
+      "status": "active",
+      "text": "Everyone who scored below 87.5 points gets a personal talk, and nobody has to be afraid of it. We listen to the call together, and the agent speaks first. In most cases, they notice what we noticed, and a few things on top of it."
+     },
+     {
+      "number": 3,
+      "chunk_id": "a177147aeaeb7ea5290ce800c2edbc3f3b25305b5a70f4d3716a947c1b27e32b",
+      "document_id": "drive-5565a6ace3c3f1b7839159f1",
+      "container": "Support/Call quality",
+      "title": "Call quality notes, June 2026",
+      "heading": "Training",
+      "day": "2026-06-19",
+      "status": "active",
+      "text": "Everyone who scored below 87.5 points gets a personal talk, and nobody has to be afraid of it. We listen to the call together, and the agent speaks first. In most cases, they notice what we noticed, and a few things on top of it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "8e4d9536b535015d41cc0393f49b2193ebfabeeb3e52b6b1cf9259dd1f4bf08d",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Learning",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Look things up in the Lantern Shelf and improve what you find. Listen to your own calls once in a\nwhile. The quality team reviews a sample every month, and a review is passed with 87.5 points.\nIf you score lower, somebody will sit down with you, and it will be a conversation about calls\nand not about your job.\n\nShare what works. If a sentence of yours has calmed a customer down, the others would like to\nsteal it."
+     },
+     {
+      "number": 5,
+      "chunk_id": "15a707c946f7312d60679ffa8b34ec9d530cfdded3e0530234ee8581eaceed0a",
+      "document_id": "drive-27b9f45b76cfc6210663ab29",
+      "container": "Support/Digests",
+      "title": "Support digest, April 27, 2026",
+      "heading": "Tips from the team",
+      "day": "2026-04-27",
+      "status": "active",
+      "text": "Take the pause that you are entitled to after a hard call. Walk to the window. The queue will survive it. Several of us thought that we were being strong when we went on at once, and the next caller paid for it every single time."
+     }
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "question_id": "GOLD-027",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The support director can approve refunds up to $12,750 per order.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ddfd25a5ae9129da253c3650770c8791c3f0bdf56e2539372edcc01174d865dd"
+       },
+       {
+        "number": 5,
+        "chunk_id": "06a08377766ca39dd7161ce1a2901f6f1a100bb6e72ad64733c0413bfdbc5f39"
+       }
+      ]
+     },
+     {
+      "text": "Refunds above the director's limit go to finance, after the case is prepared.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ddfd25a5ae9129da253c3650770c8791c3f0bdf56e2539372edcc01174d865dd"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "ddfd25a5ae9129da253c3650770c8791c3f0bdf56e2539372edcc01174d865dd",
+      "document_id": "drive-239f8e31841b45d955b9dca8",
+      "container": "Support/Policies",
+      "title": "Who may approve a refund",
+      "heading": "Team lead and director",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Anything above that goes to the team lead, who can decide up to $4,650 per order. Larger\nrefunds, up to $12,750, are for the director. Beyond the limit of the director, we prepare\nthe case and finance decides. That is rare, and it usually involves a whole trailer."
+     },
+     {
+      "number": 2,
+      "chunk_id": "0909c6747c03bc4d31a93947cbeeb1f5bbf9f38db022dd956979f1c40c2e22ce",
+      "document_id": "drive-fd181f310816c9ccb9769b41",
+      "container": "Support/Memos",
+      "title": "Refund limits for the support team",
+      "heading": "Please read this one",
+      "day": "2025-08-18",
+      "status": "superseded",
+      "text": "Last week a customer was told by one agent that a refund was approved and by another that it was\nnot. Both of them meant well. To avoid a repeat, here is who may decide what."
+     },
+     {
+      "number": 3,
+      "chunk_id": "341d6c0a958da3f116ea069dee67feba3150e60fd0a42c07e6420cf104f17564",
+      "document_id": "drive-fd181f310816c9ccb9769b41",
+      "container": "Support/Memos",
+      "title": "Refund limits for the support team",
+      "heading": "The limits",
+      "day": "2025-08-18",
+      "status": "superseded",
+      "text": "As a specialist you may approve up to $1,150 per order. Above that, you bring the case to\nme, and I can go up to $4,650. For anything larger, I take it to our director. Please do\nnot tell the customer that it \"should be fine\" while you wait for an answer."
+     },
+     {
+      "number": 4,
+      "chunk_id": "c904102c8759173f6e8f938c5ef9bf39124509cf61ce56479b1392ef2e2eec49",
+      "document_id": "drive-fd181f310816c9ccb9769b41",
+      "container": "Support/Memos",
+      "title": "Refund limits for the support team",
+      "heading": "If I am not there",
+      "day": "2025-08-18",
+      "status": "superseded",
+      "text": "Kenji stands in for me. If neither of us can be reached, call the director. Nobody will be\nannoyed. A wrong promise costs us a lot more than an interrupted meeting, and it is much harder\nto take back. Thank you for reading to the end."
+     },
+     {
+      "number": 5,
+      "chunk_id": "06a08377766ca39dd7161ce1a2901f6f1a100bb6e72ad64733c0413bfdbc5f39",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Refunds",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "You decide on up to $1,375 per order. Your team lead decides on up to $4,650, and the\ndirector on up to $12,750. If you need a decision from above, prepare it so well that the\nanswer can be a single word.\n\nWhen you say no, use Template RD-452 and name the rule. Do not hide behind \"company policy\". Say\nwhat the rule is there for. Customers accept a no far more often than you might think, but only\nwhen they can follow it.\n\nApproved refunds are paid with the Thursday Ledger Run. Tell the customer that it can take some days\nuntil the money shows up on their account. Otherwise they will call again, and they will be\nright to do so."
+     }
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "question_id": "GOLD-129",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Running a truck costs $2.874 per mile as of the current figure.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "58eed65258640f11718bc405dcb558e269465812c61b622e0f18abcadd931e57"
+       }
+      ]
+     },
+     {
+      "text": "The per-mile figure covers fuel, the driver, repairs, tires, insurance and the lease, but not the office, terminals or other costs that continue when the truck is idle.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "58eed65258640f11718bc405dcb558e269465812c61b622e0f18abcadd931e57"
+       }
+      ]
+     },
+     {
+      "text": "The previous figure of $2.791 per mile is superseded.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "5b18aafcd06636cb5439dd8efefbac2a37e0873e98652b6e35b52cb224a0a834"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "58eed65258640f11718bc405dcb558e269465812c61b622e0f18abcadd931e57",
+      "document_id": "drive-2a714443799bf461271ab66d",
+      "container": "Finance/Reports",
+      "title": "What a mile costs us",
+      "heading": "The number",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "Running a truck for one mile costs us $2.874. Last year it was $2.791. The\nfigure contains fuel, the driver, repairs, tires, insurance and the lease. It does not contain\nthe office, the terminals or anything that would still cost money if the truck stood still."
+     },
+     {
+      "number": 2,
+      "chunk_id": "5ffe0b19f11214ca1dad54c8ad0231f8ef6a36ec017338d349f7fd14cca54d84",
+      "document_id": "drive-f6d5eb76a9058fe45abab530",
+      "container": "Finance/Reports",
+      "title": "Cost per mile, worksheet notes",
+      "heading": "What we left out",
+      "day": "2025-09-08",
+      "status": "superseded",
+      "text": "Offices, terminals and people who do not drive are not part of it. They have to be covered by\nthe margin on top. If you price a trip at this figure and nothing more, we lose money on it,\nonly more slowly than if you had guessed."
+     },
+     {
+      "number": 3,
+      "chunk_id": "5b18aafcd06636cb5439dd8efefbac2a37e0873e98652b6e35b52cb224a0a834",
+      "document_id": "drive-f6d5eb76a9058fe45abab530",
+      "container": "Finance/Reports",
+      "title": "Cost per mile, worksheet notes",
+      "heading": "The figure",
+      "day": "2025-09-08",
+      "status": "superseded",
+      "text": "At present, one mile costs us $2.791. We took all the costs that depend on driving and\ndivided them by all the miles in the vehicle logs. Miles without freight are included, because\nwe pay for them just the same."
+     },
+     {
+      "number": 4,
+      "chunk_id": "7f35c32ed7ee1547e98d5d896cd326b8ce2a50a336f4dc300dcf92214b16a042",
+      "document_id": "drive-2a714443799bf461271ab66d",
+      "container": "Finance/Reports",
+      "title": "What a mile costs us",
+      "heading": "How to use it",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "Use it to judge whether a trip makes sense. A return trip that pays a little more than its fuel\ncan still be right, since the truck has to come home anyway. A long detour for a small pallet\nhardly ever is, even when the customer is a pleasant one."
+     },
+     {
+      "number": 5,
+      "chunk_id": "110734012deed1b6345bc0ba4ba4947a732a9dbdce0cf64f9eef70cab6ebaf7f",
+      "document_id": "drive-2a714443799bf461271ab66d",
+      "container": "Finance/Reports",
+      "title": "What a mile costs us",
+      "heading": "A warning",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "This is an average. A van in the city and a tractor on the interstate have little in common. If\nyou need the figure for a decision about a single lane, ask me, and I will work it out for you.\nIt takes me an afternoon. Please bring the lane and the season."
+     }
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "question_id": "GOLD-019",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Pallets taller than 84 inches need a talk with dispatch before they are accepted.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "0005b6540d02ea622456d537565b6af630f7c0d069aa4820c751691022ea012a"
+       }
+      ]
+     },
+     {
+      "text": "The height limit for pallets is 84 inches.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "0005b6540d02ea622456d537565b6af630f7c0d069aa4820c751691022ea012a"
+       },
+       {
+        "number": 2,
+        "chunk_id": "0426319b7bdc4d6a364d330d587e7c546fc52172890589333f44e047be6614c4"
+       },
+       {
+        "number": 3,
+        "chunk_id": "69fe0874640376b8373fc34973b117273d19a0e692e925adaa3073f3773d6eac"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "0005b6540d02ea622456d537565b6af630f7c0d069aa4820c751691022ea012a",
+      "document_id": "drive-87963b605882f7f6f224d013",
+      "container": "Operations/Guides",
+      "title": "Terminal operations manual",
+      "heading": "Pallets",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "We accept pallets of up to 2,200 pounds and a height of 84 inches. Anything that is larger\nneeds a talk with dispatch before it is accepted. Do not send the customer away. Find out what\nis possible.\n\nIf a pallet is badly built, rebuild it if you can do so in a few minutes, and note it on the\norder. If it takes longer, call support, who will ask the customer. Never send a pallet on that\nyou would not want to stand beside."
+     },
+     {
+      "number": 2,
+      "chunk_id": "0426319b7bdc4d6a364d330d587e7c546fc52172890589333f44e047be6614c4",
+      "document_id": "drive-93480583495a6d01dc2d146c",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in October 2026",
+      "heading": "Reports since the last meeting",
+      "day": "2026-10-18",
+      "status": "active",
+      "text": "A pallet tipped over while it was being wrapped. Nobody stood behind it, by luck and not by plan. It was too high for its base. The limit is 84 inches, and tall pallets need a wider footprint. The wrapping table has been moved away from the walkway."
+     },
+     {
+      "number": 3,
+      "chunk_id": "69fe0874640376b8373fc34973b117273d19a0e692e925adaa3073f3773d6eac",
+      "document_id": "drive-39fc9986325906185661e363",
+      "container": "Operations/Safety meetings",
+      "title": "Safety meetings in May 2026",
+      "heading": "Reports since the last meeting",
+      "day": "2026-05-18",
+      "status": "active",
+      "text": "A pallet tipped over while it was being wrapped. Nobody stood behind it, by luck and not by plan. It was too high for its base. The limit is 84 inches, and tall pallets need a wider footprint. The wrapping table has been moved away from the walkway."
+     },
+     {
+      "number": 4,
+      "chunk_id": "2fdb0b3122edff3fd79e81d080b1185e12c373798463c942aa46fd6c552fafb9",
+      "document_id": "drive-ff17e110bb67cb215b9c4c66",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Toledo, November 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-11-26",
+      "status": "active",
+      "text": "The mix has changed. We see fewer full pallets and more long, awkward things that do not stack. They fill a trailer long before it is heavy. I have asked the planners to pair them with dense freight, and the first tries looked promising."
+     },
+     {
+      "number": 5,
+      "chunk_id": "215e987f5675b04a5b404f841dd1dfc2a2c1b25bd1fd067d6302007d121d0f82",
+      "document_id": "drive-44745d7286a7ca3d5a1a8e44",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Louisville, September 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-09-26",
+      "status": "active",
+      "text": "The mix has changed. We see fewer full pallets and more long, awkward things that do not stack. They fill a trailer long before it is heavy. I have asked the planners to pair them with dense freight, and the first tries looked promising."
+     }
+    ]
+   }
+  },
+  {
+   "number": 8,
+   "question_id": "GOLD-127",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Since July 2026, a customer whose delivery was late may receive a credit of 8.25% of the freight charge.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "2f0d1893c61e4c53c56265be9598e130891d43f5f40958892bba7941d89c33a9"
+       }
+      ]
+     },
+     {
+      "text": "Before July 2026 the late-delivery credit was 6.75% of the freight charge; this rate is superseded.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "017973bb01f09ae05b56c8b9a76a28c76ea4ad26103ace05b890e8eb41af3639"
+       },
+       {
+        "number": 3,
+        "chunk_id": "2f0d1893c61e4c53c56265be9598e130891d43f5f40958892bba7941d89c33a9"
+       }
+      ]
+     },
+     {
+      "text": "The credit is not automatic; the customer has to ask for it.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "2f0d1893c61e4c53c56265be9598e130891d43f5f40958892bba7941d89c33a9"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "017973bb01f09ae05b56c8b9a76a28c76ea4ad26103ace05b890e8eb41af3639",
+      "document_id": "drive-3b55c477f7a1467d75fc30aa",
+      "container": "Support/Memos",
+      "title": "Credits for late deliveries",
+      "heading": "The rule",
+      "day": "2025-09-29",
+      "status": "active",
+      "text": "If the freight missed its promise and the customer asks, they receive a credit of 6.75% of\nthe freight charge. The surcharge and any extra services are not part of the calculation. The\ncredit goes to the account of the customer and not back to a card or a bank."
+     },
+     {
+      "number": 2,
+      "chunk_id": "2303bf9483ce8a31db1cc94530a04f595d54cd11df644736fd4bbadb55f21784",
+      "document_id": "drive-361b25d1331a5f817a9708fb",
+      "container": "Finance/Reports",
+      "title": "Freight in the second half of 2025",
+      "heading": "Deliveries",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "Of 1,547 deliveries, 128 were late. That is\n8.3%. The share was 8.3% for economy,\n7.7% for standard and 9.7%\nfor express.\n\nLate freight costs us more than the credit that we give. Somebody calls the customer, somebody\nlooks for the pallet and somebody writes a report. None of this shows up here. I have asked\nsupport to note the time for a sample of cases, so that we can put a price on it in the next\nreview."
+     },
+     {
+      "number": 3,
+      "chunk_id": "2f0d1893c61e4c53c56265be9598e130891d43f5f40958892bba7941d89c33a9",
+      "document_id": "drive-d97c3c3571a255421f48e18c",
+      "container": "Support/Policies",
+      "title": "Credits for late and lost freight",
+      "heading": "Late deliveries",
+      "day": "2026-11-02",
+      "status": "active",
+      "text": "From July 2026, a customer whose delivery was late may receive a credit of 8.25% of the\nfreight charge. Before that the rate was 6.75%. The credit is not automatic.\nSomebody has to ask for it, but if you see a late order while you talk to a customer, tell them\nthat they can."
+     },
+     {
+      "number": 4,
+      "chunk_id": "f45a58265858f676a35de419555d0a664db04135f12e564e7deb85232122af16",
+      "document_id": "drive-2670e33a5247a9f86b3e1a69",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for January 2026",
+      "heading": "Late deliveries",
+      "day": "2026-02-14",
+      "status": "active",
+      "text": "The share of deliveries that were on time was 89.8%. Standard freight was late in 10.0% of the cases. The terminals have the details. I only add up the result, and I know that it is easier to count trucks than to move them."
+     },
+     {
+      "number": 5,
+      "chunk_id": "b58edcd126985d8660a13e16c79e4edca8e2d7cf4142476a51d0fa2ac459d005",
+      "document_id": "drive-ca9222863bea505cc801d3b7",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for September 2025",
+      "heading": "Late deliveries",
+      "day": "2025-10-14",
+      "status": "active",
+      "text": "The share of deliveries that were on time was 94.5%. Standard freight was late in 5.8% of the cases. The terminals have the details. I only add up the result, and I know that it is easier to count trucks than to move them."
+     }
+    ]
+   }
+  },
+  {
+   "number": 9,
+   "question_id": "GOLD-123",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The Columbus warehouse covers 118,000 square feet.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "31d2d290912fb153c584d89a5cca2d4dbe63e4e3987ae0fd567f988d7d427bf4"
+       },
+       {
+        "number": 3,
+        "chunk_id": "8f071bbb0a4583e8eea5e0b61cc57b5f936fc78c9e04fdbf2e1beaded671fbef"
+       }
+      ]
+     },
+     {
+      "text": "The Columbus warehouse was expanded from 96,000 square feet to 118,000 square feet.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "31d2d290912fb153c584d89a5cca2d4dbe63e4e3987ae0fd567f988d7d427bf4"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "a16d0605ae30ea5b48f649cba6823cb57cdda09d3519fb6a25d4fbc432c7291f",
+      "document_id": "drive-558573543c88a2f4c22ee0cd",
+      "container": "Operations/Training",
+      "title": "A walk through the Columbus warehouse",
+      "heading": "The hall",
+      "day": "2025-02-24",
+      "status": "superseded",
+      "text": "The warehouse covers 96,000 square feet, and every part of it has a letter. Fast goods are near the\ndoors, slow goods are at the back and anything fragile sits at eye level. If you cannot find\nsomething, look for the letter first and the shelf second."
+     },
+     {
+      "number": 2,
+      "chunk_id": "31d2d290912fb153c584d89a5cca2d4dbe63e4e3987ae0fd567f988d7d427bf4",
+      "document_id": "drive-98faf284c0dcba6fc11b0cb2",
+      "container": "Operations/Projects",
+      "title": "The new hall in Columbus",
+      "heading": "It is ours",
+      "day": "2025-10-06",
+      "status": "active",
+      "text": "We have moved into the new hall. The Columbus warehouse now covers 118,000 square feet, up from\n96,000 square feet before the extension. It already looks smaller than on the plans, because\nfreight finds every free corner."
+     },
+     {
+      "number": 3,
+      "chunk_id": "8f071bbb0a4583e8eea5e0b61cc57b5f936fc78c9e04fdbf2e1beaded671fbef",
+      "document_id": "drive-87963b605882f7f6f224d013",
+      "container": "Operations/Guides",
+      "title": "Terminal operations manual",
+      "heading": "Storage",
+      "day": "2026-11-30",
+      "status": "active",
+      "text": "Some customers keep goods with us for longer. Those goods live in the warehouse and not on the\ndock. Columbus has the most room, with 118,000 square feet. Fast goods stand near the doors, heavy goods\nstand low, and nothing stands in front of a sprinkler or an exit.\n\nReturned freight has its own corner. We keep it for five days and then send it back. Write\nthe date on it, large enough to be read from a forklift."
+     },
+     {
+      "number": 4,
+      "chunk_id": "821bc9eaa57be0b99c90a53b3df159cfb6e395e9a711ad691dc61009dca171b3",
+      "document_id": "drive-558573543c88a2f4c22ee0cd",
+      "container": "Operations/Training",
+      "title": "A walk through the Columbus warehouse",
+      "heading": "Start at the gate",
+      "day": "2025-02-24",
+      "status": "superseded",
+      "text": "Trucks check in at the gate and get a door. Look at the board on the wall before you ask\nanybody. Most new people are surprised by how quiet it is until the evening, and by how loud it\nis after that."
+     },
+     {
+      "number": 5,
+      "chunk_id": "431cc723126670ed0ce5d7449881e5575a5e622ef1957cda15438a1a15e244b1",
+      "document_id": "drive-d754428776e8db9ea0ec86b1",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Pittsburgh, October 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Returned goods are taking up too much room. Some of them have been here for weeks, because nobody could tell us where they belong. The weekend crew sorted through the pile and found the owners of most of it. I would like support to look at the rest with us."
+     }
+    ]
+   }
+  },
+  {
+   "number": 10,
+   "question_id": "GOLD-103",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "An internship at Larkfield lasts 12 weeks.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "093d18ed8eb57ac3c97afd769c2f3cae064c91428eb85680879dc1eb7f248539"
+       }
+      ]
+     },
+     {
+      "text": "Tuition support pays up to $4,350 a year for courses that help with your work.",
+      "citations": [
+       {
+        "number": 5,
+        "chunk_id": "57ce9b588117ca357b82e9c9c15e0be47c8328b15b3106c3b016e7dad1c40f22"
+       }
+      ]
+     },
+     {
+      "text": "The tuition support is described in a newsletter for employees and does not state a condition about staying on after an internship, so eligibility after an internship is not confirmed by the passages.",
+      "citations": [
+       {
+        "number": 5,
+        "chunk_id": "57ce9b588117ca357b82e9c9c15e0be47c8328b15b3106c3b016e7dad1c40f22"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "093d18ed8eb57ac3c97afd769c2f3cae064c91428eb85680879dc1eb7f248539",
+      "document_id": "drive-067a77c1129fd157abcba507",
+      "container": "General/Guides",
+      "title": "Internships at Larkfield",
+      "heading": "What it is",
+      "day": "2026-08-31",
+      "status": "active",
+      "text": "An internship with us lasts 12 weeks. You join one team and do real work there. We also make\nsure that you see the rest of the company, because nobody understands freight from a single\ndesk."
+     },
+     {
+      "number": 2,
+      "chunk_id": "667a9ed09e8070222af0c8dae5b31a0196ee7676340af605117b932c557f300a",
+      "document_id": "drive-a4640dab7dfaee378d949b8a",
+      "container": "People/Projects",
+      "title": "Training plan for 2026",
+      "heading": "Interns",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Interns take part in all safety training. They are paid for that time at their normal rate of\n$19.75."
+     },
+     {
+      "number": 3,
+      "chunk_id": "2a40f329b747fe56c8290376a4bae19f84b2d2fdcd6d67e030daf08901d54c63",
+      "document_id": "drive-e7c0fdb8ea6bcdc078f5461c",
+      "container": "People/Procedures",
+      "title": "Pay and paperwork for summer interns",
+      "heading": "What interns earn",
+      "day": "2025-05-12",
+      "status": "active",
+      "text": "Interns receive $18.25 an hour, whatever they study and wherever they work. Please do not\nagree on anything else with a student, even if you know the family. We had to undo such an\narrangement last year, and nobody enjoyed it."
+     },
+     {
+      "number": 4,
+      "chunk_id": "4a14e74700eb29d8ebc7415e4a1e1d882cc43bc0d332b5745c996b74a6695132",
+      "document_id": "drive-e7c0fdb8ea6bcdc078f5461c",
+      "container": "People/Procedures",
+      "title": "Pay and paperwork for summer interns",
+      "heading": "Hours",
+      "day": "2025-05-12",
+      "status": "active",
+      "text": "Interns work normal hours. They do not work nights, and they do not drive for us. If they stay\nlate because something is interesting, write it down and pay for it. Curiosity is not a reason\nto work for free."
+     },
+     {
+      "number": 5,
+      "chunk_id": "57ce9b588117ca357b82e9c9c15e0be47c8328b15b3106c3b016e7dad1c40f22",
+      "document_id": "drive-3b8eb0b922acce9db2bab902",
+      "container": "General/Newsletter",
+      "title": "Newsletter, July 2026",
+      "heading": "Good to know",
+      "day": "2026-07-10",
+      "status": "active",
+      "text": "If you take a course that helps you in your work, tuition support pays up to $4,350 a year. Very few people used it last season. Talk to your manager first, keep your receipts and choose something that you will still find interesting on a dark evening in winter."
+     }
+    ]
+   }
+  },
+  {
+   "number": 11,
+   "question_id": "GOLD-072",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Offsite backups go to Granite Vault Dayton.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "27fe037722fba20d76cf767e029225237470f0d6e230b074ce808319c641067c"
+       },
+       {
+        "number": 5,
+        "chunk_id": "61577fc21b9c4618f12591b50ae233e22f7a812ab1093157fc7f98a5f18a13c1"
+       }
+      ]
+     },
+     {
+      "text": "The offsite transfer is encrypted, and the encryption key is not stored with the backup.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "27fe037722fba20d76cf767e029225237470f0d6e230b074ce808319c641067c"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "f6036572cf8b4d4b7df3004d27637981d6023ddebe51c181c2e8e36425f88277",
+      "document_id": "drive-38139c5100c2d3ba9088317e",
+      "container": "Security/Procedures",
+      "title": "Backups and how to restore them",
+      "heading": "Practice",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "We restore a system every quarter, picked at random. A backup that has never been restored is\nonly a hope."
+     },
+     {
+      "number": 2,
+      "chunk_id": "18a2a900261de6462e184c0dd5467702e7ce572041d1285161f83ce39f1fe1fb",
+      "document_id": "drive-38139c5100c2d3ba9088317e",
+      "container": "Security/Procedures",
+      "title": "Backups and how to restore them",
+      "heading": "Our goals after an outage",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Systems should be running again within 6.75 hours. We accept a loss of data of no more than\n37.5 minutes. These goals apply to the order system first, then to the warehouse system and then\nto everything else."
+     },
+     {
+      "number": 3,
+      "chunk_id": "17b327f9c2765a7a31018e150533d908f9e0b9e5baae7a6e831dec46f7910348",
+      "document_id": "drive-38139c5100c2d3ba9088317e",
+      "container": "Security/Procedures",
+      "title": "Backups and how to restore them",
+      "heading": "What is saved",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "All business systems are backed up every night from 2:15 AM to 3:45 AM. The backups are kept for\n455 days. Private folders on laptops are not included. If it matters, it belongs on the\nshared drive."
+     },
+     {
+      "number": 4,
+      "chunk_id": "27fe037722fba20d76cf767e029225237470f0d6e230b074ce808319c641067c",
+      "document_id": "drive-38139c5100c2d3ba9088317e",
+      "container": "Security/Procedures",
+      "title": "Backups and how to restore them",
+      "heading": "Where the copies are",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "One copy stays in the server room, so that we can restore quickly. Another goes to Granite Vault Dayton,\nfar enough away that the same storm cannot hit both. The transfer is encrypted, and the key is\nnot stored with the backup."
+     },
+     {
+      "number": 5,
+      "chunk_id": "61577fc21b9c4618f12591b50ae233e22f7a812ab1093157fc7f98a5f18a13c1",
+      "document_id": "drive-2c653a3756428414de184374",
+      "container": "Security/Guides",
+      "title": "Handbook for the security and systems team",
+      "heading": "Backups",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "The backup runs every night from 2:15 AM to 3:45 AM. Copies are kept for 455 days, one of them at\nGranite Vault Dayton. After an outage we want to be back within 6.75 hours, and we accept that up to\n37.5 minutes of data may be lost.\n\nThese are goals and not wishes. Every quarter we choose a system at random and restore it. If it\ntakes longer than the goal, we find out why before we do anything else. The last test failed at\nfirst because the password of the storage had been changed and nobody had told the backup. That\nis what tests are for."
+     }
+    ]
+   }
+  },
+  {
+   "number": 12,
+   "question_id": "GOLD-131",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "If you refer a driver who is hired, you receive $1,850 once the new driver has passed the trial period.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "b71622e3330aa0830eb7905f41c408349773c7053be14b79981e069bfc9a7906"
+       },
+       {
+        "number": 3,
+        "chunk_id": "caee9330041a8100f975145be55a364f2959dd1b0d197d09be50dfc0c7a0245d"
+       }
+      ]
+     },
+     {
+      "text": "The $1,850 referral bonus replaced the previous $1,250 amount.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "caee9330041a8100f975145be55a364f2959dd1b0d197d09be50dfc0c7a0245d"
+       },
+       {
+        "number": 4,
+        "chunk_id": "9a3657e40091dab3a0fa770a1a0f6613607d1e50b4c29a0c4946fcc14eee5b02"
+       }
+      ]
+     },
+     {
+      "text": "If several people refer the same person, the first name on the referral form counts.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "b71622e3330aa0830eb7905f41c408349773c7053be14b79981e069bfc9a7906"
+       },
+       {
+        "number": 3,
+        "chunk_id": "caee9330041a8100f975145be55a364f2959dd1b0d197d09be50dfc0c7a0245d"
+       }
+      ]
+     },
+     {
+      "text": "You are eligible to take part even if you are not a driver yourself, as long as you are not on the People team or the manager making the hiring decision.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "6a5c00b892668f5cf5bc2692925700fc9fb41fe200a14d06e8d74066d8ab1b29"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "b71622e3330aa0830eb7905f41c408349773c7053be14b79981e069bfc9a7906",
+      "document_id": "drive-fdfc689ef8bab38df679d106",
+      "container": "General/Guides",
+      "title": "Benefits at a glance",
+      "heading": "Bringing in a driver",
+      "day": "2026-09-01",
+      "status": "active",
+      "text": "Do you know somebody who drives well and would fit in with us? If we hire a driver because of\nyou, you receive $1,850 as soon as the new colleague has passed the trial period. Write\nyour name on the referral form, since the first name on it counts."
+     },
+     {
+      "number": 2,
+      "chunk_id": "6a5c00b892668f5cf5bc2692925700fc9fb41fe200a14d06e8d74066d8ab1b29",
+      "document_id": "drive-e08c38acdd39013bcd067dbf",
+      "container": "People/Policies",
+      "title": "Bringing in new drivers",
+      "heading": "Who can take part",
+      "day": "2026-05-04",
+      "status": "active",
+      "text": "All employees except the People team and the manager who makes the decision. You do not have to\nbe a driver yourself. One of our best referrals of last year came from somebody in accounting\nwhose neighbor was tired of long trips."
+     },
+     {
+      "number": 3,
+      "chunk_id": "caee9330041a8100f975145be55a364f2959dd1b0d197d09be50dfc0c7a0245d",
+      "document_id": "drive-e08c38acdd39013bcd067dbf",
+      "container": "People/Policies",
+      "title": "Bringing in new drivers",
+      "heading": "The bonus",
+      "day": "2026-05-04",
+      "status": "active",
+      "text": "Anyone who refers a driver now receives $1,850. Until this week it was $1,250.\nThe bonus is paid when the new driver has passed the trial period. If several people refer the\nsame person, the first name on the form counts."
+     },
+     {
+      "number": 4,
+      "chunk_id": "9a3657e40091dab3a0fa770a1a0f6613607d1e50b4c29a0c4946fcc14eee5b02",
+      "document_id": "drive-aa31be4c44e48e8ea1b18d9d",
+      "container": "People/Guides",
+      "title": "Hiring drivers: what to offer",
+      "heading": "Finding people",
+      "day": "2025-09-15",
+      "status": "superseded",
+      "text": "Our best drivers were brought in by other drivers. Whoever refers somebody receives $1,250\nonce the new person has completed the trial period. Remind your crew of it. They tend to forget,\nand then they are surprised by the payment."
+     },
+     {
+      "number": 5,
+      "chunk_id": "fc0cc7e83dcb72e73cdd5b3dab6b967244c89c49a4a6db401d057e9eb5a4e74a",
+      "document_id": "drive-e08c38acdd39013bcd067dbf",
+      "container": "People/Policies",
+      "title": "Bringing in new drivers",
+      "heading": "What makes a good referral",
+      "day": "2026-05-04",
+      "status": "active",
+      "text": "Tell us how you know the person and what they are like to work with. A line such as \"calm in\ntraffic, never late, hums a lot\" is more useful to us than a full resume. Do not promise them\nthe job. You are opening a door, and they have to walk through it themselves."
+     }
+    ]
+   }
+  },
+  {
+   "number": 13,
+   "question_id": "GOLD-022",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Batteries, paint, cleaning liquids and pressurized cans are not carried by default; they may travel only if the papers are right and the freight can be kept apart from food, and the safety department decides.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "f4d65cc333a4ddbca5628a6796742ca300abe52e159e195269d6ef597b0113ed"
+       }
+      ]
+     },
+     {
+      "text": "Employees should ask before the pickup is booked for these items.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "f4d65cc333a4ddbca5628a6796742ca300abe52e159e195269d6ef597b0113ed"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "f4d65cc333a4ddbca5628a6796742ca300abe52e159e195269d6ef597b0113ed",
+      "document_id": "drive-f5a61310147ebe3d37d33184",
+      "container": "Operations/Policies",
+      "title": "What we do not carry",
+      "heading": "Only after a question",
+      "day": "2026-03-30",
+      "status": "active",
+      "text": "Batteries, paint, cleaning liquids and pressurized cans may travel with us if the papers are\nright and the freight can be kept apart from food. The safety department decides. Please ask\nbefore the pickup is booked, because a truck that stands at the wrong dock helps nobody."
+     },
+     {
+      "number": 2,
+      "chunk_id": "7f73621deb51518ad8c1730a7f3f045d655871e6e77b355972582ad314e5e0c1",
+      "document_id": "drive-a9eff630e5859b0c89cfe4ad",
+      "container": "Operations/Training",
+      "title": "Driver manual",
+      "heading": "Delivering to a home",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Now and then we deliver to a private address. Call ahead. Look at the street on the map, since\ntrucks and dead ends do not get along. Put the freight inside the first door or in the garage.\nYou do not carry it up the stairs, and you do not unpack it. If the customer asks for more, be\nkind and say no."
+     },
+     {
+      "number": 3,
+      "chunk_id": "6fbc691a2b49eb759f5357ae0e69cd49f6bcc70fcd87ba7e59edce065a020a37",
+      "document_id": "drive-21b06449e92d8f8c91784787",
+      "container": "General/Guides",
+      "title": "Who we are and what we do",
+      "heading": "How we got here",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "Marguerite Tolliver started the company in 2009 with a borrowed box truck and a rented corner of\na warehouse. The first customers were small parts suppliers who could not fill a whole trailer\nand were tired of waiting for a larger carrier to fit them in. That is still the kind of problem\nwe like best."
+     },
+     {
+      "number": 4,
+      "chunk_id": "6342939b031ea17801d81921a1beac21a4cbfa64eb4d2a50287f984bc9d62547",
+      "document_id": "drive-00d4b0c477fd6498f04c9eed",
+      "container": "Finance/Policies",
+      "title": "Who may approve spending",
+      "heading": "Emergencies",
+      "day": "2026-06-08",
+      "status": "active",
+      "text": "If a truck is stranded at night, fix the truck. Call me the next morning. Nobody has ever been\nblamed for paying a tow company in a snowstorm."
+     },
+     {
+      "number": 5,
+      "chunk_id": "647a140b9606137a9a8922fda952afb5858ae39106304c509f15dbe184641ed6",
+      "document_id": "drive-bc8e1178061de581e13bbe89",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Indianapolis, March 2026",
+      "heading": "Freight on the floor",
+      "day": "2026-03-26",
+      "status": "active",
+      "text": "Returned goods are taking up too much room. Some of them have been here for weeks, because nobody could tell us where they belong. The late shift sorted through the pile and found the owners of most of it. I would like support to look at the rest with us."
+     }
+    ]
+   }
+  },
+  {
+   "number": 14,
+   "question_id": "GOLD-014",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield Logistics employs 68 drivers.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "5b63c8ff9182cf3138f57afba75e16bf763ff0672780e192e65a20b37ce1b465"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "12a30c4561a3dde82fdf2dee0af8752ae49e2aac5c9bb8441b19be5e5b00972c",
+      "document_id": "drive-ff57e3151b24e0884cb2039c",
+      "container": "General/Memos",
+      "title": "All staff update on growth plans",
+      "heading": "Where we stand today",
+      "day": "2025-11-10",
+      "status": "active",
+      "text": "We currently have 171 employees and run 4 offices. Our yards hold 79 vehicles between them, and\nevery one of those was busy during the autumn rush. That is a good sign for demand, but it also\ntells us that the network has little slack left when a storm or a breakdown hits."
+     },
+     {
+      "number": 2,
+      "chunk_id": "5b63c8ff9182cf3138f57afba75e16bf763ff0672780e192e65a20b37ce1b465",
+      "document_id": "drive-1c13e930c8b4a57052377956",
+      "container": "Operations/Reference",
+      "title": "What is in our fleet",
+      "heading": "Who drives them",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "We employ 68 drivers. Most of them are based at one terminal and know their roads better than\nany map. When you plan a special run, ask the terminal who would like to take it, since some\npeople enjoy a change and others do not."
+     },
+     {
+      "number": 3,
+      "chunk_id": "ec5e3186cfe6cf666be9acfd5692506b3e69700b69598752365b85b83cfb82b2",
+      "document_id": "drive-588b595a360d2580766525b5",
+      "container": "General/Reference",
+      "title": "Numbers to use in presentations",
+      "heading": "Trucks",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "The fleet stands at 88 vehicles. Trailers are not part of that figure, and people mix this up\nall the time. If someone asks how the fleet is made up, the operations team has a page on\ntractors, box trucks and vans."
+     },
+     {
+      "number": 4,
+      "chunk_id": "02d8c187daf4dc353a820e14c7c93d7173f23e67934afe2c195154833175afd8",
+      "document_id": "drive-bc8e1178061de581e13bbe89",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Indianapolis, March 2026",
+      "heading": "Safety",
+      "day": "2026-03-26",
+      "status": "active",
+      "text": "People still walk behind trailers that are backing up. I have seen it myself, and I have done it myself. We painted a line that nobody crosses while the light is on. The evening crew watches over it with great enthusiasm, and that includes watching me."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7717c9f826a6fb81bfbcacc339ff73cf826166411610b5a997818a2f7592c2b5",
+      "document_id": "drive-cd834c00fffbf7bcb19b6011",
+      "container": "Operations/Terminal reports",
+      "title": "Terminal report from Columbus, September 2025",
+      "heading": "Safety",
+      "day": "2025-09-26",
+      "status": "active",
+      "text": "People still walk behind trailers that are backing up. I have seen it myself, and I have done it myself. We painted a line that nobody crosses while the light is on. The weekend crew watches over it with great enthusiasm, and that includes watching me."
+     }
+    ]
+   }
+  },
+  {
+   "number": 15,
+   "question_id": "GOLD-076",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The all-hands is held on the first Tuesday of each month.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "0edf6133580419b10cfdb56224e7cb8cca366ea2204560cd559e1886f849de75"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "0edf6133580419b10cfdb56224e7cb8cca366ea2204560cd559e1886f849de75",
+      "document_id": "CLF001:1767622331.518416",
+      "container": "#general",
+      "title": "#general",
+      "heading": "January 5, 2026",
+      "day": "2026-01-05",
+      "status": "active",
+      "text": "Adaeze Nwosu: Happy new year everyone! For the calendar people: the all-hands is on the first Tuesday of each month, as always\nTamsin Oyelaran: is it on video as well? I'm on the phones that morning\nAdaeze Nwosu: yes, and we record it. Questions can go in this thread beforehand\nCallum Redfern: do interns have to come?\nAdaeze Nwosu: you *get* to come, Callum"
+     },
+     {
+      "number": 2,
+      "chunk_id": "ac68d333fb9a50ea2fed1bf8b73df44fdef6bfb40b61f4d31cdbd0201e4d59de",
+      "document_id": "CLF001:2026-07-24",
+      "container": "#general",
+      "title": "#general",
+      "heading": "July 24, 2026",
+      "day": "2026-07-24",
+      "status": "active",
+      "text": "Marguerite Tolliver: All-hands was fun today. More questions like that please"
+     },
+     {
+      "number": 3,
+      "chunk_id": "13159f48234b04e928fb2accc2caa60ab341aa1d470f3b81581d27edfaf9bcd2",
+      "document_id": "CLF001:1776701158.679473",
+      "container": "#general",
+      "title": "#general",
+      "heading": "April 20, 2026",
+      "day": "2026-04-20",
+      "status": "active",
+      "text": "Mireille Fontaine: does anyone know when the summer picnic is? people ask me in interviews, honestly\nFelicity Nakagawa: third Saturday in June, every year. bring sunscreen\nMarcus Pellegrin: and bring a second shirt if you plan to play tug of war against the mechanics\nMireille Fontaine: noted, thanks!"
+     },
+     {
+      "number": 4,
+      "chunk_id": "8cf551ce454251f56919ddc23aacecd771e1a54ea14de745ad5bc66e0985d62a",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Looking ahead",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "December starts with a full board. Please write down your free days in the calendar this week,\neven if you have already told me. My memory is good, but the calendar is better, and the person\nwho plans the shifts reads only one of them. The same goes for swapped shifts."
+     },
+     {
+      "number": 5,
+      "chunk_id": "005ebfbeab1b3aa293104f25d32a0b0ab23e76c5e941ae293d9ddc34c5da1fff",
+      "document_id": "drive-10284c74cfccdd2686c4d347",
+      "container": "General/Reference",
+      "title": "Holiday calendar for 2025",
+      "heading": "Planning around the holidays",
+      "day": "2024-12-09",
+      "status": "active",
+      "text": "The week before a holiday is always heavier than people expect, and so is the first morning\nafter. Please do not plan training, moves or system changes in those weeks. Dispatch will thank\nyou."
+     }
+    ]
+   }
+  },
+  {
+   "number": 16,
+   "question_id": "GOLD-001",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield Logistics was started in 2009 by Marguerite Tolliver.",
+      "citations": [
+       {
+        "number": 3,
+        "chunk_id": "6fbc691a2b49eb759f5357ae0e69cd49f6bcc70fcd87ba7e59edce065a020a37"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "b39dc82e32f349ec3ab66b298498000076cb7c5b4357b7702aa37bf2dbe0002b",
+      "document_id": "drive-786663ed8cb94f05ce9e7e27",
+      "container": "Security/Access reviews",
+      "title": "Access review, December 2025",
+      "heading": "Accounts",
+      "day": "2025-12-24",
+      "status": "active",
+      "text": "Contractors were the focus. For each account we asked the owner of the contract whether the person still works for us. Some of the answers took a while. Where nobody answered, we locked the account and waited for a call. Hardly anybody called."
+     },
+     {
+      "number": 2,
+      "chunk_id": "9ca4e173226062cdb153a8d172ec98fe49d6597330d74514b677b385f95b95cd",
+      "document_id": "drive-523a720396ee6be81fb78939",
+      "container": "Security/Access reviews",
+      "title": "Access review, February 2026",
+      "heading": "Accounts",
+      "day": "2026-02-24",
+      "status": "active",
+      "text": "Contractors were the focus. For each account we asked the owner of the contract whether the person still works for us. Some of the answers took a while. Where nobody answered, we locked the account and waited for a call. Hardly anybody called."
+     },
+     {
+      "number": 3,
+      "chunk_id": "6fbc691a2b49eb759f5357ae0e69cd49f6bcc70fcd87ba7e59edce065a020a37",
+      "document_id": "drive-21b06449e92d8f8c91784787",
+      "container": "General/Guides",
+      "title": "Who we are and what we do",
+      "heading": "How we got here",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "Marguerite Tolliver started the company in 2009 with a borrowed box truck and a rented corner of\na warehouse. The first customers were small parts suppliers who could not fill a whole trailer\nand were tired of waiting for a larger carrier to fit them in. That is still the kind of problem\nwe like best."
+     },
+     {
+      "number": 4,
+      "chunk_id": "3e135d6030cf8309a7ee613777a9f451ddb27052b5646469018ff92162ebd273",
+      "document_id": "drive-d7c1110d140641e882833611",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for May 2026",
+      "heading": "Remarks",
+      "day": "2026-06-14",
+      "status": "active",
+      "text": "If you forward this report, please check who is on the list. It contains the names of customers and what they pay us. That is nobody's business outside finance and the managers who work with it, not even that of colleagues whom you trust completely."
+     },
+     {
+      "number": 5,
+      "chunk_id": "04e02c61b34929554fb3790b831bdcdd3ff00e352f0984df4704eb1ad1b5a71e",
+      "document_id": "drive-cf31ced7b1dbc492321a002f",
+      "container": "Finance/Reports",
+      "title": "Freight in the first half of 2026",
+      "heading": "Key accounts",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "A word on names. We have customers whose names differ by a letter or so. In this review I have\nchecked each of them by hand. If you use the figures for a visit, please check the city as well.\nIt would be embarrassing to congratulate the wrong company on a record."
+     }
+    ]
+   }
+  },
+  {
+   "number": 17,
+   "question_id": "GOLD-121",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Customer support answers calls from 7:00 AM to 8:00 PM Eastern time, Monday to Friday.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "53e6f59b8fe1c19883cb79ab6c4b929f6c80b837f84e463089bf5fc557f86841"
+       },
+       {
+        "number": 5,
+        "chunk_id": "7f8ac961f348156e280d611a038f7028d21e15f8aeac9410f9b36b12e8746a5c"
+       }
+      ]
+     },
+     {
+      "text": "The evening hour (until 8:00 PM) was newly added in April 2026.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "53e6f59b8fe1c19883cb79ab6c4b929f6c80b837f84e463089bf5fc557f86841"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "53e6f59b8fe1c19883cb79ab6c4b929f6c80b837f84e463089bf5fc557f86841",
+      "document_id": "drive-37aaf27e199f9c24c3c27d7e",
+      "container": "General/Reference",
+      "title": "When customers can reach us",
+      "heading": "Phone hours",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "From today, customer support answers calls from 7:00 AM to 8:00 PM Eastern time, Monday to Friday. The\nevening hour is new. Customers who close their own shops late asked for it again and again, and\nthe call records showed that they were right."
+     },
+     {
+      "number": 2,
+      "chunk_id": "095eb66148bb172177f8895d9f6096cf01c21007147c7cf2f75b0fc0123f6ac3",
+      "document_id": "drive-37aaf27e199f9c24c3c27d7e",
+      "container": "General/Reference",
+      "title": "When customers can reach us",
+      "heading": "What this means for other teams",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "Sales and dispatch should no longer promise a callback \"first thing tomorrow\" for late afternoon\ncalls, since support will still be there. If you put a caller through in the evening, stay on\nthe line until somebody picks up."
+     },
+     {
+      "number": 3,
+      "chunk_id": "470a16995a185433dc201dbe357114fd4b9d18b81aee8211cb6ead6f02f12365",
+      "document_id": "drive-25f5a385fa9b40537f80f3da",
+      "container": "Support/Digests",
+      "title": "Support digest, June 22, 2026",
+      "heading": "Tips from the team",
+      "day": "2026-06-22",
+      "status": "active",
+      "text": "If a customer says \"it is urgent\", ask what happens if it arrives a day later. You will get a real answer, and you will know whether to call the terminal now or after lunch. It also shows the customer that you are thinking about their problem and not about the clock."
+     },
+     {
+      "number": 4,
+      "chunk_id": "dfe07b49b588606b11a0ccf584a3e50c28b363bb75c789736c1a4149fc9d7b29",
+      "document_id": "drive-9228fdf35c20dc7559293c3b",
+      "container": "Support/Digests",
+      "title": "Support digest, March 2, 2026",
+      "heading": "Tips from the team",
+      "day": "2026-03-02",
+      "status": "active",
+      "text": "If a customer says \"it is urgent\", ask what happens if it arrives a day later. You will get a real answer, and you will know whether to call the terminal now or after lunch. It also shows the customer that you are thinking about their problem and not about the clock."
+     },
+     {
+      "number": 5,
+      "chunk_id": "7f8ac961f348156e280d611a038f7028d21e15f8aeac9410f9b36b12e8746a5c",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Starting your shift",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Log in to Beacon Desk and read the handover first. Look for your own name and then for anything\nmarked red. Check the weather and the board from dispatch, because they tell you what the next\nhours will bring.\n\nThe phones are open from 7:00 AM to 8:00 PM on weekdays. If you are on the early shift, be ready when\nthe first call comes in and not a moment after. The first callers of the day have often been\nwaiting since the night before."
+     }
+    ]
+   }
+  },
+  {
+   "number": 18,
+   "question_id": "GOLD-099",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The oldest server Larkfield Logistics still runs is CMH-APP-114.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ad83afef9e0d804b12109d056b1b18f89dbe57263d7399864ca899fcca637082"
+       }
+      ]
+     },
+     {
+      "text": "CMH-APP-114 is not reachable from outside the network.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "ad83afef9e0d804b12109d056b1b18f89dbe57263d7399864ca899fcca637082"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "ad83afef9e0d804b12109d056b1b18f89dbe57263d7399864ca899fcca637082",
+      "document_id": "CLF011:1784734753.644157",
+      "container": "#security-ops",
+      "title": "#security-ops",
+      "heading": "July 22, 2026",
+      "day": "2026-07-22",
+      "status": "active",
+      "text": "Ruben Ostrander: budget question: what is the oldest server we still run, and how worried should I be?\nWinona Estrella: CMH-APP-114. and: quite\nDominic Varga: it's not reachable from outside at least\nRuben Ostrander: ok, that one goes to the top of the wish list"
+     },
+     {
+      "number": 2,
+      "chunk_id": "93504378745cbcf574c24afb5f6eb1258f32a04e49da19d5ba0880212c669c9e",
+      "document_id": "drive-bcc63f34c4430088827363e9",
+      "container": "Operations/Training",
+      "title": "Finding your way around the order system",
+      "heading": "What it holds",
+      "day": "2026-04-13",
+      "status": "active",
+      "text": "Switchyard has every order since July 1, 2025. Anything older sits in an archive that finance\ncan open. If a customer asks about a very old shipment, take the question down and pass it on,\nand do not tell them that it does not exist."
+     },
+     {
+      "number": 3,
+      "chunk_id": "8c09e95871e14b273de0f82012ee3a9ab8aeb54d7ae887bedd67a028e1e13c70",
+      "document_id": "drive-95b9470f2364691d27600255",
+      "container": "Security/Procedures",
+      "title": "How we keep servers up to date",
+      "heading": "How we do it",
+      "day": "2026-07-20",
+      "status": "active",
+      "text": "1. Read what the update changes, including the part in small print.\n1. Install it on the test server and leave it there for a few days.\n1. Check that last night's backup finished.\n1. Update the servers one after the other and never all at once.\n1. Test a login, an order and a label before you go home."
+     },
+     {
+      "number": 4,
+      "chunk_id": "41a20cf2499c05caf01695def624f4d56ec02f977a3a77f9726f30321d05b287",
+      "document_id": "drive-19201d343e45728ce4be5c6e",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, August 24, 2026",
+      "heading": "How the week went",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "We spent the week catching up. A server update on Monday took longer than expected, and for part of the morning we worked on paper. It went better than it sounds. Whoever kept the old forms in the cupboard, thank you, and please tell me where the rest of them are."
+     },
+     {
+      "number": 5,
+      "chunk_id": "8c85977ec0caefa13af01c490c930e0fc0deddd70da006950b6c6e9ae77370e2",
+      "document_id": "drive-bfd2dd7b2aa5b466ad2f0e1d",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, September 21, 2026",
+      "heading": "How the week went",
+      "day": "2026-09-21",
+      "status": "active",
+      "text": "We spent the week catching up. A server update on Monday took longer than expected, and for part of the morning we worked on paper. It went better than it sounds. Whoever kept the old forms in the cupboard, thank you, and please tell me where the rest of them are."
+     }
+    ]
+   }
+  },
+  {
+   "number": 19,
+   "question_id": "GOLD-035",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Before sharing any information about an order, ask the caller for the last four digits of the invoice number.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "065de60db65499f4a8037cfc2938b3b3784112cec2bdf23dac95cfa3192c2a02"
+       },
+       {
+        "number": 3,
+        "chunk_id": "663603c11209d164d4bb93d02b3ded01721a9b58e3eb2bb5f17f34dca36f5c68"
+       }
+      ]
+     },
+     {
+      "text": "A name alone is not enough to verify the caller, and you should check even when you recognize the voice.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "065de60db65499f4a8037cfc2938b3b3784112cec2bdf23dac95cfa3192c2a02"
+       },
+       {
+        "number": 3,
+        "chunk_id": "663603c11209d164d4bb93d02b3ded01721a9b58e3eb2bb5f17f34dca36f5c68"
+       }
+      ]
+     },
+     {
+      "text": "If the caller does not have the invoice at hand, offer to call back on the number we have on file in the system.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "065de60db65499f4a8037cfc2938b3b3784112cec2bdf23dac95cfa3192c2a02"
+       },
+       {
+        "number": 3,
+        "chunk_id": "663603c11209d164d4bb93d02b3ded01721a9b58e3eb2bb5f17f34dca36f5c68"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "6b32bfd1ea1c094ddc3a399acc6802c797d02b5056fa0446527dd34f424c5c5e",
+      "document_id": "drive-bcc63f34c4430088827363e9",
+      "container": "Operations/Training",
+      "title": "Finding your way around the order system",
+      "heading": "Looking things up",
+      "day": "2026-04-13",
+      "status": "active",
+      "text": "Search by order number if you have it. A customer name works too, but be careful: some of our\ncustomers have names that are very much alike. Check the city before you read anything out to a\ncaller. More than one of us has cheerfully described the wrong company's freight."
+     },
+     {
+      "number": 2,
+      "chunk_id": "065de60db65499f4a8037cfc2938b3b3784112cec2bdf23dac95cfa3192c2a02",
+      "document_id": "drive-faa40cc34acf49d2197604f8",
+      "container": "Support/Training",
+      "title": "Your first weeks in support",
+      "heading": "Checking who is calling",
+      "day": "2026-08-24",
+      "status": "active",
+      "text": "Before you talk about an order, ask for the last four digits of the invoice number. A name is not enough, and neither is a\nfriendly voice. If the caller does not have an invoice at hand, offer to call back on the number\nthat we have on file."
+     },
+     {
+      "number": 3,
+      "chunk_id": "663603c11209d164d4bb93d02b3ded01721a9b58e3eb2bb5f17f34dca36f5c68",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "The first minute of a call",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Say your name slowly. Let the customer finish. Then repeat the problem in your own words: \"Your\nfreight should have arrived yesterday, and nobody has called you. Is that right?\" People calm\ndown when they feel understood, and you will be surprised how often you got it slightly wrong.\n\nBefore you give out any information, ask for the last four digits of the invoice number. Do this even when you know the\nvoice. If the caller does not have it, call back on the number in the system. We have had\ncallers who pretended to be a customer, and they were very pleasant people.\n\nWe aim to pick up within 42.5 seconds. If you are alone and the phones will not stop, tell the\nteam lead. Do not rush the person on the line to get to the next one."
+     },
+     {
+      "number": 4,
+      "chunk_id": "d62c72d2b07b8c6e51fcd632d2049817b23770fb4bfa9f21d51c1d750ebc2f80",
+      "document_id": "drive-58842f7a94f7908fb3f37cab",
+      "container": "Finance/Reports",
+      "title": "Customers who pay late",
+      "heading": "What works",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "Calling works. We tried friendly calls a few days before the due date, and customers thanked us\nfor them. Letters do very little. Threats do harm, and we use them only when we are ready to\nact."
+     },
+     {
+      "number": 5,
+      "chunk_id": "1e46fce0d307769460f73cf325e9f0e3e5f16d7e1c4f31f926e9335f92db7401",
+      "document_id": "drive-2d4dd8a3132957989a456e4e",
+      "container": "Operations/Guides",
+      "title": "Working with key accounts",
+      "heading": "When something goes wrong",
+      "day": "2026-07-27",
+      "status": "active",
+      "text": "Tell the account manager before you call the customer. They may know something that changes the\nmessage, for example that the goods are needed for an opening the next day. Then make the call\ntogether. Hearing from the person who has the facts and the person who has the relationship\nworks best."
+     }
+    ]
+   }
+  },
+  {
+   "number": 20,
+   "question_id": "GOLD-114",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Invoices far beyond their due date add up to $612,480.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6"
+       }
+      ]
+     },
+     {
+      "text": "The company has a credit line of $5.75 million with its bank.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "759f58dd432ddc033b167e0c44cce8e824a02b5948ba97eebb663d53de5a821f"
+       }
+      ]
+     },
+     {
+      "text": "The passages do not specify that the $612,480 figure covers invoices over 60 days late; it refers only to invoices far beyond their due date.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6",
+      "document_id": "drive-58842f7a94f7908fb3f37cab",
+      "container": "Finance/Reports",
+      "title": "Customers who pay late",
+      "heading": "Where we stand",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "Customers take 43.7 days on average to pay us. We would like to get to 38.5 days. Every day\nthat we gain is money we do not have to borrow. Invoices that are far beyond their due date add\nup to $612,480."
+     },
+     {
+      "number": 2,
+      "chunk_id": "759f58dd432ddc033b167e0c44cce8e824a02b5948ba97eebb663d53de5a821f",
+      "document_id": "drive-8fb6189cb3dc397fee9387e0",
+      "container": "Finance/Contracts",
+      "title": "Summary of our bank agreement",
+      "heading": "The agreement",
+      "day": "2026-12-03",
+      "status": "active",
+      "text": "We have a credit line of $5.75 million with our bank. We draw on it when customers pay late and\nrepay it when they catch up. It is not meant for trucks or buildings, which are financed\nseparately and over a longer time."
+     },
+     {
+      "number": 3,
+      "chunk_id": "880c166ac50373c9556702a30a096358f14618d5aaf015d916735a7679e478b4",
+      "document_id": "drive-ff0fea81c84076608eeb1661",
+      "container": "Finance/Reports",
+      "title": "Key accounts under the microscope",
+      "heading": "How they pay",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "On average, all our customers take 43.7 days to pay an invoice. The key accounts are not\nfaster than the others. Some of them have strict rules about what an invoice has to look like,\nand they send it back if the order number is in the wrong place. They then pay the corrected one\nafter the full period.\n\nWe have started to keep a page for each of them with the things that matter to their accounting.\nIt sounds petty, and it works. The first customer for whom we did this now pays before the due\ndate. I had to look at the statement twice.\n\nThere is another side to this. We are slow ourselves when it comes to answering their questions\nabout invoices. An email to our shared address can wait for days, because everybody thinks that\nsomebody else has taken it. If we want to be paid on time, we should be as quick with an answer\nas we want them to be with the money. I have asked for a fixed person for each key account in my\nteam, and I will start with the ones who write the longest emails."
+     },
+     {
+      "number": 4,
+      "chunk_id": "7efc31ef61ceaf27b7c401630730e8a190a06964bb9e052cd0bf42483d1b177c",
+      "document_id": "drive-58842f7a94f7908fb3f37cab",
+      "container": "Finance/Reports",
+      "title": "Customers who pay late",
+      "heading": "Reserve",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "We hold some money back for invoices that will probably never be paid. The controller reviews\nthe reserve each quarter. It is not a pot for discounts."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ad167fdd3ea62f5f54f27b24e56d7c0932c035fd5918b8b310b2cf5aec186cd7",
+      "document_id": "drive-58842f7a94f7908fb3f37cab",
+      "container": "Finance/Reports",
+      "title": "Customers who pay late",
+      "heading": "Who pays late",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "It is rarely the customer who has no money. More often an invoice went to the wrong person, a\npurchase number was missing or somebody disagreed with a waiting charge and did not tell us.\nLarge companies pay late by habit, and small ones pay late out of worry."
+     }
+    ]
+   }
+  },
+  {
+   "number": 21,
+   "question_id": "GOLD-045",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Purchases above $7,850 need the controller's approval.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "4f9eccc54811162af1b448d540e96a0e0cbdc5f31d33773de961d78b15e12c84"
+       }
+      ]
+     },
+     {
+      "text": "Bettina Kowalczyk is the controller, so for racking above $7,850 she has to sign off.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "4f9eccc54811162af1b448d540e96a0e0cbdc5f31d33773de961d78b15e12c84"
+       },
+       {
+        "number": 4,
+        "chunk_id": "b49d63e2800f746190e93eb113ad69c75a4d8ba0175aade7da924cfbeaba3672"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "4f9eccc54811162af1b448d540e96a0e0cbdc5f31d33773de961d78b15e12c84",
+      "document_id": "drive-00d4b0c477fd6498f04c9eed",
+      "container": "Finance/Policies",
+      "title": "Who may approve spending",
+      "heading": "The limits",
+      "day": "2026-06-08",
+      "status": "active",
+      "text": "Managers approve purchases for their own team. Anything above $7,850 needs my approval as\ncontroller. Anything above $48,500 goes on to the finance chief. Do not split a purchase\ninto parts to stay under a limit. It is easy to spot and awkward to explain."
+     },
+     {
+      "number": 2,
+      "chunk_id": "641a43ee1539da063e05eebeefe1975fea2b289bb224541ec507a6502cc5cc4e",
+      "document_id": "drive-80b122ee36e5a9171894563d",
+      "container": "Finance/Contracts",
+      "title": "Commitments of our largest customers",
+      "heading": "What they get",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "On average, key accounts receive a discount of 13.65% on our list prices. In return we can\nplan with their freight. If a customer falls short of the minimum, the contract allows us to\ncharge part of the difference. We have done this only once, and the customer is still with us."
+     },
+     {
+      "number": 3,
+      "chunk_id": "be7523a72acfb419ff9f6980669c6756570c84496f0b93818fceaf3e206433e2",
+      "document_id": "drive-31121b70bef5fb3bbc326ac5",
+      "container": "Finance/Freight reports",
+      "title": "Freight report for August 2026",
+      "heading": "Key accounts",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Calloway Farm Equipment shipped the most, as measured by the amount billed: $144,554. At the other end of the list, Haverlock Grocers came to $63,654. That is no reason to worry, but the account manager should ask how things are going."
+     },
+     {
+      "number": 4,
+      "chunk_id": "b49d63e2800f746190e93eb113ad69c75a4d8ba0175aade7da924cfbeaba3672",
+      "document_id": "CLF009:1770822218.510596",
+      "container": "#finance-close",
+      "title": "#finance-close",
+      "heading": "February 11, 2026",
+      "day": "2026-02-11",
+      "status": "active",
+      "text": "Omar Rashidi: the auditors' invoice is in. I nearly fell off my chair\nDesmond Achterberg: let me guess, more than the offer?\nOmar Rashidi: no, exactly the offer, I had just forgotten how much it was\nBettina Kowalczyk: $96,400. it was in the budget, please go ahead and pay it\nOmar Rashidi: paying. sitting down while I do it"
+     },
+     {
+      "number": 5,
+      "chunk_id": "87b58d98976b37c4a3ff5d9626d130da9bfb74c409376940aa26d4ae7bdb0996",
+      "document_id": "drive-ff0fea81c84076608eeb1661",
+      "container": "Finance/Reports",
+      "title": "Key accounts under the microscope",
+      "heading": "What they have promised us",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "Some contracts contain a minimum per year. Haverlock Grocers has agreed to $864,500,\nStonemill Building Supply to $791,200 and Quarrystone Beverages to $718,600. The contract\nyear does not always start in January, so you cannot simply hold these amounts against the\ntables above.\n\nNobody is behind at the moment. If somebody were, I would not write a letter. I would ask Ingrid\nto call them. A customer who falls short usually has a problem of their own, and in such a\nmoment a friendly voice is worth more to both sides than a paragraph."
+     }
+    ]
+   }
+  },
+  {
+   "number": 22,
+   "question_id": "GOLD-031",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "In chat, a customer should see the first reply from a person within 87.5 seconds.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0"
+       }
+      ]
+     },
+     {
+      "text": "The chat target of 87.5 seconds is also stated in the customer support playbook as trying to reply within that time.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "7c4151bc70d42913f78556ecff46eafb0da44990b3e9b90e7147236de09f9f08"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "Our targets",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "For the phone, we want to pick up within 42.5 seconds. In the chat, a customer should see the\nfirst reply from a person within 87.5 seconds. Emails get a first real answer within 135 minutes.\nIt used to be 165 minutes, and the shorter time became possible when we began to sort the\nqueue by age."
+     },
+     {
+      "number": 2,
+      "chunk_id": "7c4151bc70d42913f78556ecff46eafb0da44990b3e9b90e7147236de09f9f08",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Written messages",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Emails should have a first answer within 135 minutes. In the chat, we try to reply within\n87.5 seconds. Write short sentences. Put the answer first. If you notice that an exchange is\ngoing back and forth, pick up the phone. A call of a few minutes often replaces an afternoon of\nmessages."
+     },
+     {
+      "number": 3,
+      "chunk_id": "58f86082518d487fa6b894613d5f7ab0a48a92507a5a73316e941bd956d54232",
+      "document_id": "drive-ff5ba92d3561fd2903272144",
+      "container": "Support/Training",
+      "title": "Answering customer emails",
+      "heading": "The first reply",
+      "day": "2025-06-23",
+      "status": "active",
+      "text": "Our target for a first reply is 165 minutes. That sounds generous until the Monday after a\nholiday. Work from the oldest message to the newest, and do not pick the easy ones first. The\nold ones belong to people who have already been patient."
+     },
+     {
+      "number": 4,
+      "chunk_id": "bcb26d1a1e95adb8d1b5b40a8b85feefa608cf62016de82b678863512293638c",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "What counts as an answer",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "An automatic message does not count. \"We are looking into it\" counts only if it also says who is\nlooking and when the customer will hear more. If you can solve the problem in the first reply,\ntake the extra minute and do that."
+     },
+     {
+      "number": 5,
+      "chunk_id": "adddf61fb24b856eaa52df5c691ad92286083d088e014c0e67b134eeb7b50b28",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "When we fall behind",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "The system warns the team lead when there are more than 215 open cases. At that point, chat moves\nto the front and everything that is not urgent waits. The team lead may ask for help from other\nshifts. You do not have to work faster, and please do not try to."
+     }
+    ]
+   }
+  },
+  {
+   "number": 23,
+   "question_id": "GOLD-125",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "As a support specialist you can approve up to $1,375 on a single order without asking anybody.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "266926dcae45539f7a48667a4646f6471847555e4c2a83580f35f61d8c99b078"
+       },
+       {
+        "number": 5,
+        "chunk_id": "06a08377766ca39dd7161ce1a2901f6f1a100bb6e72ad64733c0413bfdbc5f39"
+       }
+      ]
+     },
+     {
+      "text": "This limit was raised in June 2026 from $1,150.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "266926dcae45539f7a48667a4646f6471847555e4c2a83580f35f61d8c99b078"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "341d6c0a958da3f116ea069dee67feba3150e60fd0a42c07e6420cf104f17564",
+      "document_id": "drive-fd181f310816c9ccb9769b41",
+      "container": "Support/Memos",
+      "title": "Refund limits for the support team",
+      "heading": "The limits",
+      "day": "2025-08-18",
+      "status": "superseded",
+      "text": "As a specialist you may approve up to $1,150 per order. Above that, you bring the case to\nme, and I can go up to $4,650. For anything larger, I take it to our director. Please do\nnot tell the customer that it \"should be fine\" while you wait for an answer."
+     },
+     {
+      "number": 2,
+      "chunk_id": "266926dcae45539f7a48667a4646f6471847555e4c2a83580f35f61d8c99b078",
+      "document_id": "drive-239f8e31841b45d955b9dca8",
+      "container": "Support/Policies",
+      "title": "Who may approve a refund",
+      "heading": "Specialists",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "A support specialist can approve up to $1,375 on a single order without asking anybody. The\nlimit was raised in June 2026 from $1,150, because too many clear cases were waiting\non somebody's desk. Use it. If the photos and the scans tell the same story, there is no reason\nto make the customer wait."
+     },
+     {
+      "number": 3,
+      "chunk_id": "0909c6747c03bc4d31a93947cbeeb1f5bbf9f38db022dd956979f1c40c2e22ce",
+      "document_id": "drive-fd181f310816c9ccb9769b41",
+      "container": "Support/Memos",
+      "title": "Refund limits for the support team",
+      "heading": "Please read this one",
+      "day": "2025-08-18",
+      "status": "superseded",
+      "text": "Last week a customer was told by one agent that a refund was approved and by another that it was\nnot. Both of them meant well. To avoid a repeat, here is who may decide what."
+     },
+     {
+      "number": 4,
+      "chunk_id": "ddfd25a5ae9129da253c3650770c8791c3f0bdf56e2539372edcc01174d865dd",
+      "document_id": "drive-239f8e31841b45d955b9dca8",
+      "container": "Support/Policies",
+      "title": "Who may approve a refund",
+      "heading": "Team lead and director",
+      "day": "2026-09-14",
+      "status": "active",
+      "text": "Anything above that goes to the team lead, who can decide up to $4,650 per order. Larger\nrefunds, up to $12,750, are for the director. Beyond the limit of the director, we prepare\nthe case and finance decides. That is rare, and it usually involves a whole trailer."
+     },
+     {
+      "number": 5,
+      "chunk_id": "06a08377766ca39dd7161ce1a2901f6f1a100bb6e72ad64733c0413bfdbc5f39",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Refunds",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "You decide on up to $1,375 per order. Your team lead decides on up to $4,650, and the\ndirector on up to $12,750. If you need a decision from above, prepare it so well that the\nanswer can be a single word.\n\nWhen you say no, use Template RD-452 and name the rule. Do not hide behind \"company policy\". Say\nwhat the rule is there for. Customers accept a no far more often than you might think, but only\nwhen they can follow it.\n\nApproved refunds are paid with the Thursday Ledger Run. Tell the customer that it can take some days\nuntil the money shows up on their account. Otherwise they will call again, and they will be\nright to do so."
+     }
+    ]
+   }
+  },
+  {
+   "number": 24,
+   "question_id": "GOLD-060",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The Compassion Days Policy covers taking time off when someone close to you dies.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "887831de4cf7cd2c82a6bea1a4094968e567b52ee6432a08548472f62ed17318"
+       },
+       {
+        "number": 2,
+        "chunk_id": "bf14fccbcf021b865fafa00117330e95921f1d1e1053eb5366b435d106a1a2fb"
+       }
+      ]
+     },
+     {
+      "text": "You do not need paperwork for Compassion Days, and you should tell your manager you will be away.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "887831de4cf7cd2c82a6bea1a4094968e567b52ee6432a08548472f62ed17318"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "887831de4cf7cd2c82a6bea1a4094968e567b52ee6432a08548472f62ed17318",
+      "document_id": "drive-02b0a472020376f3b9e8434e",
+      "container": "General/Policies",
+      "title": "Paid time off and leave",
+      "heading": "Loss in the family",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "If someone close to you dies, the Compassion Days Policy applies. You do not need to bring paperwork, and\nyou do not need to ask twice. Tell your manager that you will be away, and the People team will\nsort out the rest while you are with your family."
+     },
+     {
+      "number": 2,
+      "chunk_id": "bf14fccbcf021b865fafa00117330e95921f1d1e1053eb5366b435d106a1a2fb",
+      "document_id": "drive-3cdcca810d68e4e8ede1d1a8",
+      "container": "General/Policies",
+      "title": "Employee handbook",
+      "heading": "Time away from work",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "You earn 17.5 days of paid time off in your first year. On top of that come 9 paid holidays. Plan\nlonger trips early and talk to the people who will cover for you. A calendar entry alone is not\na handover.\n\nNew parents receive 10.5 weeks of paid leave. When there is a death in the family, the\nCompassion Days Policy gives you time without paperwork. If you are ill, stay at home and get better.\nComing in with a fever does not impress anybody and usually costs us a second person.\n\nYou also have 16 hours a year to volunteer during paid time. Many of us use it with the\nRolling Pantry Project, but the choice is yours."
+     },
+     {
+      "number": 3,
+      "chunk_id": "4b34cd444c8752364ab2d79583e39dd1f5fcae981862d25d3e91e9f9500c1767",
+      "document_id": "drive-3ac4c9a6b170a12437fd7b37",
+      "container": "General/Newsletter",
+      "title": "Newsletter, September 2026",
+      "heading": "Good to know",
+      "day": "2026-09-11",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     },
+     {
+      "number": 4,
+      "chunk_id": "c5863c6ac142114dfcde3b3b7d7056ac0bbd5ea03baabaecb043202b22a6080f",
+      "document_id": "drive-507e43603c199b56092c6d8f",
+      "container": "General/Newsletter",
+      "title": "Newsletter, October 2026",
+      "heading": "Good to know",
+      "day": "2026-10-09",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     },
+     {
+      "number": 5,
+      "chunk_id": "f53a7a23ec67b6a2efa58b55d94615c1b91cb4d0bc5e51bbd3dce127abdfbbdf",
+      "document_id": "drive-dfd92c241581b5ae7f3f47bc",
+      "container": "General/Newsletter",
+      "title": "Newsletter, January 2026",
+      "heading": "Good to know",
+      "day": "2026-01-09",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     }
+    ]
+   }
+  },
+  {
+   "number": 25,
+   "question_id": "GOLD-015",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The daily driving limit is 10 hours behind the wheel per driver.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "1ce70edfd8c90aa73d541c786be3d2fad09b9bf8c71cd12a4635210cd35064e7"
+       },
+       {
+        "number": 2,
+        "chunk_id": "e73167f79e7c54c3f3ee61798f1fcb906a6871209f1ca789be0c333edf4d5229"
+       },
+       {
+        "number": 4,
+        "chunk_id": "74fd3af6c0d45887623ce7f1136d7f8a7fc2ce04f3eb57c1f62e4b788a069c0c"
+       }
+      ]
+     },
+     {
+      "text": "Waiting at a dock does not count as driving, but it does count as being awake.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "74fd3af6c0d45887623ce7f1136d7f8a7fc2ce04f3eb57c1f62e4b788a069c0c"
+       }
+      ]
+     },
+     {
+      "text": "Traffic and weather do not extend the daily limit; drivers should call dispatch early if they will not make it.",
+      "citations": [
+       {
+        "number": 5,
+        "chunk_id": "9a56a5b21f1f0cc5266d833053b902eced695c36ff5fa9595dbe13b21b64a8fe"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "1ce70edfd8c90aa73d541c786be3d2fad09b9bf8c71cd12a4635210cd35064e7",
+      "document_id": "drive-a2e86db30bc539a4161bdd23",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, October 19, 2026",
+      "heading": "Notes for drivers",
+      "day": "2026-10-19",
+      "status": "active",
+      "text": "A few people have asked about the daily limit. It is 10 hours behind the wheel, and no, a short trip across town in your own car does not count, but be honest with yourself about how tired you are. If it gets tight, call us early."
+     },
+     {
+      "number": 2,
+      "chunk_id": "e73167f79e7c54c3f3ee61798f1fcb906a6871209f1ca789be0c333edf4d5229",
+      "document_id": "drive-d954e2959a1c13ba463b193f",
+      "container": "Operations/Dispatch notes",
+      "title": "Dispatch notes, August 10, 2026",
+      "heading": "Notes for drivers",
+      "day": "2026-08-10",
+      "status": "active",
+      "text": "A few people have asked about the daily limit. It is 10 hours behind the wheel, and no, a short trip across town in your own car does not count, but be honest with yourself about how tired you are. If it gets tight, call us early."
+     },
+     {
+      "number": 3,
+      "chunk_id": "bce16cc882559bcd16f1dbfa7b4d30fd400c9a4173e52af7ddf164908b681242",
+      "document_id": "drive-cefa8da91c22c4fc43a88f5e",
+      "container": "Operations/Policies",
+      "title": "Driving hours and rest",
+      "heading": "Who watches",
+      "day": "2026-02-16",
+      "status": "active",
+      "text": "Dispatch checks the driving logs every day, and the safety department looks at a sample each\nmonth. We look for schedules that push people toward the limit again and again. When we find\none, we change the schedule and not the driver. If you feel pushed by anybody, call the safety\ndepartment directly."
+     },
+     {
+      "number": 4,
+      "chunk_id": "74fd3af6c0d45887623ce7f1136d7f8a7fc2ce04f3eb57c1f62e4b788a069c0c",
+      "document_id": "drive-cefa8da91c22c4fc43a88f5e",
+      "container": "Operations/Policies",
+      "title": "Driving hours and rest",
+      "heading": "Our limit",
+      "day": "2026-02-16",
+      "status": "active",
+      "text": "No driver spends more than 10 hours a day behind the wheel. This is a company rule, and it is\nstricter than some of our people were used to elsewhere. Waiting at a dock does not count as\ndriving, but it does count as being awake, so use your judgment."
+     },
+     {
+      "number": 5,
+      "chunk_id": "9a56a5b21f1f0cc5266d833053b902eced695c36ff5fa9595dbe13b21b64a8fe",
+      "document_id": "drive-cefa8da91c22c4fc43a88f5e",
+      "container": "Operations/Policies",
+      "title": "Driving hours and rest",
+      "heading": "When the day goes wrong",
+      "day": "2026-02-16",
+      "status": "active",
+      "text": "Traffic and weather do not extend the limit. Call dispatch as soon as you can see that you will\nnot make it. They would much rather send a second driver early than look for a parking space for\nyou late."
+     }
+    ]
+   }
+  },
+  {
+   "number": 26,
+   "question_id": "GOLD-126",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The target for a first real answer to an email is 135 minutes.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0"
+       },
+       {
+        "number": 3,
+        "chunk_id": "7c4151bc70d42913f78556ecff46eafb0da44990b3e9b90e7147236de09f9f08"
+       }
+      ]
+     },
+     {
+      "text": "This target was shortened from 165 minutes after the queue began being sorted by age.",
+      "citations": [
+       {
+        "number": 2,
+        "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "58f86082518d487fa6b894613d5f7ab0a48a92507a5a73316e941bd956d54232",
+      "document_id": "drive-ff5ba92d3561fd2903272144",
+      "container": "Support/Training",
+      "title": "Answering customer emails",
+      "heading": "The first reply",
+      "day": "2025-06-23",
+      "status": "active",
+      "text": "Our target for a first reply is 165 minutes. That sounds generous until the Monday after a\nholiday. Work from the oldest message to the newest, and do not pick the easy ones first. The\nold ones belong to people who have already been patient."
+     },
+     {
+      "number": 2,
+      "chunk_id": "e54d3013ac73b3bdacb5531668bc8c0d80be3cbe13eb8082a980bf0fa5725cd0",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "Our targets",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "For the phone, we want to pick up within 42.5 seconds. In the chat, a customer should see the\nfirst reply from a person within 87.5 seconds. Emails get a first real answer within 135 minutes.\nIt used to be 165 minutes, and the shorter time became possible when we began to sort the\nqueue by age."
+     },
+     {
+      "number": 3,
+      "chunk_id": "7c4151bc70d42913f78556ecff46eafb0da44990b3e9b90e7147236de09f9f08",
+      "document_id": "drive-8aa83e4042df2a1c292a7bb8",
+      "container": "Support/Guides",
+      "title": "Customer support playbook",
+      "heading": "Written messages",
+      "day": "2026-11-23",
+      "status": "active",
+      "text": "Emails should have a first answer within 135 minutes. In the chat, we try to reply within\n87.5 seconds. Write short sentences. Put the answer first. If you notice that an exchange is\ngoing back and forth, pick up the phone. A call of a few minutes often replaces an afternoon of\nmessages."
+     },
+     {
+      "number": 4,
+      "chunk_id": "bcb26d1a1e95adb8d1b5b40a8b85feefa608cf62016de82b678863512293638c",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "What counts as an answer",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "An automatic message does not count. \"We are looking into it\" counts only if it also says who is\nlooking and when the customer will hear more. If you can solve the problem in the first reply,\ntake the extra minute and do that."
+     },
+     {
+      "number": 5,
+      "chunk_id": "ba2480ac7a8ebfe69ba324042988466955d9b1bd184ac6a9f7845e499b07783e",
+      "document_id": "drive-70e114b411ea470693270388",
+      "container": "Support/Policies",
+      "title": "How fast we answer",
+      "heading": "Do not chase the clock",
+      "day": "2026-10-05",
+      "status": "active",
+      "text": "Targets are there to show us when we need more people or a better process. Nobody gets a bonus\nfor a quick reply that solves nothing. If you notice that you are answering the same question\nfor the fifth time in a day, tell us, because the problem lies somewhere else."
+     }
+    ]
+   }
+  },
+  {
+   "number": 27,
+   "question_id": "GOLD-059",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Larkfield Logistics covers 81.5% of the health insurance premium.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "f53a7a23ec67b6a2efa58b55d94615c1b91cb4d0bc5e51bbd3dce127abdfbbdf"
+       },
+       {
+        "number": 2,
+        "chunk_id": "4b34cd444c8752364ab2d79583e39dd1f5fcae981862d25d3e91e9f9500c1767"
+       },
+       {
+        "number": 3,
+        "chunk_id": "c5863c6ac142114dfcde3b3b7d7056ac0bbd5ea03baabaecb043202b22a6080f"
+       },
+       {
+        "number": 4,
+        "chunk_id": "d536d439e0354b3c798e5fbbc63a2f8fa6a40ac1cadd084dfd46ca856900d8f7"
+       },
+       {
+        "number": 5,
+        "chunk_id": "12ef61c13088480734e1fccf4305d66a32c4b2935740e53541f16e2a32920d95"
+       }
+      ]
+     },
+     {
+      "text": "Payroll takes care of the rest of the premium.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "f53a7a23ec67b6a2efa58b55d94615c1b91cb4d0bc5e51bbd3dce127abdfbbdf"
+       },
+       {
+        "number": 2,
+        "chunk_id": "4b34cd444c8752364ab2d79583e39dd1f5fcae981862d25d3e91e9f9500c1767"
+       },
+       {
+        "number": 3,
+        "chunk_id": "c5863c6ac142114dfcde3b3b7d7056ac0bbd5ea03baabaecb043202b22a6080f"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "f53a7a23ec67b6a2efa58b55d94615c1b91cb4d0bc5e51bbd3dce127abdfbbdf",
+      "document_id": "drive-dfd92c241581b5ae7f3f47bc",
+      "container": "General/Newsletter",
+      "title": "Newsletter, January 2026",
+      "heading": "Good to know",
+      "day": "2026-01-09",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     },
+     {
+      "number": 2,
+      "chunk_id": "4b34cd444c8752364ab2d79583e39dd1f5fcae981862d25d3e91e9f9500c1767",
+      "document_id": "drive-3ac4c9a6b170a12437fd7b37",
+      "container": "General/Newsletter",
+      "title": "Newsletter, September 2026",
+      "heading": "Good to know",
+      "day": "2026-09-11",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     },
+     {
+      "number": 3,
+      "chunk_id": "c5863c6ac142114dfcde3b3b7d7056ac0bbd5ea03baabaecb043202b22a6080f",
+      "document_id": "drive-507e43603c199b56092c6d8f",
+      "container": "General/Newsletter",
+      "title": "Newsletter, October 2026",
+      "heading": "Good to know",
+      "day": "2026-10-09",
+      "status": "active",
+      "text": "Health insurance is easier than it looks. The company covers 81.5% of the premium, and payroll takes care of the rest. If your family has grown or shrunk, tell the People team soon, because changes are only possible for a while after the event."
+     },
+     {
+      "number": 4,
+      "chunk_id": "d536d439e0354b3c798e5fbbc63a2f8fa6a40ac1cadd084dfd46ca856900d8f7",
+      "document_id": "drive-3cdcca810d68e4e8ede1d1a8",
+      "container": "General/Policies",
+      "title": "Employee handbook",
+      "heading": "Benefits",
+      "day": "2026-10-26",
+      "status": "active",
+      "text": "The company pays 81.5% of the premium for your health insurance. You can join when you\nstart, and later when your family changes. The People team helps you to choose, but they are not\nallowed to choose for you.\n\nIf you save for retirement through payroll, we match it up to 4.25% of your pay. If you\ntake a course that fits your work, tuition support pays up to $4,350 a year. Office staff\ncan claim $60 a month for the bus or the train.\n\nThe page called \"Benefits at a glance\" is kept up to date. If this handbook and that page ever\ndisagree, the page is right, and we would be grateful for a hint so that we can correct the\nhandbook."
+     },
+     {
+      "number": 5,
+      "chunk_id": "12ef61c13088480734e1fccf4305d66a32c4b2935740e53541f16e2a32920d95",
+      "document_id": "drive-b4e12ca907704698eedf2b4e",
+      "container": "General/Training",
+      "title": "Notes from the welcome day, September 2026",
+      "heading": "Questions they asked",
+      "day": "2026-09-05",
+      "status": "active",
+      "text": "Most questions were about insurance. The company pays 81.5% of the premium, and people wanted to know whether that includes their children. We are not good at explaining this off the top of our heads. Next time somebody from payroll will be there for the entire hour."
+     }
+    ]
+   }
+  },
+  {
+   "number": 28,
+   "question_id": "GOLD-083",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "Your rule is two recorded warnings; after those, you may hang up.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "1644bd4d49ce93fd1ff51c2b15848f227eec63849b6d86122d190b95b52bf779"
+       }
+      ]
+     },
+     {
+      "text": "Say clearly that you are recording the warning before you issue it.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "1644bd4d49ce93fd1ff51c2b15848f227eec63849b6d86122d190b95b52bf779"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "1644bd4d49ce93fd1ff51c2b15848f227eec63849b6d86122d190b95b52bf779",
+      "document_id": "CLF007:1774543080.568926",
+      "container": "#support-desk",
+      "title": "#support-desk",
+      "heading": "March 26, 2026",
+      "day": "2026-03-26",
+      "status": "active",
+      "text": "Tamsin Oyelaran: that last caller was awful. how long do I have to put up with that?\nRosalind Umarov: you don't. are you ok?\nTamsin Oyelaran: yes, just shaky\nRosalind Umarov: rule is two recorded warnings, then you may hang up. say clearly that you're recording the warning. and now go outside for a bit\nKenji Albright: I've got your line"
+     },
+     {
+      "number": 2,
+      "chunk_id": "32ab11fe1dba827bb341321ec0d70ee2ac875d6fde10c95ed6c481de740e1c90",
+      "document_id": "drive-191481c942da67555760d5bc",
+      "container": "Support/Reports",
+      "title": "What kept us busy in November",
+      "heading": "Calls",
+      "day": "2026-12-04",
+      "status": "active",
+      "text": "The phones were busiest just before noon. We moved a late lunch break and that helped at once.\nThe chat stayed quiet, and we will use it more actively next month by offering it to people who\nare waiting on the phone."
+     },
+     {
+      "number": 3,
+      "chunk_id": "095eb66148bb172177f8895d9f6096cf01c21007147c7cf2f75b0fc0123f6ac3",
+      "document_id": "drive-37aaf27e199f9c24c3c27d7e",
+      "container": "General/Reference",
+      "title": "When customers can reach us",
+      "heading": "What this means for other teams",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "Sales and dispatch should no longer promise a callback \"first thing tomorrow\" for late afternoon\ncalls, since support will still be there. If you put a caller through in the evening, stay on\nthe line until somebody picks up."
+     },
+     {
+      "number": 4,
+      "chunk_id": "53e6f59b8fe1c19883cb79ab6c4b929f6c80b837f84e463089bf5fc557f86841",
+      "document_id": "drive-37aaf27e199f9c24c3c27d7e",
+      "container": "General/Reference",
+      "title": "When customers can reach us",
+      "heading": "Phone hours",
+      "day": "2026-04-06",
+      "status": "active",
+      "text": "From today, customer support answers calls from 7:00 AM to 8:00 PM Eastern time, Monday to Friday. The\nevening hour is new. Customers who close their own shops late asked for it again and again, and\nthe call records showed that they were right."
+     },
+     {
+      "number": 5,
+      "chunk_id": "64ef80d0040eb763cccd74492bebff18c5a37c85784d8e95ebf5e75157a6a1da",
+      "document_id": "drive-9dd1150f1cf8f9c75121dbbd",
+      "container": "Operations/Guides",
+      "title": "Working at the dispatch desk",
+      "heading": "Our hours",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "The desk opens at 5:00 AM every day of the week and stays open until the last evening trucks\nare on their way. Outside those hours, drivers call the terminal manager on duty. Come a little\nearly and let the person before you tell you what is going on. No screen can replace that\nconversation."
+     }
+    ]
+   }
+  },
+  {
+   "number": 29,
+   "question_id": "GOLD-074",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The target for data loss after an outage is no more than 37.5 minutes.",
+      "citations": [
+       {
+        "number": 1,
+        "chunk_id": "18a2a900261de6462e184c0dd5467702e7ce572041d1285161f83ce39f1fe1fb"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "18a2a900261de6462e184c0dd5467702e7ce572041d1285161f83ce39f1fe1fb",
+      "document_id": "drive-38139c5100c2d3ba9088317e",
+      "container": "Security/Procedures",
+      "title": "Backups and how to restore them",
+      "heading": "Our goals after an outage",
+      "day": "2026-10-12",
+      "status": "active",
+      "text": "Systems should be running again within 6.75 hours. We accept a loss of data of no more than\n37.5 minutes. These goals apply to the order system first, then to the warehouse system and then\nto everything else."
+     },
+     {
+      "number": 2,
+      "chunk_id": "20047638e6803b8b6bd3a3172456654ef58c731f5995b142cd65b8b36b7129e1",
+      "document_id": "drive-65afbde4b5dbbacffd077796",
+      "container": "Security/Policies",
+      "title": "What we log and how long we keep it",
+      "heading": "Deleting",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "Old logs are deleted by a job that runs every night. It reports what it has removed. If the\nreport is missing in the morning, somebody has to look into it without delay. A job that fails\nsilently is worse than no job at all, as we know from experience."
+     },
+     {
+      "number": 3,
+      "chunk_id": "887831de4cf7cd2c82a6bea1a4094968e567b52ee6432a08548472f62ed17318",
+      "document_id": "drive-02b0a472020376f3b9e8434e",
+      "container": "General/Policies",
+      "title": "Paid time off and leave",
+      "heading": "Loss in the family",
+      "day": "2026-08-17",
+      "status": "active",
+      "text": "If someone close to you dies, the Compassion Days Policy applies. You do not need to bring paperwork, and\nyou do not need to ask twice. Tell your manager that you will be away, and the People team will\nsort out the rest while you are with your family."
+     },
+     {
+      "number": 4,
+      "chunk_id": "7c1bea126cba194816bb453ac2e49beef79c9a12d9fcbfe2aa040144b0f7d5a6",
+      "document_id": "drive-6cd611c0b93ed90eae21ef65",
+      "container": "Support/Procedures",
+      "title": "Forms for damage and missing freight",
+      "heading": "What happens next",
+      "day": "2026-07-06",
+      "status": "active",
+      "text": "A search starts with the last scan and goes backward. Terminals check their own floor first,\nthen the trailers that left that night. Most missing pallets turn up in the wrong corner of the\nright building. Freight counts as lost once 115 hours have gone by without a scan."
+     },
+     {
+      "number": 5,
+      "chunk_id": "e92a88e9c21f09557c0ce6acdaed3599c58ef882ff31c6b7f7bd557023687005",
+      "document_id": "drive-20954e442e4063cf79a98d03",
+      "container": "Operations/Policies",
+      "title": "Service levels and delivery promises",
+      "heading": "Our goal",
+      "day": "2026-08-03",
+      "status": "active",
+      "text": "We aim to have 95% of all orders arrive on time. The old goal was 93%\nuntil the end of 2025. Terminal managers see their own result every Monday and talk about the\nmisses with their crew. The question is always what we can change, and never who was slow. If a\ncrew keeps missing the same lane, the plan is wrong, and dispatch wants to know."
+     }
+    ]
+   }
+  },
+  {
+   "number": 30,
+   "question_id": "GOLD-044",
+   "reply": {
+    "outcome": "answered",
+    "claims": [
+     {
+      "text": "The company's goal is to reduce the average customer payment time from 43.7 days to 38.5 days.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6"
+       }
+      ]
+     },
+     {
+      "text": "Every day gained in payment speed is money the company does not have to borrow.",
+      "citations": [
+       {
+        "number": 4,
+        "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6"
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "5ed5a56e1ba509f1b26b4ae91179607ad1f44dec2eca3ad453b03070d6f15c4b",
+      "document_id": "drive-2eea38fd7cd060e326e06b30",
+      "container": "Finance/Reports",
+      "title": "What each service level earns us",
+      "heading": "Recommendations",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Keep all of our service levels. Each of them has a job. Economy fills trailers, standard pays\nthe bills, and express brings in customers who later use the others.\n\nChange the prices for express on the long lanes to the south. Either it pays for the empty space\nor we stop offering it there. The price increase planned for January 2027 would be a good\nmoment, as customers will be reading our price list anyway.\n\nAsk customers when they need the freight, before we ask which service they want. The portal\ncould do this with a single field. We would sell less express to people who do not need it, and\nmore to those who do.\n\nCount free places in every trailer that leaves. The scanners could do it. Then the next person\nwho asks this question will not have to stand on a dock for a week, although I would recommend\nit to everybody in finance.\n\nTeach the reasons and not only the prices. A new colleague in sales told me that express is \"the\ngood one\" and economy \"the bad one\". As long as we talk like that among ourselves, we should not\nbe surprised when customers pay for speed that they do not need."
+     },
+     {
+      "number": 2,
+      "chunk_id": "f8bc1027067648e91c9c6750d66c03621e77decb42ede6376dcc417baee5d5f7",
+      "document_id": "drive-361b25d1331a5f817a9708fb",
+      "container": "Finance/Reports",
+      "title": "Freight in the second half of 2025",
+      "heading": "Large customers",
+      "day": "2026-01-26",
+      "status": "active",
+      "text": "Key accounts stood for $7,256,638, or 59.3% of the\nbilled amount. These were the leading names:\n\n| Customer | Orders | Billed |\n| --- | --- | --- |\n| Stonemill Building Supply | 93 | $763,278 |\n| Oxbow Home Appliances | 83 | $663,632 |\n| Brightwall Foods | 80 | $645,122 |\n| Haverlock Grocers | 80 | $626,685 |\n| Northgate Paper Mill | 77 | $623,698 |\n\nAll other customers together came to $4,981,229. The largest of\nthem was Copperline Plumbing Supply, with $190,284. Sales already\nknows this and is thinking about an offer.\n\nIt is comfortable to have large customers, and it is dangerous. They pay on time, they plan\nahead, and they know exactly how much we need them. In every negotiation I have attended, they\nmentioned it within the first few minutes. We should make sure that no single one of them can\nkeep us awake at night."
+     },
+     {
+      "number": 3,
+      "chunk_id": "23e5f2fad2ba549d8fcd1f8010c6fbe652c01616237d6cffab5e53338325a569",
+      "document_id": "drive-2eea38fd7cd060e326e06b30",
+      "container": "Finance/Reports",
+      "title": "What each service level earns us",
+      "heading": "What we sell",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "Economy promises delivery within seven days, standard within four days and express within\n48 hours. The customer pays for the promise and not for the truck. Often all of them travel\nin the same trailer. What differs is how long we may wait until that trailer is full.\n\nThis is the whole secret of our business. Time allows us to fill trailers. When we sell time, we\nsell the thing that makes us efficient. So express has to be more expensive, even if the truck,\nthe driver and the road are the same."
+     },
+     {
+      "number": 4,
+      "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6",
+      "document_id": "drive-58842f7a94f7908fb3f37cab",
+      "container": "Finance/Reports",
+      "title": "Customers who pay late",
+      "heading": "Where we stand",
+      "day": "2026-12-07",
+      "status": "active",
+      "text": "Customers take 43.7 days on average to pay us. We would like to get to 38.5 days. Every day\nthat we gain is money we do not have to borrow. Invoices that are far beyond their due date add\nup to $612,480."
+     },
+     {
+      "number": 5,
+      "chunk_id": "6ba150fb50597c173e0c7d56cc5f37ba489913bb759ff9265f1cacc1b12a3df9",
+      "document_id": "drive-2eea38fd7cd060e326e06b30",
+      "container": "Finance/Reports",
+      "title": "What each service level earns us",
+      "heading": "Billed amounts by quarter",
+      "day": "2026-11-16",
+      "status": "active",
+      "text": "| Quarter | Economy | Standard | Express |\n| --- | --- | --- | --- |\n| Third of 2025 | $1,398,917 | $2,801,791 | $1,563,240 |\n| Fourth of 2025 | $1,541,793 | $3,196,792 | $1,735,334 |\n| First of 2026 | $1,475,829 | $3,207,432 | $1,747,959 |\n| Second of 2026 | $1,611,774 | $3,403,248 | $1,793,188 |\n| Third of 2026 | $1,820,417 | $3,350,456 | $2,036,575 |\n\nIn the third quarter of 2026, an average economy order was billed at\n$6,234, a standard order at $8,035 and\nan express order at $10,444. So the price does rise with the speed.\nWhether it rises enough is another matter."
+     }
+    ]
+   }
+  }
+ ]
+}

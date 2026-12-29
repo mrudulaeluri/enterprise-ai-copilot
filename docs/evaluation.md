@@ -163,11 +163,14 @@ provisional. The grades are compared once, and none is changed.
 ## Commands
 
 - `make eval SET=practice SYSTEM=naive` asks all questions and leak attempts of a set, grades the
-  replies and saves a summary in `backend/evaluation/results`. Repeating the command after a stop
-  continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
+  replies and saves a summary in `backend/evaluation/results`, with the leak attempts in a second
+  file. Repeating the command after a stop continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
   golden set also needs `MILESTONE=...`.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.
+- `make grading-page-baseline` writes `build/grading-baseline.html` for the 30 golden replies. The
+  result files in `backend/evaluation/results` have the judge's verdicts, so do not open them before
+  grading. `python -m evaluation.compare_baseline` compares the grades with them, once.
 - In `backend`, `python -m evaluation.human_grades` saves the grades, and
   `python -m evaluation.compare_judges adjust` or `test` compares the judges with them.
