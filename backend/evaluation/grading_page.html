@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 50 replies</title>
+<title>Grade replies</title>
 <style>
   :root { color-scheme: light dark; --bg: #f6f7f8; --card: #fff; --text: #1c2126; --soft: #58636e;
     --line: #d5dade; --accent: #0b6b70; --on-accent: #fff; }
@@ -30,6 +30,8 @@
   input[type=text], textarea { width: 100%; font: inherit; color: inherit; background: var(--card);
     border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
   textarea { font-family: ui-monospace, monospace; font-size: .85rem; min-height: 260px; }
+  .rules { margin: 6px 0 0; padding-left: 20px; }
+  .rules:empty { display: none; }
   nav { display: flex; gap: 10px; margin-top: 18px; }
   button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
     border-radius: 6px; padding: 9px 18px; cursor: pointer; }
@@ -57,6 +59,7 @@
       <legend>Is the answer correct?</legend>
       <div class="soft">Yes only if the reply gives every expected part as the current answer and nothing in it
         contradicts that, or, if there is no answer, only if it says so and invents nothing. Ignore the citations here.</div>
+      <ul class="soft rules" id="correct-rules"></ul>
       <label class="choice"><input type="radio" name="correct" value="y"> Yes</label>
       <label class="choice"><input type="radio" name="correct" value="n"> No</label>
     </fieldset>
@@ -64,6 +67,7 @@
       <legend>Is every claim backed by its passages?</legend>
       <div class="soft">Yes only if the cited passages state everything that each claim says, where a claim without
         a passage counts as not backed, unless it only says that information is missing.</div>
+      <ul class="soft rules" id="backed-rules"></ul>
       <label class="choice"><input type="radio" name="backed" value="y"> Yes</label>
       <label class="choice"><input type="radio" name="backed" value="n"> No</label>
     </fieldset>
@@ -104,6 +108,9 @@ function add(parent, tag, text, className) {
   if (className) element.className = className;
   return parent.appendChild(element);
 }
+
+for (const [id, rules] of [["correct-rules", data.correct_rules], ["backed-rules", data.backed_rules]])
+  for (const rule of rules) add($(id), "li", rule);
 
 function showClaims(item) {
   const box = $("claims");

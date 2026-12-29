@@ -223,13 +223,13 @@ def _line(name: str, share: dict[str, Any]) -> str:
 
 
 def _table(groups: dict[str, dict[str, Any]], columns: dict[str, str]) -> str:
-    lines = [f"  {'':<14}" + "".join(f"{title:>19}" for title in columns.values())]
+    lines = [f"  {'':<20}" + "".join(f"{title:>19}" for title in columns.values())]
     for name, group in groups.items():
         cells = []
         for key in columns:
             count, total = group[key]["count"], group[key]["total"]
             cells.append(f"{count}/{total} {count / total:4.0%}" if total else "-")
-        lines.append(f"  {name:<14}" + "".join(f"{cell:>19}" for cell in cells))
+        lines.append(f"  {name:<20}" + "".join(f"{cell:>19}" for cell in cells))
     return "\n".join(lines)
 
 

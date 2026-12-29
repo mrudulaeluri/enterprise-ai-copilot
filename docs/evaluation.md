@@ -138,6 +138,19 @@ discussed or corrected replies, and on only the replies that a judge had to read
 claims, so that number deserves more caution than the accuracy. The full comparison is in
 `backend/evaluation/results/judges-test.json`.
 
+### A fresh test of the refined judge
+
+The rule and the selection were committed before any golden question was asked. From the first
+golden run, 30 replies are picked with a fixed seed. They have at least one factual claim, and the
+judge decided whether they are correct. In 15 of them the judge found a problem and in 15 it found
+none. If one group is too small, all of it is taken and the other one fills up. Nothing is damaged,
+and the person does not know which group a reply is from.
+
+The judge passes if it agrees with the person on at least 27 of 30 for correctness and on at least
+27 of 30 for supported claims, and is too generous at most once in each. Its verdicts are those of
+the golden run, so it is not asked again. If it fails, accuracy, refusals and unsupported claims are
+provisional. The grades are compared once, and none is changed.
+
 ## Numbers in a report
 
 - Every percentage comes with its count and a 95% Wilson interval.

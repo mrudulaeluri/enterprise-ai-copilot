@@ -249,12 +249,16 @@ def main() -> int:
         "items_checksum": file.checksum,
         "prompt_checksum": judge_checksum(),
         "candidates": {name: settings_of(c) for name, c in judges.items()},
-        "all_items": {n: [_json(s) for s in both] for n, both in scores.items()},
-        "items_with_claims": {n: [_json(s) for s in both] for n, both in judged_only.items()},
-        "original_grades": {n: [_json(s) for s in both] for n, both in original.items()},
+        "all_items": {n: [agreement_as_json(s) for s in both] for n, both in scores.items()},
+        "items_with_claims": {
+            n: [agreement_as_json(s) for s in both] for n, both in judged_only.items()
+        },
+        "original_grades": {
+            n: [agreement_as_json(s) for s in both] for n, both in original.items()
+        },
         "passes_only_with_corrected_grades": depends if part == "test" else None,
         "items_not_discussed_or_corrected": {
-            n: [_json(s) for s in both] for n, both in independent.items()
+            n: [agreement_as_json(s) for s in both] for n, both in independent.items()
         },
         "disagreements": disagreements,
         "cost_usd": {name: f"{cost:.6f}" for name, cost in costs.items()},
@@ -264,7 +268,7 @@ def main() -> int:
     return 0
 
 
-def _json(score: Agreement) -> dict[str, Any]:
+def agreement_as_json(score: Agreement) -> dict[str, Any]:
     return {
         "agreed": score.agreed,
         "total": score.total,
