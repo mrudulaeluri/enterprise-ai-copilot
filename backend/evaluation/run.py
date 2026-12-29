@@ -33,7 +33,7 @@ from evaluation.correctness import ReplyToGrade
 from evaluation.frozen import checksum_of_leaks
 from evaluation.judge import (
     CANDIDATES,
-    CAVEAT,
+    CHECKED,
     CHOSEN,
     JudgeError,
     Task,
@@ -261,7 +261,10 @@ def main() -> int:
             "prompt_checksum": prompt_checksum(),
             "current_date": settings.current_date.isoformat(),
         },
-        "judge": {**settings_of(CANDIDATES[arguments.judge]), "caveat": CAVEAT},
+        "judge": {
+            **settings_of(CANDIDATES[arguments.judge]),
+            "checked": CHECKED if arguments.judge == CHOSEN else "not checked",
+        },
         **build_report(graded, sets.permissions.roles),
     }
     print_report(report)

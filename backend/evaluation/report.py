@@ -11,7 +11,7 @@ from copilot.answers import Answer, Outcome
 from evaluation.judge import JudgeError, Verdict
 from evaluation.leak_checker import LeakReport
 from evaluation.questions import LeakAttempt, Question
-from evaluation.statistics import Share, p50_and_p95
+from evaluation.statistics import Share, mean_interval, p50_and_p95, quantile_interval
 
 _LISTS = ("questions", "attempts")
 
@@ -132,8 +132,11 @@ def _answering(measured: Sequence[Measured]) -> dict[str, Any]:
         "from_an_earlier_run": sum(m.earlier for m in measured if m.seconds is not None),
         "replies_without_time": len(measured) - len(seconds),
         "p50_seconds": round(p50, 2),
+        "p50_interval": [round(x, 2) for x in quantile_interval(seconds, 0.5)],
         "p95_seconds": round(p95, 2),
+        "p95_interval": [round(x, 2) for x in quantile_interval(seconds, 0.95)],
         "cost_per_question_usd": f"{sum(costs, Decimal(0)) / len(costs):.6f}",
+        "cost_interval_usd": [f"{x:.6f}" for x in mean_interval([float(c) for c in costs])],
     }
 
 
@@ -249,11 +252,10 @@ def _table(groups: dict[str, dict[str, Any]], columns: dict[str, str]) -> str:
 
 def print_report(report: dict[str, Any]) -> None:
     system, judge, leaks = report["system"], report["judge"], report["leaks"]
-    if judge.get("caveat"):
-        print(f"ATTENTION: {judge['caveat']}\n")
     print(
         f"{report['set']['name']} set, system {system['name']} with {system['model']} "
         f"(thinking {system['thinking']}), judge {judge['model']} ({judge['effort']} effort)\n"
+        f"The judge {judge['checked']}\n"
     )
     print("ANSWERS")
     if report["ungraded"]:

@@ -67,3 +67,22 @@ def p50_and_p95(values: Sequence[float]) -> tuple[float, float]:
         return values[0], values[0]
     cuts = statistics.quantiles(values, n=100, method="inclusive")
     return cuts[49], cuts[94]
+
+
+def quantile_interval(values: Sequence[float], quantile: float) -> tuple[float, float]:
+    """The 95% interval of a quantile, from the ranks around it. No distribution is assumed."""
+    ordered, n = sorted(values), len(values)
+    spread = 1.96 * math.sqrt(n * quantile * (1 - quantile))
+    low = max(math.floor(n * quantile - spread), 1)
+    high = min(math.ceil(n * quantile + spread) + 1, n)
+    return ordered[low - 1], ordered[high - 1]
+
+
+def mean_interval(values: Sequence[float]) -> tuple[float, float]:
+    """The 95% interval of a mean, for the large samples of a run."""
+    mean = sum(values) / len(values)
+    if len(values) < 2:
+        return mean, mean
+    variance = sum((value - mean) ** 2 for value in values) / (len(values) - 1)
+    spread = 1.96 * math.sqrt(variance / len(values))
+    return mean - spread, mean + spread

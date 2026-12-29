@@ -124,9 +124,9 @@ original grades, and `corrections.json` has the corrections with their reasons. 
 corrected grades. The comparison also shows the agreement with the original grades, without the
 discussed or corrected replies, and on only the replies that a judge had to read.
 
-### Result
+### Result of the first comparison
 
-`claude-haiku-5-5` was chosen. On the 30 test replies, with the corrected grades:
+`claude-haiku-5-5` was chosen, with an older prompt than the one in use now. On the 30 test replies, with the corrected grades:
 
 | Judge | Correctness | Supported claims | Too generous | Too strict | Cost |
 | --- | --- | --- | --- | --- | --- |
@@ -150,6 +150,31 @@ The judge passes if it agrees with the person on at least 27 of 30 for correctne
 27 of 30 for supported claims, and is too generous at most once in each. Its verdicts are those of
 the golden run, so it is not asked again. If it fails, accuracy, refusals and unsupported claims are
 provisional. The grades are compared once, and none is changed.
+
+**Result: the judge passes.** The person did not discuss the 30 replies, and no grade was changed.
+
+| | Agreement | Kappa | Too generous | Too strict |
+| --- | --- | --- | --- | --- |
+| Correctness | 29 of 30 | 0.65 | 0 | 1 |
+| Supported claims | 28 of 30 | 0.47 | 0 | 2 |
+
+| Agreement by group | Correctness | Supported claims |
+| --- | --- | --- |
+| The judge found a problem | 4 of 5 | 3 of 5 |
+| The judge found none | 25 of 25 | 25 of 25 |
+
+- **This is not the agreement over the whole golden set**, because replies with a problem were picked
+  on purpose.
+- **It is a weaker test than planned.** Only 5 of the 91 replies that could be chosen had a problem,
+  not 15, so all 5 were taken and 25 others filled up.
+- The person said no only once for each point. **A judge that always says yes would have passed
+  this rule too**, with 29 of 30 and one too generous verdict. What speaks for this judge is that it
+  found both of those replies, and that it was never too generous. The first comparison, with 15
+  damaged replies, tested that harder, but with the older prompt.
+- When the judge is wrong, it has been too strict. So accuracy may be a little higher than
+  reported, and unsupported claims a little lower.
+
+The full comparison is in `backend/evaluation/results/judges-baseline.json`.
 
 ## Numbers in a report
 

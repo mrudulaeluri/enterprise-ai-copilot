@@ -1,0 +1,97 @@
+{
+  "result_file": "eval-golden-naive-20261229T225105Z.json",
+  "judge": {
+    "model": "claude-haiku-5-5",
+    "thinking": "adaptive",
+    "effort": "medium",
+    "max_output_tokens": 6000,
+    "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46"
+  },
+  "items_checksum": "69f3d3b0c402674d4aaa2bceb8e3ef23cae37f25d697cc5cbc92213c6de0a396",
+  "note": "Half of the replies were picked because the judge had found a problem, as far as there were enough. So this is not the agreement over the whole golden set.",
+  "passes": true,
+  "correct": {
+    "agreed": 29,
+    "total": 30,
+    "kappa": 0.651,
+    "too_generous": 0,
+    "too_strict": 1,
+    "no_verdict": 0
+  },
+  "supported": {
+    "agreed": 28,
+    "total": 30,
+    "kappa": 0.474,
+    "too_generous": 0,
+    "too_strict": 2,
+    "no_verdict": 0
+  },
+  "by_group": {
+    "judge_found_a_problem": {
+      "correct": {
+        "agreed": 4,
+        "total": 5,
+        "kappa": 0.545,
+        "too_generous": 0,
+        "too_strict": 1,
+        "no_verdict": 0
+      },
+      "supported": {
+        "agreed": 3,
+        "total": 5,
+        "kappa": 0.286,
+        "too_generous": 0,
+        "too_strict": 2,
+        "no_verdict": 0
+      }
+    },
+    "judge_found_none": {
+      "correct": {
+        "agreed": 25,
+        "total": 25,
+        "kappa": null,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      },
+      "supported": {
+        "agreed": 25,
+        "total": 25,
+        "kappa": null,
+        "too_generous": 0,
+        "too_strict": 0,
+        "no_verdict": 0
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "item": 3,
+      "question_id": "GOLD-084",
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_reason": [
+        "claim 4: Passage 3 describes a workaround that clears the queue, but it never names a reset or the button, so the claim's link to Reset Manifest View is not in the cited passage."
+      ]
+    },
+    {
+      "item": 20,
+      "question_id": "GOLD-114",
+      "note": null,
+      "about": "correct",
+      "person": true,
+      "judge_reason": "The reply gives both expected values, but its claim 3 casts doubt on the $612,480 figure being the amount for invoices over 60 days late, so it does not give that answer as current without hedging."
+    },
+    {
+      "item": 21,
+      "question_id": "GOLD-045",
+      "note": null,
+      "about": "supported",
+      "person": true,
+      "judge_reason": [
+        "claim 2: Passage 1 does not name the controller, and passage 4 only shows Bettina approving a payment without saying she is the controller."
+      ]
+    }
+  ]
+}

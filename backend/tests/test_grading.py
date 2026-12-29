@@ -23,7 +23,14 @@ from evaluation.judge import (
 )
 from evaluation.questions import Answer as Expected
 from evaluation.questions import QuestionSets
-from evaluation.statistics import Share, kappa, p50_and_p95, wilson
+from evaluation.statistics import (
+    Share,
+    kappa,
+    mean_interval,
+    p50_and_p95,
+    quantile_interval,
+    wilson,
+)
 
 TODAY = date(2026, 12, 15)
 TRUCKS = Expected("OPE-018", "34 box trucks", ("34 box trucks", "thirty-four box trucks"))
@@ -236,3 +243,14 @@ def test_kappa() -> None:
 def test_percentiles() -> None:
     assert p50_and_p95([2.0]) == (2.0, 2.0)
     assert p50_and_p95([float(n) for n in range(101)]) == (50, 95)
+
+
+def test_intervals_of_time_and_cost() -> None:
+    values = [float(n) for n in range(1, 101)]
+    assert quantile_interval(values, 0.5) == (40.0, 61.0)
+    low, high = quantile_interval(values, 0.95)
+    assert low < 95 < high <= 100
+    assert quantile_interval([2.0], 0.95) == (2.0, 2.0)
+    low, high = mean_interval([1.0, 2.0, 3.0, 4.0])
+    assert (low + high) / 2 == pytest.approx(2.5) and low < 2.5 < high
+    assert mean_interval([3.0]) == (3.0, 3.0)

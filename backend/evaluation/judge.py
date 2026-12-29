@@ -95,10 +95,10 @@ CANDIDATES = {
 }
 # The judge that won the comparison described in docs/evaluation.md. None until there is one.
 CHOSEN: str | None = "haiku"
-# The comparison is honest about this, and so has to be every report that uses the judge.
-CAVEAT: str | None = (
-    "The judge passed its first comparison only with corrected grades, and its prompt was refined "
-    "afterwards. The new prompt has not been compared with fresh grades. See docs/evaluation.md."
+# How well this judge does, for every report that uses it. A test compares it with the results.
+CHECKED = (
+    "agrees with a person on 29 of 30 golden replies for correctness and 28 of 30 for supported "
+    "claims, never too generous. Few of these replies had a problem, see docs/evaluation.md."
 )
 
 
