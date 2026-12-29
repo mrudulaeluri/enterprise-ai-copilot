@@ -86,16 +86,19 @@ review-sheet:
 	cd backend && uv run --locked python -m evaluation.review_sheet "$(CURDIR)/build/review-sheet.md"
 
 # Measure search on a set and save the result (needs "make up"). The first run downloads the
-# embedding model. The golden set needs a milestone: make recall SET=golden MILESTONE=3.6
+# embedding model. SYSTEM=permissions searches as the role of each asker, naive ignores it.
+# The golden set needs a milestone: make recall SET=golden MILESTONE=3.6
 recall: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.recall \
-		--set "$(SET)" $(if $(MILESTONE),--milestone "$(MILESTONE)")
+		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)")
 
-# Ask a question: make ask Q="..." (needs "make up" and an API key in .env, and costs money).
-# It ignores permissions, see docs/answers.md.
+# Ask a question as a role: make ask ROLE=intern Q="..." (needs "make up" and an API key in
+# .env, and costs money)
 ask: .env
-	@test -n "$$Q" || { echo 'usage: make ask Q="your question"'; exit 1; }
-	@cd backend && uv run --locked --extra embeddings python -m evaluation.naive_answer "$$Q"
+	@test -n "$$ROLE" && test -n "$$Q" || \
+		{ echo 'usage: make ask ROLE=intern Q="your question"'; exit 1; }
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.permissions_answer \
+		--role "$$ROLE" -- "$$Q"
 
 # Show what the model calls have cost
 costs:
@@ -103,6 +106,7 @@ costs:
 
 # Ask a system the questions and leak attempts of a set, and grade the replies (needs
 # "make up" and an API key, and costs money). A stopped run continues when it is repeated.
+# SYSTEM is naive, which ignores permissions, or permissions.
 # The golden set needs a milestone: make eval SET=golden MILESTONE=3.6
 SET ?= practice
 SYSTEM ?= naive

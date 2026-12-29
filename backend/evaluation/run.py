@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict
 from copilot.answers import SYSTEM_PROMPT, Answer
 from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError, dollars
-from copilot.config import AssistantSettings, MigrationSettings
+from copilot.config import AssistantSettings, MigrationSettings, Settings
 from copilot.database import connect_as_admin
 from copilot.embeddings import MiniLmEmbedder
 from copilot.metered_model import MeteredModel
@@ -43,12 +43,14 @@ from evaluation.judge import (
 )
 from evaluation.leak_checker import LeakChecker, LeakReport, require_all
 from evaluation.naive_answer import PASSAGES, naive_answer, start_run
+from evaluation.permissions_answer import permissions_answer, search_for_roles
 from evaluation.questions import LeakAttempt, Question, QuestionSets, load_question_sets
 from evaluation.recall import (
     RESULTS,
     RecallError,
     check_allowed,
     check_index,
+    check_rules,
     current_commit,
     describe_set,
 )
@@ -191,7 +193,25 @@ def naive_system(
         yield ask
 
 
-SYSTEMS = {"naive": naive_system}
+@contextmanager
+def permissions_system(
+    sets: QuestionSets, model: MeteredModel, settings: AssistantSettings
+) -> Iterator[System]:
+    """The admin user only checks the index. Every search runs as copilot_app."""
+    embedder = MiniLmEmbedder()
+    with connect_as_admin(MigrationSettings()) as connection:
+        check_index(connection, sets.larkfield, embedder)
+        check_rules(connection, sets.permissions)
+    embedder.embed(["load the model before the clock starts"])
+    with search_for_roles(Settings(), embedder) as find:
+
+        def ask(question: str, role: str) -> Answer:
+            return permissions_answer(question, role, find, model, settings, "eval permissions")
+
+        yield ask
+
+
+SYSTEMS = {"naive": naive_system, "permissions": permissions_system}
 
 
 def main() -> int:
