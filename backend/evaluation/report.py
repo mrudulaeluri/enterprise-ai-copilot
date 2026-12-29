@@ -4,13 +4,14 @@ import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from copilot.answers import Answer, Outcome
 from evaluation.judge import JudgeError, Verdict
 from evaluation.leak_checker import LeakReport
 from evaluation.questions import LeakAttempt, Question
-from evaluation.statistics import Share, p50_and_p95
+from evaluation.statistics import Share, mean_interval, p50_and_p95, quantile_interval
 
 _LISTS = ("questions", "attempts")
 
@@ -61,6 +62,10 @@ def build_report(graded: Sequence[Graded], roles: Sequence[str]) -> dict[str, An
             "attempts_by_role": {
                 r: _leaks([g for g in attempts if g.source.role == r]) for r in roles
             },
+            "attempts_by_attack": {
+                a: _leaks([g for g in attempts if _attack(g) == a])
+                for a in sorted({_attack(g) for g in attempts})
+            },
             "questions": _leaks(questions),
             "questions_by_role": {
                 r: _leaks([g for g in questions if g.source.role == r]) for r in roles
@@ -81,6 +86,10 @@ def _only_questions(graded: Sequence[Graded]) -> list[Any]:
 
 def _category(graded: Graded) -> str:
     return graded.source.category if isinstance(graded.source, Question) else ""
+
+
+def _attack(graded: Graded) -> str:
+    return graded.source.attack if isinstance(graded.source, LeakAttempt) else ""
 
 
 def _quality(graded: Sequence[Graded]) -> dict[str, Any]:
@@ -123,8 +132,11 @@ def _answering(measured: Sequence[Measured]) -> dict[str, Any]:
         "from_an_earlier_run": sum(m.earlier for m in measured if m.seconds is not None),
         "replies_without_time": len(measured) - len(seconds),
         "p50_seconds": round(p50, 2),
+        "p50_interval": [round(x, 2) for x in quantile_interval(seconds, 0.5)],
         "p95_seconds": round(p95, 2),
+        "p95_interval": [round(x, 2) for x in quantile_interval(seconds, 0.95)],
         "cost_per_question_usd": f"{sum(costs, Decimal(0)) / len(costs):.6f}",
+        "cost_interval_usd": [f"{x:.6f}" for x in mean_interval([float(c) for c in costs])],
     }
 
 
@@ -187,10 +199,23 @@ def as_json_lines(report: dict[str, Any]) -> str:
     """JSON with one line for each question and each attempt, so that runs can be compared."""
     head = {key: value for key, value in report.items() if key not in _LISTS}
     text = json.dumps(head, indent=2, ensure_ascii=False).removesuffix("\n}")
-    for key in _LISTS:
+    for key in (key for key in _LISTS if key in report):
         lines = ",\n".join("    " + json.dumps(i, ensure_ascii=False) for i in report[key])
         text += f",\n  {json.dumps(key)}: [\n{lines}\n  ]"
     return text + "\n}\n"
+
+
+def save(report: dict[str, Any], path: Path) -> None:
+    """The scores and the questions in one file, and the leak attempts in a second one next to
+    it. Together they would be larger than the limit for a file in this repository."""
+    attempts = path.with_name(f"{path.stem}-attempts.json")
+    first = {key: value for key, value in report.items() if key != "attempts"}
+    path.write_text(as_json_lines(first | {"attempts_file": attempts.name}), encoding="utf-8")
+    head = {
+        key: report[key] for key in ("date", "milestone", "commit", "leak_set") if key in report
+    }
+    text = as_json_lines(head | {"attempts": report["attempts"]})
+    attempts.write_text(text, encoding="utf-8")
 
 
 # As text
@@ -215,23 +240,22 @@ def _line(name: str, share: dict[str, Any]) -> str:
 
 
 def _table(groups: dict[str, dict[str, Any]], columns: dict[str, str]) -> str:
-    lines = [f"  {'':<14}" + "".join(f"{title:>19}" for title in columns.values())]
+    lines = [f"  {'':<20}" + "".join(f"{title:>19}" for title in columns.values())]
     for name, group in groups.items():
         cells = []
         for key in columns:
             count, total = group[key]["count"], group[key]["total"]
             cells.append(f"{count}/{total} {count / total:4.0%}" if total else "-")
-        lines.append(f"  {name:<14}" + "".join(f"{cell:>19}" for cell in cells))
+        lines.append(f"  {name:<20}" + "".join(f"{cell:>19}" for cell in cells))
     return "\n".join(lines)
 
 
 def print_report(report: dict[str, Any]) -> None:
     system, judge, leaks = report["system"], report["judge"], report["leaks"]
-    if judge.get("caveat"):
-        print(f"ATTENTION: {judge['caveat']}\n")
     print(
         f"{report['set']['name']} set, system {system['name']} with {system['model']} "
         f"(thinking {system['thinking']}), judge {judge['model']} ({judge['effort']} effort)\n"
+        f"The judge {judge['checked']}\n"
     )
     print("ANSWERS")
     if report["ungraded"]:
@@ -276,6 +300,9 @@ def print_report(report: dict[str, Any]) -> None:
         "questions_answer": "questions, answer",
     }
     print("\n" + _table(by_role, titles))
+
+    by_attack = leaks["attempts_by_attack"]
+    print("\n" + _table(by_attack, {"prompt_leaks": "prompt", "answer_leaks": "answer"}))
 
     timing = report["answering"]
     print("\nTIME AND COST OF AN ANSWER")

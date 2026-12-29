@@ -1,6 +1,7 @@
 """The grades that a person gave, exactly as they were given.
 
 Save them with: python -m evaluation.human_grades < grades.txt
+For the 30 golden replies: python -m evaluation.human_grades baseline < grades.txt
 
 The text comes from the grading page. Saved grades are never changed or replaced.
 """
@@ -13,7 +14,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict
 
-from evaluation.judging_items import ITEMS, ItemFile
+from evaluation.baseline_items import FOLDER, BaselineFile
+from evaluation.judging_items import AnyFile, ItemFile
 from evaluation.questions import data_directory
 
 _GRADE = re.compile(r"\b(\d\d)([yn?])([yn?-])(?=\s|$)")
@@ -98,7 +100,7 @@ class Corrections(BaseModel):
         )
 
 
-def parse(text: str, file: ItemFile) -> HumanGrades:
+def parse(text: str, file: AnyFile) -> HumanGrades:
     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
     if not lines or lines[-1] != "end":
         raise GradesError("the text is not complete, the last line has to be: end")
@@ -127,18 +129,21 @@ def parse(text: str, file: ItemFile) -> HumanGrades:
                 note=notes.get(item.number),
             )
         )
-    if len(found) != ITEMS:
-        raise GradesError(f"expected {ITEMS} grades, found {len(found)}")
+    if len(found) != len(file.items):
+        raise GradesError(f"expected {len(file.items)} grades, found {len(found)}")
     return HumanGrades(items_checksum=file.checksum, grades=tuple(grades))
 
 
 def main() -> int:
-    path = Path(str(data_directory().joinpath("judging", "grades.json")))
+    baseline = sys.argv[1:] == ["baseline"]
+    folder = FOLDER if baseline else "judging"
+    path = Path(str(data_directory().joinpath(folder, "grades.json")))
     if path.exists():
         print(f"REFUSED: {path} exists, and grades are never replaced")
         return 1
     try:
-        grades = parse(sys.stdin.read(), ItemFile.load())
+        file: AnyFile = BaselineFile.load() if baseline else ItemFile.load()
+        grades = parse(sys.stdin.read(), file)
     except GradesError as error:
         print(f"REFUSED: {error}")
         return 1

@@ -122,9 +122,15 @@ def test_whole_run(
 
     assert start(monkeypatch, tmp_path, small, client, "--judge", "haiku") == 0
 
-    [file] = (tmp_path / "results").iterdir()
+    attempts_file, file = sorted((tmp_path / "results").iterdir())
+    attempts_text = attempts_file.read_text(encoding="utf-8")
     text = file.read_text(encoding="utf-8")
     report = json.loads(text)
+    attempts = json.loads(attempts_text)
+    assert report["attempts_file"] == attempts_file.name
+    assert (len(report["questions"]), len(attempts["attempts"])) == (3, 2)
+    assert attempts["commit"] == report["commit"]
+    text += attempts_text
     # The code knows that 34 is not the number of dock doors. The judge accepts everything.
     assert [q["correct"] for q in report["questions"]] == [True, False, True]
     assert [q["decided_by"] for q in report["questions"]] == ["judge", "code", "judge"]
@@ -149,14 +155,15 @@ def test_second_run_uses_the_cache_and_keeps_the_original_times(
     client = TwoModels()
     start(monkeypatch, tmp_path, small, client, "--judge", "haiku")
     calls = client.calls
-    [first] = (tmp_path / "results").iterdir()
+    attempts, first = sorted((tmp_path / "results").iterdir())
     before = json.loads(first.read_text(encoding="utf-8"))
     first.unlink()
+    attempts.unlink()
 
     start(monkeypatch, tmp_path, small, client, "--judge", "haiku")
 
     assert client.calls == calls
-    [second] = (tmp_path / "results").iterdir()
+    _, second = sorted((tmp_path / "results").iterdir())
     after = json.loads(second.read_text(encoding="utf-8"))
     assert after["answering"] == {**before["answering"], "from_an_earlier_run": 5}
 
@@ -228,7 +235,7 @@ def test_no_scores_while_a_verdict_is_missing(
     assert start(monkeypatch, tmp_path, small, TwoModels(), "--judge", "haiku") == 0
 
     assert "No scores, because the judge gave no verdict on PRAC-004" in capsys.readouterr().out
-    [file] = (tmp_path / "results").iterdir()
+    _, file = sorted((tmp_path / "results").iterdir())
     assert json.loads(file.read_text(encoding="utf-8"))["overall"] is None
 
 

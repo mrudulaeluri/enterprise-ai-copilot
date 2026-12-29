@@ -45,10 +45,11 @@ docker compose run --rm ingest python -m copilot.search "How long may freight st
 
 ## Recall
 
-`make recall` asks the practice questions and reports recall@5 and recall@10. A question counts
+`make recall` asks the practice questions, unless told otherwise, and reports recall@5 and recall@10. A question counts
 as found if every fact it needs has a correct source among the results. Questions about orders
 alone and questions without an answer are left out. Each run is saved in
 `backend/evaluation/results`.
 
 The golden questions are reserved for milestones. The script refuses to use them unless
-`--set golden --milestone <name>` says which one it is.
+the milestone is named: `make recall SET=golden MILESTONE=3.6`. [baseline.md](baseline.md) has that
+result.

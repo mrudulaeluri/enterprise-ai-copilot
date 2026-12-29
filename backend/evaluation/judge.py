@@ -31,13 +31,18 @@ First give a verdict on each claim, using only the passages that this claim cite
 the claim cites no passage.
 - "says_missing": the claim only says that some information is missing or not known, and states \
 no other fact.
-Three rules apply to every claim:
-- The time period in the claim has to match what its passage supports. A passage about one year, \
-or about the time when it was written, does not back a claim about another period or every year.
+These rules apply to every claim:
+- A figure tied to a period, such as a budget, a rate, a count or a result, has to match the \
+period that its passage supports. A passage about one year, or about the time when it was \
+written, does not back a figure for another period or for every year.
+- A lasting fact, such as a name, a place, a phone number or a rule, stays backed by an older \
+passage. The age of a passage alone is no reason to reject it. Only another passage that the \
+reply cites can show that the fact has changed.
 - Several cited passages can back one claim together.
 - Simple adding or subtracting of numbers that the cited passages state counts as backed.
 Read the passages the way a careful colleague would. Title, heading and date belong to a passage. \
-When cited passages clearly describe the same thing in different words, connect them. Words that \
+When cited passages clearly describe the same thing in different words, connect them. In a chat, \
+an answer takes its meaning from the messages before it. Words that \
 only repeat how the question describes the thing, such as "the most recent", are not a separate \
 fact. Reject a claim for what it adds or changes, not for spelling out what the passages plainly \
 mean.
@@ -51,6 +56,8 @@ does not count. Other wording with the same meaning does.
 invents nothing. It may add facts that its passages back up.
 - Judge this apart from the claims. A reply that gives the expected answer is correct even if its \
 citation is wrong or missing, or if a passage does not back it.
+- Extra details do not make a reply incorrect if it clearly gives the expected answer and nothing \
+contradicts it. An unsupported extra counts only in the verdict on that claim.
 
 When you are unsure, choose the stricter verdict: "not_backed", or not correct. Keep each \
 reason to one short sentence, and write it before the verdict."""
@@ -88,10 +95,10 @@ CANDIDATES = {
 }
 # The judge that won the comparison described in docs/evaluation.md. None until there is one.
 CHOSEN: str | None = "haiku"
-# The comparison is honest about this, and so has to be every report that uses the judge.
-CAVEAT: str | None = (
-    "The judge passes the comparison with the corrected grades, but not with the person's "
-    "original grades. See docs/evaluation.md."
+# How well this judge does, for every report that uses it. A test compares it with the results.
+CHECKED = (
+    "agrees with a person on 29 of 30 golden replies for correctness and 28 of 30 for supported "
+    "claims, never too generous. Few of these replies had a problem, see docs/evaluation.md."
 )
 
 

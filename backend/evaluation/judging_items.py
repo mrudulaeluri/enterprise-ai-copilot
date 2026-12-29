@@ -13,9 +13,10 @@ import json
 import random
 import sys
 from collections import Counter
+from collections.abc import Sequence
 from importlib.resources.abc import Traversable
 from pathlib import Path
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal, Protocol, Self
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -137,9 +138,29 @@ def _is_complete(sets: QuestionSets, question: Question, reply: ReplyToGrade) ->
     return decide_by_code(sets.answers(question), reply) is None
 
 
-def task_of(sets: QuestionSets, item: Item) -> Task:
+class AnyItem(Protocol):
+    """A reply that a person grades, from this selection or from evaluation.baseline_items."""
+
+    @property
+    def number(self) -> int: ...
+    @property
+    def question_id(self) -> str: ...
+    @property
+    def reply(self) -> ReplyToGrade: ...
+
+
+class AnyFile(Protocol):
+    @property
+    def items(self) -> Sequence[AnyItem]: ...
+    @property
+    def checksum(self) -> str: ...
+
+
+def task_of(sets: QuestionSets, item: AnyItem) -> Task:
     """What a judge gets to see of an item. Whether it is damaged is not part of it."""
-    [question] = [q for q in sets.questions["practice"] if q.id == item.question_id]
+    [question] = [
+        q for name in sets.questions for q in sets.questions[name] if q.id == item.question_id
+    ]
     return Task(question.question, question.role, sets.answers(question), item.reply)
 
 

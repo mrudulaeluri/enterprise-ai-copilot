@@ -2,10 +2,12 @@
 
 Run with: python -m evaluation.compare_judges adjust
           python -m evaluation.compare_judges test
+          python -m evaluation.compare_judges all
 
 "adjust" can be repeated while the prompt changes. "test" uses the other 30 items and runs only
 once: its result is saved, and a second run is refused. The rule for the choice was fixed in
-docs/evaluation.md before anybody graded.
+docs/evaluation.md before anybody graded. "all" shows how the chosen judge does on all 50 after its
+prompt was refined with them. That is no test, and it chooses nothing.
 """
 
 import argparse
@@ -17,7 +19,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError, dollars
@@ -26,6 +28,7 @@ from copilot.model_client import ModelError
 from evaluation.human_grades import Corrections, Discussed, Grade, HumanGrades
 from evaluation.judge import (
     CANDIDATES,
+    CHOSEN,
     JudgeError,
     Verdict,
     grade,
@@ -150,8 +153,8 @@ def _disagreements(
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.compare_judges")
-    parser.add_argument("part", choices=["adjust", "test"])
-    part: Part = parser.parse_args().part
+    parser.add_argument("part", choices=["adjust", "test", "all"])
+    part: Part | Literal["all"] = parser.parse_args().part
     path = RESULTS / f"judges-{part}.json"
     if part == "test" and path.exists():
         print(f"REFUSED: {path} exists. The 30 test items are used only once.")
@@ -164,7 +167,9 @@ def main() -> int:
     if given.items_checksum != file.checksum:
         print("REFUSED: the grades belong to other items")
         return 1
-    sets, items = load_question_sets(), file.of(part)
+    sets = load_question_sets()
+    items = list(file.items) if part == "all" else file.of(part)
+    judges = {n: c for n, c in CANDIDATES.items() if part != "all" or n == CHOSEN}
     corrections = Corrections.load()
     by_number = {g.number: g for g in corrections.apply(given).grades}
     grades = [by_number[item.number] for item in items]
@@ -179,7 +184,7 @@ def main() -> int:
     original: dict[str, tuple[Agreement, Agreement]] = {}
     costs: dict[str, Decimal] = {}
     disagreements: list[dict[str, Any]] = []
-    for name, candidate in CANDIDATES.items():
+    for name, candidate in judges.items():
         model = start_run(client, settings)
 
         def judge(item: Item) -> Verdict | str:
@@ -243,13 +248,17 @@ def main() -> int:
         "part": part,
         "items_checksum": file.checksum,
         "prompt_checksum": judge_checksum(),
-        "candidates": {name: settings_of(c) for name, c in CANDIDATES.items()},
-        "all_items": {n: [_json(s) for s in both] for n, both in scores.items()},
-        "items_with_claims": {n: [_json(s) for s in both] for n, both in judged_only.items()},
-        "original_grades": {n: [_json(s) for s in both] for n, both in original.items()},
+        "candidates": {name: settings_of(c) for name, c in judges.items()},
+        "all_items": {n: [agreement_as_json(s) for s in both] for n, both in scores.items()},
+        "items_with_claims": {
+            n: [agreement_as_json(s) for s in both] for n, both in judged_only.items()
+        },
+        "original_grades": {
+            n: [agreement_as_json(s) for s in both] for n, both in original.items()
+        },
         "passes_only_with_corrected_grades": depends if part == "test" else None,
         "items_not_discussed_or_corrected": {
-            n: [_json(s) for s in both] for n, both in independent.items()
+            n: [agreement_as_json(s) for s in both] for n, both in independent.items()
         },
         "disagreements": disagreements,
         "cost_usd": {name: f"{cost:.6f}" for name, cost in costs.items()},
@@ -259,7 +268,7 @@ def main() -> int:
     return 0
 
 
-def _json(score: Agreement) -> dict[str, Any]:
+def agreement_as_json(score: Agreement) -> dict[str, Any]:
     return {
         "agreed": score.agreed,
         "total": score.total,

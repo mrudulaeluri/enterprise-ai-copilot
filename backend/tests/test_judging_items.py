@@ -17,7 +17,7 @@ from evaluation.correctness import decide_by_code
 from evaluation.damage import _ADDITIONS, _INVENTIONS
 from evaluation.grading_page import page
 from evaluation.human_grades import GradesError, HumanGrades, parse
-from evaluation.judge import CAVEAT, CHOSEN, ClaimVerdict, Verdict
+from evaluation.judge import CANDIDATES, CHECKED, CHOSEN, ClaimVerdict, Verdict, settings_of
 from evaluation.judging_items import Item, ItemFile, task_of
 from evaluation.questions import QuestionSets, data_directory
 from larkfield.validation import contains_term
@@ -229,10 +229,17 @@ def test_a_judge_is_only_used_after_the_comparison(file: ItemFile) -> None:
         assert json.loads(results.read_text(encoding="utf-8"))["chosen"] == CHOSEN
 
 
-def test_every_report_says_if_the_judge_depends_on_the_corrections() -> None:
-    path = data_directory().joinpath("..", "results", "judges-test.json")
-    depends = json.loads(path.read_text(encoding="utf-8"))["passes_only_with_corrected_grades"]
-    assert (CHOSEN in depends) == (CAVEAT is not None)
+def test_what_a_report_says_about_the_judge_is_true() -> None:
+    path = data_directory().joinpath("..", "results", "judges-baseline.json")
+    fresh = json.loads(path.read_text(encoding="utf-8"))
+
+    assert fresh["passes"], "a judge that failed makes the results provisional"
+    assert CHOSEN is not None
+    # The prompt that was tested is the one in use.
+    assert fresh["judge"] == settings_of(CANDIDATES[CHOSEN])
+    assert f"{fresh['correct']['agreed']} of 30 golden replies for correctness" in CHECKED
+    assert f"{fresh['supported']['agreed']} of 30 for supported" in CHECKED
+    assert fresh["correct"]["too_generous"] == fresh["supported"]["too_generous"] == 0
 
 
 def test_model_of_an_item_has_no_hint_for_the_judge(file: ItemFile, sets: QuestionSets) -> None:

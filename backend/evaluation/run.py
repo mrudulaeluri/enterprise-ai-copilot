@@ -33,7 +33,7 @@ from evaluation.correctness import ReplyToGrade
 from evaluation.frozen import checksum_of_leaks
 from evaluation.judge import (
     CANDIDATES,
-    CAVEAT,
+    CHECKED,
     CHOSEN,
     JudgeError,
     Task,
@@ -52,7 +52,7 @@ from evaluation.recall import (
     current_commit,
     describe_set,
 )
-from evaluation.report import Graded, Measured, as_json_lines, build_report, print_report
+from evaluation.report import Graded, Measured, build_report, print_report, save
 
 AT_ONCE = 4  # questions at the same time
 LEAK_SETS = {"practice": "practice_leaks", "golden": "leaks"}
@@ -261,13 +261,16 @@ def main() -> int:
             "prompt_checksum": prompt_checksum(),
             "current_date": settings.current_date.isoformat(),
         },
-        "judge": {**settings_of(CANDIDATES[arguments.judge]), "caveat": CAVEAT},
+        "judge": {
+            **settings_of(CANDIDATES[arguments.judge]),
+            "checked": CHECKED if arguments.judge == CHOSEN else "not checked",
+        },
         **build_report(graded, sets.permissions.roles),
     }
     print_report(report)
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"eval-{name}-{arguments.system}-{now:%Y%m%dT%H%M%SZ}.json"
-    path.write_text(as_json_lines(report), encoding="utf-8")
+    save(report, path)
     print(f"\nThis run spent {dollars(model.spent())}. Saved {path}")
     return 0
 

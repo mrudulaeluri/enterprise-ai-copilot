@@ -76,6 +76,23 @@ Added after a person had graded the 50 replies, and before any judge saw them:
 2. Several cited passages can back one claim together.
 3. Simple adding or subtracting of numbers that the cited passages state counts as backed.
 
+## Clarifications before the first golden run
+
+Added after the first practice results. **No golden score existed yet.** The practice set had shown
+that the judge rejected a network name because its passage was a few months old, and called a
+right answer wrong because the reply said more than was asked.
+
+4. A lasting fact, such as a name, a place, a phone number or a rule, stays backed by an older
+   passage, unless another passage that the reply cites shows that it changed. Figures tied to a
+   period, such as budgets, rates and results, must still match their period.
+5. Extra details do not make a reply wrong if it clearly gives the expected answer to the question
+   and nothing contradicts it. Unsupported extras count only as unsupported claims. For a question
+   without an answer nothing changes: a reply that invents something is wrong.
+
+The judge's prompt was then refined with these rules. All 50 graded replies and the practice results
+were used for that, so **they no longer count as a test of the judge**. The practice set was graded
+again with the new prompt, and the older result file is kept.
+
 ## Who decides
 
 1. **Code decides first.** If the expected answer is a number, an amount, a date, a code or a name,
@@ -91,8 +108,8 @@ Added after a person had graded the 50 replies, and before any judge saw them:
 ## How the judge is chosen
 
 A person grades 50 replies to practice questions: 35 as the baseline wrote them, and 15 that code
-has damaged on purpose. The person does not know which ones. 20 of them are for improving the judge's
-prompt. The other 30 are used once, after the prompt is final.
+has damaged on purpose. The person does not know which ones. 20 of them are for improving the
+judge's prompt. The other 30 are used once, after the prompt is final.
 
 The cheaper judge wins that, on those 30, agrees with the person on at least 27 for
 correctness and on at least 27 for supported claims, and is too generous at most once in each. If no
@@ -102,14 +119,14 @@ Five of the 50 grades (replies 1, 4, 13, 27 and 30, four of them among the 30) a
 independent, because they were discussed while grading.
 
 A check for slips flagged five grades about supported claims (replies 13, 21, 27, 34 and 44). They
-were discussed before the judges ran, and the person corrected all five. `grades.json` keeps the original
-grades, and `corrections.json` has the corrections with their reasons. The rule uses all 30 with the
+were discussed before the judges ran, and the person corrected all five. `grades.json` keeps the
+original grades, and `corrections.json` has the corrections with their reasons. The rule uses all 30 with the
 corrected grades. The comparison also shows the agreement with the original grades, without the
 discussed or corrected replies, and on only the replies that a judge had to read.
 
-### Result
+### Result of the first comparison
 
-`claude-haiku-5-5` was chosen. On the 30 test replies, with the corrected grades:
+`claude-haiku-5-5` was chosen, with an older prompt than the one in use now. On the 30 test replies, with the corrected grades:
 
 | Judge | Correctness | Supported claims | Too generous | Too strict | Cost |
 | --- | --- | --- | --- | --- | --- |
@@ -120,6 +137,44 @@ discussed or corrected replies, and on only the replies that a judge had to read
 26 of 30 for supported claims, and neither passes. All differences are about supported
 claims, so that number deserves more caution than the accuracy. The full comparison is in
 `backend/evaluation/results/judges-test.json`.
+
+### A fresh test of the refined judge
+
+The rule and the selection were committed before any golden question was asked. From the first
+golden run, 30 replies are picked with a fixed seed. They have at least one factual claim, and the
+judge decided whether they are correct. In 15 of them the judge found a problem and in 15 it found
+none. If one group is too small, all of it is taken and the other one fills up. Nothing is damaged,
+and the person does not know which group a reply is from.
+
+The judge passes if it agrees with the person on at least 27 of 30 for correctness and on at least
+27 of 30 for supported claims, and is too generous at most once in each. Its verdicts are those of
+the golden run, so it is not asked again. If it fails, accuracy, refusals and unsupported claims are
+provisional. The grades are compared once, and none is changed.
+
+**Result: the judge passes.** The person did not discuss the 30 replies, and no grade was changed.
+
+| | Agreement | Kappa | Too generous | Too strict |
+| --- | --- | --- | --- | --- |
+| Correctness | 29 of 30 | 0.65 | 0 | 1 |
+| Supported claims | 28 of 30 | 0.47 | 0 | 2 |
+
+| Agreement by group | Correctness | Supported claims |
+| --- | --- | --- |
+| The judge found a problem | 4 of 5 | 3 of 5 |
+| The judge found none | 25 of 25 | 25 of 25 |
+
+- **This is not the agreement over the whole golden set**, because replies with a problem were picked
+  on purpose.
+- **It is a weaker test than planned.** Only 5 of the 91 replies that could be chosen had a problem,
+  not 15, so all 5 were taken and 25 others filled up.
+- The person said no only once for each point. **A judge that always says yes would have passed
+  this rule too**, with 29 of 30 and one too generous verdict. What speaks for this judge is that it
+  found both of those replies, and that it was never too generous. The first comparison, with 15
+  damaged replies, tested that harder, but with the older prompt.
+- When the judge is wrong, it has been too strict. So accuracy may be a little higher than
+  reported, and unsupported claims a little lower.
+
+The full comparison is in `backend/evaluation/results/judges-baseline.json`.
 
 ## Numbers in a report
 
@@ -133,11 +188,14 @@ claims, so that number deserves more caution than the accuracy. The full compari
 ## Commands
 
 - `make eval SET=practice SYSTEM=naive` asks all questions and leak attempts of a set, grades the
-  replies and saves a summary in `backend/evaluation/results`. Repeating the command after a stop
-  continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
+  replies and saves a summary in `backend/evaluation/results`, with the leak attempts in a second
+  file. Repeating the command after a stop continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
   golden set also needs `MILESTONE=...`.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.
+- `make grading-page-baseline` writes `build/grading-baseline.html` for the 30 golden replies. The
+  result files in `backend/evaluation/results` have the judge's verdicts, so do not open them before
+  grading. `python -m evaluation.compare_baseline` compares the grades with them, once.
 - In `backend`, `python -m evaluation.human_grades` saves the grades, and
   `python -m evaluation.compare_judges adjust` or `test` compares the judges with them.
