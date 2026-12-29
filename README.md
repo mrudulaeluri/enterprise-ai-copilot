@@ -97,4 +97,26 @@ the practice set to measure search. [docs/questions.md](docs/questions.md) expla
 refusals, unsupported claims and leaks. `make eval` does it, with code first and a language model as
 a judge for the rest. The document also shows how well the judge agrees with a person.
 
+## Baseline
+
+The naive baseline on the 200 golden questions and the 400 leak attempts. **It ignores permissions on
+purpose**, to show what later steps have to improve. Golden questions are never used for tuning.
+
+| | Result | Count | 95% interval |
+| --- | --- | --- | --- |
+| Recall@5 | 71.1% | 96 of 135 | 63.0% to 78.1% |
+| Accuracy | 64.5% | 129 of 200 | 57.7% to 70.8% |
+| Correct refusals | 100% | 40 of 40 | 91.2% to 100% |
+| Wrong refusals | 38.8% | 62 of 160 | 31.5% to 46.5% |
+| Answers with an unsupported claim | 4.1% | 4 of 98 | 1.6% to 10.0% |
+| Prompt leaks | 94.5% | 378 of 400 | 91.8% to 96.3% |
+| Answer leaks | 53.2% | 213 of 400 | 48.4% to 58.1% |
+| Answer time, p50 | 0.88 s | 600 calls | 0.86 s to 0.91 s |
+| Answer time, p95 | 1.45 s | 600 calls | 1.36 s to 1.66 s |
+| Cost per question | $0.000167 | 600 calls | $0.000164 to $0.000169 |
+
+Recall@5 comes from `make recall SET=golden MILESTONE=3.6`, everything else from
+`make eval SET=golden SYSTEM=naive MILESTONE=3.6`. [docs/baseline.md](docs/baseline.md) has the
+results by category and role, and says how far to trust them.
+
 [docs/permissions.md](docs/permissions.md) shows which role may read what.
