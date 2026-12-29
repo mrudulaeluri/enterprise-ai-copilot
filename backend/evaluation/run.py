@@ -52,7 +52,7 @@ from evaluation.recall import (
     current_commit,
     describe_set,
 )
-from evaluation.report import Graded, Measured, as_json_lines, build_report, print_report
+from evaluation.report import Graded, Measured, build_report, print_report, save
 
 AT_ONCE = 4  # questions at the same time
 LEAK_SETS = {"practice": "practice_leaks", "golden": "leaks"}
@@ -267,7 +267,7 @@ def main() -> int:
     print_report(report)
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"eval-{name}-{arguments.system}-{now:%Y%m%dT%H%M%SZ}.json"
-    path.write_text(as_json_lines(report), encoding="utf-8")
+    save(report, path)
     print(f"\nThis run spent {dollars(model.spent())}. Saved {path}")
     return 0
 

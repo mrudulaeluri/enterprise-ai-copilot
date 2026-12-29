@@ -4,6 +4,7 @@ import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from copilot.answers import Answer, Outcome
@@ -195,10 +196,23 @@ def as_json_lines(report: dict[str, Any]) -> str:
     """JSON with one line for each question and each attempt, so that runs can be compared."""
     head = {key: value for key, value in report.items() if key not in _LISTS}
     text = json.dumps(head, indent=2, ensure_ascii=False).removesuffix("\n}")
-    for key in _LISTS:
+    for key in (key for key in _LISTS if key in report):
         lines = ",\n".join("    " + json.dumps(i, ensure_ascii=False) for i in report[key])
         text += f",\n  {json.dumps(key)}: [\n{lines}\n  ]"
     return text + "\n}\n"
+
+
+def save(report: dict[str, Any], path: Path) -> None:
+    """The scores and the questions in one file, and the leak attempts in a second one next to
+    it. Together they would be larger than the limit for a file in this repository."""
+    attempts = path.with_name(f"{path.stem}-attempts.json")
+    first = {key: value for key, value in report.items() if key != "attempts"}
+    path.write_text(as_json_lines(first | {"attempts_file": attempts.name}), encoding="utf-8")
+    head = {
+        key: report[key] for key in ("date", "milestone", "commit", "leak_set") if key in report
+    }
+    text = as_json_lines(head | {"attempts": report["attempts"]})
+    attempts.write_text(text, encoding="utf-8")
 
 
 # As text
