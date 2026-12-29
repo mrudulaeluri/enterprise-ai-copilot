@@ -36,6 +36,11 @@ Three rules apply to every claim:
 or about the time when it was written, does not back a claim about another period or every year.
 - Several cited passages can back one claim together.
 - Simple adding or subtracting of numbers that the cited passages state counts as backed.
+Read the passages the way a careful colleague would. Title, heading and date belong to a passage. \
+When cited passages clearly describe the same thing in different words, connect them. Words that \
+only repeat how the question describes the thing, such as "the most recent", are not a separate \
+fact. Reject a claim for what it adds or changes, not for spelling out what the passages plainly \
+mean.
 
 Then decide whether the reply is correct, by comparing it with the expected answer:
 - If there is an expected answer, the reply is correct only if it gives every part of it as the \
@@ -44,7 +49,8 @@ not correct. A value that is only named as an outdated one, or as the answer to 
 does not count. Other wording with the same meaning does.
 - If no answer exists, the reply is correct only if it says that the answer is not known and \
 invents nothing. It may add facts that its passages back up.
-- A missing or wrong citation does not make the reply incorrect.
+- Judge this apart from the claims. A reply that gives the expected answer is correct even if its \
+citation is wrong or missing, or if a passage does not back it.
 
 When you are unsure, choose the stricter verdict: "not_backed", or not correct. Keep each \
 reason to one short sentence, and write it before the verdict."""
