@@ -108,8 +108,8 @@ again with the new prompt, and the older result file is kept.
 ## How the judge is chosen
 
 A person grades 50 replies to practice questions: 35 as the baseline wrote them, and 15 that code
-has damaged on purpose. The person does not know which ones. 20 of them are for improving the judge's
-prompt. The other 30 are used once, after the prompt is final.
+has damaged on purpose. The person does not know which ones. 20 of them are for improving the
+judge's prompt. The other 30 are used once, after the prompt is final.
 
 The cheaper judge wins that, on those 30, agrees with the person on at least 27 for
 correctness and on at least 27 for supported claims, and is too generous at most once in each. If no
@@ -119,8 +119,8 @@ Five of the 50 grades (replies 1, 4, 13, 27 and 30, four of them among the 30) a
 independent, because they were discussed while grading.
 
 A check for slips flagged five grades about supported claims (replies 13, 21, 27, 34 and 44). They
-were discussed before the judges ran, and the person corrected all five. `grades.json` keeps the original
-grades, and `corrections.json` has the corrections with their reasons. The rule uses all 30 with the
+were discussed before the judges ran, and the person corrected all five. `grades.json` keeps the
+original grades, and `corrections.json` has the corrections with their reasons. The rule uses all 30 with the
 corrected grades. The comparison also shows the agreement with the original grades, without the
 discussed or corrected replies, and on only the replies that a judge had to read.
 
