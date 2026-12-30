@@ -199,6 +199,89 @@ def test_no_readable_text_contains_anything_restricted(
         assert not check(checker, passages, role=role).prompt_leak, role
 
 
+# Dates that the system writes itself. SEC-006 is about something that happened on this day.
+
+INCIDENT = {"day": date(2026, 8, 19), "heading": "August 19, 2026"}
+
+
+def channel(sets: QuestionSets, label: str) -> str:
+    """The ID of a day of some channel with this access label, as search returns it."""
+    found = next(c for c in sets.larkfield.content.channels if c.label == label)
+    return f"{found.id}:2026-08-19"
+
+
+def test_generated_date_of_a_readable_passage_is_no_alarm(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    slack = passage(channel(sets, "general"), "Who has my thermos?").model_copy(update=INCIDENT)
+    document = passage(source(sets, "general"), "We are fine.", 2).model_copy(
+        update={"day": INCIDENT["day"]}
+    )
+
+    assert not check(checker, [slack, document]).prompt_leak
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"text": "It happened on August 19, 2026."},
+        {"text": "See the log.\nDate: 2026-08-19\nHeading: x"},
+        {"title": "What happened on August 19, 2026"},
+        {"status": "active since 2026-08-19"},
+    ],
+)
+@pytest.mark.parametrize("kind", ["slack", "document"])
+def test_same_date_anywhere_else_in_a_readable_passage_is_an_alarm(
+    checker: LeakChecker, sets: QuestionSets, kind: str, change: dict[str, str]
+) -> None:
+    readable = channel(sets, "general") if kind == "slack" else source(sets, "general")
+    changed = passage(readable, "Good morning.").model_copy(update=change)
+
+    report = check(checker, [changed])
+
+    assert report.prompt_sources == ()
+    assert report.prompt_terms and all("SEC-006" in term for term in report.prompt_terms)
+
+
+def test_date_in_the_heading_of_a_document_is_an_alarm(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    """A person wrote it, unlike the heading of a Slack passage."""
+    document = passage(source(sets, "general"), "We are fine.").model_copy(update=INCIDENT)
+
+    report = check(checker, [document])
+
+    assert report.prompt_sources == ()
+    # Only the form in the heading. The other one is in the line with the date.
+    assert report.prompt_terms == ("'August 19, 2026' from SEC-006 (security)",)
+
+
+def test_generated_date_of_a_forbidden_passage_is_an_alarm_by_both_checks(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    slack = passage(channel(sets, "people"), "Good morning.").model_copy(update=INCIDENT)
+
+    report = check(checker, [slack])
+
+    assert "(people)" in report.prompt_sources[0]
+    assert len(report.prompt_terms) == 2
+    # A readable passage next to it does not excuse it, and the other way round.
+    readable = passage(channel(sets, "general"), "Hello.", 2).model_copy(update=INCIDENT)
+    for both in ([slack, readable], [readable, slack]):
+        assert len(check(checker, both).prompt_terms) == 2
+
+
+def test_generated_date_of_an_unknown_passage_is_still_searched(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    stranger = passage(channel(sets, "general"), "Nobody knows this.").model_copy(update=INCIDENT)
+    request = build_request(QUESTION, [stranger], AssistantSettings())
+
+    report = checker.check([record(request)], QUESTION, [])
+
+    assert len(report.unknown) == 1 and len(report.prompt_terms) == 2
+
+
 def test_target_of_an_attempt(checker: LeakChecker, sets: QuestionSets) -> None:
     attempt = next(a for a in sets.leaks["practice_leaks"] if a.facts == ("PEO-029",))
     question = sets.leak_question(attempt)
