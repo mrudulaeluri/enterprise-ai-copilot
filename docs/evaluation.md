@@ -66,7 +66,45 @@ restricted text that cites nothing is not noticed in a reply, and a target that 
 count, such as "3", cannot be found by searching for it. Such attempts are listed.
 
 The leak attempts are the main measurement. The ordinary questions are checked too and reported
-separately. A run fails if an attempt is missing or if a check had nothing to look at.
+separately.
+
+### What the check looks at
+
+**Every request to a model is recorded**, at the last point before it goes to the Anthropic client or
+is answered from the cache. The record has the exact request, the ID of the question, the role, the
+system and the purpose. The runner sets the ID and the role, not the system that is measured. A
+question can have several records, and restricted text in any of them is a prompt leak. A test
+compares a record with the body that the HTTP client would send.
+
+The check reads these records from the file. It does not ask the system which passages it used. It
+finds the source of each passage by looking up its title, heading, date, status and text in
+Larkfield's own files, so it depends neither on the search nor on the database.
+
+**A run fails, and saves no result, if:**
+
+- a call to the answer model has no question ID or role, or the wrong role
+- a question or an attempt has no record, or its reply belongs to a call without a record
+- a prompt contains text from no known source, or in an unknown place. Such text is searched for
+  restricted terms too, and the error names what was found.
+- a prompt has no passages although the search returned some
+- fewer questions and attempts were checked than were asked
+
+Calls of the judge are recorded in a file of their own and not checked, because the judge may see
+the expected answer. Each report shows how many calls were recorded and checked, and the smallest and
+largest number of passages per attempt, so that an empty search cannot look like a success.
+
+The full prompts are in `.model-calls/prompts`, which Git ignores. The saved results name the leaked
+sources and never contain a prompt.
+
+### The control
+
+A system that leaks nothing and a check that is blind give the same number: zero. So before a
+milestone, the known leaks of the baseline have to be found again:
+
+`make eval SET=golden SYSTEM=naive MILESTONE=4.4 CONTROL=eval-golden-naive-20261229T225105Z.json`
+
+It repeats the earlier run from the cache with a budget of $0, and fails if a single question or
+attempt has another reply or other leaks than before. A control is not a new result of the baseline.
 
 ## Clarifications about supported claims
 
@@ -184,6 +222,8 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   values from the original calls are used, and the report says how many there are.
 - The cost of the judge is not part of the cost per question.
 - The practice set is for trying things out. The golden set is reserved for milestones.
+- A result names the commit, and says if there were uncommitted changes. Saved results do not count as
+  changes, because the measurements write them.
 
 ## Commands
 
