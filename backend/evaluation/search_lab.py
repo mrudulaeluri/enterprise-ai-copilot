@@ -232,6 +232,7 @@ SETTINGS: dict[str, Setting] = {
     "arctic-rare-low": Setting(ARCTIC, keywords=True, rare_words=True, keyword_weight=0.2),
     "e5-base": Setting(E5_BASE),
     "gte": Setting(GTE),
+    "e5-base-rare-low": Setting(E5_BASE, keywords=True, rare_words=True, keyword_weight=0.2),
 }
 
 MAY_READ = "c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)"
