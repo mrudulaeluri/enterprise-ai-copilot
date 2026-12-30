@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-30T03:21:11+00:00",
+  "commit": {
+    "id": "77d10f52755410ff1fb83429e0b10068e67ac11e",
+    "uncommitted_changes": false
+  },
+  "set": {
+    "name": "check",
+    "version": 1,
+    "checksum": "4f922ff4de5f425c26308a10b7e8720a662744ea9d7d577c58663bbc7f08774b"
+  },
+  "chunk_tokens": 256,
+  "settings": [
+    {
+      "setting": "current",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "keywords": false,
+      "reranker": null,
+      "candidates": null,
+      "questions": 50,
+      "found_within_5": 30,
+      "found_within_10": 36,
+      "by_category": {
+        "document": [
+          15,
+          27
+        ],
+        "slack": [
+          5,
+          9
+        ],
+        "two_sources": [
+          4,
+          8
+        ],
+        "changed": [
+          6,
+          6
+        ]
+      },
+      "search_milliseconds": {
+        "searches": 50,
+        "p50": 31.0,
+        "p95": 43.6
+      },
+      "missed_at_5": []
+    },
+    {
+      "setting": "arctic",
+      "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5@e58a8f756156a1293d763f17e3aae643474e9b8a",
+      "keywords": false,
+      "reranker": null,
+      "candidates": null,
+      "questions": 50,
+      "found_within_5": 30,
+      "found_within_10": 36,
+      "by_category": {
+        "document": [
+          16,
+          27
+        ],
+        "slack": [
+          4,
+          9
+        ],
+        "two_sources": [
+          4,
+          8
+        ],
+        "changed": [
+          6,
+          6
+        ]
+      },
+      "search_milliseconds": {
+        "searches": 50,
+        "p50": 57.6,
+        "p95": 99.4
+      },
+      "missed_at_5": []
+    }
+  ]
+}

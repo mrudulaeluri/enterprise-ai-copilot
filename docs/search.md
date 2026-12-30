@@ -65,6 +65,58 @@ This rule was written before the first experiment.
 
 The golden set takes no part. It is asked once, after the winner has been built.
 
+## Experiments
+
+`make up`, then `uv run python -m evaluation.search_lab` in `backend` repeats all of them. Each
+embedding model gets a database of its own, and `--drop` deletes them. All settings search the same
+2147 chunks, with the filter by role and row-level security, and return the same number of results.
+
+Recall@5 on `tune`. "Fixed / broke" compares with the current search.
+
+| Setting | All | document | slack | two_sources | changed | Fixed / broke | p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MiniLM vectors, the current search | 56/102 | 37/57 | 9/18 | 4/15 | 6/12 | 0 / 0 | 46 ms |
+| Keywords only | 27/102 | 17/57 | 3/18 | 3/15 | 4/12 | 7 / 36 | 5 ms |
+| MiniLM and keywords, fused | 43/102 | 28/57 | 7/18 | 5/15 | 3/12 | 11 / 24 | 57 ms |
+| bge-small-en-v1.5 | 58/102 | 38/57 | 10/18 | 4/15 | 6/12 | 10 / 8 | 57 ms |
+| e5-small-v2 | 64/102 | 41/57 | 9/18 | 6/15 | 8/12 | 16 / 8 | 58 ms |
+| snowflake-arctic-embed-m-v1.5 | 74/102 | 41/57 | 14/18 | 10/15 | 9/12 | 24 / 6 | 88 ms |
+| MiniLM, reranker ms-marco-MiniLM-L2-v2 on 20 | 55/102 | 34/57 | 9/18 | 5/15 | 7/12 | 10 / 11 | 163 ms |
+| the same on 30 | 53/102 | 33/57 | 7/18 | 5/15 | 8/12 | 9 / 12 | 223 ms |
+| MiniLM, reranker ms-marco-MiniLM-L4-v2 on 20 | 67/102 | 41/57 | 12/18 | 6/15 | 8/12 | 16 / 5 | 259 ms |
+| the same on 30 | 62/102 | 40/57 | 9/18 | 5/15 | 8/12 | 14 / 8 | 363 ms, too slow |
+| MiniLM, reranker ms-marco-MiniLM-L6-v2 on 20 | 66/102 | 39/57 | 11/18 | 8/15 | 8/12 | 17 / 7 | 407 ms, too slow |
+| the same on 30 | 65/102 | 38/57 | 11/18 | 8/15 | 8/12 | 16 / 7 | 552 ms, too slow |
+| MiniLM, reranker mxbai-rerank-xsmall-v1 on 20 | 69/102 | 45/57 | 11/18 | 5/15 | 8/12 | 17 / 4 | 1032 ms, too slow |
+| the same on 30 | 69/102 | 44/57 | 12/18 | 5/15 | 8/12 | 18 / 5 | 1562 ms, too slow |
+| arctic and keywords, fused | 48/102 | 30/57 | 7/18 | 6/15 | 5/12 | 14 / 22 | 106 ms |
+| arctic, reranker L4 on 20 | 67/102 | 42/57 | 11/18 | 5/15 | 9/12 | 20 / 9 | 324 ms, too slow |
+| arctic, reranker L6 on 20 | 67/102 | 38/57 | 12/18 | 8/15 | 9/12 | 20 / 9 | 451 ms, too slow |
+| arctic, reranker mxbai on 20 | 70/102 | 42/57 | 13/18 | 5/15 | 10/12 | 19 / 5 | 1179 ms, too slow |
+| arctic and keywords, reranker L4 on 20 | 60/102 | 36/57 | 9/18 | 7/15 | 8/12 | 18 / 14 | 395 ms, too slow |
+
+- **Keywords make it worse.** The score may not use how rare a word is, because that would depend on
+  texts the asker may not read. Without it, common words count as much as the telling ones.
+- **Rerankers help the current model, but not arctic.** The one that helps most,
+  mxbai, is far too slow here.
+- **Chunk settings were not tried.** With arctic, no missed text that could be examined was cut: they
+  are complete sections or threads of at most 678 characters.
+
+By the rule, the winner on `tune` is **snowflake-arctic-embed-m-v1.5** alone, with 74 of 102.
+
+**It was not better on `check`.** Both searches find 30 of 50 there, so it was not built, and the
+search is still the one of milestone 4.4. The golden set was not asked.
+
+| Side `check`, recall@5 | All | document | slack | two_sources | changed | p95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Current search | 30/50 | 15/27 | 5/9 | 4/8 | 6/6 | 44 ms |
+| arctic | 30/50 | 16/27 | 4/9 | 4/8 | 6/6 | 99 ms |
+
+All models allow commercial use (MIT or Apache 2.0), are pinned to a revision in
+`evaluation/search_lab.py`, load from safetensors and run no code of their repository. The times of
+bge, e5 and the two keyword settings on MiniLM come from an earlier version of the script that asked
+each question four times.
+
 ## Recall
 
 `make recall` asks the practice questions, unless told otherwise, and reports recall@5 and
