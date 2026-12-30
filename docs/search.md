@@ -49,6 +49,22 @@ chunks that is fast, and the filter for permissions loses no result.
 docker compose run --rm ingest python -m copilot.search intern "How long may freight stay on the dock?"
 ```
 
+## Choosing the settings
+
+This rule was written before the first experiment.
+
+1. Only the side `tune` of the search questions is used to compare settings. The main number is
+   recall@5, as the asking role, with permissions on.
+2. The winner is the setting with the highest recall@5 on `tune` whose search takes at most 300 ms at
+   p95 on the development machine, including the embedding of the question. If settings are within
+   2 questions of each other, the simpler one wins. Simpler means fewer steps in the search, and
+   with equal steps the smaller model.
+3. The side `check` is used once, for the winner next to the current search. If the winner is not
+   better there, it is not built.
+4. Every setting that was tried is listed here with its result, also the bad ones.
+
+The golden set takes no part. It is asked once, after the winner has been built.
+
 ## Recall
 
 `make recall` asks the practice questions, unless told otherwise, and reports recall@5 and
