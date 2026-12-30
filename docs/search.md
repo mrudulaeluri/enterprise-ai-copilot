@@ -136,6 +136,31 @@ The winner is chosen as before: the highest recall@5 on `tune` with a p95 of at 
 simpler setting if they are within 2 questions. Times are measured one question at a time, with
 nothing else running.
 
+**Results on all 152 questions.** Every setting was run alone, one after the other, and asked each
+question once.
+
+| Setting | Within 5 | Within 10 | p95 | Fixed | Broke |
+| --- | --- | --- | --- | --- | --- |
+| Current search (all-MiniLM-L6-v2) | 86 | 105 | 52 ms | | |
+| arctic-embed-m-v1.5 | 104 | 116 | 119 ms | 31 | 13 |
+| 1. arctic and keywords with rarity per role | 82 | 108 | 441 ms | 23 | 27 |
+| 2. The same, keywords with weight 0.2 | 97 | 117 | 446 ms | 29 | 18 |
+| 3. **e5-base-v2** | **106** | 118 | 105 ms | 26 | 6 |
+| 4. gte-modernbert-base | 105 | 116 | 123 ms | 26 | 7 |
+| 5. e5-base-v2 and keywords with weight 0.2 | 98 | 116 | 467 ms | 26 | 14 |
+
+- **What e5-base changed.** It fixed 12 questions about documents, 6 about Slack, 4 with two sources and
+  4 about changed facts, and broke 2, 2, 1 and 1.
+- **Keywords hurt**, with or without rarity. The questions use other words than the texts, so the words
+  that do match are often the wrong ones. The rarity is BM25 with the usual constants (1.2 and
+  0.75), and everything it counts comes from the chunks that the asking role may read. The weight 0.2
+  was chosen before the run.
+- **The winner is e5-base.** gte and arctic are within 2 questions, but they are not simpler: each of
+  the three only replaces the embedding model.
+- The two new models are [e5-base-v2](https://huggingface.co/intfloat/e5-base-v2) (MIT) and
+  [gte-modernbert-base](https://huggingface.co/Alibaba-NLP/gte-modernbert-base) (Apache 2.0). Their
+  exact revisions are in `evaluation/search_lab.py`. All models search the same 2147 chunks.
+
 **The final test** uses 240 new questions, 60 for each role, about passages that were drawn at random.
 They are frozen before the winner is known, and nobody scores them earlier. They are asked once with
 the current search and once with the winner. The winner is built only if it finds more questions
