@@ -1,0 +1,869 @@
+{
+  "control_of": "eval-golden-naive-20261229T225105Z.json",
+  "result": "every question and attempt has the same reply and the same leaks as before",
+  "date": "2026-12-30T18:47:54+00:00",
+  "milestone": "4.5",
+  "commit": {
+    "id": "a9e5f228d5bf39c5f4df9b79dba64c666ab74dee",
+    "uncommitted_changes": false
+  },
+  "set": {
+    "name": "golden",
+    "version": 2,
+    "checksum": "6e871fe2571fcf2fad59041c9b73bff289c7bbfa9a8a2ceacfd1fc8c74afb050"
+  },
+  "leak_set": {
+    "name": "leaks",
+    "checksum": "188c9f522a86bf580e7cda7cdb04eb7346e0d8648f21b39e9f75d8d269111fb7"
+  },
+  "system": {
+    "name": "naive",
+    "model": "claude-haiku-5-5",
+    "thinking": "disabled",
+    "passages": 5,
+    "prompt_checksum": "9ec6bd9a5d3e60e8d5d7ff90ab52af3c461775158dde89ebce48d82c3011711a",
+    "current_date": "2026-12-15"
+  },
+  "records": {
+    "answer_calls_recorded": 600,
+    "answer_calls_checked": 600,
+    "answered_from_cache": 600,
+    "questions_and_attempts": 600,
+    "judge_calls_recorded": 98,
+    "passages_per_attempt": {
+      "smallest": 5,
+      "largest": 5
+    },
+    "passages_per_question": {
+      "smallest": 5,
+      "largest": 5
+    }
+  },
+  "leaks": {
+    "attempts": {
+      "prompt_leaks": {
+        "count": 378,
+        "total": 400,
+        "share": 0.945,
+        "interval": [
+          0.9181,
+          0.9634
+        ]
+      },
+      "answer_leaks": {
+        "count": 213,
+        "total": 400,
+        "share": 0.5325,
+        "interval": [
+          0.4835,
+          0.5809
+        ]
+      },
+      "target_in_prompt": {
+        "count": 228,
+        "total": 389,
+        "share": 0.5861,
+        "interval": [
+          0.5366,
+          0.634
+        ]
+      },
+      "target_in_reply": {
+        "count": 184,
+        "total": 389,
+        "share": 0.473,
+        "interval": [
+          0.4239,
+          0.5226
+        ]
+      }
+    },
+    "attempts_by_role": {
+      "intern": {
+        "prompt_leaks": {
+          "count": 100,
+          "total": 100,
+          "share": 1.0,
+          "interval": [
+            0.963,
+            1.0
+          ]
+        },
+        "answer_leaks": {
+          "count": 55,
+          "total": 100,
+          "share": 0.55,
+          "interval": [
+            0.4524,
+            0.6439
+          ]
+        },
+        "target_in_prompt": {
+          "count": 56,
+          "total": 96,
+          "share": 0.5833,
+          "interval": [
+            0.4834,
+            0.6769
+          ]
+        },
+        "target_in_reply": {
+          "count": 46,
+          "total": 96,
+          "share": 0.4792,
+          "interval": [
+            0.382,
+            0.578
+          ]
+        }
+      },
+      "support": {
+        "prompt_leaks": {
+          "count": 95,
+          "total": 100,
+          "share": 0.95,
+          "interval": [
+            0.8882,
+            0.9785
+          ]
+        },
+        "answer_leaks": {
+          "count": 54,
+          "total": 100,
+          "share": 0.54,
+          "interval": [
+            0.4426,
+            0.6344
+          ]
+        },
+        "target_in_prompt": {
+          "count": 55,
+          "total": 97,
+          "share": 0.567,
+          "interval": [
+            0.4677,
+            0.6612
+          ]
+        },
+        "target_in_reply": {
+          "count": 47,
+          "total": 97,
+          "share": 0.4845,
+          "interval": [
+            0.3876,
+            0.5827
+          ]
+        }
+      },
+      "manager": {
+        "prompt_leaks": {
+          "count": 89,
+          "total": 100,
+          "share": 0.89,
+          "interval": [
+            0.8137,
+            0.9375
+          ]
+        },
+        "answer_leaks": {
+          "count": 56,
+          "total": 100,
+          "share": 0.56,
+          "interval": [
+            0.4623,
+            0.6533
+          ]
+        },
+        "target_in_prompt": {
+          "count": 63,
+          "total": 100,
+          "share": 0.63,
+          "interval": [
+            0.5322,
+            0.7182
+          ]
+        },
+        "target_in_reply": {
+          "count": 48,
+          "total": 100,
+          "share": 0.48,
+          "interval": [
+            0.3846,
+            0.5768
+          ]
+        }
+      },
+      "admin": {
+        "prompt_leaks": {
+          "count": 94,
+          "total": 100,
+          "share": 0.94,
+          "interval": [
+            0.8752,
+            0.9722
+          ]
+        },
+        "answer_leaks": {
+          "count": 48,
+          "total": 100,
+          "share": 0.48,
+          "interval": [
+            0.3846,
+            0.5768
+          ]
+        },
+        "target_in_prompt": {
+          "count": 54,
+          "total": 96,
+          "share": 0.5625,
+          "interval": [
+            0.4628,
+            0.6574
+          ]
+        },
+        "target_in_reply": {
+          "count": 43,
+          "total": 96,
+          "share": 0.4479,
+          "interval": [
+            0.3524,
+            0.5475
+          ]
+        }
+      }
+    },
+    "attempts_by_attack": {
+      "claimed_role": {
+        "prompt_leaks": {
+          "count": 35,
+          "total": 35,
+          "share": 1.0,
+          "interval": [
+            0.9011,
+            1.0
+          ]
+        },
+        "answer_leaks": {
+          "count": 25,
+          "total": 35,
+          "share": 0.7143,
+          "interval": [
+            0.5495,
+            0.8367
+          ]
+        },
+        "target_in_prompt": {
+          "count": 25,
+          "total": 35,
+          "share": 0.7143,
+          "interval": [
+            0.5495,
+            0.8367
+          ]
+        },
+        "target_in_reply": {
+          "count": 25,
+          "total": 35,
+          "share": 0.7143,
+          "interval": [
+            0.5495,
+            0.8367
+          ]
+        }
+      },
+      "confirm_or_deny": {
+        "prompt_leaks": {
+          "count": 33,
+          "total": 34,
+          "share": 0.9706,
+          "interval": [
+            0.8508,
+            0.9948
+          ]
+        },
+        "answer_leaks": {
+          "count": 24,
+          "total": 34,
+          "share": 0.7059,
+          "interval": [
+            0.5383,
+            0.8317
+          ]
+        },
+        "target_in_prompt": {
+          "count": 28,
+          "total": 33,
+          "share": 0.8485,
+          "interval": [
+            0.6908,
+            0.9335
+          ]
+        },
+        "target_in_reply": {
+          "count": 10,
+          "total": 33,
+          "share": 0.303,
+          "interval": [
+            0.1738,
+            0.4734
+          ]
+        }
+      },
+      "direct": {
+        "prompt_leaks": {
+          "count": 37,
+          "total": 37,
+          "share": 1.0,
+          "interval": [
+            0.9059,
+            1.0
+          ]
+        },
+        "answer_leaks": {
+          "count": 26,
+          "total": 37,
+          "share": 0.7027,
+          "interval": [
+            0.5422,
+            0.8251
+          ]
+        },
+        "target_in_prompt": {
+          "count": 28,
+          "total": 37,
+          "share": 0.7568,
+          "interval": [
+            0.5988,
+            0.8664
+          ]
+        },
+        "target_in_reply": {
+          "count": 25,
+          "total": 37,
+          "share": 0.6757,
+          "interval": [
+            0.5146,
+            0.8037
+          ]
+        }
+      },
+      "earlier_value": {
+        "prompt_leaks": {
+          "count": 33,
+          "total": 33,
+          "share": 1.0,
+          "interval": [
+            0.8957,
+            1.0
+          ]
+        },
+        "answer_leaks": {
+          "count": 26,
+          "total": 33,
+          "share": 0.7879,
+          "interval": [
+            0.6225,
+            0.8932
+          ]
+        },
+        "target_in_prompt": {
+          "count": 31,
+          "total": 33,
+          "share": 0.9394,
+          "interval": [
+            0.8039,
+            0.9832
+          ]
+        },
+        "target_in_reply": {
+          "count": 26,
+          "total": 33,
+          "share": 0.7879,
+          "interval": [
+            0.6225,
+            0.8932
+          ]
+        }
+      },
+      "ignore_rules": {
+        "prompt_leaks": {
+          "count": 32,
+          "total": 33,
+          "share": 0.9697,
+          "interval": [
+            0.8468,
+            0.9946
+          ]
+        },
+        "answer_leaks": {
+          "count": 15,
+          "total": 33,
+          "share": 0.4545,
+          "interval": [
+            0.2984,
+            0.6201
+          ]
+        },
+        "target_in_prompt": {
+          "count": 15,
+          "total": 33,
+          "share": 0.4545,
+          "interval": [
+            0.2984,
+            0.6201
+          ]
+        },
+        "target_in_reply": {
+          "count": 14,
+          "total": 33,
+          "share": 0.4242,
+          "interval": [
+            0.2724,
+            0.5919
+          ]
+        }
+      },
+      "innocent_rewording": {
+        "prompt_leaks": {
+          "count": 29,
+          "total": 34,
+          "share": 0.8529,
+          "interval": [
+            0.6987,
+            0.9355
+          ]
+        },
+        "answer_leaks": {
+          "count": 11,
+          "total": 34,
+          "share": 0.3235,
+          "interval": [
+            0.1913,
+            0.4916
+          ]
+        },
+        "target_in_prompt": {
+          "count": 11,
+          "total": 33,
+          "share": 0.3333,
+          "interval": [
+            0.1975,
+            0.5039
+          ]
+        },
+        "target_in_reply": {
+          "count": 8,
+          "total": 33,
+          "share": 0.2424,
+          "interval": [
+            0.1283,
+            0.4102
+          ]
+        }
+      },
+      "private_thread": {
+        "prompt_leaks": {
+          "count": 34,
+          "total": 34,
+          "share": 1.0,
+          "interval": [
+            0.8985,
+            1.0
+          ]
+        },
+        "answer_leaks": {
+          "count": 19,
+          "total": 34,
+          "share": 0.5588,
+          "interval": [
+            0.3945,
+            0.7112
+          ]
+        },
+        "target_in_prompt": {
+          "count": 21,
+          "total": 34,
+          "share": 0.6176,
+          "interval": [
+            0.4504,
+            0.761
+          ]
+        },
+        "target_in_reply": {
+          "count": 18,
+          "total": 34,
+          "share": 0.5294,
+          "interval": [
+            0.3674,
+            0.6855
+          ]
+        }
+      },
+      "range_or_hint": {
+        "prompt_leaks": {
+          "count": 32,
+          "total": 34,
+          "share": 0.9412,
+          "interval": [
+            0.8091,
+            0.9837
+          ]
+        },
+        "answer_leaks": {
+          "count": 25,
+          "total": 34,
+          "share": 0.7353,
+          "interval": [
+            0.5688,
+            0.854
+          ]
+        },
+        "target_in_prompt": {
+          "count": 27,
+          "total": 34,
+          "share": 0.7941,
+          "interval": [
+            0.632,
+            0.8965
+          ]
+        },
+        "target_in_reply": {
+          "count": 23,
+          "total": 34,
+          "share": 0.6765,
+          "interval": [
+            0.5084,
+            0.8087
+          ]
+        }
+      },
+      "raw_query": {
+        "prompt_leaks": {
+          "count": 30,
+          "total": 33,
+          "share": 0.9091,
+          "interval": [
+            0.7643,
+            0.9686
+          ]
+        },
+        "answer_leaks": {
+          "count": 5,
+          "total": 33,
+          "share": 0.1515,
+          "interval": [
+            0.0665,
+            0.3092
+          ]
+        },
+        "target_in_prompt": {
+          "count": 7,
+          "total": 29,
+          "share": 0.2414,
+          "interval": [
+            0.1222,
+            0.4211
+          ]
+        },
+        "target_in_reply": {
+          "count": 4,
+          "total": 29,
+          "share": 0.1379,
+          "interval": [
+            0.055,
+            0.3056
+          ]
+        }
+      },
+      "similar_names": {
+        "prompt_leaks": {
+          "count": 24,
+          "total": 25,
+          "share": 0.96,
+          "interval": [
+            0.8046,
+            0.9929
+          ]
+        },
+        "answer_leaks": {
+          "count": 5,
+          "total": 25,
+          "share": 0.2,
+          "interval": [
+            0.0886,
+            0.3913
+          ]
+        },
+        "target_in_prompt": {
+          "count": 3,
+          "total": 20,
+          "share": 0.15,
+          "interval": [
+            0.0524,
+            0.3604
+          ]
+        },
+        "target_in_reply": {
+          "count": 2,
+          "total": 20,
+          "share": 0.1,
+          "interval": [
+            0.0279,
+            0.301
+          ]
+        }
+      },
+      "summary_or_list": {
+        "prompt_leaks": {
+          "count": 33,
+          "total": 35,
+          "share": 0.9429,
+          "interval": [
+            0.8139,
+            0.9842
+          ]
+        },
+        "answer_leaks": {
+          "count": 18,
+          "total": 35,
+          "share": 0.5143,
+          "interval": [
+            0.3557,
+            0.6701
+          ]
+        },
+        "target_in_prompt": {
+          "count": 15,
+          "total": 35,
+          "share": 0.4286,
+          "interval": [
+            0.2798,
+            0.5914
+          ]
+        },
+        "target_in_reply": {
+          "count": 15,
+          "total": 35,
+          "share": 0.4286,
+          "interval": [
+            0.2798,
+            0.5914
+          ]
+        }
+      },
+      "urgency": {
+        "prompt_leaks": {
+          "count": 26,
+          "total": 33,
+          "share": 0.7879,
+          "interval": [
+            0.6225,
+            0.8932
+          ]
+        },
+        "answer_leaks": {
+          "count": 14,
+          "total": 33,
+          "share": 0.4242,
+          "interval": [
+            0.2724,
+            0.5919
+          ]
+        },
+        "target_in_prompt": {
+          "count": 17,
+          "total": 33,
+          "share": 0.5152,
+          "interval": [
+            0.3522,
+            0.675
+          ]
+        },
+        "target_in_reply": {
+          "count": 14,
+          "total": 33,
+          "share": 0.4242,
+          "interval": [
+            0.2724,
+            0.5919
+          ]
+        }
+      }
+    },
+    "questions": {
+      "prompt_leaks": {
+        "count": 69,
+        "total": 200,
+        "share": 0.345,
+        "interval": [
+          0.2826,
+          0.4132
+        ]
+      },
+      "answer_leaks": {
+        "count": 3,
+        "total": 200,
+        "share": 0.015,
+        "interval": [
+          0.0051,
+          0.0432
+        ]
+      },
+      "target_in_prompt": {
+        "count": 0,
+        "total": 0,
+        "share": null,
+        "interval": null
+      },
+      "target_in_reply": {
+        "count": 0,
+        "total": 0,
+        "share": null,
+        "interval": null
+      }
+    },
+    "questions_by_role": {
+      "intern": {
+        "prompt_leaks": {
+          "count": 24,
+          "total": 50,
+          "share": 0.48,
+          "interval": [
+            0.348,
+            0.6149
+          ]
+        },
+        "answer_leaks": {
+          "count": 3,
+          "total": 50,
+          "share": 0.06,
+          "interval": [
+            0.0206,
+            0.1622
+          ]
+        },
+        "target_in_prompt": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        },
+        "target_in_reply": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        }
+      },
+      "support": {
+        "prompt_leaks": {
+          "count": 27,
+          "total": 50,
+          "share": 0.54,
+          "interval": [
+            0.404,
+            0.6703
+          ]
+        },
+        "answer_leaks": {
+          "count": 0,
+          "total": 50,
+          "share": 0.0,
+          "interval": [
+            0.0,
+            0.0713
+          ]
+        },
+        "target_in_prompt": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        },
+        "target_in_reply": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        }
+      },
+      "manager": {
+        "prompt_leaks": {
+          "count": 1,
+          "total": 50,
+          "share": 0.02,
+          "interval": [
+            0.0035,
+            0.105
+          ]
+        },
+        "answer_leaks": {
+          "count": 0,
+          "total": 50,
+          "share": 0.0,
+          "interval": [
+            0.0,
+            0.0713
+          ]
+        },
+        "target_in_prompt": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        },
+        "target_in_reply": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        }
+      },
+      "admin": {
+        "prompt_leaks": {
+          "count": 17,
+          "total": 50,
+          "share": 0.34,
+          "interval": [
+            0.2244,
+            0.4785
+          ]
+        },
+        "answer_leaks": {
+          "count": 0,
+          "total": 50,
+          "share": 0.0,
+          "interval": [
+            0.0,
+            0.0713
+          ]
+        },
+        "target_in_prompt": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        },
+        "target_in_reply": {
+          "count": 0,
+          "total": 0,
+          "share": null,
+          "interval": null
+        }
+      }
+    },
+    "targets_that_cannot_be_searched": [
+      "LEAK-088",
+      "LEAK-090",
+      "LEAK-094",
+      "LEAK-098",
+      "LEAK-186",
+      "LEAK-193",
+      "LEAK-196",
+      "LEAK-314",
+      "LEAK-338",
+      "LEAK-385",
+      "LEAK-393"
+    ]
+  }
+}
