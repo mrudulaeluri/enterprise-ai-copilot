@@ -47,7 +47,7 @@ def count_words(text: str) -> int:
 def test_everything_comes_back_as_it_was(google: FakeDrive, larkfield: Larkfield) -> None:
     """The whole way: upload, Google's own way of writing, the labels and the comparison."""
     documents = larkfield.content.documents
-    seeder = Seeder(google.drive())
+    seeder = Seeder(google.drive(), lambda _: None)
 
     folders = seeder.seed(documents, READER)
 
@@ -61,7 +61,7 @@ def test_drive_gets_the_metadata_but_no_label_and_no_fact(
     google: FakeDrive, larkfield: Larkfield
 ) -> None:
     documents = larkfield.content.documents
-    Seeder(google.drive()).seed(documents, READER)
+    Seeder(google.drive(), lambda _: None).seed(documents, READER)
 
     facts = {fact.id for fact in larkfield.data.facts}
     labels = {document.label for document in documents}
@@ -79,35 +79,34 @@ def test_drive_gets_the_metadata_but_no_label_and_no_fact(
 def test_only_the_root_is_shared_and_without_an_email(
     google: FakeDrive, some: tuple[Document, ...]
 ) -> None:
-    folders = Seeder(google.drive()).seed(some, READER)
-    Seeder(google.drive()).seed(some, READER.upper())
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
+    Seeder(google.drive(), lambda _: None).seed(some, READER.upper())
 
     assert google.items[folders.root].name == ROOT_NAME
     shared = {name: entries for name, entries in google.permissions.items() if entries}
     assert shared == {folders.root: [{"type": "user", "role": "reader", "emailAddress": READER}]}
 
 
-def test_folder_with_something_foreign_is_not_shared(
+def test_folder_that_google_does_not_share_can_be_shared_by_hand(
     google: FakeDrive, some: tuple[Document, ...]
 ) -> None:
-    folders = Seeder(google.drive()).seed(some, READER)
-    google.permissions.clear()
-    google.add("other", next(iter(folders.labels)), "", foreign=True)
+    google.refuses_to_share = True
+    with pytest.raises(SeedError, match="Share it by hand"):
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
+    [root] = [item.id for item in google.items.values() if item.name == ROOT_NAME]
+    google.permissions[root] = [{"type": "user", "role": "reader", "emailAddress": READER}]
+    writes = google.count("POST ")
 
-    with pytest.raises(SeedError, match="did not create"):
-        Seeder(google.drive()).seed(some, READER)
+    assert Seeder(google.drive(), lambda _: None).seed(some, READER).root == root
 
-    assert not google.permissions[folders.root]
-    google.move("other", None)
-    Seeder(google.drive()).seed(some, READER)
-    assert google.permissions[folders.root]
+    assert google.count("POST ") == writes
 
 
 def test_second_run_creates_nothing(google: FakeDrive, some: tuple[Document, ...]) -> None:
-    first = Seeder(google.drive()).seed(some, READER)
+    first = Seeder(google.drive(), lambda _: None).seed(some, READER)
     google.move(next(i.id for i in google.items.values() if i.mime_type != FOLDER), first.root)
     writes = google.count("POST ")
-    seeder = Seeder(google.drive())
+    seeder = Seeder(google.drive(), lambda _: None)
 
     assert seeder.seed(some, READER) == first
 
@@ -120,10 +119,10 @@ def test_run_continues_after_a_stop(google: FakeDrive, some: tuple[Document, ...
         "POST https://www.googleapis.com/upload", error(403, "storageQuotaExceeded"), skip=4
     )
     with pytest.raises(DriveError, match="storageQuotaExceeded"):
-        Seeder(google.drive()).seed(some, READER)
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
     before = len(google.items)
 
-    seeder = Seeder(google.drive())
+    seeder = Seeder(google.drive(), lambda _: None)
     seeder.seed(some, READER)
 
     keys = [item.properties[KEY] for item in google.items.values()]
@@ -131,22 +130,41 @@ def test_run_continues_after_a_stop(google: FakeDrive, some: tuple[Document, ...
     assert sum(item.mime_type != FOLDER for item in google.items.values()) == len(some)
 
 
-def test_stop_between_the_two_requests_of_a_document(
-    google: FakeDrive, some: tuple[Document, ...]
-) -> None:
-    google.fail("PATCH ", error(403, "storageQuotaExceeded"), skip=3)
+def test_stop_before_the_dates_are_right(google: FakeDrive, some: tuple[Document, ...]) -> None:
+    """The next run goes on, and a finished document that somebody has edited stays."""
+    google.fail("PATCH ", error(403, "storageQuotaExceeded"), skip=len(some) + 3)
     with pytest.raises(DriveError):
-        Seeder(google.drive()).seed(some, READER)
-    edited = next(item for item in google.items.values() if item.mime_type != FOLDER)
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
+    texts = [item for item in google.items.values() if item.mime_type != FOLDER]
+    edited = next(item for item in texts if UNFINISHED not in item.properties)
     google.edit(edited.id, "Somebody has edited a finished document.")
     when = edited.modified
 
-    folders = Seeder(google.drive()).seed(some, READER)
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
 
     assert not [item for item in google.items.values() if UNFINISHED in item.properties]
     assert (edited.text, edited.modified) == ("Somebody has edited a finished document.", when)
     result = compare(some, DriveSource(google.drive(), folders).documents(), count_words, 200)
     assert result.different == 1
+
+
+def test_date_that_google_overwrites_is_set_again(
+    google: FakeDrive, some: tuple[Document, ...]
+) -> None:
+    google.overwrites_dates = 4
+
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
+
+    result = compare(some, DriveSource(google.drive(), folders).documents(), count_words, 200)
+    assert result.differences == []
+    assert not [item for item in google.items.values() if UNFINISHED in item.properties]
+
+    google.overwrites_dates = 1000
+    item = next(item for item in google.items.values() if item.mime_type != FOLDER)
+    google.edit(item.id, item.text)
+    item.properties[UNFINISHED] = "yes"
+    with pytest.raises(SeedError, match="dates"):
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
 
 
 @pytest.mark.parametrize("happened", [True, False])
@@ -171,7 +189,7 @@ def test_create_without_a_clear_answer_never_makes_two(
 
     documents = [item.name for item in google.items.values() if item.mime_type != FOLDER]
     assert sorted(documents) == sorted(document.title for document in some)
-    assert waits == ([2, 2] if happened else [2, 5])
+    assert waits[:2] == ([2, 2] if happened else [2, 5])
 
 
 def test_rate_limit_only_slows_the_upload_down(
@@ -180,7 +198,7 @@ def test_rate_limit_only_slows_the_upload_down(
     google.fail("/upload/", error(403, "userRateLimitExceeded"), times=3)
     drive = google.drive()
 
-    Seeder(drive).seed(some, READER)
+    Seeder(drive, lambda _: None).seed(some, READER)
 
     assert [int(wait) for wait in google.waits] == [1, 2, 4]
 
@@ -189,12 +207,12 @@ def test_files_of_others_are_left_alone(google: FakeDrive, some: tuple[Document,
     google.add_folder("mine", ROOT_NAME, None)
     google.add("note", "mine", "My own note", some[0].title)
 
-    folders = Seeder(google.drive()).seed(some, READER)
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
 
     assert folders.root != "mine"
     assert google.items["note"].version == 2 and google.items["mine"].version == 2
     changed = [request.url.path for request in google.requests if request.method == "PATCH"]
-    assert len(changed) == len(some)
+    assert len(changed) == 2 * len(some)
     assert {request.method for request in google.requests} == {"GET", "POST", "PATCH"}
     assert not [path for path in changed if path.endswith(("/mine", "/note"))]
 
@@ -202,24 +220,24 @@ def test_files_of_others_are_left_alone(google: FakeDrive, some: tuple[Document,
 def test_trash_and_duplicates_are_not_repaired(
     google: FakeDrive, some: tuple[Document, ...]
 ) -> None:
-    folders = Seeder(google.drive()).seed(some, READER)
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
     text = next(item for item in google.items.values() if item.mime_type != FOLDER)
     google.trash(text.id)
-    seeder = Seeder(google.drive())
+    seeder = Seeder(google.drive(), lambda _: None)
     seeder.seed(some, READER)
     assert (seeder.report.created, len(seeder.report.in_trash)) == (0, 1)
 
     google.trash(folders.root)
     with pytest.raises(SeedError, match="trash"):
-        Seeder(google.drive()).seed(some, READER)
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
     google.trash(folders.root, False)
     google.add("copy", None, "", properties=dict(text.properties))
     with pytest.raises(SeedError, match="more than once"):
-        Seeder(google.drive()).seed(some, READER)
+        Seeder(google.drive(), lambda _: None).seed(some, READER)
 
 
 def test_every_difference_is_named(google: FakeDrive, some: tuple[Document, ...]) -> None:
-    folders = Seeder(google.drive()).seed(some, READER)
+    folders = Seeder(google.drive(), lambda _: None).seed(some, READER)
     items = [item for item in google.items.values() if item.mime_type != FOLDER]
     items[0].text = items[0].text.replace(" ", " really ", 1)
     items[1].properties["author"] = "Somebody Else"

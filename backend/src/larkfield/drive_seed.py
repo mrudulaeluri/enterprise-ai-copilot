@@ -7,9 +7,10 @@ Every folder and document carries a key as a file property. A second run finds t
 key, wherever they are now, and only creates what is missing. Nothing that is finished is
 changed, and nothing is ever deleted.
 
-A document needs two requests. Google ignores the date of the last change while it turns
-Markdown into a Google Doc, so the date follows in a second one. Until then the document
-carries a mark, and a run that finds the mark finishes the document.
+The date of the last change needs extra care. Google ignores it while it turns Markdown into a
+Google Doc, and may still overwrite it some seconds later. So every new document carries a mark.
+After the upload its date is set, and the mark only goes when a later look finds the right date.
+A run that was stopped is continued in the same way.
 
 The access label and the recorded facts of a document stay out of Drive.
 """
@@ -74,20 +75,14 @@ class Seeder:
             if rest:
                 folders[path] = self._folder(f"folder:{path}", rest, tops[top])
         for number, document in enumerate(documents, 1):
-            file = self._create(
+            self._create(
                 external_id(document.id),
                 document_metadata(document, folders[document.folder]),
                 join_wrapped_lines(document.body) + "\n",
             )
-            if UNFINISHED in file.properties:
-                # A property without a value is removed.
-                finished = {
-                    "modifiedTime": _midnight(document.updated),
-                    "properties": {UNFINISHED: None},
-                }
-                self._drive.update(file.id, finished)
             if number % 25 == 0:
                 logger.info("%d of %d documents are in Drive", number, len(documents))
+        self._set_dates(documents)
         # Last, so the reader never sees a folder that is still being filled.
         if reader.casefold() not in self._drive.readers(root):
             try:
@@ -96,10 +91,30 @@ class Seeder:
                 if error.reason != "appNotAuthorizedToChild":
                     raise
                 raise SeedError(
-                    f"{ROOT_NAME} contains something that this program did not create and cannot "
-                    "see. Google does not let it share the folder until that is moved out"
+                    "everything is uploaded, but Google does not let this app share the folder. "
+                    f'Share it by hand: open "{ROOT_NAME}" in Drive, choose Share, enter the '
+                    "client_email from drive-reader.json as a Viewer, and switch off Notify people"
                 ) from None
         return top_folders
+
+    def _set_dates(self, documents: tuple[Document, ...]) -> None:
+        """Set the date of each document that carries the mark, until all of them are right."""
+        dates = {external_id(document.id): _midnight(document.updated) for document in documents}
+        for wait in (*_WAITS, None):
+            created = self._find_created()
+            marked = {key: created[key] for key in dates.keys() & created.keys()}
+            marked = {key: file for key, file in marked.items() if UNFINISHED in file.properties}
+            if not marked:
+                return
+            logger.info("Setting the dates of %d documents", len(marked))
+            for key, file in marked.items():
+                metadata: dict[str, Any] = {"modifiedTime": dates[key]}
+                if file.modified == datetime.fromisoformat(dates[key]):
+                    metadata["properties"] = {UNFINISHED: None}  # This removes the mark.
+                self._drive.update(file.id, metadata)
+            if wait is not None:
+                self._sleep(wait)
+        raise SeedError("Google keeps changing the dates of some documents")
 
     def _find_created(self) -> dict[str, DriveFile]:
         """What earlier runs have created, by its key. Files in the trash are included."""

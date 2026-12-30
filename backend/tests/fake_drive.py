@@ -55,8 +55,6 @@ class Item:
     text: str = ""
     trashed: bool = False
     shared: bool = True
-    # Put there by somebody else. The app of the uploader cannot see it.
-    foreign: bool = False
     version: int = 1
     created: datetime = datetime(2026, 1, 5, tzinfo=UTC)
     modified: datetime = datetime(2026, 1, 6, tzinfo=UTC)
@@ -78,9 +76,15 @@ class FakeDrive:
         self.page_size = 1000
         self.first_position = 100
         self.permissions: dict[str, list[dict[str, str]]] = {}
-        # Whether a change of a folder also reports what is in it. Google does not promise it.
+        # Whether a change of a folder also reports what is in it. The real one does it for a
+        # folder in the trash and for lost access, but not for a move. Google promises nothing.
         self.reports_contents = False
         self.accepted_token: str | None = None
+        # How many times the date of a file is overwritten after it was set. The real one does
+        # this for some files, because it is still busy with the conversion.
+        self.overwrites_dates = 0
+        # The real one did this once, with a folder that held nothing but the app's own files.
+        self.refuses_to_share = False
         # The real one passes the trash on to the files of a folder some time later. Until then
         # they still show the old state, which is kept here.
         self.trash_is_late = False
@@ -134,10 +138,11 @@ class FakeDrive:
         self._changed(self.items[file_id])
 
     def pass_the_trash_on(self) -> None:
-        """The files catch up with their folders. Their versions rise."""
-        for name in self._late:
-            self.items[name].version += 1
+        """The files catch up with their folders, and now they are reported too."""
+        late = list(self._late)
         self._late.clear()
+        for name in late:
+            self._changed(self.items[name])
 
     def touch(self, file_id: str) -> None:
         """Google changes something about a file on its own, and only the version shows it."""
@@ -317,6 +322,9 @@ class FakeDrive:
             self.edit(item.id, text)
         if "modifiedTime" in metadata:
             item.modified = datetime.fromisoformat(metadata["modifiedTime"])
+            if self.overwrites_dates:
+                self.overwrites_dates -= 1
+                item.modified = self.tick()
         if "properties" in metadata:
             merged = {**item.properties, **metadata["properties"]}
             item.properties = {k: v for k, v in merged.items() if v is not None}
@@ -330,7 +338,7 @@ class FakeDrive:
         if request.method == "GET":
             return httpx2.Response(200, json={"permissions": shared})
         assert request.url.params["sendNotificationEmail"] == "false"
-        if any(self.items[name].foreign for name in self.contents(item.id)):
+        if self.refuses_to_share:
             return error(403, "appNotAuthorizedToChild")
         shared.append(json.loads(request.content))
         return httpx2.Response(200, json={"id": "1"})
@@ -362,5 +370,6 @@ def as_google_writes(markdown: str) -> str:
             line = f"{number}. {line[4:]}"
         elif line:
             number = 0
+        line = re.sub(r"\bwww\.[\w.]+\w", r"[\g<0>](http://\g<0>)", line)
         lines.append(line)
     return "\ufeff" + "\r\n".join(lines) + "\r\n"

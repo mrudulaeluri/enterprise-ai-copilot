@@ -267,12 +267,12 @@ def test_files_of_a_folder_in_the_trash_disappear_before_google_marks_them(start
     assert "f1" not in started.labels()
     started.google.pass_the_trash_on()
 
-    # Restored, but the file still says that it is in the trash. The comparison finds it later.
+    # Restored, but the file still says that it is in the trash.
     started.google.trash("folder", False)
     started.round()
     assert "f1" not in started.labels()
     started.google.pass_the_trash_on()
-    started.round(compare=True)
+    started.round()
     assert started.labels()["f1"] == "general"
 
 
@@ -686,6 +686,23 @@ def test_second_sync_without_changes_writes_nothing(started: Live) -> None:
     assert started.everything() == before
     assert len(started.embedder.embedded) == embedded
     assert started.google.count("/export") == exports
+
+
+def test_new_rules_for_texts_read_them_again(
+    started: Live, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Nothing has changed in Drive, but the program would write the rows in another way."""
+    exports = started.google.count("/export")
+    monkeypatch.setattr(sync_module, "MARKDOWN_VERSION", 99)
+    started.restart()
+
+    started.round(compare=True)
+    assert started.google.count("/export") == exports + 2
+    assert started.actions("open") == ["added"]  # The text came out the same.
+
+    before = started.everything()
+    started.round(compare=True)
+    assert started.everything() == before
 
 
 def test_two_syncs_never_run_at_the_same_time(started: Live) -> None:

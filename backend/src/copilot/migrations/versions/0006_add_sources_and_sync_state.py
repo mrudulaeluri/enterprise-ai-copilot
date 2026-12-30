@@ -39,8 +39,13 @@ def upgrade() -> None:
         CREATE TABLE sync.files (
             external_id text PRIMARY KEY
                         REFERENCES kb.documents (external_id) ON DELETE CASCADE,
-            version     bigint NOT NULL
+            version     bigint NOT NULL,
+            made_with   text NOT NULL
         )
+    """)
+    op.execute("""
+        COMMENT ON COLUMN sync.files.made_with IS
+        'The model and the rules that turned the file into rows. New ones need the text again.'
     """)
     op.execute("""
         CREATE TABLE sync.events (

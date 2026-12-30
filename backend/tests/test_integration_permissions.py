@@ -58,7 +58,9 @@ def filled_from_drive(larkfield: Larkfield) -> Iterator[MigrationSettings]:
     name = f"permission_test_{secrets.token_hex(4)}"
     google = FakeDrive()
     google.items.clear()
-    folders = Seeder(google.drive()).seed(larkfield.content.documents, "reader@example.com")
+    folders = Seeder(google.drive(), lambda _: None).seed(
+        larkfield.content.documents, "reader@example.com"
+    )
     try:
         settings = prepare_database(name)
         with connect_as_admin(settings) as connection:

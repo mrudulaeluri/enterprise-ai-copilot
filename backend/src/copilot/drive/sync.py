@@ -28,10 +28,12 @@ from typing import NoReturn
 
 from psycopg import Connection, sql
 
+from copilot.chunking import CHUNKING_VERSION
 from copilot.config import DriveSettings, MigrationSettings
 from copilot.database import connect_as_admin
 from copilot.drive.api import Change, Drive, DriveError, DriveFile
 from copilot.drive.folders import FolderError, Place, TopFolders, find_place
+from copilot.drive.markdown import MARKDOWN_VERSION
 from copilot.drive.source import SOURCE, as_document, http_client, open_reader
 from copilot.drive.tokens import SignInError
 from copilot.embeddings import E5Embedder, Embedder
@@ -67,6 +69,7 @@ class _Row:
     path: str
     modified: datetime
     version: int
+    made_with: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,6 +102,10 @@ class DriveSync:
         self._drive = drive
         self._folders = folders
         self._embedder = embedder
+        self._made_with = (
+            f"{embedder.model}, {embedder.max_tokens} tokens, "
+            f"chunks {CHUNKING_VERSION}, markdown {MARKDOWN_VERSION}"
+        )
         # How far this process has read. It can be ahead of the saved position.
         self._position = self._saved_position()
         self._jobs: dict[str, _Job] = {}
@@ -140,7 +147,7 @@ class DriveSync:
         listed: dict[str, DriveFile] = {}
         if compare or folders:
             listed = {file.id: file for file in self._complete_list(bool(rows))}
-            # Drive reports the folder and not always the files in it.
+            # If a folder is moved, Drive reports only the folder and none of the files in it.
             happened = min((change.time for change in folders), default=None)
             for file_id in self._differences(rows, listed, {c.file_id for c in folders}):
                 seen.setdefault(file_id, _Seen(happened, noticed))
@@ -220,7 +227,7 @@ class DriveSync:
                 self._report(file, place)
                 if row is not None:
                     different.append(file.id)
-            elif row is None or not _is_current(row, file, place):
+            elif row is None or not self._is_current(row, file, place):
                 different.append(file.id)
         return different
 
@@ -253,7 +260,7 @@ class DriveSync:
                 label = place.label if row.modified == file.modified else WITHHELD
                 if row.label != label:
                     self._relabel(file_id, row, label, seen)
-            if row is not None and _is_current(row, file, place):
+            if row is not None and self._is_current(row, file, place):
                 self._jobs.pop(file_id, None)
                 return False
         earlier = self._jobs.get(file_id)
@@ -340,10 +347,11 @@ class DriveSync:
                 store_entries(self._connection, [entry], self._embedder, SOURCE)
             self._connection.execute(
                 """
-                INSERT INTO sync.files (external_id, version) VALUES (%s, %s)
-                ON CONFLICT (external_id) DO UPDATE SET version = EXCLUDED.version
+                INSERT INTO sync.files (external_id, version, made_with) VALUES (%s, %s, %s)
+                ON CONFLICT (external_id) DO UPDATE
+                    SET version = EXCLUDED.version, made_with = EXCLUDED.made_with
                 """,
-                (file.id, file.version),
+                (file.id, file.version, self._made_with),
             )
             if row is None:
                 self._record("added", file.id, None, label, job.seen)
@@ -373,8 +381,19 @@ class DriveSync:
 
     # The index
 
+    def _is_current(self, row: _Row, file: DriveFile, place: Place) -> bool:
+        return (
+            row.label == place.label
+            and row.version == file.version
+            and row.modified == file.modified
+            and row.title == file.name
+            and row.path == place.path
+            and row.made_with == self._made_with
+        )
+
     _ROWS = """
-        SELECT d.external_id, d.label, d.title, d.container, d.updated_at, coalesce(f.version, 0)
+        SELECT d.external_id, d.label, d.title, d.container, d.updated_at,
+               coalesce(f.version, 0), coalesce(f.made_with, '')
         FROM kb.documents d LEFT JOIN sync.files f USING (external_id)
         WHERE d.source = %(source)s AND (%(id)s::text IS NULL OR d.external_id = %(id)s)
     """
@@ -413,16 +432,6 @@ class DriveSync:
         if self._reported.get(file.id) != problem:
             self._reported[file.id] = problem
             logger.warning("NOT SEARCHABLE: file %s %s", file.id, problem)
-
-
-def _is_current(row: _Row, file: DriveFile, place: Place) -> bool:
-    return (
-        row.label == place.label
-        and row.version == file.version
-        and row.modified == file.modified
-        and row.title == file.name
-        and row.path == place.path
-    )
 
 
 def run(
