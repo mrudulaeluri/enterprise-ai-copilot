@@ -35,6 +35,27 @@ each role asks 38 questions.
 
 [search.md](search.md) says how they may be used.
 
+## The final search test
+
+`final.yaml` has 240 questions, 60 for each role, and is asked only once: with the current search and
+with the best setting of the last round.
+
+- **The passages were drawn at random** with a fixed seed by `evaluation/passage_draw.py`, only from
+  active passages that the role may read: 49 from documents and 11 from Slack for each role, close
+  to the golden set. Passages with a fact of a golden or a search question are left out, and no
+  document has more than two.
+- **Each question is about one detail of its passage**, in the words of a colleague and not in those
+  of the passage. The exact detail is stored next to the question.
+- **Every passage that states the detail counts as correct.** Larkfield's monthly reports repeat
+  themselves, so 138 questions have more than one source. They were found by searching for the
+  exact detail, by a keyword search and by reading. No embedding model took part, because that
+  would favor one of them.
+- **52 drawn passages were left out** and replaced by the next one: 42 had the same text as a passage
+  that already had a question, and 10 had nothing that a colleague would ask about, such as a joke.
+
+`evaluation/final_questions.py` checks the rules, including restricted words and the similarity to
+all other questions.
+
 ## Where the answers come from
 
 A question never contains its expected answer. It names one of these:

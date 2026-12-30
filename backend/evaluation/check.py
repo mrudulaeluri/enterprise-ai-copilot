@@ -12,6 +12,7 @@ from pathlib import Path
 from pydantic import ValidationError
 from yaml import YAMLError
 
+from evaluation.final_questions import check_final
 from evaluation.frozen import check_frozen, checksums
 from evaluation.leak_checks import (
     attack_types,
@@ -35,7 +36,7 @@ from evaluation.questions import LeakAttempt, QuestionSets, load_question_sets
 
 def check_all(sets: QuestionSets, directory: Traversable | None = None) -> list[str]:
     """Every problem in the questions, in the leak attempts and in the frozen versions."""
-    problems = [*check_questions(sets), *check_leaks(sets)]
+    problems = [*check_questions(sets), *check_leaks(sets), *check_final(sets)]
     # Unknown facts have no checksum, and they are reported already.
     return problems + (
         [] if any("there is no" in p for p in problems) else check_frozen(sets, directory)
@@ -59,6 +60,7 @@ def main() -> int:
         _print_questions(sets, name)
     for name, attempts in sets.leaks.items():
         _print_leaks(sets, name, attempts)
+    print(f"\nFINAL SEARCH TEST: {len(sets.final)} questions")
     _print_overlap(sets)
     _print_similar(sets)
     print()

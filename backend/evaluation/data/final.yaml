@@ -1,0 +1,2866 @@
+# The 240 questions of the final search test. Each is about a passage drawn at random, see
+# evaluation/passage_draw.py. The first source is that passage. Frozen before the winner was known.
+
+questions:
+  - id: FINL-001
+    role: intern
+    kind: document
+    question: >-
+      on which weekday is it quiet on the dock bc they couldnt agree on the music
+    detail: >-
+      On Fridays there is silence
+    sources:
+      - document: drive-d754428776e8db9ea0ec86b1
+        heading: "The team"
+      - document: drive-a79c080aa265e33f3c060ee8
+        heading: "The team"
+      - document: drive-ff17e110bb67cb215b9c4c66
+        heading: "The team"
+  - id: FINL-002
+    role: intern
+    kind: document
+    question: >-
+      im pretty new, can i help run the next intro day for starters?
+    detail: >-
+      less than a year
+    sources:
+      - document: drive-cc2599f2380be49b1df2fb3e
+        heading: "Afterward"
+      - document: drive-f968844b94ad1cfcabaa8cf2
+        heading: "Afterward"
+  - id: FINL-003
+    role: intern
+    kind: document
+    question: >-
+      who came up with the cobbler everyone talks about
+    detail: >-
+      peach cobbler, as made by the mechanics in Indianapolis
+    sources:
+      - document: drive-2fa475ba6c20616b4fd1fa79
+        heading: "To finish"
+  - id: FINL-004
+    role: intern
+    kind: document
+    question: >-
+      who put together the book on how our docks are run
+    detail: >-
+      written by the terminal managers together
+    sources:
+      - document: drive-87963b605882f7f6f224d013
+        heading: "What this manual is for"
+  - id: FINL-005
+    role: intern
+    kind: document
+    question: >-
+      why was dispatch doing everything by hand one morning
+    detail: >-
+      took longer than expected, and for part of the morning we worked on paper
+    sources:
+      - document: drive-bfd2dd7b2aa5b466ad2f0e1d
+        heading: "How the week went"
+      - document: drive-19201d343e45728ce4be5c6e
+        heading: "How the week went"
+      - document: drive-6a730c714a55a876e5b345d5
+        heading: "How the week went"
+  - id: FINL-006
+    role: intern
+    kind: document
+    question: >-
+      dispatch boss is off, who do i go to instead
+    detail: >-
+      Yolanda has the desk
+    sources:
+      - document: drive-d954e2959a1c13ba463b193f
+        heading: "Next week"
+      - document: drive-a4dbe4caf75ccdfc019d1dd4
+        heading: "Next week"
+      - document: drive-bfd2dd7b2aa5b466ad2f0e1d
+        heading: "Next week"
+  - id: FINL-007
+    role: intern
+    kind: document
+    question: >-
+      what made the mislabeled boxes go down
+    detail: >-
+      better light over the packing tables
+    sources:
+      - document: drive-6163a0a9bb213142ff52edfc
+        heading: "Building and equipment"
+      - document: drive-44745d7286a7ca3d5a1a8e44
+        heading: "Building and equipment"
+      - document: drive-a79c080aa265e33f3c060ee8
+        heading: "Building and equipment"
+  - id: FINL-008
+    role: intern
+    kind: document
+    question: >-
+      how do they keep those blocks for under the tires from going missing
+    detail: >-
+      The wheel chocks are now chained to the doors
+    sources:
+      - document: drive-ff17e110bb67cb215b9c4c66
+        heading: "Safety"
+      - document: drive-c52936e84354510f25583d92
+        heading: "Safety"
+      - document: drive-e294dc0e1c712608a349fcce
+        heading: "Safety"
+  - id: FINL-009
+    role: intern
+    kind: document
+    question: >-
+      how often does somebody go over the hours truckers spend on the road
+    detail: >-
+      Dispatch checks the driving logs every day
+    sources:
+      - document: drive-cefa8da91c22c4fc43a88f5e
+        heading: "Who watches"
+  - id: FINL-010
+    role: intern
+    kind: document
+    question: >-
+      whats the dream day off for our coworker who loves chili
+    detail: >-
+      drive somewhere without a delivery window, eat chili
+    sources:
+      - document: drive-7bee54d3b49b1eae9c5ba73e
+        heading: "People"
+  - id: FINL-011
+    role: intern
+    kind: document
+    question: >-
+      got a ladder that feels shaky, keep it or toss it
+    detail: >-
+      throws away the ones with a wobble
+    sources:
+      - document: drive-484643cd3786e90e5677e835
+        heading: "What we agreed"
+      - document: drive-28b23bd60bead8240cf57938
+        heading: "What we agreed"
+  - id: FINL-012
+    role: intern
+    kind: document
+    question: >-
+      how did somebody end up with a sore wrist in pittsburgh
+    detail: >-
+      slipped on wet film near the ramp
+    sources:
+      - document: drive-3b4a0cb0343c016b49b6870c
+        heading: "Safety"
+      - document: drive-44745d7286a7ca3d5a1a8e44
+        heading: "Safety"
+  - id: FINL-013
+    role: intern
+    kind: document
+    question: >-
+      by when does Applecrest need their stuff
+    detail: >-
+      freight for Applecrest Orchards has to be there before their opening on Friday
+    sources:
+      - document: drive-f95727bf7bf974db5b8e4900
+        heading: "Next week"
+  - id: FINL-014
+    role: intern
+    kind: document
+    question: >-
+      pallet with a ripped sticker, how did the driver figure out where it goes
+    detail: >-
+      brought it home by asking around
+    sources:
+      - document: drive-6b71af911f2ec1da1b4128c0
+        heading: "How the week went"
+      - document: drive-a4dbe4caf75ccdfc019d1dd4
+        heading: "How the week went"
+      - document: drive-bbe5e32cc97b027eae414e20
+        heading: "How the week went"
+  - id: FINL-015
+    role: intern
+    kind: document
+    question: >-
+      my work shoes are done, do i have to buy the next pair myself
+    detail: >-
+      New boots are paid for by the company
+    sources:
+      - document: drive-9750d9c137d450606a71f11f
+        heading: "Safety corner"
+      - document: drive-4ab02f335085b0783c2b0378
+        heading: "Safety corner"
+      - document: drive-b78ac6dcf406e3a78397f1cc
+        heading: "Safety corner"
+      - document: drive-604871309cd9942d6d0354fe
+        heading: "If something is missing or broken"
+        detail: >-
+          Gear is replaced at no cost to you
+  - id: FINL-016
+    role: intern
+    kind: document
+    question: >-
+      when do the terminals run short on trailers, monday or later
+    detail: >-
+      More trailers toward the end of the week
+    sources:
+      - document: drive-d754428776e8db9ea0ec86b1
+        heading: "What I need"
+      - document: drive-44745d7286a7ca3d5a1a8e44
+        heading: "What I need"
+      - document: drive-c52936e84354510f25583d92
+        heading: "What I need"
+  - id: FINL-017
+    role: intern
+    kind: document
+    question: >-
+      what if its the paperwork that stops ppl from telling us about close calls
+    detail: >-
+      If it is the form, we will change the form
+    sources:
+      - document: drive-93480583495a6d01dc2d146c
+        heading: "Open points"
+      - document: drive-183b5c7539baeced2868179f
+        heading: "Open points"
+      - document: drive-a18f85b8d5077cb0f72ab7a5
+        heading: "Open points"
+  - id: FINL-018
+    role: intern
+    kind: document
+    question: >-
+      locked gate at Dovetail, am i at the wrong door?
+    detail: >-
+      Dovetail Flooring has a new entrance
+    sources:
+      - document: drive-6b71af911f2ec1da1b4128c0
+        heading: "Lanes to watch"
+  - id: FINL-019
+    role: intern
+    kind: document
+    question: >-
+      who got that antique farm machine running again
+    detail: >-
+      has been restoring an old tractor on weekends
+    sources:
+      - document: drive-2fa475ba6c20616b4fd1fa79
+        heading: "People"
+      - document: drive-5615b050f21065f31277d739
+        heading: "People"
+  - id: FINL-020
+    role: intern
+    kind: document
+    question: >-
+      roof guy was here, can i put the buckets away
+    detail: >-
+      Please keep the buckets where they are
+    sources:
+      - document: drive-c52936e84354510f25583d92
+        heading: "Building and equipment"
+      - document: drive-b6a1f50ca4ee43515638e907
+        heading: "Building and equipment"
+  - id: FINL-021
+    role: intern
+    kind: document
+    question: >-
+      what was in the way of the evening truck all week
+    detail: >-
+      a stack of empty pallets that nobody owned
+    sources:
+      - document: drive-bfd2dd7b2aa5b466ad2f0e1d
+        heading: "Lanes to watch"
+      - document: drive-12ce4ffc9db9861e7c6a7d3b
+        heading: "Lanes to watch"
+      - document: drive-bbe5e32cc97b027eae414e20
+        heading: "Lanes to watch"
+  - id: FINL-022
+    role: intern
+    kind: document
+    question: >-
+      what did they write on the poster for the runner
+    detail: >-
+      your window closes at noon
+    sources:
+      - document: drive-507e43603c199b56092c6d8f
+        heading: "People"
+      - document: drive-042cf88477773f7b0db8055f
+        heading: "People"
+      - document: drive-f5c5c0ea645bcc2e7acbd1aa
+        heading: "People"
+  - id: FINL-023
+    role: intern
+    kind: document
+    question: >-
+      how did a guest nearly fall in louisville
+    detail: >-
+      A visitor tripped over a cable in Louisville
+    sources:
+      - document: drive-9764f6ecba644e1684653bb8
+        heading: "Reports since the last meeting"
+  - id: FINL-024
+    role: intern
+    kind: document
+    question: >-
+      i wfh two days a week, do i still get all of the bus money
+    detail: >-
+      receive the full amount
+    sources:
+      - document: drive-039ef8458bdf01f551830392
+        heading: "Who can claim it"
+  - id: FINL-025
+    role: intern
+    kind: document
+    question: >-
+      can i just book my flight or does my boss have to ok it first
+    detail: >-
+      approve the trip in writing before you book anything
+    sources:
+      - document: drive-88aa21ccaa0e682997f75042
+        heading: "Before you go"
+  - id: FINL-026
+    role: intern
+    kind: document
+    question: >-
+      why did they hold back the empties in columbus
+    detail: >-
+      we stopped the empty trailers in Columbus because of the wind
+    sources:
+      - document: drive-aecffc27931706fbbf271068
+        heading: "How the week went"
+      - document: drive-12ce4ffc9db9861e7c6a7d3b
+        heading: "How the week went"
+      - document: drive-f63dde546ef29ab705cdceb2
+        heading: "How the week went"
+  - id: FINL-027
+    role: intern
+    kind: document
+    question: >-
+      pitt is almost out of straps, who has extra
+    detail: >-
+      short of straps in Pittsburgh and swimming in them in Toledo
+    sources:
+      - document: drive-bbe5e32cc97b027eae414e20
+        heading: "Yard and equipment"
+  - id: FINL-028
+    role: intern
+    kind: document
+    question: >-
+      end of november, which route has roadworks that keep shifting around
+    detail: >-
+      Watch the lake road
+    sources:
+      - document: drive-6795868e7901f8a1ea1bb786
+        heading: "Lanes to watch"
+  - id: FINL-029
+    role: intern
+    kind: document
+    question: >-
+      whats the experiment with the toledo truck
+    detail: >-
+      an earlier departure to Toledo
+    sources:
+      - document: drive-9f86aeaee844602106d10b81
+        heading: "Next week"
+      - document: drive-19201d343e45728ce4be5c6e
+        heading: "Next week"
+  - id: FINL-030
+    role: intern
+    kind: document
+    question: >-
+      what should i have on if i cross the lot on foot
+    detail: >-
+      wear your vest
+    sources:
+      - document: drive-ebe272fafbe3e0ea8831f7e8
+        heading: "Walking in the yard"
+      - document: drive-3cdcca810d68e4e8ede1d1a8
+        heading: "Your working day"
+        detail: >-
+          safety boots, gloves and a vest are required
+      - document: drive-604871309cd9942d6d0354fe
+        heading: "On the docks and in the yard"
+        detail: >-
+          a bright vest and gloves are a must
+  - id: FINL-031
+    role: intern
+    kind: document
+    question: >-
+      guest asked me how much money we make, what do i tell them
+    detail: >-
+      we do not publish such figures
+    sources:
+      - document: drive-588b595a360d2580766525b5
+        heading: "What not to share"
+  - id: FINL-032
+    role: intern
+    kind: document
+    question: >-
+      how much did the newbies know about shipping before day one
+    detail: >-
+      The answer was mostly "nothing"
+    sources:
+      - document: drive-117d3b1ed7c04aa516f515ad
+        heading: "The morning"
+      - document: drive-c691472101b399171d416d5b
+        heading: "The morning"
+  - id: FINL-033
+    role: intern
+    kind: document
+    question: >-
+      ok to ring a trucker while hes on the highway?
+    detail: >-
+      Do not call a driver who is moving
+    sources:
+      - document: drive-9dd1150f1cf8f9c75121dbbd
+        heading: "Talking to drivers"
+  - id: FINL-034
+    role: intern
+    kind: document
+    question: >-
+      guy wants to know if hell get paid back for the smashed box. what may i tell him
+    detail: >-
+      You do not promise a refund
+    sources:
+      - document: drive-7db2c2f34626ec2ff00d1736
+        heading: "Who decides what"
+  - id: FINL-035
+    role: intern
+    kind: document
+    question: >-
+      why did the evening trucks take a detour
+    detail: >-
+      the bridge at Louisville was closed after an accident
+    sources:
+      - document: drive-a2e86db30bc539a4161bdd23
+        heading: "How the week went"
+      - document: drive-6795868e7901f8a1ea1bb786
+        heading: "How the week went"
+      - document: drive-f95727bf7bf974db5b8e4900
+        heading: "How the week went"
+  - id: FINL-036
+    role: intern
+    kind: document
+    question: >-
+      whats the trouble with collecting stuff in the city center
+    detail: >-
+      We arrive on time and wait, or we arrive a little late and are sent away
+    sources:
+      - document: drive-b6a1f50ca4ee43515638e907
+        heading: "What I need"
+      - document: drive-6163a0a9bb213142ff52edfc
+        heading: "What I need"
+      - document: drive-bc8e1178061de581e13bbe89
+        heading: "What I need"
+  - id: FINL-037
+    role: intern
+    kind: document
+    question: >-
+      leaving a trailer overnight, where do the documents go
+    detail: >-
+      leave the papers in the box and not on the seat
+    sources:
+      - document: drive-a4dbe4caf75ccdfc019d1dd4
+        heading: "Notes for drivers"
+      - document: drive-a4690d39f737ad03bb8865f8
+        heading: "Notes for drivers"
+      - document: drive-abd356c8efbdc0a83c92bc71
+        heading: "Notes for drivers"
+  - id: FINL-038
+    role: intern
+    kind: document
+    question: >-
+      who has to like the new look before a trailer gets painted
+    detail: >-
+      Sales approves the design
+    sources:
+      - document: drive-1180dedf5399a03d6be114c3
+        heading: "Who signs off"
+  - id: FINL-039
+    role: intern
+    kind: document
+    question: >-
+      if we open another site do i get to hear about jobs there early
+    detail: >-
+      People who already work here will hear about those openings before anyone outside
+    sources:
+      - document: drive-ff57e3151b24e0884cb2039c
+        heading: "What comes next"
+      - document: drive-3cdcca810d68e4e8ede1d1a8
+        heading: "Growing here"
+        detail: >-
+          Open jobs are posted inside the company before we look elsewhere
+  - id: FINL-040
+    role: intern
+    kind: document
+    question: >-
+      can we keep doing inventory while they load a truck next to us
+    detail: >-
+      Never count while freight is moving through the same aisle
+    sources:
+      - document: drive-0b2e0613457d219d6f65175e
+        heading: "What not to do"
+  - id: FINL-041
+    role: intern
+    kind: document
+    question: >-
+      what was broken on a new hires locker
+    detail: >-
+      the locker was missing its door
+    sources:
+      - document: drive-b4e12ca907704698eedf2b4e
+        heading: "Afterward"
+      - document: drive-c691472101b399171d416d5b
+        heading: "Afterward"
+  - id: FINL-042
+    role: intern
+    kind: document
+    question: >-
+      when does a trailer get its fresh paint
+    detail: >-
+      takes trailers as they come in for maintenance
+    sources:
+      - document: drive-1180dedf5399a03d6be114c3
+        heading: "How we will do it"
+  - id: FINL-043
+    role: intern
+    kind: document
+    question: >-
+      could i trade places with someone at another site for a bit
+    detail: >-
+      want to swap somebody for a few weeks, I am open to it
+    sources:
+      - document: drive-820710d63d3eb8d54be53c1c
+        heading: "The team"
+      - document: drive-bc8e1178061de581e13bbe89
+        heading: "The team"
+      - document: drive-f347e55357465effae4d97b9
+        heading: "The team"
+  - id: FINL-044
+    role: intern
+    kind: document
+    question: >-
+      whom should starters get to know so they see who they work for
+    detail: >-
+      new people should meet a driver
+    sources:
+      - document: drive-117d3b1ed7c04aa516f515ad
+        heading: "Afterward"
+      - document: drive-a5680e013e56043a10e26790
+        heading: "Afterward"
+  - id: FINL-045
+    role: intern
+    kind: document
+    question: >-
+      how often do i get a sit down with my boss about how im doing
+    detail: >-
+      Once a year you sit down with your manager for a review
+    sources:
+      - document: drive-3cdcca810d68e4e8ede1d1a8
+        heading: "Growing here"
+  - id: FINL-046
+    role: intern
+    kind: document
+    question: >-
+      what was on the card that the retired loader mailed us
+    detail: >-
+      a very small fish and a very large smile
+    sources:
+      - document: drive-3ac4c9a6b170a12437fd7b37
+        heading: "From the terminals"
+      - document: drive-042cf88477773f7b0db8055f
+        heading: "From the terminals"
+      - document: drive-4ab02f335085b0783c2b0378
+        heading: "From the terminals"
+  - id: FINL-047
+    role: intern
+    kind: document
+    question: >-
+      whats so bad about hopping down from the ramp
+    detail: >-
+      knees remember it for years
+    sources:
+      - document: drive-faa0ca9aaec35db1b145c235
+        heading: "Safety corner"
+      - document: drive-cbb65e1b48e81df514ec6972
+        heading: "Safety corner"
+  - id: FINL-048
+    role: intern
+    kind: document
+    question: >-
+      where do i plug in a forklift now
+    detail: >-
+      The old packing corner is now a proper place to charge the forklifts
+    sources:
+      - document: drive-98faf284c0dcba6fc11b0cb2
+        heading: "What went where"
+  - id: FINL-049
+    role: intern
+    kind: document
+    question: >-
+      evening guys kept working straight through their pause, what did the boss do
+    detail: >-
+      We agreed on fixed times
+    sources:
+      - document: drive-cd834c00fffbf7bcb19b6011
+        heading: "The team"
+      - document: drive-44745d7286a7ca3d5a1a8e44
+        heading: "The team"
+      - document: drive-b6a1f50ca4ee43515638e907
+        heading: "The team"
+  - id: FINL-050
+    role: intern
+    kind: slack
+    question: >-
+      whats coming in from Eastmoor and when
+    detail: >-
+      big delivery from Eastmoor Bakery Supply on Monday
+    sources:
+      - document: CLF005:2026-05-01
+        heading: "May 1, 2026"
+  - id: FINL-051
+    role: intern
+    kind: slack
+    question: >-
+      what got ripped next to where they wrap stuff
+    detail: >-
+      dock curtain by the wrapping table is torn
+    sources:
+      - document: CLF005:2026-04-06
+        heading: "April 6, 2026"
+      - document: CLF005:2026-10-12
+        heading: "October 12, 2026"
+  - id: FINL-052
+    role: intern
+    kind: slack
+    question: >-
+      who gave the trucks in louisville a bath
+    detail: >-
+      Harriet Dunleavy: washed the trucks
+    sources:
+      - document: CLF006:2026-02-02
+        heading: "February 2, 2026"
+  - id: FINL-053
+    role: intern
+    kind: slack
+    question: >-
+      my truck makes a funny noise, who wants to hear about it
+    detail: >-
+      if it rattles, tell me
+    sources:
+      - document: CLF006:2026-03-05
+        heading: "March 5, 2026"
+      - document: CLF006:2026-06-25
+        heading: "June 25, 2026"
+      - document: CLF006:2026-09-14
+        heading: "September 14, 2026"
+  - id: FINL-054
+    role: intern
+    kind: slack
+    question: >-
+      where can i see that pretty morning picture from louisville
+    detail: >-
+      Photo of the sunrise over the yard in Louisville is on the board
+    sources:
+      - document: CLF001:2026-11-19
+        heading: "November 19, 2026"
+  - id: FINL-055
+    role: intern
+    kind: slack
+    question: >-
+      do they have hand protection in small now
+    detail: >-
+      new gloves are in, all sizes
+    sources:
+      - document: CLF005:2026-03-10
+        heading: "March 10, 2026"
+      - document: CLF005:2026-05-13
+        heading: "May 13, 2026"
+      - document: CLF005:2026-10-22
+        heading: "October 22, 2026"
+  - id: FINL-056
+    role: intern
+    kind: slack
+    question: >-
+      which site already has something against icy ground
+    detail: >-
+      road salt has arrived in Louisville
+    sources:
+      - document: CLF004:2026-11-24
+        heading: "November 24, 2026"
+      - document: CLF004:2026-11-19
+        heading: "November 19, 2026"
+      - document: CLF004:2026-12-02
+        heading: "December 2, 2026"
+  - id: FINL-057
+    role: intern
+    kind: slack
+    question: >-
+      dock was packed, so where did the Birchline stuff go
+    detail: >-
+      by the last aisle, leave the lane free
+    sources:
+      - document: CLF005:1773665628.044869
+        heading: "March 16, 2026"
+  - id: FINL-058
+    role: intern
+    kind: slack
+    question: >-
+      can we drive over the river again
+    detail: >-
+      the bridge is clear again
+    sources:
+      - document: CLF004:2026-05-20
+        heading: "May 20, 2026"
+  - id: FINL-059
+    role: intern
+    kind: slack
+    question: >-
+      which tool did someone finally get back
+    detail: >-
+      someone returned my torque wrench
+    sources:
+      - document: CLF006:2026-12-08
+        heading: "December 8, 2026"
+      - document: CLF006:2026-03-24
+        heading: "March 24, 2026"
+      - document: CLF006:2026-08-12
+        heading: "August 12, 2026"
+  - id: FINL-060
+    role: intern
+    kind: slack
+    question: >-
+      do we still have that awful tune playing when you walk in
+    detail: >-
+      Elevator music in the entrance is gone
+    sources:
+      - document: CLF001:2026-09-10
+        heading: "September 10, 2026"
+      - document: CLF001:2026-02-04
+        heading: "February 4, 2026"
+      - document: CLF001:2026-05-12
+        heading: "May 12, 2026"
+  - id: FINL-061
+    role: support
+    kind: document
+    question: >-
+      what do i tell somebody whose stuff came two days late
+    detail: >-
+      I am adding a credit to your account
+    sources:
+      - document: drive-3b55c477f7a1467d75fc30aa
+        heading: "How to say it"
+  - id: FINL-062
+    role: support
+    kind: document
+    question: >-
+      which client mailed us pics of a smart box
+    detail: >-
+      Copperline Plumbing Supply sent us photos
+    sources:
+      - document: drive-b217bedf4976a49b2a43dc9d
+        heading: "What customers asked"
+      - document: drive-96d685f2141f85e9f608cd48
+        heading: "What customers asked"
+  - id: FINL-063
+    role: support
+    kind: document
+    question: >-
+      cant find the shipment yet, may i tell them its gone
+    detail: >-
+      Do not say that the freight is lost before it officially is
+    sources:
+      - document: drive-6cd611c0b93ed90eae21ef65
+        heading: "Telling the customer"
+  - id: FINL-064
+    role: support
+    kind: document
+    question: >-
+      why are small drops around columbus slow this week
+    detail: >-
+      Mechanics in Columbus had to take a van off the road
+    sources:
+      - document: drive-b217bedf4976a49b2a43dc9d
+        heading: "From other departments"
+      - document: drive-fd1bd1338a609f86533db757
+        heading: "From other departments"
+  - id: FINL-065
+    role: support
+    kind: document
+    question: >-
+      how did our agent find a pallet that went to the wrong city
+    detail: >-
+      asking for the color of the film
+    sources:
+      - document: drive-675c47fce4635e205c902d7d
+        heading: "Cases worth reading"
+      - document: drive-0d432fbd74493c677f313a60
+        heading: "Cases worth reading"
+      - document: drive-96d685f2141f85e9f608cd48
+        heading: "Cases worth reading"
+  - id: FINL-066
+    role: support
+    kind: document
+    question: >-
+      what are people like on the phone first thing in the day
+    detail: >-
+      Morning calls are shorter and more direct
+    sources:
+      - document: drive-6ff9b91b7ac9e7e638979cb2
+        heading: "What we listened to"
+      - document: drive-c90b1b2a4a36bee4edfef57f
+        heading: "What we listened to"
+      - document: drive-fe067bb3661ff1f174de7329
+        heading: "What we listened to"
+  - id: FINL-067
+    role: support
+    kind: document
+    question: >-
+      caller says the bill has no sum on it, where is it
+    detail: >-
+      put the total on the back page
+    sources:
+      - document: drive-675c47fce4635e205c902d7d
+        heading: "What customers asked"
+      - document: drive-012b03296a1c2b230e1302ff
+        heading: "What customers asked"
+      - document: drive-25f5a385fa9b40537f80f3da
+        heading: "What customers asked"
+  - id: FINL-068
+    role: support
+    kind: document
+    question: >-
+      how come somebody got credited by two of us
+    detail: >-
+      neither had written a note
+    sources:
+      - document: drive-8cf518c6521e3e32ddfb25a9
+        heading: "Cases worth reading"
+      - document: drive-f7625c5709f57d9bd94c4b34
+        heading: "Cases worth reading"
+  - id: FINL-069
+    role: support
+    kind: document
+    question: >-
+      only my lead can approve this, how do i put that to the caller
+    detail: >-
+      If a decision belongs to the team lead, say so and say when it will be made
+    sources:
+      - document: drive-8f6f6c31b9ba8124888c8766
+        heading: "What we can do better"
+      - document: drive-3de1dc19a39f0d7762294f22
+        heading: "What we can do better"
+  - id: FINL-070
+    role: support
+    kind: document
+    question: >-
+      somebody is waiting on the line while i look, how often should i pop back in
+    detail: >-
+      the agent came back every minute
+    sources:
+      - document: drive-4ffe5d30477036894e6ce0de
+        heading: "What we listened to"
+      - document: drive-5565a6ace3c3f1b7839159f1
+        heading: "What we listened to"
+      - document: drive-5eb63eb0885d2d055d35d6ea
+        heading: "What we listened to"
+  - id: FINL-071
+    role: support
+    kind: document
+    question: >-
+      what sort of stuff takes up all the room in a trailer but weighs little
+    detail: >-
+      long, awkward things that do not stack
+    sources:
+      - document: drive-44745d7286a7ca3d5a1a8e44
+        heading: "Freight on the floor"
+      - document: drive-e337e6af55392dcc877c90fb
+        heading: "Freight on the floor"
+      - document: drive-ff17e110bb67cb215b9c4c66
+        heading: "Freight on the floor"
+  - id: FINL-072
+    role: support
+    kind: document
+    question: >-
+      they ignored my mail. whats a rude way to remind them that i should skip
+    detail: >-
+      "As per my last email" sounds like a slap
+    sources:
+      - document: drive-ff5ba92d3561fd2903272144
+        heading: "Phrases to avoid"
+  - id: FINL-073
+    role: support
+    kind: document
+    question: >-
+      why is a truck in indy sitting around unused
+    detail: >-
+      a promotion at Cedar Hollow Lighting
+    sources:
+      - document: drive-56717a98da7f60b994017525
+        heading: "Next week"
+  - id: FINL-074
+    role: support
+    kind: document
+    question: >-
+      client says our delay cost him a deal, what do i do with that
+    detail: >-
+      pass the case to the team lead
+    sources:
+      - document: drive-3b55c477f7a1467d75fc30aa
+        heading: "What it does not cover"
+  - id: FINL-075
+    role: support
+    kind: document
+    question: >-
+      how did we end up eating cake because of a lost sticker
+    detail: >-
+      the customer began to give the agent directions to a good bakery
+    sources:
+      - document: drive-5eb63eb0885d2d055d35d6ea
+        heading: "A call to remember"
+      - document: drive-fe067bb3661ff1f174de7329
+        heading: "A call to remember"
+  - id: FINL-076
+    role: support
+    kind: document
+    question: >-
+      does the auto reply stop the clock
+    detail: >-
+      An automatic message does not count
+    sources:
+      - document: drive-70e114b411ea470693270388
+        heading: "What counts as an answer"
+  - id: FINL-077
+    role: support
+    kind: document
+    question: >-
+      caller wants the name of his driver, ok to give it?
+    detail: >-
+      We do not give out names
+    sources:
+      - document: drive-e4992a172dd236e7958384a0
+        heading: "What customers asked"
+      - document: drive-713e690ccdc952aebd78b76e
+        heading: "What customers asked"
+      - document: drive-f823273446ae341f5d3f6227
+        heading: "What customers asked"
+  - id: FINL-078
+    role: support
+    kind: document
+    question: >-
+      Elkridge pallet left here dry and was soaked at their place, how come
+    detail: >-
+      The roof there had a leak
+    sources:
+      - document: drive-0b20011eeb3d720156e51546
+        heading: "Cases worth reading"
+      - document: drive-25f5a385fa9b40537f80f3da
+        heading: "Cases worth reading"
+      - document: drive-b217bedf4976a49b2a43dc9d
+        heading: "Cases worth reading"
+  - id: FINL-079
+    role: support
+    kind: document
+    question: >-
+      just got yelled at for 20 min, may i step away for a moment
+    detail: >-
+      Take the pause that you are entitled to
+    sources:
+      - document: drive-e4992a172dd236e7958384a0
+        heading: "Tips from the team"
+      - document: drive-27b9f45b76cfc6210663ab29
+        heading: "Tips from the team"
+  - id: FINL-080
+    role: support
+    kind: document
+    question: >-
+      customer was about to quit on us, what was behind it
+    detail: >-
+      there was a long story that nobody had ever written down
+    sources:
+      - document: drive-c90b1b2a4a36bee4edfef57f
+        heading: "A call to remember"
+      - document: drive-65e4f3a2070ec0ddf0247eb3
+        heading: "A call to remember"
+  - id: FINL-081
+    role: support
+    kind: document
+    question: >-
+      when are the sales folks at Fallowfield
+    detail: >-
+      Sales will visit Fallowfield Seeds on Thursday
+    sources:
+      - document: drive-f7625c5709f57d9bd94c4b34
+        heading: "From other departments"
+  - id: FINL-082
+    role: support
+    kind: document
+    question: >-
+      driver found the place empty, who lets the shipper know
+    detail: >-
+      Support makes that call
+    sources:
+      - document: drive-84c52c2887dd564beb5238c0
+        heading: "Telling the sender"
+  - id: FINL-083
+    role: support
+    kind: document
+    question: >-
+      receiver has no room today, can we keep it til tomorrow
+    detail: >-
+      as long as we know before the truck leaves
+    sources:
+      - document: drive-bcc1d64f25967e2944c4fb84
+        heading: "What customers asked"
+      - document: drive-f7625c5709f57d9bd94c4b34
+        heading: "What customers asked"
+      - document: drive-fd1bd1338a609f86533db757
+        heading: "What customers asked"
+  - id: FINL-084
+    role: support
+    kind: document
+    question: >-
+      will an outsider listen in when we go over calls again
+    detail: >-
+      A colleague from another team will join the next round
+    sources:
+      - document: drive-65e4f3a2070ec0ddf0247eb3
+        heading: "Training"
+      - document: drive-5eb63eb0885d2d055d35d6ea
+        heading: "Training"
+  - id: FINL-085
+    role: support
+    kind: document
+    question: >-
+      which evening do the guitar folks get together
+    detail: >-
+      meet on Thursdays after work
+    sources:
+      - document: drive-9d46221023d80aad2798fb9b
+        heading: "People"
+      - document: drive-3b8eb0b922acce9db2bab902
+        heading: "People"
+      - document: drive-9750d9c137d450606a71f11f
+        heading: "People"
+  - id: FINL-086
+    role: support
+    kind: document
+    question: >-
+      what did they say to newbies who are scared of messing up
+    detail: >-
+      the only bad one is the one that nobody hears about
+    sources:
+      - document: drive-cc2599f2380be49b1df2fb3e
+        heading: "Questions they asked"
+  - id: FINL-087
+    role: support
+    kind: document
+    question: >-
+      customer already stuck on both of the twin labels, who do i warn
+    detail: >-
+      tell dispatch, because the same pallet may now exist as a pair on paper
+    sources:
+      - document: drive-df449b844f74d32296f36403
+        heading: "What to tell the customer"
+  - id: FINL-088
+    role: support
+    kind: document
+    question: >-
+      when do i have to jot down what happened on a call
+    detail: >-
+      Write down at least a line before you take the next call
+    sources:
+      - document: drive-4ffe5d30477036894e6ce0de
+        heading: "What we can do better"
+      - document: drive-c90b1b2a4a36bee4edfef57f
+        heading: "What we can do better"
+      - document: drive-f9fe4c72249a8eb68580e330
+        heading: "What we can do better"
+  - id: FINL-089
+    role: support
+    kind: document
+    question: >-
+      whats the secret behind our plant getting better
+    detail: >-
+      we stopped watering it in turns
+    sources:
+      - document: drive-8cf518c6521e3e32ddfb25a9
+        heading: "Around the team"
+      - document: drive-2a20276baffce2266ad3fefa
+        heading: "Around the team"
+  - id: FINL-090
+    role: support
+    kind: document
+    question: >-
+      what do beginners have to do with the sample recordings
+    detail: >-
+      find out which is which and explain why
+    sources:
+      - document: drive-8f6f6c31b9ba8124888c8766
+        heading: "Training"
+      - document: drive-68cbbac036d644606e3001c2
+        heading: "Training"
+  - id: FINL-091
+    role: support
+    kind: document
+    question: >-
+      handbook for our team vs the official policy, which one has the final word
+    detail: >-
+      The policies hold the exact rules
+    sources:
+      - document: drive-8aa83e4042df2a1c292a7bb8
+        heading: "What we are here for"
+  - id: FINL-092
+    role: support
+    kind: document
+    question: >-
+      what time of day did it ring the most in november
+    detail: >-
+      The phones were busiest just before noon
+    sources:
+      - document: drive-191481c942da67555760d5bc
+        heading: "Calls"
+  - id: FINL-093
+    role: support
+    kind: document
+    question: >-
+      caller is in a rush, what do i lead with
+    detail: >-
+      Say the result first and offer the explanation afterward
+    sources:
+      - document: drive-928f3e8614862288e7d06f7d
+        heading: "What we can do better"
+      - document: drive-5565a6ace3c3f1b7839159f1
+        heading: "What we can do better"
+  - id: FINL-094
+    role: support
+    kind: document
+    question: >-
+      what are we doing in that class on emails
+    detail: >-
+      cut it in half without losing anything
+    sources:
+      - document: drive-a68a0b08dcd3858fda44f8b0
+        heading: "Training"
+      - document: drive-f9fe4c72249a8eb68580e330
+        heading: "Training"
+      - document: drive-fe067bb3661ff1f174de7329
+        heading: "Training"
+  - id: FINL-095
+    role: support
+    kind: document
+    question: >-
+      passing a ticket to a coworker, how should i refer to it
+    detail: >-
+      call it by its problem and not by its number
+    sources:
+      - document: drive-2a20276baffce2266ad3fefa
+        heading: "Tips from the team"
+      - document: drive-1595117e4cb0378578bda569
+        heading: "Tips from the team"
+      - document: drive-f823273446ae341f5d3f6227
+        heading: "Tips from the team"
+  - id: FINL-096
+    role: support
+    kind: document
+    question: >-
+      somebody keeps complaining, who looks through everything and rings them
+    detail: >-
+      The team lead then reads all recent cases side by side and calls the customer
+    sources:
+      - document: drive-81a1b3047c3a56ea1bc8b10a
+        heading: "How it works"
+  - id: FINL-097
+    role: support
+    kind: document
+    question: >-
+      why should i only say am or pm for indy
+    detail: >-
+      The roads there are being repaired
+    sources:
+      - document: drive-27b9f45b76cfc6210663ab29
+        heading: "From other departments"
+      - document: drive-1595117e4cb0378578bda569
+        heading: "From other departments"
+  - id: FINL-098
+    role: support
+    kind: document
+    question: >-
+      lady on the phone loved her driver, who collects that kind of thing
+    detail: >-
+      please send such comments to Hugh
+    sources:
+      - document: drive-96d685f2141f85e9f608cd48
+        heading: "From other departments"
+      - document: drive-0b20011eeb3d720156e51546
+        heading: "From other departments"
+      - document: drive-2a20276baffce2266ad3fefa
+        heading: "From other departments"
+  - id: FINL-099
+    role: support
+    kind: document
+    question: >-
+      what do ppl usually reply once we sum up their issue
+    detail: >-
+      "Exactly" is the word we hear most often
+    sources:
+      - document: drive-c90b1b2a4a36bee4edfef57f
+        heading: "What went well"
+      - document: drive-5565a6ace3c3f1b7839159f1
+        heading: "What went well"
+      - document: drive-8f6f6c31b9ba8124888c8766
+        heading: "What went well"
+  - id: FINL-100
+    role: support
+    kind: document
+    question: >-
+      how do we sound on a crazy busy afternoon
+    detail: >-
+      The sentences get shorter and the greetings disappear
+    sources:
+      - document: drive-928f3e8614862288e7d06f7d
+        heading: "What we listened to"
+      - document: drive-8f6f6c31b9ba8124888c8766
+        heading: "What we listened to"
+  - id: FINL-101
+    role: support
+    kind: document
+    question: >-
+      what makes the diesel fee go up or down, if they ask
+    detail: >-
+      the surcharge follows the price of diesel
+    sources:
+      - document: drive-38a97aa3b5b6ebcd9dabe4c5
+        heading: "Explaining it to customers"
+      - document: drive-a4ef28d0984aff87f503bcf8
+        heading: "What is it for?"
+        detail: >-
+          Diesel prices move faster than our price list. The surcharge covers the difference
+  - id: FINL-102
+    role: support
+    kind: document
+    question: >-
+      what smart thing did the new people want to know while a truck was being filled
+    detail: >-
+      asked why the heavy freight was not at the back
+    sources:
+      - document: drive-b4e12ca907704698eedf2b4e
+        heading: "The morning"
+      - document: drive-a5680e013e56043a10e26790
+        heading: "The morning"
+  - id: FINL-103
+    role: support
+    kind: document
+    question: >-
+      what did the reviewers like about how we sounded
+    detail: >-
+      We heard warmth in places where we would have expected routine
+    sources:
+      - document: drive-f9fe4c72249a8eb68580e330
+        heading: "What went well"
+      - document: drive-5eb63eb0885d2d055d35d6ea
+        heading: "What went well"
+  - id: FINL-104
+    role: support
+    kind: document
+    question: >-
+      cant make my shift next week, how does that work
+    detail: >-
+      find somebody to swap with and tell me
+    sources:
+      - document: drive-0d432fbd74493c677f313a60
+        heading: "Around the team"
+      - document: drive-1595117e4cb0378578bda569
+        heading: "Around the team"
+      - document: drive-b217bedf4976a49b2a43dc9d
+        heading: "Around the team"
+  - id: FINL-105
+    role: support
+    kind: document
+    question: >-
+      why are they pulling down the pictures on the wall
+    detail: >-
+      Some show trucks that we have not owned for years
+    sources:
+      - document: drive-a019243d524098e96e745f9a
+        heading: "Open points"
+      - document: drive-484643cd3786e90e5677e835
+        heading: "Open points"
+  - id: FINL-106
+    role: support
+    kind: document
+    question: >-
+      why does it always take ages at Applecrest
+    detail: >-
+      The gate is narrow and the person with the key has a long way to walk
+    sources:
+      - document: drive-9f86aeaee844602106d10b81
+        heading: "Lanes to watch"
+      - document: drive-88874ed02fff4b6e7a77eeb5
+        heading: "Lanes to watch"
+      - document: drive-d954e2959a1c13ba463b193f
+        heading: "Lanes to watch"
+  - id: FINL-107
+    role: support
+    kind: document
+    question: >-
+      after they patch our phones do i need my password again
+    detail: >-
+      You may have to log in again in the morning
+    sources:
+      - document: drive-bcc1d64f25967e2944c4fb84
+        heading: "From other departments"
+      - document: drive-9228fdf35c20dc7559293c3b
+        heading: "From other departments"
+  - id: FINL-108
+    role: support
+    kind: document
+    question: >-
+      whats the good way to ask the dock for something while a caller listens
+    detail: >-
+      Agents tell the dock what they need in one sentence
+    sources:
+      - document: drive-c17b24d3d16973e42a18cbfb
+        heading: "What went well"
+      - document: drive-6ff9b91b7ac9e7e638979cb2
+        heading: "What went well"
+  - id: FINL-109
+    role: support
+    kind: document
+    question: >-
+      people dont catch my name when i pick up, any advice
+    detail: >-
+      Slow down for the first sentence
+    sources:
+      - document: drive-6ff9b91b7ac9e7e638979cb2
+        heading: "What we can do better"
+      - document: drive-448ee04297b98b846fc70eea
+        heading: "What we can do better"
+      - document: drive-5eb63eb0885d2d055d35d6ea
+        heading: "What we can do better"
+      - document: drive-8aa83e4042df2a1c292a7bb8
+        heading: "The first minute of a call"
+        detail: >-
+          Say your name slowly
+  - id: FINL-110
+    role: support
+    kind: slack
+    question: >-
+      my scanner hangs right after i sign in, how do i get it going
+    detail: >-
+      hold the side button until it buzzes
+    sources:
+      - document: CLF003:1775076631.556754
+        heading: "April 1, 2026"
+      - document: CLF003:1778515874.462257
+        heading: "May 11, 2026"
+      - document: CLF003:1792505540.128639
+        heading: "October 20, 2026"
+  - id: FINL-111
+    role: support
+    kind: slack
+    question: >-
+      which day are they missing someone to drive in indy
+    detail: >-
+      Indianapolis is short a driver on Tuesday
+    sources:
+      - document: CLF004:2026-07-08
+        heading: "July 8, 2026"
+  - id: FINL-112
+    role: support
+    kind: slack
+    question: >-
+      what was wrong with the documents for Dovetail
+    detail: >-
+      paperwork for Dovetail Flooring is missing the second page
+    sources:
+      - document: CLF004:2026-12-07
+        heading: "December 7, 2026"
+  - id: FINL-113
+    role: support
+    kind: slack
+    question: >-
+      Eastmoor brought way more than agreed, whats the plan
+    detail: >-
+      take what fits and I'll send a second truck
+    sources:
+      - document: CLF004:1789567355.526306
+        heading: "September 16, 2026"
+  - id: FINL-114
+    role: support
+    kind: slack
+    question: >-
+      did kenji finish going over our calls
+    detail: >-
+      quality notes are ready
+    sources:
+      - document: CLF008:2026-03-04
+        heading: "March 4, 2026"
+      - document: CLF008:2026-06-17
+        heading: "June 17, 2026"
+      - document: CLF008:2026-11-10
+        heading: "November 10, 2026"
+  - id: FINL-115
+    role: support
+    kind: slack
+    question: >-
+      did somebody finally finish that ancient ticket
+    detail: >-
+      closed the oldest case on the board
+    sources:
+      - document: CLF007:2026-06-19
+        heading: "June 19, 2026"
+      - document: CLF007:2026-01-14
+        heading: "January 14, 2026"
+      - document: CLF007:2026-10-21
+        heading: "October 21, 2026"
+  - id: FINL-116
+    role: support
+    kind: slack
+    question: >-
+      strange mail says i owe money for a package, should i trash it
+    detail: >-
+      please don't delete it, report it first
+    sources:
+      - document: CLF003:1775842021.139893
+        heading: "April 10, 2026"
+      - document: CLF003:1779814287.064458
+        heading: "May 26, 2026"
+      - document: drive-9ef28461a987faa59f84cc9f
+        heading: "What to do"
+        detail: >-
+          Do not delete the message
+  - id: FINL-117
+    role: support
+    kind: slack
+    question: >-
+      who got mistaken for a bot
+    detail: >-
+      customer asked if I'm a robot
+    sources:
+      - document: CLF007:2026-09-16
+        heading: "September 16, 2026"
+      - document: CLF007:2026-04-01
+        heading: "April 1, 2026"
+      - document: CLF007:2026-07-23
+        heading: "July 23, 2026"
+  - id: FINL-118
+    role: support
+    kind: slack
+    question: >-
+      what do i have to look at before i pick up for the first time today
+    detail: >-
+      read the handover before your first call
+    sources:
+      - document: CLF007:2026-10-09
+        heading: "October 9, 2026"
+      - document: CLF007:2026-03-05
+        heading: "March 5, 2026"
+      - document: CLF007:2026-07-07
+        heading: "July 7, 2026"
+      - document: drive-8aa83e4042df2a1c292a7bb8
+        heading: "Starting your shift"
+        detail: >-
+          read the handover first
+  - id: FINL-119
+    role: support
+    kind: slack
+    question: >-
+      who has to be asked if we want more ppl on the team
+    detail: >-
+      headcount question goes to Leonie
+    sources:
+      - document: CLF008:2026-12-09
+        heading: "December 9, 2026"
+      - document: CLF008:2026-02-13
+        heading: "February 13, 2026"
+      - document: CLF008:2026-08-13
+        heading: "August 13, 2026"
+  - id: FINL-120
+    role: support
+    kind: slack
+    question: >-
+      what should i keep current so dispatch isnt in the dark
+    detail: >-
+      please update your arrival times
+    sources:
+      - document: CLF004:2026-06-25
+        heading: "June 25, 2026"
+      - document: CLF004:2026-02-12
+        heading: "February 12, 2026"
+      - document: CLF004:2026-09-22
+        heading: "September 22, 2026"
+  - id: FINL-121
+    role: manager
+    kind: document
+    question: >-
+      what bugs folks about getting ahead here, going by those who quit
+    detail: >-
+      What hurts is to be kept waiting with friendly words
+    sources:
+      - document: drive-11005d5031fa4e30e191e80f
+        heading: "What they would change"
+      - document: drive-f54524fdf5e9323c84818609
+        heading: "What they would change"
+  - id: FINL-122
+    role: manager
+    kind: document
+    question: >-
+      which how-to did callers want again and again
+    detail: >-
+      how to add a colleague to an account
+    sources:
+      - document: drive-c23d51befa05db78a86e8814
+        heading: "What customers asked"
+      - document: drive-0b20011eeb3d720156e51546
+        heading: "What customers asked"
+      - document: drive-1595117e4cb0378578bda569
+        heading: "What customers asked"
+  - id: FINL-123
+    role: manager
+    kind: document
+    question: >-
+      an agent owned up to an error, what did we do with the recording
+    detail: >-
+      We played this call to the whole team
+    sources:
+      - document: drive-a68a0b08dcd3858fda44f8b0
+        heading: "A call to remember"
+      - document: drive-5565a6ace3c3f1b7839159f1
+        heading: "A call to remember"
+  - id: FINL-124
+    role: manager
+    kind: document
+    question: >-
+      are clients broke when they dont settle their bills
+    detail: >-
+      It is rarely the customer who has no money
+    sources:
+      - document: drive-58842f7a94f7908fb3f37cab
+        heading: "Who pays late"
+  - id: FINL-125
+    role: manager
+    kind: document
+    question: >-
+      til when do i have to hand in who gets a raise
+    detail: >-
+      by the middle of the month
+    sources:
+      - document: drive-1f0609453851133c5f62a817
+        heading: "Deadlines"
+      - document: drive-039ef8458bdf01f551830392
+        heading: "How to start"
+  - id: FINL-126
+    role: manager
+    kind: document
+    question: >-
+      what did the new one on the phones do before
+    detail: >-
+      used to work in a hotel
+    sources:
+      - document: drive-27b9f45b76cfc6210663ab29
+        heading: "Around the team"
+      - document: drive-012b03296a1c2b230e1302ff
+        heading: "Around the team"
+      - document: drive-fd1bd1338a609f86533db757
+        heading: "Around the team"
+  - id: FINL-127
+    role: manager
+    kind: document
+    question: >-
+      what did ex employees praise about how we deal with screwups
+    detail: >-
+      That mistakes are allowed
+    sources:
+      - document: drive-1b35fb96292364a327379beb
+        heading: "What they liked"
+      - document: drive-f54524fdf5e9323c84818609
+        heading: "What they liked"
+  - id: FINL-128
+    role: manager
+    kind: document
+    question: >-
+      me and my guy see his year totally differently, now what
+    detail: >-
+      that is the most important thing to talk about
+    sources:
+      - document: drive-0fe80fa5fcab5eb9b1bfdadc
+        heading: "The review"
+  - id: FINL-129
+    role: manager
+    kind: document
+    question: >-
+      whats silly about the picture in our job ads
+    detail: >-
+      there is no mountain anywhere near
+    sources:
+      - document: drive-86e95955a074ee825d7039a0
+        heading: "Next steps"
+      - document: drive-4c59ccc79b19ae5eed0b80e1
+        heading: "Next steps"
+      - document: drive-994027f01653613a24222b4a
+        heading: "Next steps"
+  - id: FINL-130
+    role: manager
+    kind: document
+    question: >-
+      what will ppl miss most after they quit
+    detail: >-
+      Almost everybody says that they will miss their crew
+    sources:
+      - document: drive-c7e0f9399f352fad83ea1891
+        heading: "What does not come up"
+  - id: FINL-131
+    role: manager
+    kind: document
+    question: >-
+      how much do i have to write about each employee to get them more money
+    detail: >-
+      Make a list with a sentence for every person
+    sources:
+      - document: drive-3d937349c2aae3830245bbd1
+        heading: "What we ask of you"
+  - id: FINL-132
+    role: manager
+    kind: document
+    question: >-
+      what did hr ask bosses who wanted extra hands for the rush
+    detail: >-
+      what would happen if they did not get them
+    sources:
+      - document: drive-7e1b26bdd187fb858f937f97
+        heading: "Open jobs"
+      - document: drive-86e95955a074ee825d7039a0
+        heading: "Open jobs"
+  - id: FINL-133
+    role: manager
+    kind: document
+    question: >-
+      applicants stood around in the lobby in pitt, how do we avoid that
+    detail: >-
+      Please tell the front desk who is coming
+    sources:
+      - document: drive-86e95955a074ee825d7039a0
+        heading: "Interviews"
+      - document: drive-2d4f16aec218615ed0a8510b
+        heading: "Interviews"
+  - id: FINL-134
+    role: manager
+    kind: document
+    question: >-
+      how many times did we say no to money back in q2 26
+    detail: >-
+      We rejected 13
+    sources:
+      - document: drive-a266a1e24f268b10ad1ee5b7
+        heading: "Decisions"
+  - id: FINL-135
+    role: manager
+    kind: document
+    question: >-
+      what do bosses get wrong when they hand out raises
+    detail: >-
+      Rewarding the people who ask the loudest
+    sources:
+      - document: drive-3d937349c2aae3830245bbd1
+        heading: "Common mistakes"
+  - id: FINL-136
+    role: manager
+    kind: document
+    question: >-
+      avg bill for a rush order in the second half of 2025
+    detail: >-
+      An express order was billed at $10,308 on average
+    sources:
+      - document: drive-361b25d1331a5f817a9708fb
+        heading: "Service levels"
+  - id: FINL-137
+    role: manager
+    kind: document
+    question: >-
+      why did some truckers come back to talk to us after the open house
+    detail: >-
+      told them what is good here and what is not
+    sources:
+      - document: drive-b3285383b1e391bc6feb3780
+        heading: "Drivers"
+      - document: drive-4c59ccc79b19ae5eed0b80e1
+        heading: "Drivers"
+      - document: drive-78bd0119982c39d82af0ba88
+        heading: "Drivers"
+  - id: FINL-138
+    role: manager
+    kind: document
+    question: >-
+      i still have an old excel with other freight numbers, what do i do with it
+    detail: >-
+      please delete it
+    sources:
+      - document: drive-361b25d1331a5f817a9708fb
+        heading: "What we learned"
+  - id: FINL-139
+    role: manager
+    kind: document
+    question: >-
+      how many times did the big clients order in dec 25
+    detail: >-
+      Our key accounts placed 154 orders
+    sources:
+      - document: drive-04fefd8bfcc36f585261bb61
+        heading: "Key accounts"
+  - id: FINL-140
+    role: manager
+    kind: document
+    question: >-
+      applicants moan about the driving exam, whats going to change
+    detail: >-
+      We will split it
+    sources:
+      - document: drive-2d4f16aec218615ed0a8510b
+        heading: "Drivers"
+      - document: drive-7e1b26bdd187fb858f937f97
+        heading: "Drivers"
+  - id: FINL-141
+    role: manager
+    kind: document
+    question: >-
+      how many shipments got there late from feb 26
+    detail: >-
+      23 came late
+    sources:
+      - document: drive-424b9ae1a6d72308d2180442
+        heading: "Late deliveries"
+  - id: FINL-142
+    role: manager
+    kind: document
+    question: >-
+      can i show a client what his one shipment cost us
+    detail: >-
+      For a single order it can be far off
+    sources:
+      - document: drive-0740af7147ea805bd40c3147
+        heading: "Remarks"
+      - document: drive-2670e33a5247a9f86b3e1a69
+        heading: "Remarks"
+      - document: drive-d12b2a28c72a377d0d789a17
+        heading: "Remarks"
+  - id: FINL-143
+    role: manager
+    kind: document
+    question: >-
+      which client was number one in nov 26
+    detail: >-
+      At the top of the list is Merriden Glassworks
+    sources:
+      - document: drive-0740af7147ea805bd40c3147
+        heading: "Key accounts"
+      - document: drive-4b4149be8c71418663eaab0c
+        heading: "Key accounts"
+  - id: FINL-144
+    role: manager
+    kind: document
+    question: >-
+      what did someone ask an applicant that we arent allowed to
+    detail: >-
+      a question about children
+    sources:
+      - document: drive-78bd0119982c39d82af0ba88
+        heading: "Interviews"
+      - document: drive-7e1b26bdd187fb858f937f97
+        heading: "Interviews"
+  - id: FINL-145
+    role: manager
+    kind: document
+    question: >-
+      what would have stopped most of the mistakes on our bills
+    detail: >-
+      A second look at every invoice with a waiting charge
+    sources:
+      - document: drive-a266a1e24f268b10ad1ee5b7
+        heading: "What we suggest"
+  - id: FINL-146
+    role: manager
+    kind: document
+    question: >-
+      what did the bank people want to know about our trucks
+    detail: >-
+      how old the fleet is
+    sources:
+      - document: drive-788cf471d22f5721f6456ccd
+        heading: "Their questions"
+  - id: FINL-147
+    role: manager
+    kind: document
+    question: >-
+      why did we get zero replies for the mechanic opening
+    detail: >-
+      did not say a word about what we offer
+    sources:
+      - document: drive-4c59ccc79b19ae5eed0b80e1
+        heading: "Open jobs"
+      - document: drive-94ea2ae1e5df28262794bb45
+        heading: "Open jobs"
+  - id: FINL-148
+    role: manager
+    kind: document
+    question: >-
+      how much did the slow cheap service bring in for dec 2025
+    detail: >-
+      Economy brought in $544,347
+    sources:
+      - document: drive-04fefd8bfcc36f585261bb61
+        heading: "Service levels"
+  - id: FINL-149
+    role: manager
+    kind: document
+    question: >-
+      what did it cost us to run everything ordered in q1 26
+    detail: >-
+      cost us $5,307,419 to carry out
+    sources:
+      - document: drive-24280ce7faeaf911e1ce2c5a
+        heading: "Compared with what we billed"
+  - id: FINL-150
+    role: manager
+    kind: document
+    question: >-
+      when do you strike an opening nobody can explain
+    detail: >-
+      the job comes off the list
+    sources:
+      - document: drive-78bd0119982c39d82af0ba88
+        heading: "Next steps"
+      - document: drive-753ad16f9115fe958aa77266
+        heading: "Next steps"
+      - document: drive-94ea2ae1e5df28262794bb45
+        heading: "Next steps"
+  - id: FINL-151
+    role: manager
+    kind: document
+    question: >-
+      why did a number in an older report have to be fixed
+    detail: >-
+      An order had been cancelled after I had pulled the data
+    sources:
+      - document: drive-dde1cddd85d21dcebdd2a88f
+        heading: "Remarks"
+      - document: drive-61a3cd45e0f57514c7dd24ec
+        heading: "Remarks"
+      - document: drive-ffeff96dbec879060545bbd3
+        heading: "Remarks"
+  - id: FINL-152
+    role: manager
+    kind: document
+    question: >-
+      how many times did someone want money back in the first six months of 26
+    detail: >-
+      There were 141 requests
+    sources:
+      - document: drive-cf31ced7b1dbc492321a002f
+        heading: "Refunds"
+  - id: FINL-153
+    role: manager
+    kind: document
+    question: >-
+      how often is somebody checking on jonahs records now
+    detail: >-
+      Yolanda looks at the logs once a week
+    sources:
+      - document: drive-4a9f4e5d6cff071db1c64e3b
+        heading: "Follow up"
+  - id: FINL-154
+    role: manager
+    kind: document
+    question: >-
+      oct 2025, how much came in for rush shipments
+    detail: >-
+      $634,186 for express
+    sources:
+      - document: drive-b1fd4136a4a298ba4f796341
+        heading: "Service levels"
+  - id: FINL-155
+    role: manager
+    kind: document
+    question: >-
+      what does recruiting want to know about my summer helpers
+    detail: >-
+      send me the names of interns whom you would like to keep
+    sources:
+      - document: drive-7e1b26bdd187fb858f937f97
+        heading: "Next steps"
+      - document: drive-4ac2ab232ceb4cac0f89a518
+        heading: "Next steps"
+  - id: FINL-156
+    role: manager
+    kind: document
+    question: >-
+      april 26, how big a slice was from our biggest contracts
+    detail: >-
+      59.2% of everything that we billed
+    sources:
+      - document: drive-d12b2a28c72a377d0d789a17
+        heading: "Key accounts"
+  - id: FINL-157
+    role: manager
+    kind: document
+    question: >-
+      whats a better way to test an applicant than asking about strengths
+    detail: >-
+      a real problem and asking what they would do
+    sources:
+      - document: drive-94ea2ae1e5df28262794bb45
+        heading: "Interviews"
+  - id: FINL-158
+    role: manager
+    kind: document
+    question: >-
+      jan 26: what stayed with us once the trips were paid for
+    detail: >-
+      $358,024
+    sources:
+      - document: drive-2670e33a5247a9f86b3e1a69
+        heading: "The month in figures"
+      - document: drive-cf31ced7b1dbc492321a002f
+        heading: "The first quarter"
+  - id: FINL-159
+    role: manager
+    kind: document
+    question: >-
+      how much did we make on the trips in q4 25, dollars
+    detail: >-
+      the margin on the trips was $1,148,917
+    sources:
+      - document: drive-32a229974a0527daa635446f
+        heading: "Compared with what we billed"
+  - id: FINL-160
+    role: manager
+    kind: document
+    question: >-
+      whats a free thing wed do better at, says one who quit
+    detail: >-
+      Say thank you more often
+    sources:
+      - document: drive-1b35fb96292364a327379beb
+        heading: "What they would change"
+      - document: drive-2ed45cb3ac30994c00c6fbca
+        heading: "What they would change"
+  - id: FINL-161
+    role: manager
+    kind: document
+    question: >-
+      why does matching pics to refund claims take so long
+    detail: >-
+      Today they arrive by separate mail
+    sources:
+      - document: drive-fcc97dc53c7bb1a96d56f048
+        heading: "What we suggest"
+      - document: drive-24280ce7faeaf911e1ce2c5a
+        heading: "What we suggest"
+  - id: FINL-162
+    role: manager
+    kind: document
+    question: >-
+      what error did the second pair of eyes catch in the sheet
+    detail: >-
+      a formula that pointed to the wrong column
+    sources:
+      - document: drive-ca9222863bea505cc801d3b7
+        heading: "Remarks"
+      - document: drive-31121b70bef5fb3bbc326ac5
+        heading: "Remarks"
+      - document: drive-424b9ae1a6d72308d2180442
+        heading: "Remarks"
+  - id: FINL-163
+    role: manager
+    kind: document
+    question: >-
+      how much business did Haverlock do with us from april to june
+    detail: >-
+      Haverlock Grocers | 43 | $339,460
+    sources:
+      - document: drive-ff0fea81c84076608eeb1661
+        heading: "The second quarter"
+  - id: FINL-164
+    role: manager
+    kind: document
+    question: >-
+      how many did we deliver too late out of the july 26 ones
+    detail: >-
+      29 of them missed the promise
+    sources:
+      - document: drive-f374969461bdc19afe818f2e
+        heading: "Late deliveries"
+  - id: FINL-165
+    role: manager
+    kind: document
+    question: >-
+      how much did we bill overall for stuff ordered in aug 26
+    detail: >-
+      $2,239,512
+    sources:
+      - document: drive-31121b70bef5fb3bbc326ac5
+        heading: "The month in figures"
+  - id: FINL-166
+    role: manager
+    kind: document
+    question: >-
+      what did we bill in june 26
+    detail: >-
+      $2,341,669
+    sources:
+      - document: drive-cf31ced7b1dbc492321a002f
+        heading: "The second quarter"
+      - document: drive-960c3c96e1be78f895d2a3d3
+        heading: "The month in figures"
+  - id: FINL-167
+    role: manager
+    kind: document
+    question: >-
+      what does finance want dispatchers to say about rush runs
+    detail: >-
+      Is there a lane on which you would drop express tomorrow
+    sources:
+      - document: drive-2eea38fd7cd060e326e06b30
+        heading: "What I would ask dispatch"
+  - id: FINL-168
+    role: manager
+    kind: document
+    question: >-
+      which new hire had we said no to before
+    detail: >-
+      whom we had turned down
+    sources:
+      - document: drive-994027f01653613a24222b4a
+        heading: "Open jobs"
+      - document: drive-78bd0119982c39d82af0ba88
+        heading: "Open jobs"
+  - id: FINL-169
+    role: manager
+    kind: document
+    question: >-
+      july 25, who spent most among those with no special deal
+    detail: >-
+      Haldane Medical Supply with $39,831
+    sources:
+      - document: drive-61a3cd45e0f57514c7dd24ec
+        heading: "Key accounts"
+  - id: FINL-170
+    role: manager
+    kind: slack
+    question: >-
+      how did the job talks go in pitt
+    detail: >-
+      interviews in Pittsburgh went really well
+    sources:
+      - document: CLF010:2026-05-12
+        heading: "May 12, 2026"
+  - id: FINL-171
+    role: manager
+    kind: slack
+    question: >-
+      when do the pooch folks in columbus go out
+    detail: >-
+      park walk on Tuesday
+    sources:
+      - document: CLF002:2026-02-12
+        heading: "February 12, 2026"
+  - id: FINL-172
+    role: manager
+    kind: slack
+    question: >-
+      what isnt allowed til the figures add up
+    detail: >-
+      no jokes until the numbers match
+    sources:
+      - document: CLF009:2026-11-13
+        heading: "November 13, 2026"
+      - document: CLF009:2026-04-13
+        heading: "April 13, 2026"
+      - document: CLF009:2026-05-06
+        heading: "May 6, 2026"
+  - id: FINL-173
+    role: manager
+    kind: slack
+    question: >-
+      lost my flask in the conference room, did anyone hand it in
+    detail: >-
+      Somebody left a thermos in the big meeting room, it's at reception
+    sources:
+      - document: CLF001:2026-08-19
+        heading: "August 19, 2026"
+  - id: FINL-174
+    role: manager
+    kind: slack
+    question: >-
+      why was Cedar Hollow calling again
+    detail: >-
+      it's their third late truck
+    sources:
+      - document: CLF007:1785943667.471532
+        heading: "August 5, 2026"
+      - document: CLF007:1767623309.852010
+        heading: "January 5, 2026"
+      - document: CLF007:1796135663.569084
+        heading: "December 1, 2026"
+  - id: FINL-175
+    role: manager
+    kind: slack
+    question: >-
+      which bill in april was a bit off from what we had asked for
+    detail: >-
+      invoice from the paint shop
+    sources:
+      - document: CLF009:1777315143.914626
+        heading: "April 27, 2026"
+  - id: FINL-176
+    role: manager
+    kind: slack
+    question: >-
+      nothing came out on paper this morning, what was the cause
+    detail: >-
+      the print server fell asleep
+    sources:
+      - document: CLF003:1771506998.297252
+        heading: "February 19, 2026"
+      - document: CLF003:1780583756.881325
+        heading: "June 4, 2026"
+      - document: CLF003:1795196023.927873
+        heading: "November 20, 2026"
+  - id: FINL-177
+    role: manager
+    kind: slack
+    question: >-
+      who got the white stuff in december
+    detail: >-
+      First snow in Louisville
+    sources:
+      - document: CLF001:2026-12-09
+        heading: "December 9, 2026"
+  - id: FINL-178
+    role: manager
+    kind: slack
+    question: >-
+      what should i stay away from in the warehouse bc it might tip
+    detail: >-
+      pallet of Elkridge Outdoor Gear is leaning
+    sources:
+      - document: CLF005:2026-07-23
+        heading: "July 23, 2026"
+  - id: FINL-179
+    role: manager
+    kind: slack
+    question: >-
+      july close, which box cant omar tick yet
+    detail: >-
+      except the one that depends on Columbus
+    sources:
+      - document: CLF009:1784725948.516064
+        heading: "July 22, 2026"
+  - id: FINL-180
+    role: manager
+    kind: slack
+    question: >-
+      digits are coming off my handheld, where do i get another one
+    detail: >-
+      new stickers in the office
+    sources:
+      - document: CLF005:2026-08-11
+        heading: "August 11, 2026"
+      - document: CLF005:2026-01-27
+        heading: "January 27, 2026"
+      - document: CLF005:2026-09-17
+        heading: "September 17, 2026"
+  - id: FINL-181
+    role: admin
+    kind: document
+    question: >-
+      why does the shelf not have what the system says
+    detail: >-
+      A pallet was put away without a scan
+    sources:
+      - document: drive-0b2e0613457d219d6f65175e
+        heading: "What we find"
+  - id: FINL-182
+    role: admin
+    kind: document
+    question: >-
+      has anybody touched the sealed pw for disasters
+    detail: >-
+      We checked the seal on the envelope with the emergency password. It was intact
+    sources:
+      - document: drive-0162280f39ffade53680e522
+        heading: "Administrator rights"
+      - document: drive-4b4e1e15d14d810ab001de1c
+        heading: "Administrator rights"
+  - id: FINL-183
+    role: admin
+    kind: document
+    question: >-
+      why did they pull a guy off storage late in the day
+    detail: >-
+      each of them needs as many scans as a full trailer
+    sources:
+      - document: drive-820710d63d3eb8d54be53c1c
+        heading: "Freight on the floor"
+      - document: drive-b6a1f50ca4ee43515638e907
+        heading: "Freight on the floor"
+      - document: drive-e6e05598c947fd63f7ba78b9
+        heading: "Freight on the floor"
+  - id: FINL-184
+    role: admin
+    kind: document
+    question: >-
+      which of dispatchs shares did we forget to back up
+    detail: >-
+      A folder with the name "temporary" turned out to be the most important one in dispatch
+    sources:
+      - document: drive-be31586d389cba9ca8b0c828
+        heading: "Shared folders"
+  - id: FINL-185
+    role: admin
+    kind: document
+    question: >-
+      what was odd about who could get into supports files
+    detail: >-
+      names on the list whom nobody knew anymore
+    sources:
+      - document: drive-523a720396ee6be81fb78939
+        heading: "Shared folders"
+      - document: drive-2c38413c5dea18ebd2140c56
+        heading: "Shared folders"
+      - document: drive-327f7a36e71c1d7b9d2822cc
+        heading: "Shared folders"
+  - id: FINL-186
+    role: admin
+    kind: document
+    question: >-
+      how did indy handle all that stuff coming in after noon
+    detail: >-
+      Indianapolis opened the overflow lane
+    sources:
+      - document: drive-d954e2959a1c13ba463b193f
+        heading: "How the week went"
+  - id: FINL-187
+    role: admin
+    kind: document
+    question: >-
+      what do we have to print for the next batch of starters
+    detail: >-
+      name tags with large letters
+    sources:
+      - document: drive-c691472101b399171d416d5b
+        heading: "What we will change"
+      - document: drive-b4e12ca907704698eedf2b4e
+        heading: "What we will change"
+  - id: FINL-188
+    role: admin
+    kind: document
+    question: >-
+      someone here found a web app they like, what did we want to know about it
+    detail: >-
+      We asked where the data would be stored
+    sources:
+      - document: drive-556be83f3b308b70729d4bc0
+        heading: "Open points"
+      - document: drive-b0025c7b60e01955065603a2
+        heading: "Open points"
+  - id: FINL-189
+    role: admin
+    kind: document
+    question: >-
+      im the last one at reception, what rooms do i look into
+    detail: >-
+      check that the meeting rooms are empty
+    sources:
+      - document: drive-2a6c1f0f87fe7246e3fab501
+        heading: "Before you leave"
+  - id: FINL-190
+    role: admin
+    kind: document
+    question: >-
+      external guys project is over, does his login die by itself
+    detail: >-
+      their own kind of account that expires with the contract
+    sources:
+      - document: drive-5148ebce75707210bdae1779
+        heading: "What we change"
+      - document: drive-2c653a3756428414de184374
+        heading: "Accounts"
+        detail: >-
+          Contractors get an account that ends with their contract
+  - id: FINL-191
+    role: admin
+    kind: document
+    question: >-
+      why did we delete one of the superusers
+    detail: >-
+      One of them had not been used since summer
+    sources:
+      - document: drive-be31586d389cba9ca8b0c828
+        heading: "Administrator rights"
+      - document: drive-556be83f3b308b70729d4bc0
+        heading: "Administrator rights"
+      - document: drive-e4ed32ded2240886d42fc531
+        heading: "Administrator rights"
+  - id: FINL-192
+    role: admin
+    kind: document
+    question: >-
+      will my boss find out that i fell for the fake mail
+    detail: >-
+      managers do not receive them either
+    sources:
+      - document: drive-74ad0ad233593e2a26d99dd6
+        heading: "Who clicked"
+  - id: FINL-193
+    role: admin
+    kind: document
+    question: >-
+      rush stuff on the floor goes on which side
+    detail: >-
+      urgent freight on the left
+    sources:
+      - document: drive-a79c080aa265e33f3c060ee8
+        heading: "Freight on the floor"
+      - document: drive-f347e55357465effae4d97b9
+        heading: "Freight on the floor"
+  - id: FINL-194
+    role: admin
+    kind: document
+    question: >-
+      who gets us the budget for brighter lights outside
+    detail: >-
+      Calvin will ask for the money
+    sources:
+      - document: drive-9764f6ecba644e1684653bb8
+        heading: "What we agreed"
+      - document: drive-93480583495a6d01dc2d146c
+        heading: "What we agreed"
+  - id: FINL-195
+    role: admin
+    kind: document
+    question: >-
+      place is shut, what pic should the driver snap
+    detail: >-
+      Take a photo of the closed door
+    sources:
+      - document: drive-84c52c2887dd564beb5238c0
+        heading: "The first try"
+      - document: drive-a9eff630e5859b0c89cfe4ad
+        heading: "When nobody is there"
+  - id: FINL-196
+    role: admin
+    kind: document
+    question: >-
+      what died at the ramp on a busy night
+    detail: >-
+      A dock leveler gave up on a busy evening
+    sources:
+      - document: drive-e6e05598c947fd63f7ba78b9
+        heading: "Building and equipment"
+      - document: drive-3b4a0cb0343c016b49b6870c
+        heading: "Building and equipment"
+      - document: drive-ff17e110bb67cb215b9c4c66
+        heading: "Building and equipment"
+  - id: FINL-197
+    role: admin
+    kind: document
+    question: >-
+      march issue: what snack do the editors have when they sit together
+    detail: >-
+      We have pierogi at our meetings
+    sources:
+      - document: drive-7ad83cdd7e6951d5062674a6
+        heading: "To finish"
+  - id: FINL-198
+    role: admin
+    kind: document
+    question: >-
+      why does everything on wheels have to leave the yard in pitt
+    detail: >-
+      The yard in Pittsburgh will be paved on Tuesday
+    sources:
+      - document: drive-d7d7dd4244cc85c25dfb6c39
+        heading: "Yard and equipment"
+  - id: FINL-199
+    role: admin
+    kind: document
+    question: >-
+      what old thing was chatting on the lan for years
+    detail: >-
+      a printer that had been answering questions from the network
+    sources:
+      - document: drive-b0025c7b60e01955065603a2
+        heading: "Doors and devices"
+      - document: drive-2c38413c5dea18ebd2140c56
+        heading: "Doors and devices"
+      - document: drive-3b197839a418eee53fcd7494
+        heading: "Doors and devices"
+  - id: FINL-200
+    role: admin
+    kind: document
+    question: >-
+      can i do my mail with my root login
+    detail: >-
+      they use it only for that
+    sources:
+      - document: drive-973d4b03bb9916e141873fdd
+        heading: "Who has one"
+      - document: drive-2c653a3756428414de184374
+        heading: "Accounts"
+        detail: >-
+          Never use such an account for email
+      - document: drive-2c38413c5dea18ebd2140c56
+        heading: "Administrator rights"
+        detail: >-
+          it is exactly what we ask others not to do
+      - document: drive-3b197839a418eee53fcd7494
+        heading: "Administrator rights"
+        detail: >-
+          it is exactly what we ask others not to do
+      - document: drive-523a720396ee6be81fb78939
+        heading: "Administrator rights"
+        detail: >-
+          it is exactly what we ask others not to do
+  - id: FINL-201
+    role: admin
+    kind: document
+    question: >-
+      sender argues about the stuff we refuse, whose phone no. do i pass on
+    detail: >-
+      Offer them the number of the safety department
+    sources:
+      - document: drive-f5a61310147ebe3d37d33184
+        heading: "If a customer insists"
+  - id: FINL-202
+    role: admin
+    kind: document
+    question: >-
+      which copy of the server logs should i trust after a break in
+    detail: >-
+      Never rely on that copy
+    sources:
+      - document: drive-afabfe71118b962bda085175
+        heading: "Where they go"
+  - id: FINL-203
+    role: admin
+    kind: document
+    question: >-
+      where did they find most of the hand protection instead of on people
+    detail: >-
+      more gloves in back pockets than on fingers
+    sources:
+      - document: drive-f5c5c0ea645bcc2e7acbd1aa
+        heading: "Safety corner"
+      - document: drive-7ad83cdd7e6951d5062674a6
+        heading: "Safety corner"
+  - id: FINL-204
+    role: admin
+    kind: document
+    question: >-
+      when in the week do we look for boxes that went quiet
+    detail: >-
+      Open the overview every Monday morning
+    sources:
+      - document: drive-afabfe71118b962bda085175
+        heading: "Checking that it works"
+  - id: FINL-205
+    role: admin
+    kind: document
+    question: >-
+      why not just raise our rates when diesel goes up
+    detail: >-
+      Diesel prices move faster than our price list
+    sources:
+      - document: drive-a4ef28d0984aff87f503bcf8
+        heading: "What is it for?"
+  - id: FINL-206
+    role: admin
+    kind: document
+    question: >-
+      which hardware cant be patched and sits in its own network
+    detail: >-
+      the old scanners. They work, they cannot be updated
+    sources:
+      - document: drive-523a720396ee6be81fb78939
+        heading: "Open points"
+      - document: drive-0162280f39ffade53680e522
+        heading: "Open points"
+      - document: drive-e4ed32ded2240886d42fc531
+        heading: "Open points"
+      - document: drive-2c653a3756428414de184374
+        heading: "Laptops and scanners"
+        detail: >-
+          They live in their own part of the network
+  - id: FINL-207
+    role: admin
+    kind: document
+    question: >-
+      a team lead wants to see when his guy clocked in, do we send it
+    detail: >-
+      will not get an answer from us
+    sources:
+      - document: drive-65afbde4b5dbbacffd077796
+        heading: "Who can see them"
+  - id: FINL-208
+    role: admin
+    kind: document
+    question: >-
+      what does the cleanest dock win
+    detail: >-
+      The prize is a golden broom
+    sources:
+      - document: drive-dfd92c241581b5ae7f3f47bc
+        heading: "From the terminals"
+      - document: drive-faa0ca9aaec35db1b145c235
+        heading: "From the terminals"
+  - id: FINL-209
+    role: admin
+    kind: document
+    question: >-
+      why did somebody use their own cloud for company files
+    detail: >-
+      in order to work from home over the weekend
+    sources:
+      - document: drive-4b4e1e15d14d810ab001de1c
+        heading: "Shared folders"
+      - document: drive-556be83f3b308b70729d4bc0
+        heading: "Shared folders"
+  - id: FINL-210
+    role: admin
+    kind: document
+    question: >-
+      why did the dispatchers all use one login
+    detail: >-
+      cover for a person on vacation
+    sources:
+      - document: drive-80313d38496c634694ce4be3
+        heading: "Accounts"
+      - document: drive-4b4e1e15d14d810ab001de1c
+        heading: "Accounts"
+      - document: drive-e4ed32ded2240886d42fc531
+        heading: "Accounts"
+  - id: FINL-211
+    role: admin
+    kind: document
+    question: >-
+      do extra permissions on the drive run out alone
+    detail: >-
+      such rights end on their own after a set time
+    sources:
+      - document: drive-327f7a36e71c1d7b9d2822cc
+        heading: "Administrator rights"
+      - document: drive-b0025c7b60e01955065603a2
+        heading: "Administrator rights"
+  - id: FINL-212
+    role: admin
+    kind: document
+    question: >-
+      how early do temps come in for the busy months
+    detail: >-
+      temporary staff start a week before they are needed
+    sources:
+      - document: drive-4379cb759981dd6edaeffbb5
+        heading: "What we changed since last year"
+  - id: FINL-213
+    role: admin
+    kind: document
+    question: >-
+      what are we bugging our vendors about
+    detail: >-
+      what happens to our data at some of our suppliers
+    sources:
+      - document: drive-327f7a36e71c1d7b9d2822cc
+        heading: "Open points"
+      - document: drive-786663ed8cb94f05ce9e7e27
+        heading: "Open points"
+  - id: FINL-214
+    role: admin
+    kind: document
+    question: >-
+      how do folks without a pc read the company news
+    detail: >-
+      a few printed copies go to every break room
+    sources:
+      - document: drive-6bb59a2766e63f5cd1617a10
+        heading: "How to get it"
+  - id: FINL-215
+    role: admin
+    kind: document
+    question: >-
+      what did a mechanic say after helping at the food pantry
+    detail: >-
+      he finally met the people who open the boxes
+    sources:
+      - document: drive-5beadba5113259596b51861f
+        heading: "What people say"
+  - id: FINL-216
+    role: admin
+    kind: document
+    question: >-
+      i broke the seal bc everything is down, who do i ring
+    detail: >-
+      call Ruben
+    sources:
+      - document: drive-973d4b03bb9916e141873fdd
+        heading: "The emergency account"
+  - id: FINL-217
+    role: admin
+    kind: document
+    question: >-
+      why do early and late crew get along better now
+    detail: >-
+      both of them stand at the board together
+    sources:
+      - document: drive-e294dc0e1c712608a349fcce
+        heading: "Freight on the floor"
+      - document: drive-cd834c00fffbf7bcb19b6011
+        heading: "Freight on the floor"
+  - id: FINL-218
+    role: admin
+    kind: document
+    question: >-
+      does a guest have to sign in for the server room
+    detail: >-
+      Write visitors into the book by the door
+    sources:
+      - document: drive-d91a8112d3356a8bad5a5de1
+        heading: "Visitors"
+  - id: FINL-219
+    role: admin
+    kind: document
+    question: >-
+      cold load shows up lukewarm, do we take it
+    detail: >-
+      Refuse freight that arrives warm
+    sources:
+      - document: drive-271c1699bca9d5be8f794c54
+        heading: "Before loading"
+  - id: FINL-220
+    role: admin
+    kind: document
+    question: >-
+      lamps on my trailer are dead, what do i try first
+    detail: >-
+      please check the plug before you call the workshop
+    sources:
+      - document: drive-b0ed5e94ad59d1f52a899a7a
+        heading: "Yard and equipment"
+      - document: drive-bfd2dd7b2aa5b466ad2f0e1d
+        heading: "Yard and equipment"
+  - id: FINL-221
+    role: admin
+    kind: document
+    question: >-
+      almost got hit by a pallet, by when do i report that
+    detail: >-
+      Write it down on the day it happens
+    sources:
+      - document: drive-c70135ff52ce8b5f44888fcc
+        heading: "Near misses count"
+  - id: FINL-222
+    role: admin
+    kind: document
+    question: >-
+      where in the hall do handhelds go offline
+    detail: >-
+      The scanners lose their connection near the back wall
+    sources:
+      - document: drive-bc8e1178061de581e13bbe89
+        heading: "Building and equipment"
+      - document: drive-e294dc0e1c712608a349fcce
+        heading: "Building and equipment"
+  - id: FINL-223
+    role: admin
+    kind: document
+    question: >-
+      can i write about a client in the staff paper
+    detail: >-
+      Nothing about customers without their permission
+    sources:
+      - document: drive-6bb59a2766e63f5cd1617a10
+        heading: "What we will not print"
+  - id: FINL-224
+    role: admin
+    kind: document
+    question: >-
+      electrician has to get to the racks, can he go in alone
+    detail: >-
+      Everyone else needs somebody from the team beside them
+    sources:
+      - document: drive-d91a8112d3356a8bad5a5de1
+        heading: "Who may enter"
+  - id: FINL-225
+    role: admin
+    kind: document
+    question: >-
+      when do we send out fake mails again
+    detail: >-
+      We will repeat the test after the summer
+    sources:
+      - document: drive-582ead7165515967454f53be
+        heading: "What is next"
+  - id: FINL-226
+    role: admin
+    kind: document
+    question: >-
+      how did the hired hackers try to talk their way past reception
+    detail: >-
+      he carried a ladder and a very convincing vest
+    sources:
+      - document: drive-89eab0af4001e6234103ef48
+        heading: "The good part"
+  - id: FINL-227
+    role: admin
+    kind: document
+    question: >-
+      what did the first one to flag our fake mail get
+    detail: >-
+      The colleague received a box of chocolates
+    sources:
+      - document: drive-74ad0ad233593e2a26d99dd6
+        heading: "Who reported it"
+  - id: FINL-228
+    role: admin
+    kind: document
+    question: >-
+      got a db back from backup, who says the data is ok
+    detail: >-
+      Let somebody from the department confirm that it looks right
+    sources:
+      - document: drive-38139c5100c2d3ba9088317e
+        heading: "Restoring"
+  - id: FINL-229
+    role: admin
+    kind: document
+    question: >-
+      why didnt the second login step work for some in hr
+    detail: >-
+      Some people had a new phone and had forgotten to tell us
+    sources:
+      - document: drive-786663ed8cb94f05ce9e7e27
+        heading: "Doors and devices"
+      - document: drive-e4ed32ded2240886d42fc531
+        heading: "Doors and devices"
+  - id: FINL-230
+    role: admin
+    kind: slack
+    question: >-
+      whats beeping next to the racks
+    detail: >-
+      if you hear a beep in the server room, that's the battery test
+    sources:
+      - document: CLF011:2026-10-28
+        heading: "October 28, 2026"
+      - document: CLF011:2026-02-17
+        heading: "February 17, 2026"
+      - document: CLF011:2026-05-01
+        heading: "May 1, 2026"
+  - id: FINL-231
+    role: admin
+    kind: slack
+    question: >-
+      did dominic go over the list of guests
+    detail: >-
+      visitor book checked, all fine
+    sources:
+      - document: CLF011:2026-04-30
+        heading: "April 30, 2026"
+      - document: CLF011:2026-01-29
+        heading: "January 29, 2026"
+  - id: FINL-232
+    role: admin
+    kind: slack
+    question: >-
+      which app is dominic rebooting later
+    detail: >-
+      restarting the calendar tonight
+    sources:
+      - document: CLF011:2026-08-28
+        heading: "August 28, 2026"
+  - id: FINL-233
+    role: admin
+    kind: slack
+    question: >-
+      someone patched the door with sticky stuff, was that ok
+    detail: >-
+      whoever fixed the door handle with tape: creative, but no
+    sources:
+      - document: CLF006:2026-06-09
+        heading: "June 9, 2026"
+      - document: CLF006:2026-01-23
+        heading: "January 23, 2026"
+      - document: CLF006:2026-08-28
+        heading: "August 28, 2026"
+  - id: FINL-234
+    role: admin
+    kind: slack
+    question: >-
+      mid november, when do they get more wrapping in indy
+    detail: >-
+      we're out of film in Indianapolis, more coming on Thursday
+    sources:
+      - document: CLF005:2026-11-13
+        heading: "November 13, 2026"
+  - id: FINL-235
+    role: admin
+    kind: slack
+    question: >-
+      how long can i not get through the corridor on the upper floor
+    detail: >-
+      the hallway upstairs will be closed on Friday
+    sources:
+      - document: CLF001:1769198713.859139
+        heading: "January 23, 2026"
+  - id: FINL-236
+    role: admin
+    kind: slack
+    question: >-
+      which client was glad that we bailed them out on monday
+    detail: >-
+      Foxhollow Woodcraft says thank you for the save on Monday
+    sources:
+      - document: CLF004:2026-03-13
+        heading: "March 13, 2026"
+  - id: FINL-237
+    role: admin
+    kind: slack
+    question: >-
+      do they still need gloves indoors in louisville
+    detail: >-
+      The heating in Louisville is back on
+    sources:
+      - document: CLF001:2026-11-25
+        heading: "November 25, 2026"
+      - document: CLF001:2026-10-16
+        heading: "October 16, 2026"
+  - id: FINL-238
+    role: admin
+    kind: slack
+    question: >-
+      who has a noisy musician next door
+    detail: >-
+      my neighbor has bought a drum kit
+    sources:
+      - document: CLF002:2026-04-30
+        heading: "April 30, 2026"
+      - document: CLF002:2026-04-08
+        heading: "April 8, 2026"
+      - document: CLF002:2026-09-10
+        heading: "September 10, 2026"
+  - id: FINL-239
+    role: admin
+    kind: slack
+    question: >-
+      is the ssl thing on the customer site taken care of
+    detail: >-
+      certificate for the portal renewed
+    sources:
+      - document: CLF011:2026-07-06
+        heading: "July 6, 2026"
+      - document: CLF011:2026-01-27
+        heading: "January 27, 2026"
+      - document: CLF011:2026-09-30
+        heading: "September 30, 2026"
+  - id: FINL-240
+    role: admin
+    kind: slack
+    question: >-
+      which job didnt go thru in the nightly backup end of may
+    detail: >-
+      the scanner page. ran again, green now
+    sources:
+      - document: CLF011:1779713634.164088
+        heading: "May 25, 2026"
