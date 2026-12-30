@@ -190,14 +190,18 @@ def describe_set(sets: QuestionSets, name: str) -> dict[str, Any]:
     return {"name": name, "version": version, "checksum": checksum_of_questions(sets, name)}
 
 
-def current_commit() -> dict[str, Any]:
+def current_commit(folder: Path = Path(__file__).parent) -> dict[str, Any]:
+    """The flag ignores the saved results. They are written by the measurements themselves, and
+    they do not change what is measured."""
+
     def git(*arguments: str) -> str:
         command = ["git", *arguments]
         return subprocess.run(  # noqa: S603
-            command, cwd=Path(__file__).parent, check=True, capture_output=True, text=True
+            command, cwd=folder, check=True, capture_output=True, text=True
         ).stdout.strip()
 
-    return {"id": git("rev-parse", "HEAD"), "uncommitted_changes": bool(git("status", "--short"))}
+    changes = git("status", "--short", "--untracked-files=all", "--", ":/", ":(exclude)results")
+    return {"id": git("rev-parse", "HEAD"), "uncommitted_changes": bool(changes)}
 
 
 def as_report(sets: QuestionSets, name: str, outcomes: Sequence[Outcome]) -> dict[str, Any]:

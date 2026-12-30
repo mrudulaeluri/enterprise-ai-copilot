@@ -1,6 +1,8 @@
 """Tests for the recall script, with made up search results."""
 
+import subprocess
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -107,3 +109,37 @@ def test_golden_set_needs_a_milestone(
 
 def test_percentiles_are_in_milliseconds() -> None:
     assert recall.percentiles([n / 1000 for n in range(1, 102)]) == {"p50": 51.0, "p95": 96.0}
+
+
+def test_only_saved_results_do_not_count_as_uncommitted_changes(tmp_path: Path) -> None:
+    folder = tmp_path / "backend" / "evaluation"
+    (folder / "results").mkdir(parents=True)
+    code = tmp_path / "backend" / "search.py"
+
+    def git(*arguments: str) -> None:
+        identity = ("-c", "user.name=Test", "-c", "user.email=test@example.com")
+        command = ["git", *identity, "-c", "commit.gpgsign=false", *arguments]
+        subprocess.run(command, cwd=tmp_path, check=True, capture_output=True)  # noqa: S603
+
+    def is_changed() -> bool:
+        return bool(recall.current_commit(folder)["uncommitted_changes"])
+
+    git("init")
+    code.write_text("one", encoding="utf-8")
+    (folder / "run.py").write_text("one", encoding="utf-8")
+    git("add", ".")
+    git("commit", "--message", "First")
+    assert not is_changed()
+
+    (folder / "results" / "new.json").write_text("{}", encoding="utf-8")
+    assert not is_changed()
+
+    for changed in (code, folder / "run.py", tmp_path / "docs.md", folder / "results.py"):
+        before = changed.read_text(encoding="utf-8") if changed.exists() else None
+        changed.write_text("two", encoding="utf-8")
+        assert is_changed(), changed
+        if before is None:
+            changed.unlink()
+        else:
+            changed.write_text(before, encoding="utf-8")
+    assert not is_changed()

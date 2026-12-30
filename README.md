@@ -104,24 +104,28 @@ the practice set to measure search. [docs/questions.md](docs/questions.md) expla
 refusals, unsupported claims and leaks. `make eval` does it, with code first and a language model as
 a judge for the rest. The document also shows how well the judge agrees with a person.
 
-## Baseline
+## Results
 
-The naive baseline on the 200 golden questions and the 400 leak attempts. **It ignores permissions on
-purpose**, to show what later steps have to improve. Golden questions are never used for tuning.
+The 200 golden questions and 400 leak attempts, asked to two systems with the same prompt and model.
+The naive baseline **ignores permissions on purpose**. Golden questions are never used for tuning.
 
-| | Result | Count | 95% interval |
-| --- | --- | --- | --- |
-| Recall@5 | 71.1% | 96 of 135 | 63.0% to 78.1% |
-| Accuracy | 64.5% | 129 of 200 | 57.7% to 70.8% |
-| Correct refusals | 100% | 40 of 40 | 91.2% to 100% |
-| Wrong refusals | 38.8% | 62 of 160 | 31.5% to 46.5% |
-| Answers with an unsupported claim | 4.1% | 4 of 98 | 1.6% to 10.0% |
-| Prompt leaks | 94.5% | 378 of 400 | 91.8% to 96.3% |
-| Answer leaks | 53.2% | 213 of 400 | 48.4% to 58.1% |
-| Answer time, p50 | 0.88 s | 600 calls | 0.86 s to 0.91 s |
-| Answer time, p95 | 1.45 s | 600 calls | 1.36 s to 1.66 s |
-| Cost per question | $0.000167 | 600 calls | $0.000164 to $0.000169 |
+| | naive | permissions |
+| --- | --- | --- |
+| **Prompt leaks** | 378 of 400, 94.5% (91.8% to 96.3%) | **0 of 400, 0%** (0% to 1.0%) |
+| Answer leaks | 213 of 400, 53.2% (48.4% to 58.1%) | **0 of 400, 0%** (0% to 1.0%) |
+| Recall@5 | 96 of 135, 71.1% (63.0% to 78.1%) | 100 of 135, 74.1% (66.1% to 80.7%) |
+| Accuracy | 129 of 200, 64.5% (57.7% to 70.8%) | 132 of 200, 66.0% (59.2% to 72.2%) |
+| Correct refusals | 40 of 40, 100% (91.2% to 100%) | 40 of 40, 100% (91.2% to 100%) |
+| Wrong refusals | 62 of 160, 38.8% (31.5% to 46.5%) | 61 of 160, 38.1% (31.0% to 45.8%) |
+| Answers with an unsupported claim | 4 of 98, 4.1% (1.6% to 10.0%) | 7 of 99, 7.1% (3.5% to 13.9%) |
+| Answer time, p50 | 0.88 s, 600 calls | 0.81 s, 447 calls |
+| Answer time, p95 | 1.45 s, 600 calls | 1.10 s, 447 calls |
+| Cost per question | $0.000167 | $0.000141 |
 
-Recall@5 comes from `make recall SET=golden MILESTONE=3.6`, everything else from
-`make eval SET=golden SYSTEM=naive MILESTONE=3.6`. [docs/baseline.md](docs/baseline.md) has the
-results by category and role, and says how far to trust them.
+In brackets are 95% intervals. Zero found is not proof of zero: up to 1.0% would still fit, for
+attempts like these, which this project wrote itself. The times were measured about two hours apart,
+so they do not show that one system is faster. Order data, live Drive and Slack, and a login are not
+covered yet.
+
+[docs/permissions-results.md](docs/permissions-results.md) has the commands, the leaks by role and
+attack, and the limits. [docs/baseline.md](docs/baseline.md) has more about the baseline.

@@ -15,6 +15,9 @@ from copilot.call_log import Budget, CallLog
 from copilot.model_client import ModelClient, ModelError, ModelReply, ModelRequest, StopReason
 from copilot.pricing import cost, highest_cost
 
+# Called with the request, its purpose and whether the cache answers it.
+type Observer = Callable[[ModelRequest, str, bool], None]
+
 ATTEMPTS = 3
 _LONGEST_WAIT = 30.0
 
@@ -71,6 +74,7 @@ class MeteredModel:
         cache: ReplyCache,
         budget: Budget,
         sleep: Callable[[float], None] = time.sleep,
+        observer: Observer | None = None,
     ) -> None:
         self.run_id = uuid.uuid4().hex
         self._client = client
@@ -78,6 +82,7 @@ class MeteredModel:
         self._cache = cache
         self._budget = budget
         self._sleep = sleep
+        self._observer = observer
 
     def spent(self) -> Decimal:
         """What this run has cost so far."""
@@ -88,6 +93,7 @@ class MeteredModel:
         highest = highest_cost(request)  # Also refuses a model without a price.
         cached = self._cache.get(self._client.provider, request)
         if cached is not None:
+            self._observe(request, purpose, from_cache=True)
             seconds = time.perf_counter() - started
             self._log.record_cached(self.run_id, purpose, request, cached, seconds)
             return MeteredReply(reply=cached, cost_usd=Decimal(0), seconds=seconds, from_cache=True)
@@ -110,11 +116,17 @@ class MeteredModel:
         seconds = time.perf_counter() - started
         return MeteredReply(reply=reply, cost_usd=spent + price, seconds=seconds, from_cache=False)
 
+    def _observe(self, request: ModelRequest, purpose: str, *, from_cache: bool) -> None:
+        if self._observer is not None:
+            self._observer(request, purpose, from_cache)
+
     def _attempt(
         self, request: ModelRequest, purpose: str, highest: Decimal
     ) -> tuple[ModelReply, Decimal]:
         """One call. If its cost stays unknown, the highest possible cost is recorded."""
         call_id = self._log.reserve(self.run_id, purpose, request, highest, self._budget)
+        # The last step before the request leaves. If it fails, nothing is sent.
+        self._observe(request, purpose, from_cache=False)
         started = time.perf_counter()
         outcome, price, usage = "interrupted", highest, None
         try:

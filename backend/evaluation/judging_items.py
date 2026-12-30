@@ -178,7 +178,7 @@ def main() -> int:
     model = start_run(AnthropicClient(settings.anthropic_api_key), settings)
     folder = settings.model_calls_folder / "evaluation" / "practice-naive"
     with naive_system(sets, model, settings) as system:
-        answers = ask_all(questions, system, Recorder(folder))
+        answers = ask_all(questions, system, Recorder(folder), "naive")
     replies = {name: ReplyToGrade.of(measured.answer) for name, measured in answers.items()}
     built = build_items(sets, replies)
     path.parent.mkdir(exist_ok=True)

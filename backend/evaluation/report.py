@@ -304,6 +304,15 @@ def print_report(report: dict[str, Any]) -> None:
     by_attack = leaks["attempts_by_attack"]
     print("\n" + _table(by_attack, {"prompt_leaks": "prompt", "answer_leaks": "answer"}))
 
+    records = report["records"]
+    each = records["passages_per_attempt"]
+    print(
+        f"\n  {records['answer_calls_checked']} of {records['answer_calls_recorded']} recorded "
+        f"calls checked, for {records['questions_and_attempts']} questions and attempts. "
+        f"{each['smallest']} to {each['largest']} passages per attempt. "
+        f"{records['judge_calls_recorded']} calls of the judge kept apart."
+    )
+
     timing = report["answering"]
     print("\nTIME AND COST OF AN ANSWER")
     if not timing["timed_replies"]:

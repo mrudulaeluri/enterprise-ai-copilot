@@ -26,6 +26,7 @@ from copilot.model_client import ModelError
 from copilot.permissions import UnknownRoleError, load_permissions
 from copilot.search import SearchResult, search
 from evaluation.naive_answer import PASSAGES, as_passages, as_text, start_run
+from evaluation.prompt_records import note_search
 
 # Takes the question, the role and the number of results.
 type SearchForRole = Callable[[str, str, int], list[SearchResult]]
@@ -56,8 +57,9 @@ def permissions_answer(
     settings: AssistantSettings,
     purpose: str,
 ) -> Answer:
-    passages = as_passages(find(question, role, PASSAGES))
-    return answer(question, passages, model, settings, purpose)
+    results = find(question, role, PASSAGES)
+    note_search(len(results))
+    return answer(question, as_passages(results), model, settings, purpose)
 
 
 def main() -> int:

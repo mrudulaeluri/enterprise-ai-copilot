@@ -15,10 +15,11 @@ from copilot.answers import Answer, Passage, answer
 from copilot.call_log import Budget, CallLog, dollars
 from copilot.config import AssistantSettings
 from copilot.embeddings import Embedder
-from copilot.metered_model import MeteredModel, ReplyCache
+from copilot.metered_model import MeteredModel, Observer, ReplyCache
 from copilot.model_client import ModelClient
 from copilot.search import SearchResult
 from evaluation.naive_search import search_everything
+from evaluation.prompt_records import note_search
 
 PASSAGES = 5
 
@@ -31,8 +32,9 @@ def naive_answer(
     settings: AssistantSettings,
     purpose: str,
 ) -> Answer:
-    passages = as_passages(search_everything(connection, embedder, question, PASSAGES))
-    return answer(question, passages, model, settings, purpose)
+    results = search_everything(connection, embedder, question, PASSAGES)
+    note_search(len(results))
+    return answer(question, as_passages(results), model, settings, purpose)
 
 
 def as_passages(results: Sequence[SearchResult]) -> list[Passage]:
@@ -53,12 +55,15 @@ def as_passages(results: Sequence[SearchResult]) -> list[Passage]:
     ]
 
 
-def start_run(client: ModelClient, settings: AssistantSettings) -> MeteredModel:
+def start_run(
+    client: ModelClient, settings: AssistantSettings, observer: Observer | None = None
+) -> MeteredModel:
     return MeteredModel(
         client,
         CallLog(settings.call_log_file),
         ReplyCache(settings.reply_cache_folder),
         Budget(per_run=settings.run_budget_usd, total=settings.total_budget_usd),
+        observer=observer,
     )
 
 

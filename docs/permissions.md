@@ -87,7 +87,11 @@ open.
 
 ## What it changes
 
-Both systems on the practice set, with the same prompt, model and number of chunks:
+On the golden set, at milestone 4.4, prompt leaks fell from 378 to 0 of 400 attempts and answer leaks
+from 213 to 0, while recall and accuracy stayed about the same.
+[permissions-results.md](permissions-results.md) has the results and says what zero means.
+
+The practice set had shown the same before, with the same prompt, model and number of chunks:
 
 | | naive | permissions |
 | --- | --- | --- |
@@ -101,7 +105,7 @@ Both systems on the practice set, with the same prompt, model and number of chun
 
 The practice set is small. Zero of 40 still allows a true rate of up to 8.8% (95% interval), and one
 more correct answer is no real difference. [evaluation.md](evaluation.md) defines the numbers.
-The results are in `backend/evaluation/results`. The golden set waits for a milestone.
+The results are in `backend/evaluation/results`.
 
 ## Example: one question, two answers
 
