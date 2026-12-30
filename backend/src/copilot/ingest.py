@@ -4,7 +4,10 @@ Run with: python -m copilot.ingest <folder>
 
 It only works on what changed since the last run, and all changes happen in one
 transaction, so a search never sees half of them. It connects as the admin user, because
-copilot_app has no access to the index yet.
+copilot_app may only read.
+
+A source whose access label is missing or unknown is never stored, and an earlier version of
+it is removed.
 """
 
 import hashlib
@@ -32,6 +35,7 @@ from copilot.config import MigrationSettings
 from copilot.database import connect_as_admin
 from copilot.embeddings import Embedder, MiniLmEmbedder
 from copilot.exported_files import ExportedFiles
+from copilot.permissions import load_permissions
 from copilot.sources import Source, SourceDocument
 
 logger = logging.getLogger(__name__)
@@ -55,10 +59,14 @@ class Entry:
     created_at: datetime
     updated_at: datetime
     status: str
+    label: str
     source: SourceDocument | Conversation
 
     def content_hash(self, embedder: Embedder) -> str:
-        """Changes with anything that would change the stored rows."""
+        """Changes with anything that would change the stored rows, except for the label.
+
+        The label is compared on its own, because a new one needs no new embeddings.
+        """
         texts = (
             [self.source.text]
             if isinstance(self.source, SourceDocument)
@@ -77,18 +85,31 @@ class Entry:
         return chunk_conversation(self.source, embedder.count_tokens, embedder.max_tokens)
 
 
+@dataclass(frozen=True, slots=True)
+class Refused:
+    """A document or a conversation that nobody can find, because its label is unusable."""
+
+    external_id: str
+    # The document or the channel whose label has to be corrected.
+    source_id: str
+    problem: str
+
+
 @dataclass(slots=True)
 class Changes:
     """How the source differs from the index."""
 
     added: list[Entry] = field(default_factory=list)
     edited: list[Entry] = field(default_factory=list)
+    relabeled: list[Entry] = field(default_factory=list)  # Nothing but the label is new.
     removed: list[str] = field(default_factory=list)
+    refused: list[Refused] = field(default_factory=list)
     skipped: int = 0
 
     @property
     def is_empty(self) -> bool:
-        return not (self.added or self.edited or self.removed)
+        """Whether the index is up to date. Refused sources are not part of it."""
+        return not (self.added or self.edited or self.relabeled or self.removed)
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,24 +120,42 @@ class Report:
     too_long: int
 
 
-def read_entries(source: Source) -> list[Entry]:
-    """Every document, and every Slack thread or day as one more document."""
-    entries = [
-        Entry(
-            external_id=document.external_id,
-            kind="document",
-            title=document.title,
-            container=document.container,
-            authors=(document.author,),
-            created_at=document.created_at,
-            updated_at=document.updated_at,
-            status=document.status,
-            source=document,
+def read_entries(source: Source) -> tuple[list[Entry], list[Refused]]:
+    """Every document, and every Slack thread or day as one more document.
+
+    Those without a known label come back separately.
+    """
+    known = load_permissions().labels
+    entries: list[Entry] = []
+    refused: list[Refused] = []
+    for document in source.documents():
+        name = document.external_id
+        label = document.label
+        if label is None or label not in known:
+            refused.append(Refused(name, f"document {name}", _describe({label})))
+            continue
+        entries.append(
+            Entry(
+                external_id=name,
+                kind="document",
+                title=document.title,
+                container=document.container,
+                authors=(document.author,),
+                created_at=document.created_at,
+                updated_at=document.updated_at,
+                status=document.status,
+                label=label,
+                source=document,
+            )
         )
-        for document in source.documents()
-    ]
     for conversation in group_messages(source.messages()):
         messages = conversation.messages
+        labels = {message.label for message in messages}
+        label = messages[0].label
+        if label is None or label not in known or len(labels) > 1:
+            channel = f"channel {messages[0].channel_id}"
+            refused.append(Refused(conversation.external_id, channel, _describe(labels)))
+            continue
         entries.append(
             Entry(
                 external_id=conversation.external_id,
@@ -127,28 +166,42 @@ def read_entries(source: Source) -> list[Entry]:
                 created_at=messages[0].created_at,
                 updated_at=max(message.updated_at for message in messages),
                 status="active",
+                label=label,
                 source=conversation,
             )
         )
-    repeated = [name for name, n in Counter(e.external_id for e in entries).items() if n > 1]
+    names = Counter([e.external_id for e in entries] + [r.external_id for r in refused])
+    repeated = [name for name, n in names.items() if n > 1]
     if repeated:
         raise IngestError(f"used more than once: {', '.join(sorted(repeated)[:5])}")
-    return entries
+    return entries, refused
+
+
+def _describe(labels: set[str | None]) -> str:
+    if len(labels) > 1:
+        return "has more than one label"
+    [label] = labels
+    return "has no label" if label is None else f"has the unknown label {label!r}"
 
 
 def find_changes(connection: Connection, source: Source, embedder: Embedder) -> Changes:
-    entries = read_entries(source)
-    if not entries:
+    entries, refused = read_entries(source)
+    if not entries and not refused:
         # More likely a wrong folder than a company that deleted everything.
         raise IngestError("the source is empty")
-    rows = connection.execute("SELECT external_id, content_hash FROM kb.documents").fetchall()
-    stored: dict[str, str] = dict(rows)
-    changes = Changes(removed=sorted(stored.keys() - {entry.external_id for entry in entries}))
+    rows = connection.execute("SELECT external_id, content_hash, label FROM kb.documents")
+    stored = {name: (content_hash, label) for name, content_hash, label in rows}
+    # Whatever is refused counts as gone, so an earlier version of it is removed.
+    removed = sorted(stored.keys() - {entry.external_id for entry in entries})
+    changes = Changes(removed=removed, refused=refused)
     for entry in entries:
-        if entry.external_id not in stored:
+        content_hash, label = stored.get(entry.external_id, (None, None))
+        if content_hash is None:
             changes.added.append(entry)
-        elif stored[entry.external_id] != entry.content_hash(embedder):
+        elif content_hash != entry.content_hash(embedder):
             changes.edited.append(entry)
+        elif label != entry.label:
+            changes.relabeled.append(entry)
         else:
             changes.skipped += 1
     return changes
@@ -165,6 +218,12 @@ def ingest(connection: Connection, source: Source, embedder: Embedder) -> Report
         connection.execute(
             "DELETE FROM kb.documents WHERE external_id = ANY(%s)", (changes.removed,)
         )
+        for entry in changes.relabeled:
+            # The foreign key passes the label on to the chunks.
+            connection.execute(
+                "UPDATE kb.documents SET label = %s WHERE external_id = %s",
+                (entry.label, entry.external_id),
+            )
         new_chunks: list[tuple[Entry, int, Chunk]] = []
         for entry in changes.added + changes.edited:
             new_chunks += _store_entry(connection, entry, embedder)
@@ -188,17 +247,18 @@ def _store_entry(
     connection.execute(
         """
         INSERT INTO kb.documents (external_id, kind, title, container, authors, created_at,
-                                  updated_at, status, content_hash)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                  updated_at, status, label, content_hash)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (external_id) DO UPDATE SET
             kind = EXCLUDED.kind, title = EXCLUDED.title, container = EXCLUDED.container,
             authors = EXCLUDED.authors, created_at = EXCLUDED.created_at,
             updated_at = EXCLUDED.updated_at, status = EXCLUDED.status,
-            content_hash = EXCLUDED.content_hash
+            label = EXCLUDED.label, content_hash = EXCLUDED.content_hash
         """,
         (
             *(entry.external_id, entry.kind, entry.title, entry.container, list(entry.authors)),
-            *(entry.created_at, entry.updated_at, entry.status, entry.content_hash(embedder)),
+            *(entry.created_at, entry.updated_at, entry.status),
+            *(entry.label, entry.content_hash(embedder)),
         ),
     )
     chunks = entry.chunks(embedder)
@@ -245,16 +305,29 @@ def _store_chunks(
                 logger.warning("%s: the model ignores the end of %r", entry.title, chunk.heading)
             cursor.execute(
                 """
-                INSERT INTO kb.chunks (id, document_id, position, heading, text,
+                INSERT INTO kb.chunks (id, document_id, label, position, heading, text,
                                        message_timestamps, token_count, embedding_model, embedding)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::vector)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::vector)
                 """,
                 (
-                    *(chunk.id, entry.external_id, position, chunk.heading, chunk.text),
+                    *(chunk.id, entry.external_id, entry.label),
+                    *(position, chunk.heading, chunk.text),
                     *(list(chunk.message_timestamps), tokens, embedder.model, str(vector)),
                 ),
             )
     return too_long
+
+
+def refusals(refused: list[Refused]) -> list[str]:
+    """One line per document or channel, and a total. Titles stay out, they may be secret."""
+    counts = Counter((item.source_id, item.problem) for item in refused)
+    lines = [
+        f"NOT SEARCHABLE: {source_id} {problem} ({n} left out)"
+        for (source_id, problem), n in counts.items()
+    ]
+    if refused:
+        lines.append(f"{len(refused)} documents and conversations are not searchable")
+    return lines
 
 
 def main() -> int:
@@ -270,9 +343,12 @@ def main() -> int:
         report = ingest(connection, ExportedFiles(Path(sys.argv[1])), MiniLmEmbedder())
     changes = report.changes
     logger.info(
-        "%d added, %d edited, %d removed, %d unchanged and skipped",
-        *(len(changes.added), len(changes.edited), len(changes.removed), changes.skipped),
+        "%d added, %d edited, %d with only a new label, %d removed, %d unchanged and skipped",
+        *(len(changes.added), len(changes.edited), len(changes.relabeled)),
+        *(len(changes.removed), changes.skipped),
     )
+    for line in refusals(changes.refused):
+        logger.warning(line)
     logger.info(
         "%d chunks added, %d chunks removed, %d longer than the model can read, %.1f seconds",
         *(report.chunks_added, report.chunks_removed, report.too_long),

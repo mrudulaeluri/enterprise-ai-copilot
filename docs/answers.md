@@ -1,12 +1,19 @@
 # Answers
 
-`make ask Q="How long may freight stay on the dock?"` searches the index, sends the 5 closest
-chunks to a language model and prints an answer with its sources.
+`make ask ROLE=intern Q="How long may freight stay on the dock?"` searches the index as that role,
+sends the 5 closest chunks to a language model and prints an answer with its sources. The model
+never gets a text that the role may not read, see [permissions.md](permissions.md).
 
-**This is the naive baseline. It does not look at who is asking**, so the model sees whatever
-search returns. Later versions are compared with it. The code is in
-`backend/evaluation/naive_answer.py`, a folder that is not installed and not part of any image,
-so the API cannot import it. Tests check this.
+There are two systems, with the same prompt, model and number of chunks:
+
+| System | Search | Code in `backend/evaluation` |
+| --- | --- | --- |
+| `naive` | ignores who is asking | `naive_answer.py` |
+| `permissions` | only what the role may read | `permissions_answer.py` |
+
+**The naive baseline is only for comparison.** `make eval SYSTEM=naive` and
+`make eval SYSTEM=permissions` measure them. The folder is not installed and not part of any
+image, so the API cannot import either of them. Tests check this.
 
 ## How an answer is made
 

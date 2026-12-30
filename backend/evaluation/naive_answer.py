@@ -1,26 +1,24 @@
 """The naive baseline: answer from the closest chunks, whoever is asking.
 
-Run with: python -m evaluation.naive_answer "<question>"
+Run with: make eval SYSTEM=naive. "make ask" uses evaluation.permissions_answer instead.
 
 WARNING: there is no permission filter here. The model sees whatever search returns. This
 module is in the evaluation folder, because that folder is not installed and not part of any
 image, so the API cannot import it.
 """
 
-import argparse
-import sys
+from collections.abc import Sequence
 
 from psycopg import Connection
 
 from copilot.answers import Answer, Passage, answer
-from copilot.anthropic_client import AnthropicClient
-from copilot.call_log import Budget, BudgetError, CallLog, dollars
-from copilot.config import AssistantSettings, MigrationSettings
-from copilot.database import connect_as_admin
-from copilot.embeddings import Embedder, MiniLmEmbedder
+from copilot.call_log import Budget, CallLog, dollars
+from copilot.config import AssistantSettings
+from copilot.embeddings import Embedder
 from copilot.metered_model import MeteredModel, ReplyCache
-from copilot.model_client import ModelClient, ModelError
-from copilot.search import search
+from copilot.model_client import ModelClient
+from copilot.search import SearchResult
+from evaluation.naive_search import search_everything
 
 PASSAGES = 5
 
@@ -33,8 +31,13 @@ def naive_answer(
     settings: AssistantSettings,
     purpose: str,
 ) -> Answer:
-    results = search(connection, embedder, question, PASSAGES)
-    passages = [
+    passages = as_passages(search_everything(connection, embedder, question, PASSAGES))
+    return answer(question, passages, model, settings, purpose)
+
+
+def as_passages(results: Sequence[SearchResult]) -> list[Passage]:
+    """Number the results, the closest first."""
+    return [
         Passage(
             number=number,
             chunk_id=result.chunk_id,
@@ -48,7 +51,6 @@ def naive_answer(
         )
         for number, result in enumerate(results, 1)
     ]
-    return answer(question, passages, model, settings, purpose)
 
 
 def start_run(client: ModelClient, settings: AssistantSettings) -> MeteredModel:
@@ -87,34 +89,3 @@ def as_text(result: Answer) -> str:
         f"Duration: {response.seconds:.2f} s",
     ]
     return "\n".join(lines)
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(prog="python -m evaluation.naive_answer")
-    parser.add_argument("question")
-    parser.add_argument("--show-prompt", action="store_true", help="also print what was sent")
-    arguments = parser.parse_args()
-    settings = AssistantSettings()
-    if settings.anthropic_api_key is None:
-        print("COPILOT_ANTHROPIC_API_KEY is empty, set it in .env")
-        return 1
-    model = start_run(AnthropicClient(settings.anthropic_api_key), settings)
-    try:
-        with connect_as_admin(MigrationSettings()) as connection:
-            result = naive_answer(
-                arguments.question, connection, MiniLmEmbedder(), model, settings, "ask"
-            )
-    except (BudgetError, ModelError) as error:
-        print(f"{type(error).__name__}: {error}")
-        return 1
-    if arguments.show_prompt:
-        print(f"--- system\n{result.request.system}")
-        for message in result.request.messages:
-            print(f"\n--- {message.role}\n{message.text}")
-        print("\n---\n")
-    print(as_text(result))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

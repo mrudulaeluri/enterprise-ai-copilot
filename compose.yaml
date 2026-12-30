@@ -43,8 +43,8 @@ services:
       migrate:
         condition: service_completed_successfully
 
-  # Writes the documents and messages without their access labels and recorded facts, and
-  # brings the search index up to date with them. The model is part of the image.
+  # Writes the documents and messages with their access labels, but without the recorded
+  # facts, and brings the search index up to date with them. The model is part of the image.
   ingest:
     build:
       context: ./backend

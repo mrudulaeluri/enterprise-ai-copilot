@@ -8,17 +8,16 @@ import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
-import psycopg
 import pytest
 from fakes import FakeEmbedder, FakeSource, document, message
-from psycopg import Connection, errors, sql
+from psycopg import Connection, sql
 
-from copilot.config import APP_ROLE, MigrationSettings, Settings
+from copilot.config import MigrationSettings
 from copilot.database import connect_as_admin
 from copilot.embeddings import MODEL, REVISION
 from copilot.exported_files import ExportedFiles
 from copilot.ingest import find_changes, ingest
-from copilot.search import search
+from evaluation.naive_search import search_everything
 from larkfield.export import export
 from larkfield.load import Larkfield
 
@@ -28,9 +27,9 @@ ROOT = Path(__file__).parents[2]
 TABLES = ["documents", "chunks"]
 COLUMNS = {
     "documents": "external_id kind title container authors created_at updated_at status "
-    "content_hash",
+    "content_hash label",
     "chunks": "id document_id position heading text message_timestamps token_count "
-    "embedding_model embedding",
+    "embedding_model embedding label",
 }
 GATE = "## Gate\n\nStop at the gate and show your badge.\n\n"
 DOCKS = "## Docks\n\nBack in slowly.\n\n"
@@ -61,41 +60,6 @@ def chunks_in(connection: Connection) -> dict[str, str]:
     return dict(connection.execute("SELECT id, heading FROM kb.chunks").fetchall())
 
 
-# Access
-
-
-@pytest.mark.parametrize("table", TABLES)
-def test_app_user_cannot_read(table: str) -> None:
-    settings = Settings()
-    with (
-        psycopg.connect(
-            host=settings.db_host,
-            port=settings.db_port,
-            dbname=settings.db_name,
-            user=APP_ROLE,
-            password=settings.db_app_password.get_secret_value(),
-            connect_timeout=5,
-        ) as connection,
-        pytest.raises(errors.InsufficientPrivilege),
-    ):
-        connection.execute(sql.SQL("SELECT * FROM {}").format(sql.Identifier("kb", table)))
-
-
-@pytest.mark.parametrize("table", TABLES)
-def test_app_user_has_no_privilege_at_all(admin: Connection, table: str) -> None:
-    row = admin.execute(
-        """
-        SELECT has_schema_privilege(%(role)s, 'kb', 'USAGE, CREATE'),
-               has_table_privilege(%(role)s, %(table)s,
-                   'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER'),
-               has_any_column_privilege(%(role)s, %(table)s, 'SELECT, INSERT, UPDATE, REFERENCES')
-        """,
-        {"role": APP_ROLE, "table": f"kb.{table}"},
-    ).fetchone()
-
-    assert row == (False, False, False)
-
-
 # What the stack has stored
 
 
@@ -116,14 +80,14 @@ def test_index_matches_the_current_content(
 
 
 def answer_key_in(connection: Connection, larkfield: Larkfield) -> list[str]:
-    """Every fact ID, own document ID or access label that is stored in the kb schema."""
+    """Every fact ID or own document ID in the kb schema, and labels outside of their column."""
     ids = {fact.id for fact in larkfield.data.facts}
     ids |= {document.id for document in larkfield.content.documents}
     labels = {document.label for document in larkfield.content.documents}
     found = []
     for table in TABLES:
         rows = connection.execute(
-            sql.SQL("SELECT to_jsonb(t) - 'embedding' FROM {} t").format(
+            sql.SQL("SELECT to_jsonb(t) - 'embedding' - 'label' FROM {} t").format(
                 sql.Identifier("kb", table)
             )
         ).fetchall()
@@ -250,7 +214,7 @@ def test_missing_document_is_removed_with_its_chunks(scratch: Connection) -> Non
 
     assert report.changes.removed == ["d1"]
     assert list(chunks_in(scratch).values()) == ["Docks"]
-    results = search(scratch, FakeEmbedder(), "show your badge at the gate", 10)
+    results = search_everything(scratch, FakeEmbedder(), "show your badge at the gate", 10)
     assert [result.document_id for result in results] == ["d2"]
 
 
@@ -278,8 +242,8 @@ def test_search_returns_the_closest_chunks_first(scratch: Connection) -> None:
     )
     ingest(scratch, source, FakeEmbedder())
 
-    results = search(scratch, FakeEmbedder(), "Stop at the gate and show your badge", 2)
-    everything = search(scratch, FakeEmbedder(), "gate", 10)
+    results = search_everything(scratch, FakeEmbedder(), "Stop at the gate and show your badge", 2)
+    everything = search_everything(scratch, FakeEmbedder(), "gate", 10)
 
     assert [result.heading for result in results] == ["Gate", "March 2, 2026"]
     assert results[0].similarity > results[1].similarity

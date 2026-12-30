@@ -176,6 +176,7 @@ embeddings = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "anyio" },
     { name = "httpx2" },
     { name = "mypy" },
     { name = "pre-commit" },
@@ -203,6 +204,7 @@ provides-extras = ["embeddings"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "anyio", specifier = ">=4.16.0" },
     { name = "httpx2", specifier = ">=2.18.2" },
     { name = "mypy", specifier = ">=2.5.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },

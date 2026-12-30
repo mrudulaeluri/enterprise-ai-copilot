@@ -71,8 +71,9 @@ def test_chunk_without_the_fact_does_not_count(sets: QuestionSets) -> None:
 
 
 def test_question_counts_only_with_all_its_facts(sets: QuestionSets) -> None:
-    def find_first_fact_late(text: str, k: int) -> list[SearchResult]:
+    def find_first_fact_late(text: str, role: str, k: int) -> list[SearchResult]:
         question = questions[text]
+        assert role == question.role
         sources = [s for s in sets.sources(question) if s.fact_id == question.facts[0]]
         filler = Source("document", "DOC-NONE", "Nothing", None, "nothing")
         return [*[result_for(filler)] * 6, result_for(sources[0])][:k]

@@ -72,22 +72,23 @@ class Permissions(BaseModel):
 
     def can_read(self, role: str, label: str) -> bool:
         """Whether the role may read text with this label."""
-        self._require_role(role)
+        self.require_role(role)
         if label not in self.labels:
             raise UnknownLabelError(f"unknown access label: {label!r}")
         return role in self.readers[label]
 
     def readable_labels(self, role: str) -> frozenset[str]:
         """Every label the role may read."""
-        self._require_role(role)
+        self.require_role(role)
         return frozenset(label for label in self.labels if role in self.readers[label])
 
     def order_access(self, role: str) -> OrderAccess:
         """The order data the role may read."""
-        self._require_role(role)
+        self.require_role(role)
         return self.order_data[role]
 
-    def _require_role(self, role: str) -> None:
+    def require_role(self, role: str) -> None:
+        """Raise an error if the role is not defined."""
         if role not in self.roles:
             raise UnknownRoleError(f"unknown role: {role!r}")
 

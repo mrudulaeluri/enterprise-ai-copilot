@@ -84,6 +84,7 @@ branch = true
 
 [dependency-groups]
 dev = [
+    "anyio>=4.16.0",
     "httpx2>=2.18.2",
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",

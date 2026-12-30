@@ -1,6 +1,6 @@
 """Measure how often search finds the texts that a question needs.
 
-Run with: python -m evaluation.recall
+Run with: python -m evaluation.recall --system naive
 
 A question counts as found if every fact that it needs has a correct source among the
 first k results. Questions that need no text are left out: those about orders alone, and
@@ -17,7 +17,8 @@ import sys
 import tempfile
 import time
 from collections import defaultdict
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,13 +27,16 @@ from typing import Any
 from psycopg import Connection
 
 from copilot.chunking import CHUNKING_VERSION
-from copilot.config import MigrationSettings
+from copilot.config import MigrationSettings, Settings
 from copilot.database import connect_as_admin
 from copilot.embeddings import MODEL, REVISION, Embedder, MiniLmEmbedder
 from copilot.exported_files import ExportedFiles
 from copilot.ingest import find_changes
-from copilot.search import SearchResult, search
+from copilot.permissions import Permissions
+from copilot.search import SearchResult
 from evaluation.frozen import Frozen, check_frozen, checksum_of_questions
+from evaluation.naive_search import search_everything
+from evaluation.permissions_answer import SearchForRole, search_for_roles
 from evaluation.questions import Question, QuestionSets, Source, data_directory, load_question_sets
 from larkfield.export import export, external_id
 from larkfield.load import Larkfield
@@ -40,8 +44,6 @@ from larkfield.load import Larkfield
 RESULTS = Path(__file__).parent / "results"
 CUTOFFS = (5, 10)
 _ROUNDS = 5  # Each question is searched this often, for a steadier time.
-
-type Search = Callable[[str, int], list[SearchResult]]
 
 
 class RecallError(RuntimeError):
@@ -75,10 +77,10 @@ def states_fact(result: SearchResult, source: Source, forms: Sequence[str]) -> b
     return in_section and any(form.casefold() in text for form in forms)
 
 
-def measure(sets: QuestionSets, name: str, find: Search) -> list[Outcome]:
+def measure(sets: QuestionSets, name: str, find: SearchForRole) -> list[Outcome]:
     outcomes = []
     for question in counted_questions(sets, name):
-        results = find(question.question, max(CUTOFFS))
+        results = find(question.question, question.role, max(CUTOFFS))
         ranks: dict[str, int | None] = {}
         for fact_id in question.facts:
             fact = sets.facts[fact_id]
@@ -113,13 +115,15 @@ def percentiles(seconds: Sequence[float]) -> dict[str, float]:
     return {"p50": round(cuts[49] * 1000, 1), "p95": round(cuts[94] * 1000, 1)}
 
 
-def measure_time(find: Search, questions: Sequence[Question]) -> dict[str, float]:
-    find(questions[0].question, max(CUTOFFS))  # The first search also loads the model.
+def measure_time(find: SearchForRole, questions: Sequence[Question]) -> dict[str, float]:
+    find(
+        questions[0].question, questions[0].role, max(CUTOFFS)
+    )  # The first search also loads the model.
     seconds = []
     for _ in range(_ROUNDS):
         for question in questions:
             started = time.perf_counter()
-            find(question.question, max(CUTOFFS))
+            find(question.question, question.role, max(CUTOFFS))
             seconds.append(time.perf_counter() - started)
     return {"searches": len(seconds), **percentiles(seconds)}
 
@@ -138,6 +142,42 @@ def check_index(connection: Connection, larkfield: Larkfield, embedder: Embedder
         changes = find_changes(connection, ExportedFiles(Path(folder)), embedder)
     if not changes.is_empty:
         raise RecallError('the index is out of date, run "make ingest" first')
+
+
+def check_rules(connection: Connection, permissions: Permissions) -> None:
+    """Refuse to measure with other rules than those in permissions.yaml."""
+    rows = connection.execute("SELECT role, label FROM kb.label_readers").fetchall()
+    if set(rows) != {
+        (role, label) for label, roles in permissions.readers.items() for role in roles
+    }:
+        raise RecallError('the label rules in the database are out of date, run "make up" first')
+
+
+@contextmanager
+def naive_search(sets: QuestionSets, embedder: Embedder) -> Iterator[SearchForRole]:
+    with connect_as_admin(MigrationSettings()) as connection:
+        check_index(connection, sets.larkfield, embedder)
+
+        def find(question: str, role: str, k: int) -> list[SearchResult]:
+            del role  # The baseline ignores who is asking.
+            return search_everything(connection, embedder, question, k)
+
+        yield find
+
+
+@contextmanager
+def permissions_search(sets: QuestionSets, embedder: Embedder) -> Iterator[SearchForRole]:
+    with connect_as_admin(MigrationSettings()) as connection:
+        check_index(connection, sets.larkfield, embedder)
+        check_rules(connection, sets.permissions)
+    with search_for_roles(Settings(), embedder) as find:
+        yield find
+
+
+SYSTEMS: dict[str, Callable[[QuestionSets, Embedder], AbstractContextManager[SearchForRole]]] = {
+    "naive": naive_search,
+    "permissions": permissions_search,
+}
 
 
 def describe_set(sets: QuestionSets, name: str) -> dict[str, Any]:
@@ -200,9 +240,9 @@ def as_report(sets: QuestionSets, name: str, outcomes: Sequence[Outcome]) -> dic
 
 def print_report(report: dict[str, Any]) -> None:
     print(
-        f"{report['set']['name']} set: {report['overall']['questions']} of "
-        f"{report['questions_in_set']} questions counted, {report['questions_left_out']} need "
-        "no text and are left out\n"
+        f"{report['set']['name']} set, {report['system']} search: "
+        f"{report['overall']['questions']} of {report['questions_in_set']} questions counted, "
+        f"{report['questions_left_out']} need no text and are left out\n"
     )
     print(f"{'':<14}{'questions':>10}" + "".join(f"{f'recall@{k}':>11}" for k in CUTOFFS))
     for name, scores in [*report["by_category"].items(), ("all", report["overall"])]:
@@ -233,6 +273,7 @@ def print_report(report: dict[str, Any]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.recall")
     parser.add_argument("--set", choices=["practice", "golden"], default="practice")
+    parser.add_argument("--system", choices=sorted(SYSTEMS), default="naive")
     parser.add_argument("--milestone", help="required for the golden set, for example 3.6")
     arguments = parser.parse_args()
     name: str = arguments.set
@@ -240,17 +281,13 @@ def main() -> int:
         check_allowed(name, arguments.milestone)
         sets = load_question_sets()
         embedder = MiniLmEmbedder()
-        with connect_as_admin(MigrationSettings()) as connection:
-            check_index(connection, sets.larkfield, embedder)
-
-            def find(question: str, k: int) -> list[SearchResult]:
-                return search(connection, embedder, question, k)
-
+        with SYSTEMS[arguments.system](sets, embedder) as find:
             outcomes = measure(sets, name, find)
             now = datetime.now(UTC)
             report = {
                 "date": now.isoformat(timespec="seconds"),
                 "milestone": arguments.milestone,
+                "system": arguments.system,
                 "commit": current_commit(),
                 "model": MODEL,
                 "revision": REVISION,
@@ -264,7 +301,9 @@ def main() -> int:
         return 1
     print_report(report)
     RESULTS.mkdir(exist_ok=True)
-    path = RESULTS / f"{name}-{now:%Y%m%dT%H%M%SZ}.json"
+    # The results of the baseline keep the names that they had before there was another system.
+    label = name if arguments.system == "naive" else f"{name}-{arguments.system}"
+    path = RESULTS / f"{label}-{now:%Y%m%dT%H%M%SZ}.json"
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"\nSaved {path}")
     return 0
