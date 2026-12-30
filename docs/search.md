@@ -51,7 +51,8 @@ docker compose run --rm ingest python -m copilot.search intern "How long may fre
 
 ## Choosing the settings
 
-This rule was written before the first experiment.
+This rule was written before the first experiment. [The last round](#the-last-round) changed parts
+of it.
 
 1. Only the side `tune` of the search questions is used to compare settings. The main number is
    recall@5, as the asking role, with permissions on.
@@ -116,6 +117,31 @@ All models allow commercial use (MIT or Apache 2.0), are pinned to a revision in
 `evaluation/search_lab.py`, load from safetensors and run no code of their repository. The times of
 bge, e5 and the two keyword settings on MiniLM come from an earlier version of the script that asked
 each question four times.
+
+## The last round
+
+These rules were written after the first round and before any further experiment.
+
+**What changed, and why**
+
+1. **`check` was too small.** With 50 questions, a real gain of 10 points would have been proven only
+   about 3 times in 10. Its questions are used up, so they join `tune`, which now has all 152.
+2. **The ban on word rarity was too strict.** Ranking may use how rare a word is, but only counted over
+   the chunks that the asking role may read. Then a restricted text still cannot change what others
+   get. Statistics over the whole index stay forbidden.
+3. **The tuning ends.** There is one more round with at most 5 new settings, and then one final check.
+   After that the search is not tuned any more in this phase, whatever the result.
+
+The winner is chosen as before: the highest recall@5 on `tune` with a p95 of at most 300 ms, and the
+simpler setting if they are within 2 questions. Times are measured one question at a time, with
+nothing else running.
+
+**The final test** uses 240 new questions, 60 for each role, about passages that were drawn at random.
+They are frozen before the winner is known, and nobody scores them earlier. They are asked once with
+the current search and once with the winner. The winner is built only if it finds more questions
+within 5 results than the current search, and if the exact one-sided sign test on the questions that
+only one of them finds gives p below 0.05. Otherwise the current search stays, and the golden set
+is not asked.
 
 ## Recall
 
