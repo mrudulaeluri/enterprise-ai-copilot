@@ -1,39 +1,72 @@
-"""Tests for how the embedding model is loaded, with a made up library."""
+"""Tests for how the embedding model is loaded and used, with a made up library."""
 
 import sys
 from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from copilot.embeddings import MAX_TOKENS, REVISION, MiniLmEmbedder
+from copilot.embeddings import MODEL, REVISION, E5Embedder
 
 
-def install(monkeypatch: pytest.MonkeyPatch, *, has_local_copy: bool) -> list[bool]:
-    """Replace the library, and return a list of the loads: whether each was local only."""
-    loads: list[bool] = []
+class Library:
+    """Remembers how the model was loaded, and which texts it got."""
 
-    def load(name: str, *, revision: str, device: str, local_files_only: bool) -> SimpleNamespace:
-        assert revision == REVISION
-        loads.append(local_files_only)
-        if local_files_only and not has_local_copy:
+    def __init__(self, *, has_local_copy: bool = True) -> None:
+        self.has_local_copy = has_local_copy
+        self.loads: list[bool] = []  # Whether each load was local only.
+        self.texts: list[str] = []
+
+    def load(self, name: str, *, local_files_only: bool, **options: object) -> SimpleNamespace:
+        assert (name, options["revision"], options["device"]) == (MODEL, REVISION, "cpu")
+        assert options["trust_remote_code"] is False
+        assert options["model_kwargs"] == {"use_safetensors": True, "dtype": "float32"}
+        self.loads.append(local_files_only)
+        if local_files_only and not self.has_local_copy:
             raise OSError("no local copy")
-        return SimpleNamespace(max_seq_length=MAX_TOKENS)
+        return SimpleNamespace(encode=self.encode)
 
-    library = ModuleType("sentence_transformers")
-    library.SentenceTransformer = load  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "sentence_transformers", library)
-    return loads
+    def encode(self, texts: list[str], **options: object) -> list[list[float]]:
+        del options
+        self.texts += texts
+        return [[1.0] for _ in texts]
+
+
+def install(monkeypatch: pytest.MonkeyPatch, library: Library) -> Library:
+    module = ModuleType("sentence_transformers")
+    module.SentenceTransformer = library.load  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "sentence_transformers", module)
+    return library
 
 
 def test_local_copy_is_used_without_the_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    loads = install(monkeypatch, has_local_copy=True)
+    library = install(monkeypatch, Library())
 
-    assert MiniLmEmbedder()._transformer.max_seq_length == MAX_TOKENS
-    assert loads == [True]
+    assert E5Embedder().embed(["a"]) == [[1.0]]
+    assert library.loads == [True]
 
 
 def test_model_is_downloaded_if_there_is_no_local_copy(monkeypatch: pytest.MonkeyPatch) -> None:
-    loads = install(monkeypatch, has_local_copy=False)
+    library = install(monkeypatch, Library(has_local_copy=False))
 
-    assert MiniLmEmbedder()._transformer.max_seq_length == MAX_TOKENS
-    assert loads == [True, False]
+    assert E5Embedder().embed(["a"]) == [[1.0]]
+    assert library.loads == [True, False]
+
+
+def test_questions_and_passages_get_the_prefixes_of_the_model(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    library = install(monkeypatch, Library())
+    embedder = E5Embedder()
+
+    embedder.embed(["The gate opens at six."])
+    embedder.embed_question("When does the gate open?")
+
+    assert library.texts == ["passage: The gate opens at six.", "query: When does the gate open?"]
+    assert library.loads == [True]
+
+
+def test_nothing_to_embed_loads_no_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    library = install(monkeypatch, Library())
+
+    assert E5Embedder().embed([]) == []
+    assert library.loads == []

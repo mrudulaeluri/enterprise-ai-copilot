@@ -15,10 +15,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from copilot.embeddings import Embedder, MiniLmEmbedder
+from copilot.embeddings import Embedder
 from copilot.exported_files import ExportedFiles
 from copilot.ingest import read_entries
 from copilot.permissions import Permissions
+from evaluation.minilm import MiniLmEmbedder
 from evaluation.questions import QuestionSets, load_question_sets
 from larkfield.export import export, external_id
 from larkfield.load import Larkfield

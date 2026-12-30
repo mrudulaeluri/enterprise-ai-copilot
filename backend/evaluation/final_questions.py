@@ -32,6 +32,9 @@ class _WholeSections:
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         raise NotImplementedError
 
+    def embed_question(self, question: str) -> list[float]:
+        raise NotImplementedError
+
 
 def _plain(text: str) -> str:
     return " ".join(text.split()).casefold()

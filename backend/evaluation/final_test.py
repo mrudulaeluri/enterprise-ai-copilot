@@ -92,7 +92,7 @@ def main() -> int:
         "commit": commit,
         "checksum": checksums(sets)["final"],
         "chunk_tokens": CHUNK_TOKENS,
-        "setting": name,
+        "setting_name": name,
         "embedding_model": SETTINGS[name].model.model,
         **result,
     }

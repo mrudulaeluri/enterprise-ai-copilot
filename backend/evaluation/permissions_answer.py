@@ -20,7 +20,7 @@ from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError
 from copilot.config import AssistantSettings, Settings
 from copilot.database import create_pool
-from copilot.embeddings import Embedder, MiniLmEmbedder
+from copilot.embeddings import E5Embedder, Embedder
 from copilot.metered_model import MeteredModel
 from copilot.model_client import ModelError
 from copilot.permissions import UnknownRoleError, load_permissions
@@ -80,7 +80,7 @@ def main() -> int:
         return 1
     model = start_run(AnthropicClient(settings.anthropic_api_key), settings)
     try:
-        with search_for_roles(Settings(), MiniLmEmbedder()) as find:
+        with search_for_roles(Settings(), E5Embedder()) as find:
             result = permissions_answer(arguments.question, role, find, model, settings, "ask")
     except (BudgetError, ModelError) as error:
         print(f"{type(error).__name__}: {error}")

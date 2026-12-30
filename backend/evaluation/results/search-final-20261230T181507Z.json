@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-30T18:15:07+00:00",
+  "commit": {
+    "id": "b166e3f6a656ab5891e0d347cb144d3ec333abe8",
+    "uncommitted_changes": false
+  },
+  "checksum": "1cdaa0c9f1219d965ec49c672d8dff7ba24993ce43bb3f36bd8b2dad4aa45836",
+  "chunk_tokens": 256,
+  "setting": 177,
+  "embedding_model": "intfloat/e5-base-v2@f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+  "questions": 240,
+  "current": 135,
+  "only_the_setting": 58,
+  "only_current": 16,
+  "p_one_sided": 4.837445568800949e-07,
+  "passed": true,
+  "by_role": {
+    "intern": {
+      "questions": 60,
+      "current": 36,
+      "setting": 49
+    },
+    "support": {
+      "questions": 60,
+      "current": 41,
+      "setting": 43
+    },
+    "manager": {
+      "questions": 60,
+      "current": 27,
+      "setting": 39
+    },
+    "admin": {
+      "questions": 60,
+      "current": 31,
+      "setting": 46
+    }
+  },
+  "by_kind": {
+    "document": {
+      "questions": 196,
+      "current": 114,
+      "setting": 142
+    },
+    "slack": {
+      "questions": 44,
+      "current": 21,
+      "setting": 35
+    }
+  }
+}

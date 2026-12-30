@@ -18,7 +18,6 @@ only in the chunks that the role may read.
 import argparse
 import json
 import sys
-import tempfile
 import time
 from collections import Counter
 from collections.abc import Iterator, Sequence
@@ -26,7 +25,6 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import cached_property
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import psycopg
@@ -35,10 +33,8 @@ from psycopg.rows import class_row
 
 from copilot.config import APP_ROLE, MigrationSettings
 from copilot.database import connect_as_admin
-from copilot.exported_files import ExportedFiles
-from copilot.ingest import ingest
-from copilot.migrate import apply_migrations, bootstrap, copy_label_rules
 from copilot.search import SearchResult
+from evaluation.own_index import own_index
 from evaluation.questions import QuestionSets, load_question_sets
 from evaluation.recall import (
     RESULTS,
@@ -49,7 +45,6 @@ from evaluation.recall import (
     measure,
     percentiles,
 )
-from larkfield.export import export
 
 if TYPE_CHECKING:
     from sentence_transformers import CrossEncoder, SentenceTransformer
@@ -91,7 +86,7 @@ class Model:
         )
 
     def count_tokens(self, text: str) -> int:
-        """Counted by the current model for every model, so that the chunks stay the same."""
+        """Counted by the first model for every model, so that the chunks stay the same."""
         tokenizer = MINILM._transformer.tokenizer
         return len(tokenizer.encode(text, truncation=False, verbose=False))
 
@@ -204,6 +199,7 @@ class Setting:
 
 
 SETTINGS: dict[str, Setting] = {
+    # The search of milestone 4.4, which was the current one when the lab was used.
     "current": Setting(),
     # 1. Keyword search
     "keywords-only": Setting(vectors=False, keywords=True),
@@ -333,29 +329,12 @@ def search(
     return (setting.reranker.order(question, found) if setting.reranker else found)[:k]
 
 
-def _database(model: Model) -> MigrationSettings:
-    return MigrationSettings(db_name=_DATABASE + model.key)
-
-
 def prepare(sets: QuestionSets, model: Model) -> MigrationSettings:
     """Create the database of the model, or bring it up to date."""
-    settings = _database(model)
-    with connect_as_admin(MigrationSettings()) as connection:
-        name = settings.db_name
-        found = connection.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,))
-        if found.fetchone() is None:
-            connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-    bootstrap(settings)
-    apply_migrations(settings)
-    with connect_as_admin(settings) as connection, tempfile.TemporaryDirectory() as folder:
-        copy_label_rules(connection, sets.permissions)
-        if connection.execute("SELECT 1 FROM kb.chunks LIMIT 1").fetchone() is None:
-            size = sql.Literal(model.dimension)
-            connection.execute(
-                sql.SQL("ALTER TABLE kb.chunks ALTER embedding TYPE vector({})").format(size)
-            )
-        export(sets.larkfield, Path(folder), for_ingest=True)
-        ingest(connection, ExportedFiles(Path(folder)), model)
+    settings = own_index(
+        _DATABASE + model.key, model.dimension, model, sets.larkfield, sets.permissions
+    )
+    with connect_as_admin(settings) as connection:
         connection.execute("ALTER TABLE kb.chunks ADD COLUMN IF NOT EXISTS words tsvector")
         connection.execute("""
             UPDATE kb.chunks c

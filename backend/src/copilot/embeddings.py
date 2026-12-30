@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING, Protocol
 if TYPE_CHECKING:
     from sentence_transformers import SentenceTransformer
 
-MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-DIMENSION = 384
-# The model ignores everything after this many tokens.
+MODEL = "intfloat/e5-base-v2"
+REVISION = "f52bf8ec8c7124536f0efb74aca902b2995e5bcd"
+DIMENSION = 768
+# The longest chunk. The model reads up to 512 tokens, so there is room for the prefix.
 MAX_TOKENS = 256
+# The model was trained with these. Without them it finds less.
+_QUESTION, _PASSAGE = "query: ", "passage: "
 
 
 class Embedder(Protocol):
@@ -24,43 +26,59 @@ class Embedder(Protocol):
         """The name and revision. Vectors of different models cannot be compared."""
 
     @property
-    def max_tokens(self) -> int: ...
+    def max_tokens(self) -> int:
+        """How long a chunk may be."""
 
     def count_tokens(self, text: str) -> int: ...
 
-    def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        """The vectors of texts that are searched."""
+
+    def embed_question(self, question: str) -> list[float]: ...
 
 
-class MiniLmEmbedder:
-    """The baseline model. It is loaded on first use, because that takes some seconds."""
+def load_model(name: str, revision: str) -> "SentenceTransformer":
+    from sentence_transformers import SentenceTransformer
+
+    def load(local_only: bool) -> SentenceTransformer:
+        return SentenceTransformer(
+            name,
+            revision=revision,
+            device="cpu",
+            local_files_only=local_only,
+            trust_remote_code=False,
+            model_kwargs={"use_safetensors": True, "dtype": "float32"},
+        )
+
+    try:
+        # Without this, the library asks the Hugging Face Hub about newer files each time.
+        return load(local_only=True)
+    except OSError:  # There is no complete local copy yet.
+        return load(local_only=False)
+
+
+class E5Embedder:
+    """It is loaded on first use, because that takes some seconds."""
 
     model = f"{MODEL}@{REVISION}"
     max_tokens = MAX_TOKENS
 
     @cached_property
     def _transformer(self) -> "SentenceTransformer":
-        from sentence_transformers import SentenceTransformer
-
-        def load(local_only: bool) -> SentenceTransformer:
-            return SentenceTransformer(
-                MODEL, revision=REVISION, device="cpu", local_files_only=local_only
-            )
-
-        try:
-            # Without this, the library asks the Hugging Face Hub about newer files each time.
-            transformer = load(local_only=True)
-        except OSError:  # There is no complete local copy yet.
-            transformer = load(local_only=False)
-        if transformer.max_seq_length != MAX_TOKENS:
-            raise RuntimeError(f"the model reads {transformer.max_seq_length} tokens")
-        return transformer
+        return load_model(MODEL, REVISION)
 
     def count_tokens(self, text: str) -> int:
-        """Includes the two tokens that mark the start and the end."""
+        """Includes the two tokens that mark the start and the end, but not the prefix."""
         return len(self._transformer.tokenizer.encode(text, truncation=False, verbose=False))
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        return self._embed([_PASSAGE + text for text in texts])
+
+    def embed_question(self, question: str) -> list[float]:
+        return self._embed([_QUESTION + question])[0]
+
+    def _embed(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
-        vectors = self._transformer.encode(list(texts), batch_size=64, show_progress_bar=False)
+        vectors = self._transformer.encode(texts, batch_size=64, show_progress_bar=False)
         return [[float(value) for value in vector] for vector in vectors]

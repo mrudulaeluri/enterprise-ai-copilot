@@ -32,13 +32,15 @@ from psycopg import Connection
 from copilot.chunking import CHUNKING_VERSION
 from copilot.config import MigrationSettings, Settings
 from copilot.database import connect_as_admin
-from copilot.embeddings import MODEL, REVISION, Embedder, MiniLmEmbedder
+from copilot.embeddings import E5Embedder, Embedder
 from copilot.exported_files import ExportedFiles
 from copilot.ingest import find_changes
 from copilot.permissions import Permissions
 from copilot.search import SearchResult
 from evaluation.frozen import Frozen, check_frozen, checksum_of_questions
+from evaluation.minilm import MiniLmEmbedder
 from evaluation.naive_search import search_everything
+from evaluation.own_index import naive_index
 from evaluation.permissions_answer import SearchForRole, search_for_roles
 from evaluation.questions import Question, QuestionSets, Source, data_directory, load_question_sets
 from evaluation.search_split import split
@@ -166,8 +168,7 @@ def check_rules(connection: Connection, permissions: Permissions) -> None:
 
 @contextmanager
 def naive_search(sets: QuestionSets, embedder: Embedder) -> Iterator[SearchForRole]:
-    with connect_as_admin(MigrationSettings()) as connection:
-        check_index(connection, sets.larkfield, embedder)
+    with connect_as_admin(naive_index(sets.larkfield, sets.permissions, embedder)) as connection:
 
         def find(question: str, role: str, k: int) -> list[SearchResult]:
             del role  # The baseline ignores who is asking.
@@ -188,6 +189,11 @@ def permissions_search(sets: QuestionSets, embedder: Embedder) -> Iterator[Searc
 SYSTEMS: dict[str, Callable[[QuestionSets, Embedder], AbstractContextManager[SearchForRole]]] = {
     "naive": naive_search,
     "permissions": permissions_search,
+}
+# The baseline keeps the model that it had, so that its results stay comparable.
+EMBEDDERS: dict[str, Callable[[], Embedder]] = {
+    "naive": MiniLmEmbedder,
+    "permissions": E5Embedder,
 }
 
 
@@ -299,7 +305,8 @@ def main() -> int:
     try:
         check_allowed(name, arguments.milestone)
         sets = load_question_sets()
-        embedder = MiniLmEmbedder()
+        embedder = EMBEDDERS[arguments.system]()
+        model, revision = embedder.model.split("@")
         with SYSTEMS[arguments.system](sets, embedder) as find:
             outcomes = measure(sets, name, find)
             now = datetime.now(UTC)
@@ -308,8 +315,8 @@ def main() -> int:
                 "milestone": arguments.milestone,
                 "system": arguments.system,
                 "commit": current_commit(),
-                "model": MODEL,
-                "revision": REVISION,
+                "model": model,
+                "revision": revision,
                 "chunks": {"version": CHUNKING_VERSION, "max_tokens": embedder.max_tokens},
                 "set": describe_set(sets, name),
                 "search_milliseconds": measure_time(find, counted_questions(sets, name)),
