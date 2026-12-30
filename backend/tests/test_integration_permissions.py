@@ -678,7 +678,15 @@ def test_new_model_empties_the_index_and_refuses_old_vectors() -> None:
             source = FakeSource([document("d1", "The gate code.")])
             with connect_as_admin(settings) as admin:
                 copy_label_rules(admin, RULES)
-                ingest(admin, source, FakeEmbedder(dimension=384))
+                # Written by hand, because ingest only knows the newest tables.
+                admin.execute(
+                    "INSERT INTO kb.documents VALUES ('d1', 'document', 'Gate', 'Guides', '{Ada}',"
+                    " now(), now(), 'active', 'hash', 'general')"
+                )
+                admin.execute(
+                    "INSERT INTO kb.chunks SELECT 'c1', 'd1', 0, '', 'The gate code.', '{}', 1,"
+                    " 'fake@1', array_fill(1, ARRAY[384])::vector, 'general'"
+                )
                 assert rows_per_label(admin, "chunks") == {"general": 1}
 
                 apply_migrations(settings)

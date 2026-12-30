@@ -30,7 +30,7 @@ ROOT = Path(__file__).parents[2]
 TABLES = ["documents", "chunks"]
 COLUMNS = {
     "documents": "external_id kind title container authors created_at updated_at status "
-    "content_hash label",
+    "content_hash label source",
     "chunks": "id document_id position heading text message_timestamps token_count "
     "embedding_model embedding label",
 }

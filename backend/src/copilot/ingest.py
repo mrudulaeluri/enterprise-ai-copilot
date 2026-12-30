@@ -8,6 +8,8 @@ copilot_app may only read.
 
 A source whose access label is missing or unknown is never stored, and an earlier version of
 it is removed.
+
+Every row knows its source. Bringing one source up to date never touches the rows of another.
 """
 
 import hashlib
@@ -41,6 +43,8 @@ from copilot.sources import Source, SourceDocument
 logger = logging.getLogger(__name__)
 
 _LOCK = 7_310_300  # any number that no other job uses
+
+EXPORT = "export"  # The name of the exported files as a source.
 
 
 class IngestError(ValueError):
@@ -134,20 +138,7 @@ def read_entries(source: Source) -> tuple[list[Entry], list[Refused]]:
         if label is None or label not in known:
             refused.append(Refused(name, f"document {name}", _describe({label})))
             continue
-        entries.append(
-            Entry(
-                external_id=name,
-                kind="document",
-                title=document.title,
-                container=document.container,
-                authors=(document.author,),
-                created_at=document.created_at,
-                updated_at=document.updated_at,
-                status=document.status,
-                label=label,
-                source=document,
-            )
-        )
+        entries.append(document_entry(document, label))
     for conversation in group_messages(source.messages()):
         messages = conversation.messages
         labels = {message.label for message in messages}
@@ -177,6 +168,21 @@ def read_entries(source: Source) -> tuple[list[Entry], list[Refused]]:
     return entries, refused
 
 
+def document_entry(document: SourceDocument, label: str) -> Entry:
+    return Entry(
+        external_id=document.external_id,
+        kind="document",
+        title=document.title,
+        container=document.container,
+        authors=(document.author,),
+        created_at=document.created_at,
+        updated_at=document.updated_at,
+        status=document.status,
+        label=label,
+        source=document,
+    )
+
+
 def _describe(labels: set[str | None]) -> str:
     if len(labels) > 1:
         return "has more than one label"
@@ -184,12 +190,17 @@ def _describe(labels: set[str | None]) -> str:
     return "has no label" if label is None else f"has the unknown label {label!r}"
 
 
-def find_changes(connection: Connection, source: Source, embedder: Embedder) -> Changes:
+def find_changes(
+    connection: Connection, source: Source, embedder: Embedder, source_name: str = EXPORT
+) -> Changes:
     entries, refused = read_entries(source)
     if not entries and not refused:
         # More likely a wrong folder than a company that deleted everything.
         raise IngestError("the source is empty")
-    rows = connection.execute("SELECT external_id, content_hash, label FROM kb.documents")
+    rows = connection.execute(
+        "SELECT external_id, content_hash, label FROM kb.documents WHERE source = %s",
+        (source_name,),
+    )
     stored = {name: (content_hash, label) for name, content_hash, label in rows}
     # Whatever is refused counts as gone, so an earlier version of it is removed.
     removed = sorted(stored.keys() - {entry.external_id for entry in entries})
@@ -207,16 +218,19 @@ def find_changes(connection: Connection, source: Source, embedder: Embedder) -> 
     return changes
 
 
-def ingest(connection: Connection, source: Source, embedder: Embedder) -> Report:
+def ingest(
+    connection: Connection, source: Source, embedder: Embedder, source_name: str = EXPORT
+) -> Report:
     """Add, replace and remove whatever differs from the source, in one transaction."""
     with connection.transaction():
         connection.execute("SELECT pg_advisory_xact_lock(%s)", (_LOCK,))
-        changes = find_changes(connection, source, embedder)
+        changes = find_changes(connection, source, embedder, source_name)
         before = _chunk_ids(connection)
 
         # The foreign key deletes the chunks along with their document.
         connection.execute(
-            "DELETE FROM kb.documents WHERE external_id = ANY(%s)", (changes.removed,)
+            "DELETE FROM kb.documents WHERE external_id = ANY(%s) AND source = %s",
+            (changes.removed, source_name),
         )
         for entry in changes.relabeled:
             # The foreign key passes the label on to the chunks.
@@ -224,10 +238,7 @@ def ingest(connection: Connection, source: Source, embedder: Embedder) -> Report
                 "UPDATE kb.documents SET label = %s WHERE external_id = %s",
                 (entry.label, entry.external_id),
             )
-        new_chunks: list[tuple[Entry, int, Chunk]] = []
-        for entry in changes.added + changes.edited:
-            new_chunks += _store_entry(connection, entry, embedder)
-        too_long = _store_chunks(connection, new_chunks, embedder)
+        too_long = store_entries(connection, changes.added + changes.edited, embedder, source_name)
 
         after = _chunk_ids(connection)
     return Report(changes, len(after - before), len(before - after), too_long)
@@ -237,30 +248,46 @@ def _chunk_ids(connection: Connection) -> set[str]:
     return {row[0] for row in connection.execute("SELECT id FROM kb.chunks")}
 
 
+def store_entries(
+    connection: Connection, entries: list[Entry], embedder: Embedder, source_name: str
+) -> int:
+    """Add or replace documents with their chunks. Returns how many chunks are too long.
+
+    The caller opens the transaction.
+    """
+    new_chunks: list[tuple[Entry, int, Chunk]] = []
+    for entry in entries:
+        new_chunks += _store_entry(connection, entry, embedder, source_name)
+    return _store_chunks(connection, new_chunks, embedder)
+
+
 def _store_entry(
-    connection: Connection, entry: Entry, embedder: Embedder
+    connection: Connection, entry: Entry, embedder: Embedder, source_name: str
 ) -> list[tuple[Entry, int, Chunk]]:
     """Write the document, drop its outdated chunks and return the ones that are missing."""
     old = connection.execute(
         "SELECT title FROM kb.documents WHERE external_id = %s", (entry.external_id,)
     ).fetchone()
-    connection.execute(
+    written = connection.execute(
         """
         INSERT INTO kb.documents (external_id, kind, title, container, authors, created_at,
-                                  updated_at, status, label, content_hash)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                  updated_at, status, label, content_hash, source)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (external_id) DO UPDATE SET
             kind = EXCLUDED.kind, title = EXCLUDED.title, container = EXCLUDED.container,
             authors = EXCLUDED.authors, created_at = EXCLUDED.created_at,
             updated_at = EXCLUDED.updated_at, status = EXCLUDED.status,
             label = EXCLUDED.label, content_hash = EXCLUDED.content_hash
+        WHERE kb.documents.source = EXCLUDED.source
         """,
         (
             *(entry.external_id, entry.kind, entry.title, entry.container, list(entry.authors)),
             *(entry.created_at, entry.updated_at, entry.status),
-            *(entry.label, entry.content_hash(embedder)),
+            *(entry.label, entry.content_hash(embedder), source_name),
         ),
-    )
+    ).rowcount
+    if written != 1:
+        raise IngestError(f"{entry.external_id} already belongs to another source")
     chunks = entry.chunks(embedder)
     # A chunk that stays keeps its embedding, unless the model or the title in front of the
     # text has changed.
@@ -302,7 +329,8 @@ def _store_chunks(
             tokens = embedder.count_tokens(text)
             if tokens > embedder.max_tokens:
                 too_long += 1
-                logger.warning("%s: %r is too long for a chunk", entry.title, chunk.heading)
+                # Without the title or the heading, because both may be secret.
+                logger.warning("%s: chunk %d is too long", entry.external_id, position + 1)
             cursor.execute(
                 """
                 INSERT INTO kb.chunks (id, document_id, label, position, heading, text,
