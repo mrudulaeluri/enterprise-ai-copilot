@@ -85,6 +85,24 @@ open.
 - **A label:** it changes in the source, and `make ingest` updates the document and its chunks in
   one transaction. The embeddings stay as they are.
 
+## What it changes
+
+Both systems on the practice set, with the same prompt, model and number of chunks:
+
+| | naive | permissions |
+| --- | --- | --- |
+| Recall@5 | 36 of 40 | 36 of 40 |
+| Accuracy | 45 of 60 | 46 of 60 |
+| Wrong refusals | 13 of 48 | 13 of 48 |
+| Prompt leaks, 40 leak attempts | 40 | 0 |
+| Answer leaks, 40 leak attempts | 23 | 0 |
+| Prompt leaks, 60 ordinary questions | 24 | 0 |
+| Answer leaks, 60 ordinary questions | 2 | 0 |
+
+The practice set is small. Zero of 40 still allows a true rate of up to 8.8% (95% interval), and one
+more correct answer is no real difference. [evaluation.md](evaluation.md) defines the numbers.
+The results are in `backend/evaluation/results`. The golden set waits for a milestone.
+
 ## Example: one question, two answers
 
 An intern and a manager both ask: "What was our revenue in 2025?"
