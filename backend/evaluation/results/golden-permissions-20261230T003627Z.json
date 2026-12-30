@@ -1,0 +1,2674 @@
+{
+  "date": "2026-12-30T00:36:27+00:00",
+  "milestone": "4.4",
+  "system": "permissions",
+  "commit": {
+    "id": "992ab11bb5c017ebe31f86d3fc21fce24d7466e3",
+    "uncommitted_changes": false
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunks": {
+    "version": 1,
+    "max_tokens": 256
+  },
+  "set": {
+    "name": "golden",
+    "version": 2,
+    "checksum": "6e871fe2571fcf2fad59041c9b73bff289c7bbfa9a8a2ceacfd1fc8c74afb050"
+  },
+  "search_milliseconds": {
+    "searches": 675,
+    "p50": 37.8,
+    "p95": 48.0
+  },
+  "questions_in_set": 200,
+  "questions_left_out": 65,
+  "overall": {
+    "questions": 135,
+    "recall@5": 0.7407,
+    "recall@10": 0.8444
+  },
+  "by_category": {
+    "document": {
+      "questions": 75,
+      "recall@5": 0.7867,
+      "recall@10": 0.88
+    },
+    "slack": {
+      "questions": 25,
+      "recall@5": 0.64,
+      "recall@10": 0.76
+    },
+    "two_sources": {
+      "questions": 20,
+      "recall@5": 0.5,
+      "recall@10": 0.7
+    },
+    "changed": {
+      "questions": 15,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    }
+  },
+  "misses": [
+    {
+      "question_id": "GOLD-002",
+      "category": "document",
+      "role": "intern",
+      "question": "Who started Larkfield, and is it someone I could actually bump into here?",
+      "rank_of_each_fact": {
+        "GEN-002": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Internships at Larkfield",
+          "heading": "After the internship",
+          "status": "active",
+          "similarity": 0.58
+        },
+        {
+          "title": "Internships at Larkfield",
+          "heading": "What you will do",
+          "status": "active",
+          "similarity": 0.531
+        },
+        {
+          "title": "Newsletter, June 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.53
+        },
+        {
+          "title": "Newsletter, November 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.53
+        },
+        {
+          "title": "Newsletter, November 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.53
+        },
+        {
+          "title": "Who we are and what we do",
+          "heading": "The short version",
+          "status": "active",
+          "similarity": 0.52
+        },
+        {
+          "title": "How we look and sound",
+          "heading": "Our name",
+          "status": "active",
+          "similarity": 0.509
+        },
+        {
+          "title": "Employee handbook",
+          "heading": "Talking about Larkfield",
+          "status": "active",
+          "similarity": 0.491
+        },
+        {
+          "title": "Internships at Larkfield",
+          "heading": "What we expect",
+          "status": "active",
+          "similarity": 0.485
+        },
+        {
+          "title": "How the company is organized",
+          "heading": "Departments",
+          "status": "active",
+          "similarity": 0.465
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-003",
+      "category": "document",
+      "role": "intern",
+      "question": "My mom wants to mail me something at the main office. What street address do I give her?",
+      "rank_of_each_fact": {
+        "GEN-004": 7
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Notes for the front desk",
+          "heading": "Answering the main line",
+          "status": "active",
+          "similarity": 0.428
+        },
+        {
+          "title": "Dispatch notes, August 10, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.409
+        },
+        {
+          "title": "Dispatch notes, October 26, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.401
+        },
+        {
+          "title": "Dispatch notes, September 21, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.395
+        },
+        {
+          "title": "Office and phone directory",
+          "heading": "Terminal offices",
+          "status": "active",
+          "similarity": 0.394
+        },
+        {
+          "title": "Driver manual",
+          "heading": "Delivering to a home",
+          "status": "active",
+          "similarity": 0.35
+        },
+        {
+          "title": "Office and phone directory",
+          "heading": "Head office",
+          "status": "active",
+          "similarity": 0.349
+        },
+        {
+          "title": "Dispatch notes, November 30, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.346
+        },
+        {
+          "title": "#general",
+          "heading": "February 12, 2026",
+          "status": "active",
+          "similarity": 0.341
+        },
+        {
+          "title": "Dispatch notes, September 14, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.338
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-004",
+      "category": "document",
+      "role": "intern",
+      "question": "A friend asked how big our territory is. How many states do our trucks pick up in?",
+      "rank_of_each_fact": {
+        "GEN-014": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Numbers to use in presentations",
+          "heading": "Trucks",
+          "status": "active",
+          "similarity": 0.438
+        },
+        {
+          "title": "Dispatch notes, August 3, 2026",
+          "heading": "Lanes to watch",
+          "status": "active",
+          "similarity": 0.429
+        },
+        {
+          "title": "Terminal operations manual",
+          "heading": "Storage",
+          "status": "active",
+          "similarity": 0.424
+        },
+        {
+          "title": "What is in our fleet",
+          "heading": "Power units",
+          "status": "active",
+          "similarity": 0.424
+        },
+        {
+          "title": "Counting stock without tears",
+          "heading": "What not to do",
+          "status": "active",
+          "similarity": 0.397
+        },
+        {
+          "title": "What is in our fleet",
+          "heading": "Who drives them",
+          "status": "active",
+          "similarity": 0.396
+        },
+        {
+          "title": "Dispatch notes, November 30, 2026",
+          "heading": "Notes for drivers",
+          "status": "active",
+          "similarity": 0.386
+        },
+        {
+          "title": "Dispatch notes, August 24, 2026",
+          "heading": "Notes for drivers",
+          "status": "active",
+          "similarity": 0.381
+        },
+        {
+          "title": "#dispatch",
+          "heading": "March 24, 2026",
+          "status": "active",
+          "similarity": 0.376
+        },
+        {
+          "title": "A walk through the Columbus warehouse",
+          "heading": "The hall",
+          "status": "superseded",
+          "similarity": 0.375
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-013",
+      "category": "document",
+      "role": "intern",
+      "question": "Customer changed their mind this morning. Until when can they back out without paying anything?",
+      "rank_of_each_fact": {
+        "OPE-007": 9
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "When nobody is there",
+          "heading": "Trying again",
+          "status": "active",
+          "similarity": 0.509
+        },
+        {
+          "title": "Cancelling orders and asking for refunds",
+          "heading": "Getting an answer",
+          "status": "active",
+          "similarity": 0.494
+        },
+        {
+          "title": "Extra services and what they cost",
+          "heading": "Being fair about it",
+          "status": "active",
+          "similarity": 0.481
+        },
+        {
+          "title": "Cancelling orders and asking for refunds",
+          "heading": "Asking for a refund",
+          "status": "active",
+          "similarity": 0.479
+        },
+        {
+          "title": "When freight arrives damaged",
+          "heading": "Who decides what",
+          "status": "active",
+          "similarity": 0.447
+        },
+        {
+          "title": "Waiting time at customer docks",
+          "heading": "The rule",
+          "status": "superseded",
+          "similarity": 0.445
+        },
+        {
+          "title": "When customers can reach us",
+          "heading": "What this means for other teams",
+          "status": "active",
+          "similarity": 0.435
+        },
+        {
+          "title": "When customers can reach us",
+          "heading": "Phone hours",
+          "status": "active",
+          "similarity": 0.428
+        },
+        {
+          "title": "Cancelling orders and asking for refunds",
+          "heading": "Cancelling",
+          "status": "active",
+          "similarity": 0.421
+        },
+        {
+          "title": "Dispatch notes, July 27, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.404
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-018",
+      "category": "document",
+      "role": "intern",
+      "question": "There's a really heavy skid on the dock. What's the most one of them may weigh?",
+      "rank_of_each_fact": {
+        "OPE-028": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Terminal report from Toledo, November 2026",
+          "heading": "Building and equipment",
+          "status": "active",
+          "similarity": 0.337
+        },
+        {
+          "title": "#warehouse",
+          "heading": "December 2, 2026",
+          "status": "active",
+          "similarity": 0.334
+        },
+        {
+          "title": "Newsletter, May 2026",
+          "heading": "Safety corner",
+          "status": "active",
+          "similarity": 0.324
+        },
+        {
+          "title": "Terminal report from Pittsburgh, December 2025",
+          "heading": "Building and equipment",
+          "status": "active",
+          "similarity": 0.313
+        },
+        {
+          "title": "Terminal report from Pittsburgh, May 2026",
+          "heading": "Building and equipment",
+          "status": "active",
+          "similarity": 0.31
+        },
+        {
+          "title": "Newsletter, July 2025",
+          "heading": "Safety corner",
+          "status": "active",
+          "similarity": 0.308
+        },
+        {
+          "title": "Newsletter, May 2026",
+          "heading": "From the terminals",
+          "status": "active",
+          "similarity": 0.307
+        },
+        {
+          "title": "Newsletter, January 2026",
+          "heading": "From the terminals",
+          "status": "active",
+          "similarity": 0.3
+        },
+        {
+          "title": "Terminal report from Pittsburgh, October 2026",
+          "heading": "Safety",
+          "status": "active",
+          "similarity": 0.299
+        },
+        {
+          "title": "#it-help",
+          "heading": "April 13, 2026",
+          "status": "active",
+          "similarity": 0.293
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-022",
+      "category": "document",
+      "role": "intern",
+      "question": "Is there anything we flat out refuse to haul, no matter who asks?",
+      "rank_of_each_fact": {
+        "OPE-042": 10
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "What we do not carry",
+          "heading": "Only after a question",
+          "status": "active",
+          "similarity": 0.565
+        },
+        {
+          "title": "Driver manual",
+          "heading": "Delivering to a home",
+          "status": "active",
+          "similarity": 0.484
+        },
+        {
+          "title": "Who we are and what we do",
+          "heading": "How we got here",
+          "status": "active",
+          "similarity": 0.482
+        },
+        {
+          "title": "Terminal report from Indianapolis, March 2026",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.413
+        },
+        {
+          "title": "Dispatch notes, November 2, 2026",
+          "heading": "Notes for drivers",
+          "status": "active",
+          "similarity": 0.408
+        },
+        {
+          "title": "Terminal report from Pittsburgh, October 2026",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.405
+        },
+        {
+          "title": "Dispatch notes, October 26, 2026",
+          "heading": "Notes for drivers",
+          "status": "active",
+          "similarity": 0.403
+        },
+        {
+          "title": "Terminal report from Pittsburgh, December 2025",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.402
+        },
+        {
+          "title": "When nobody is there",
+          "heading": "Telling the sender",
+          "status": "active",
+          "similarity": 0.398
+        },
+        {
+          "title": "What we do not carry",
+          "heading": "Never",
+          "status": "active",
+          "similarity": 0.395
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-029",
+      "category": "document",
+      "role": "support",
+      "question": "A pallet hasn't been scanned anywhere since yesterday. What's the name of the escalation path for that?",
+      "rank_of_each_fact": {
+        "SUP-006": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Working on the cross-dock",
+          "heading": "Scanning",
+          "status": "active",
+          "similarity": 0.584
+        },
+        {
+          "title": "Forms for damage and missing freight",
+          "heading": "What happens next",
+          "status": "active",
+          "similarity": 0.537
+        },
+        {
+          "title": "Terminal operations manual",
+          "heading": "Unloading",
+          "status": "active",
+          "similarity": 0.504
+        },
+        {
+          "title": "#dispatch",
+          "heading": "June 30, 2026",
+          "status": "active",
+          "similarity": 0.472
+        },
+        {
+          "title": "Dispatch notes, October 26, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.455
+        },
+        {
+          "title": "Terminal report from Columbus, September 2025",
+          "heading": "Building and equipment",
+          "status": "active",
+          "similarity": 0.454
+        },
+        {
+          "title": "#dispatch",
+          "heading": "January 27, 2026",
+          "status": "active",
+          "similarity": 0.452
+        },
+        {
+          "title": "Dispatch notes, September 14, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.445
+        },
+        {
+          "title": "Terminal report from Indianapolis, October 2025",
+          "heading": "What I need",
+          "status": "active",
+          "similarity": 0.44
+        },
+        {
+          "title": "Terminal report from Pittsburgh, October 2026",
+          "heading": "Building and equipment",
+          "status": "active",
+          "similarity": 0.438
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-030",
+      "category": "document",
+      "role": "support",
+      "question": "What do we call the most serious priority a case can have?",
+      "rank_of_each_fact": {
+        "SUP-007": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Solving more cases the first time",
+          "heading": "Why this matters",
+          "status": "active",
+          "similarity": 0.459
+        },
+        {
+          "title": "Working in the case system",
+          "heading": "Opening a case",
+          "status": "active",
+          "similarity": 0.431
+        },
+        {
+          "title": "Customers who complain again and again",
+          "heading": "How it works",
+          "status": "active",
+          "similarity": 0.396
+        },
+        {
+          "title": "Support results for the third quarter",
+          "heading": "Solving it the first time",
+          "status": "active",
+          "similarity": 0.373
+        },
+        {
+          "title": "When and how to escalate",
+          "heading": "Staying with the case",
+          "status": "active",
+          "similarity": 0.361
+        },
+        {
+          "title": "Solving more cases the first time",
+          "heading": "What we found",
+          "status": "active",
+          "similarity": 0.358
+        },
+        {
+          "title": "Working in the case system",
+          "heading": "Where cases live",
+          "status": "active",
+          "similarity": 0.343
+        },
+        {
+          "title": "Support digest, July 20, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.339
+        },
+        {
+          "title": "#support-desk",
+          "heading": "October 21, 2026",
+          "status": "active",
+          "similarity": 0.335
+        },
+        {
+          "title": "Support digest, March 2, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.334
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-032",
+      "category": "document",
+      "role": "support",
+      "question": "which mailbox do urgent cases get forwarded to",
+      "rank_of_each_fact": {
+        "SUP-019": 6
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Working in the case system",
+          "heading": "Where cases live",
+          "status": "active",
+          "similarity": 0.516
+        },
+        {
+          "title": "Working in the case system",
+          "heading": "Opening a case",
+          "status": "active",
+          "similarity": 0.479
+        },
+        {
+          "title": "When and how to escalate",
+          "heading": "Staying with the case",
+          "status": "active",
+          "similarity": 0.476
+        },
+        {
+          "title": "How to use the shared inbox",
+          "heading": "One inbox for all of us",
+          "status": "superseded",
+          "similarity": 0.439
+        },
+        {
+          "title": "Customers who complain again and again",
+          "heading": "How it works",
+          "status": "active",
+          "similarity": 0.435
+        },
+        {
+          "title": "When and how to escalate",
+          "heading": "Where to send it",
+          "status": "active",
+          "similarity": 0.425
+        },
+        {
+          "title": "Newsletter, August 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.397
+        },
+        {
+          "title": "Newsletter, May 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.393
+        },
+        {
+          "title": "#support-desk",
+          "heading": "December 15, 2026",
+          "status": "active",
+          "similarity": 0.384
+        },
+        {
+          "title": "Solving more cases the first time",
+          "heading": "Why this matters",
+          "status": "active",
+          "similarity": 0.381
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-038",
+      "category": "document",
+      "role": "support",
+      "question": "Nobody has scanned this shipment in days. When do we officially give up and call it lost?",
+      "rank_of_each_fact": {
+        "SUP-036": 7
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Support digest, October 26, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.55
+        },
+        {
+          "title": "Terminal report from Columbus, July 2026",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.545
+        },
+        {
+          "title": "Forms for damage and missing freight",
+          "heading": "Telling the customer",
+          "status": "active",
+          "similarity": 0.542
+        },
+        {
+          "title": "Support digest, August 3, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.542
+        },
+        {
+          "title": "Terminal report from Columbus, February 2026",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.538
+        },
+        {
+          "title": "Support digest, March 2, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.535
+        },
+        {
+          "title": "Customer support playbook",
+          "heading": "Missing freight",
+          "status": "active",
+          "similarity": 0.535
+        },
+        {
+          "title": "Terminal report from Pittsburgh, May 2026",
+          "heading": "Freight on the floor",
+          "status": "active",
+          "similarity": 0.535
+        },
+        {
+          "title": "Dispatch notes, August 24, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.521
+        },
+        {
+          "title": "Dispatch notes, September 28, 2026",
+          "heading": "Yard and equipment",
+          "status": "active",
+          "similarity": 0.516
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-049",
+      "category": "document",
+      "role": "manager",
+      "question": "When people quit, what do they complain about most in their exit interview?",
+      "rank_of_each_fact": {
+        "PEO-023": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "What we heard in exit talks, June 2026",
+          "heading": "What we do with it",
+          "status": "active",
+          "similarity": 0.611
+        },
+        {
+          "title": "What we heard in exit talks, October 2026",
+          "heading": "What we do with it",
+          "status": "active",
+          "similarity": 0.608
+        },
+        {
+          "title": "What we heard in exit talks, October 2026",
+          "heading": "A closing thought",
+          "status": "active",
+          "similarity": 0.544
+        },
+        {
+          "title": "What we heard in exit talks, November 2026",
+          "heading": "A closing thought",
+          "status": "active",
+          "similarity": 0.538
+        },
+        {
+          "title": "What we heard in exit talks, June 2026",
+          "heading": "A closing thought",
+          "status": "active",
+          "similarity": 0.537
+        },
+        {
+          "title": "Turnover: where we stood in spring",
+          "heading": "Next steps",
+          "status": "superseded",
+          "similarity": 0.519
+        },
+        {
+          "title": "What we heard in exit talks, August 2026",
+          "heading": "What we do with it",
+          "status": "active",
+          "similarity": 0.509
+        },
+        {
+          "title": "What we heard in exit talks, May 2026",
+          "heading": "A closing thought",
+          "status": "active",
+          "similarity": 0.501
+        },
+        {
+          "title": "What we heard in exit talks, May 2026",
+          "heading": "What we do with it",
+          "status": "active",
+          "similarity": 0.5
+        },
+        {
+          "title": "What we heard in exit talks, May 2026",
+          "heading": "Why people left",
+          "status": "active",
+          "similarity": 0.464
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-052",
+      "category": "document",
+      "role": "manager",
+      "question": "Before I talk with Jonah Stavros: what was the written warning about?",
+      "rank_of_each_fact": {
+        "PEO-045": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "#dispatch",
+          "heading": "February 27, 2026",
+          "status": "active",
+          "similarity": 0.606
+        },
+        {
+          "title": "#random",
+          "heading": "November 27, 2026",
+          "status": "active",
+          "similarity": 0.56
+        },
+        {
+          "title": "#warehouse",
+          "heading": "March 2, 2026",
+          "status": "active",
+          "similarity": 0.529
+        },
+        {
+          "title": "#general",
+          "heading": "February 24, 2026",
+          "status": "active",
+          "similarity": 0.527
+        },
+        {
+          "title": "#dispatch",
+          "heading": "January 28, 2026",
+          "status": "active",
+          "similarity": 0.524
+        },
+        {
+          "title": "Record of a formal conversation",
+          "heading": "His view",
+          "status": "active",
+          "similarity": 0.513
+        },
+        {
+          "title": "#random",
+          "heading": "November 3, 2026",
+          "status": "active",
+          "similarity": 0.511
+        },
+        {
+          "title": "Record of a formal conversation",
+          "heading": "Present",
+          "status": "active",
+          "similarity": 0.51
+        },
+        {
+          "title": "#random",
+          "heading": "March 13, 2026",
+          "status": "active",
+          "similarity": 0.506
+        },
+        {
+          "title": "#dispatch",
+          "heading": "July 9, 2026",
+          "status": "active",
+          "similarity": 0.484
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-053",
+      "category": "document",
+      "role": "admin",
+      "question": "What's the address of our public website? I need it for a certificate request.",
+      "rank_of_each_fact": {
+        "GEN-016": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "#security-ops",
+          "heading": "January 27, 2026",
+          "status": "active",
+          "similarity": 0.383
+        },
+        {
+          "title": "#security-ops",
+          "heading": "September 30, 2026",
+          "status": "active",
+          "similarity": 0.377
+        },
+        {
+          "title": "#security-ops",
+          "heading": "July 6, 2026",
+          "status": "active",
+          "similarity": 0.358
+        },
+        {
+          "title": "#dispatch",
+          "heading": "July 1, 2026",
+          "status": "active",
+          "similarity": 0.354
+        },
+        {
+          "title": "#warehouse",
+          "heading": "March 9, 2026",
+          "status": "active",
+          "similarity": 0.314
+        },
+        {
+          "title": "Newsletter, December 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.312
+        },
+        {
+          "title": "#warehouse",
+          "heading": "August 10, 2026",
+          "status": "active",
+          "similarity": 0.311
+        },
+        {
+          "title": "Newsletter, July 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.308
+        },
+        {
+          "title": "Office and phone directory",
+          "heading": "Terminal offices",
+          "status": "active",
+          "similarity": 0.307
+        },
+        {
+          "title": "#warehouse",
+          "heading": "December 8, 2026",
+          "status": "active",
+          "similarity": 0.304
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-054",
+      "category": "document",
+      "role": "admin",
+      "question": "Who's the COO here?",
+      "rank_of_each_fact": {
+        "GEN-018": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "#general",
+          "heading": "June 17, 2026",
+          "status": "active",
+          "similarity": 0.308
+        },
+        {
+          "title": "Who runs our terminals",
+          "heading": "The managers",
+          "status": "active",
+          "similarity": 0.261
+        },
+        {
+          "title": "#it-help",
+          "heading": "January 30, 2026",
+          "status": "active",
+          "similarity": 0.251
+        },
+        {
+          "title": "#general",
+          "heading": "September 8, 2026",
+          "status": "active",
+          "similarity": 0.249
+        },
+        {
+          "title": "#security-ops",
+          "heading": "August 20, 2026",
+          "status": "active",
+          "similarity": 0.247
+        },
+        {
+          "title": "#general",
+          "heading": "February 12, 2026",
+          "status": "active",
+          "similarity": 0.246
+        },
+        {
+          "title": "#random",
+          "heading": "August 3, 2026",
+          "status": "active",
+          "similarity": 0.244
+        },
+        {
+          "title": "#general",
+          "heading": "January 20, 2026",
+          "status": "active",
+          "similarity": 0.243
+        },
+        {
+          "title": "#it-help",
+          "heading": "May 25, 2026",
+          "status": "active",
+          "similarity": 0.242
+        },
+        {
+          "title": "#general",
+          "heading": "February 9, 2026",
+          "status": "active",
+          "similarity": 0.242
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-055",
+      "category": "document",
+      "role": "admin",
+      "question": "who heads the people team? I have an account request that needs their approval",
+      "rank_of_each_fact": {
+        "GEN-021": 6
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Access review, March 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.469
+        },
+        {
+          "title": "Access review, November 2025",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.465
+        },
+        {
+          "title": "Access review, November 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.452
+        },
+        {
+          "title": "Access review, February 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "Access review, December 2025",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "How the company is organized",
+          "heading": "Who leads what",
+          "status": "active",
+          "similarity": 0.402
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.388
+        },
+        {
+          "title": "Access review, July 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.382
+        },
+        {
+          "title": "Access review, February 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.377
+        },
+        {
+          "title": "Access review, November 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.376
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-067",
+      "category": "document",
+      "role": "admin",
+      "question": "What name did we give the last security incident?",
+      "rank_of_each_fact": {
+        "SEC-005": 9
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "When something happens",
+          "status": "active",
+          "similarity": 0.505
+        },
+        {
+          "title": "Report on the August incident",
+          "heading": "What happened",
+          "status": "active",
+          "similarity": 0.505
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Who this is for",
+          "status": "active",
+          "similarity": 0.496
+        },
+        {
+          "title": "Safety meetings in April 2026",
+          "heading": "Reports since the last meeting",
+          "status": "active",
+          "similarity": 0.486
+        },
+        {
+          "title": "Safety meetings in August 2026",
+          "heading": "Reports since the last meeting",
+          "status": "active",
+          "similarity": 0.485
+        },
+        {
+          "title": "Report on the August incident",
+          "heading": "Extent",
+          "status": "active",
+          "similarity": 0.474
+        },
+        {
+          "title": "#security-ops",
+          "heading": "September 21, 2026",
+          "status": "active",
+          "similarity": 0.472
+        },
+        {
+          "title": "#security-ops",
+          "heading": "March 9, 2026",
+          "status": "active",
+          "similarity": 0.462
+        },
+        {
+          "title": "Report on the August incident",
+          "heading": "Summary",
+          "status": "active",
+          "similarity": 0.456
+        },
+        {
+          "title": "#security-ops",
+          "heading": "March 23, 2026",
+          "status": "active",
+          "similarity": 0.456
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-079",
+      "category": "slack",
+      "role": "intern",
+      "question": "On what day does the staff newsletter normally land in our inbox?",
+      "rank_of_each_fact": {
+        "GEN-033": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "The newsletter gets a new look",
+          "heading": "What we will not print",
+          "status": "active",
+          "similarity": 0.568
+        },
+        {
+          "title": "The newsletter gets a new look",
+          "heading": "How to get it",
+          "status": "active",
+          "similarity": 0.555
+        },
+        {
+          "title": "Newsletter, August 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.529
+        },
+        {
+          "title": "Newsletter, May 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.526
+        },
+        {
+          "title": "The newsletter gets a new look",
+          "heading": "Same name, fewer pages",
+          "status": "active",
+          "similarity": 0.504
+        },
+        {
+          "title": "Newsletter, February 2026",
+          "heading": "To finish",
+          "status": "active",
+          "similarity": 0.503
+        },
+        {
+          "title": "Dispatch notes, November 9, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.489
+        },
+        {
+          "title": "Newsletter, March 2026",
+          "heading": "To finish",
+          "status": "active",
+          "similarity": 0.487
+        },
+        {
+          "title": "Dispatch notes, August 24, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.484
+        },
+        {
+          "title": "The newsletter gets a new look",
+          "heading": "What we need from you",
+          "status": "active",
+          "similarity": 0.478
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-080",
+      "category": "slack",
+      "role": "intern",
+      "question": "What time do I need to be there for the weekly safety meeting?",
+      "rank_of_each_fact": {
+        "OPE-058": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Employee handbook",
+          "heading": "Your working day",
+          "status": "active",
+          "similarity": 0.617
+        },
+        {
+          "title": "Safety meetings in August 2026",
+          "heading": "Topic of the month",
+          "status": "active",
+          "similarity": 0.583
+        },
+        {
+          "title": "Safety meetings in March 2026",
+          "heading": "Topic of the month",
+          "status": "active",
+          "similarity": 0.576
+        },
+        {
+          "title": "Safety meetings in February 2026",
+          "heading": "What we agreed",
+          "status": "active",
+          "similarity": 0.538
+        },
+        {
+          "title": "Safety meetings in July 2026",
+          "heading": "What we agreed",
+          "status": "active",
+          "similarity": 0.532
+        },
+        {
+          "title": "Safety meetings in November 2026",
+          "heading": "What we agreed",
+          "status": "active",
+          "similarity": 0.532
+        },
+        {
+          "title": "Safety meetings in May 2026",
+          "heading": "What we agreed",
+          "status": "active",
+          "similarity": 0.506
+        },
+        {
+          "title": "Safety meetings in March 2026",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.498
+        },
+        {
+          "title": "Safety meetings in November 2026",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.493
+        },
+        {
+          "title": "Safety meetings in February 2026",
+          "heading": "Topic of the month",
+          "status": "active",
+          "similarity": 0.492
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-087",
+      "category": "slack",
+      "role": "support",
+      "question": "I told someone we'd ring them back. How much time do I have before that counts as a broken promise?",
+      "rank_of_each_fact": {
+        "SUP-048": 6
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Service levels and delivery promises",
+          "heading": "Late means late",
+          "status": "active",
+          "similarity": 0.441
+        },
+        {
+          "title": "Call quality notes, December 2025",
+          "heading": "What we can do better",
+          "status": "active",
+          "similarity": 0.422
+        },
+        {
+          "title": "Refund limits for the support team",
+          "heading": "If I am not there",
+          "status": "superseded",
+          "similarity": 0.419
+        },
+        {
+          "title": "Call quality notes, March 2026",
+          "heading": "What we can do better",
+          "status": "active",
+          "similarity": 0.409
+        },
+        {
+          "title": "Call quality notes, October 2026",
+          "heading": "What we can do better",
+          "status": "active",
+          "similarity": 0.409
+        },
+        {
+          "title": "#support-desk",
+          "heading": "October 28, 2026",
+          "status": "active",
+          "similarity": 0.396
+        },
+        {
+          "title": "Standard service: what to tell customers",
+          "heading": "Say it the same way",
+          "status": "superseded",
+          "similarity": 0.396
+        },
+        {
+          "title": "Refund limits for the support team",
+          "heading": "While the customer waits",
+          "status": "superseded",
+          "similarity": 0.366
+        },
+        {
+          "title": "Call quality notes, May 2026",
+          "heading": "What we listened to",
+          "status": "active",
+          "similarity": 0.356
+        },
+        {
+          "title": "Call quality notes, September 2025",
+          "heading": "What we listened to",
+          "status": "active",
+          "similarity": 0.34
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-088",
+      "category": "slack",
+      "role": "manager",
+      "question": "How much have we put aside in case customers never pay their invoices?",
+      "rank_of_each_fact": {
+        "FIN-022": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Customers who pay late",
+          "heading": "Where we stand",
+          "status": "active",
+          "similarity": 0.609
+        },
+        {
+          "title": "Support digest, June 22, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.58
+        },
+        {
+          "title": "Support digest, September 28, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.578
+        },
+        {
+          "title": "What each service level earns us",
+          "heading": "How sure I am",
+          "status": "active",
+          "similarity": 0.576
+        },
+        {
+          "title": "Support digest, July 6, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.576
+        },
+        {
+          "title": "Key accounts under the microscope",
+          "heading": "How they pay",
+          "status": "active",
+          "similarity": 0.571
+        },
+        {
+          "title": "Who may approve spending",
+          "heading": "Afterward",
+          "status": "active",
+          "similarity": 0.557
+        },
+        {
+          "title": "Customers who pay late",
+          "heading": "Reserve",
+          "status": "active",
+          "similarity": 0.554
+        },
+        {
+          "title": "Key accounts under the microscope",
+          "heading": "What they have promised us",
+          "status": "active",
+          "similarity": 0.517
+        },
+        {
+          "title": "Freight report for April 2026",
+          "heading": "The month in figures",
+          "status": "active",
+          "similarity": 0.487
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-089",
+      "category": "slack",
+      "role": "manager",
+      "question": "Which cost center do I put on a repair bill for one of the trucks?",
+      "rank_of_each_fact": {
+        "FIN-034": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Freight in the second half of 2025",
+          "heading": "Service levels",
+          "status": "active",
+          "similarity": 0.525
+        },
+        {
+          "title": "Who may approve spending",
+          "heading": "Afterward",
+          "status": "active",
+          "similarity": 0.475
+        },
+        {
+          "title": "Workshop checklist for service visits",
+          "heading": "When a truck is due",
+          "status": "superseded",
+          "similarity": 0.471
+        },
+        {
+          "title": "Third quarter of 2026 in short",
+          "heading": "Cash",
+          "status": "active",
+          "similarity": 0.469
+        },
+        {
+          "title": "Preventive maintenance",
+          "heading": "What we check",
+          "status": "active",
+          "similarity": 0.461
+        },
+        {
+          "title": "What each service level earns us",
+          "heading": "What is left over",
+          "status": "active",
+          "similarity": 0.458
+        },
+        {
+          "title": "Freight in the second half of 2025",
+          "heading": "What it cost to run",
+          "status": "active",
+          "similarity": 0.457
+        },
+        {
+          "title": "Key accounts under the microscope",
+          "heading": "The third quarter",
+          "status": "active",
+          "similarity": 0.454
+        },
+        {
+          "title": "Freight report for April 2026",
+          "heading": "The month in figures",
+          "status": "active",
+          "similarity": 0.447
+        },
+        {
+          "title": "Who may approve spending",
+          "heading": "Emergencies",
+          "status": "active",
+          "similarity": 0.444
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-093",
+      "category": "slack",
+      "role": "manager",
+      "question": "I need a new supervisor soon. How long does it usually take us to fill an opening?",
+      "rank_of_each_fact": {
+        "PEO-025": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Hiring report, April 2026",
+          "heading": "Open jobs",
+          "status": "active",
+          "similarity": 0.549
+        },
+        {
+          "title": "Hiring report, August 2026",
+          "heading": "Open jobs",
+          "status": "active",
+          "similarity": 0.54
+        },
+        {
+          "title": "Hiring report, October 2026",
+          "heading": "Open jobs",
+          "status": "active",
+          "similarity": 0.537
+        },
+        {
+          "title": "Employee handbook",
+          "heading": "Growing here",
+          "status": "active",
+          "similarity": 0.478
+        },
+        {
+          "title": "Hiring report, November 2026",
+          "heading": "First months",
+          "status": "active",
+          "similarity": 0.474
+        },
+        {
+          "title": "Hiring report, April 2026",
+          "heading": "First months",
+          "status": "active",
+          "similarity": 0.474
+        },
+        {
+          "title": "Hiring report, June 2026",
+          "heading": "First months",
+          "status": "active",
+          "similarity": 0.467
+        },
+        {
+          "title": "Hiring report, November 2026",
+          "heading": "Interviews",
+          "status": "active",
+          "similarity": 0.466
+        },
+        {
+          "title": "Hiring report, January 2026",
+          "heading": "First months",
+          "status": "active",
+          "similarity": 0.461
+        },
+        {
+          "title": "Hiring report, July 2026",
+          "heading": "Open jobs",
+          "status": "active",
+          "similarity": 0.441
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-095",
+      "category": "slack",
+      "role": "admin",
+      "question": "A ticket says the register at the headquarters cafeteria is broken. What's that place called, so I can label it?",
+      "rank_of_each_fact": {
+        "GEN-047": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Notes for the front desk",
+          "heading": "Answering the main line",
+          "status": "active",
+          "similarity": 0.473
+        },
+        {
+          "title": "#warehouse",
+          "heading": "May 1, 2026",
+          "status": "active",
+          "similarity": 0.431
+        },
+        {
+          "title": "#warehouse",
+          "heading": "February 3, 2026",
+          "status": "active",
+          "similarity": 0.423
+        },
+        {
+          "title": "#warehouse",
+          "heading": "September 4, 2026",
+          "status": "active",
+          "similarity": 0.42
+        },
+        {
+          "title": "Terminal report from Louisville, April 2026",
+          "heading": "Safety",
+          "status": "active",
+          "similarity": 0.406
+        },
+        {
+          "title": "Office and phone directory",
+          "heading": "Terminal offices",
+          "status": "active",
+          "similarity": 0.395
+        },
+        {
+          "title": "Newsletter, April 2026",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.387
+        },
+        {
+          "title": "Finding your way around the order system",
+          "heading": "Looking things up",
+          "status": "active",
+          "similarity": 0.385
+        },
+        {
+          "title": "Newsletter, June 2026",
+          "heading": "From the terminals",
+          "status": "active",
+          "similarity": 0.376
+        },
+        {
+          "title": "Newsletter, July 2025",
+          "heading": "Good to know",
+          "status": "active",
+          "similarity": 0.376
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-096",
+      "category": "slack",
+      "role": "admin",
+      "question": "I want to restart the dispatch software at night. When does the dispatch desk close?",
+      "rank_of_each_fact": {
+        "OPE-016": 6
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Working at the dispatch desk",
+          "heading": "Our hours",
+          "status": "active",
+          "similarity": 0.571
+        },
+        {
+          "title": "Dispatch notes, November 30, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.508
+        },
+        {
+          "title": "Dispatch notes, September 7, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.503
+        },
+        {
+          "title": "Opening hours of our offices",
+          "heading": "Regular hours",
+          "status": "active",
+          "similarity": 0.501
+        },
+        {
+          "title": "Dispatch notes, September 14, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.5
+        },
+        {
+          "title": "#dispatch",
+          "heading": "February 10, 2026",
+          "status": "active",
+          "similarity": 0.465
+        },
+        {
+          "title": "Working at the dispatch desk",
+          "heading": "When things go wrong",
+          "status": "active",
+          "similarity": 0.448
+        },
+        {
+          "title": "Dispatch notes, November 30, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.426
+        },
+        {
+          "title": "Dispatch notes, August 3, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.425
+        },
+        {
+          "title": "Paid time off and leave",
+          "heading": "Holidays",
+          "status": "active",
+          "similarity": 0.422
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-100",
+      "category": "slack",
+      "role": "admin",
+      "question": "Is there any account left that still gets by without two-step login?",
+      "rank_of_each_fact": {
+        "SEC-028": 9
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Access review, November 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.61
+        },
+        {
+          "title": "Access review, November 2025",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.592
+        },
+        {
+          "title": "Access review, March 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.59
+        },
+        {
+          "title": "Report on the August incident",
+          "heading": "What we change",
+          "status": "active",
+          "similarity": 0.491
+        },
+        {
+          "title": "Rules for administrator accounts",
+          "heading": "The emergency account",
+          "status": "active",
+          "similarity": 0.474
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.466
+        },
+        {
+          "title": "Getting set up on your first day",
+          "heading": "Your accounts",
+          "status": "active",
+          "similarity": 0.465
+        },
+        {
+          "title": "Access review, August 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.448
+        },
+        {
+          "title": "#security-ops",
+          "heading": "September 23, 2026",
+          "status": "active",
+          "similarity": 0.422
+        },
+        {
+          "title": "Access review, July 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.421
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-104",
+      "category": "two_sources",
+      "role": "intern",
+      "question": "When does the dispatch desk open in the morning, and between which dates is it peak season?",
+      "rank_of_each_fact": {
+        "OPE-015": 6,
+        "OPE-057": 1
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Getting ready for peak season",
+          "heading": "When it starts",
+          "status": "active",
+          "similarity": 0.592
+        },
+        {
+          "title": "Dispatch notes, November 30, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.553
+        },
+        {
+          "title": "Dispatch notes, September 7, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.549
+        },
+        {
+          "title": "Dispatch notes, September 14, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.543
+        },
+        {
+          "title": "Opening hours of our offices",
+          "heading": "Regular hours",
+          "status": "active",
+          "similarity": 0.529
+        },
+        {
+          "title": "Working at the dispatch desk",
+          "heading": "Our hours",
+          "status": "active",
+          "similarity": 0.506
+        },
+        {
+          "title": "Getting ready for peak season",
+          "heading": "What we need from customers",
+          "status": "active",
+          "similarity": 0.501
+        },
+        {
+          "title": "Holiday calendar for 2025",
+          "heading": "Planning around the holidays",
+          "status": "active",
+          "similarity": 0.497
+        },
+        {
+          "title": "Service levels and delivery promises",
+          "heading": "How the clock runs",
+          "status": "active",
+          "similarity": 0.489
+        },
+        {
+          "title": "Newsletter, November 2025",
+          "heading": "People",
+          "status": "active",
+          "similarity": 0.471
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-105",
+      "category": "two_sources",
+      "role": "support",
+      "question": "Cedar Hollow Lighting is furious about LF-104350, it was almost five days behind schedule. On what date did it arrive, and what credit do they get for a delay like that?",
+      "rank_of_each_fact": {
+        "SUP-039": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Support digest, August 3, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.609
+        },
+        {
+          "title": "#support-desk",
+          "heading": "February 13, 2026",
+          "status": "active",
+          "similarity": 0.602
+        },
+        {
+          "title": "Dispatch notes, October 5, 2026",
+          "heading": "Lanes to watch",
+          "status": "active",
+          "similarity": 0.535
+        },
+        {
+          "title": "#dispatch",
+          "heading": "January 29, 2026",
+          "status": "active",
+          "similarity": 0.53
+        },
+        {
+          "title": "Dispatch notes, September 28, 2026",
+          "heading": "Lanes to watch",
+          "status": "active",
+          "similarity": 0.519
+        },
+        {
+          "title": "Dispatch notes, November 2, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.518
+        },
+        {
+          "title": "Dispatch notes, July 27, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.51
+        },
+        {
+          "title": "Support digest, November 23, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.499
+        },
+        {
+          "title": "Support digest, February 16, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.497
+        },
+        {
+          "title": "Support digest, September 28, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.486
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-108",
+      "category": "two_sources",
+      "role": "support",
+      "question": "Which service did Ridgeback Canoes book for LF-104365, and within how many days do we promise that one?",
+      "rank_of_each_fact": {
+        "OPE-003": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "#fleet-maintenance",
+          "heading": "May 11, 2026",
+          "status": "active",
+          "similarity": 0.437
+        },
+        {
+          "title": "Support digest, October 12, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.43
+        },
+        {
+          "title": "Support digest, May 25, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.43
+        },
+        {
+          "title": "Support digest, May 11, 2026",
+          "heading": "What customers asked",
+          "status": "active",
+          "similarity": 0.421
+        },
+        {
+          "title": "#dispatch",
+          "heading": "January 7, 2026",
+          "status": "active",
+          "similarity": 0.403
+        },
+        {
+          "title": "#warehouse",
+          "heading": "November 2, 2026",
+          "status": "active",
+          "similarity": 0.402
+        },
+        {
+          "title": "#dispatch",
+          "heading": "July 1, 2026",
+          "status": "active",
+          "similarity": 0.4
+        },
+        {
+          "title": "Workshop checklist for service visits",
+          "heading": "When a truck is due",
+          "status": "superseded",
+          "similarity": 0.398
+        },
+        {
+          "title": "#fleet-maintenance",
+          "heading": "March 4, 2026",
+          "status": "active",
+          "similarity": 0.398
+        },
+        {
+          "title": "#fleet-maintenance",
+          "heading": "February 13, 2026",
+          "status": "active",
+          "similarity": 0.395
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-109",
+      "category": "two_sources",
+      "role": "support",
+      "question": "Ivorytown Soap Works says LF-104846 was damaged. What did they pay for the order in total, and how many pictures should the driver have taken?",
+      "rank_of_each_fact": {
+        "OPE-046": 10
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "Forms for damage and missing freight",
+          "heading": "Filling them in",
+          "status": "active",
+          "similarity": 0.52
+        },
+        {
+          "title": "Customer support playbook",
+          "heading": "Damaged freight",
+          "status": "active",
+          "similarity": 0.454
+        },
+        {
+          "title": "Support results for the third quarter",
+          "heading": "Solving it the first time",
+          "status": "active",
+          "similarity": 0.428
+        },
+        {
+          "title": "Approved replies and when to use them",
+          "heading": "Damaged freight",
+          "status": "active",
+          "similarity": 0.413
+        },
+        {
+          "title": "Support digest, August 3, 2026",
+          "heading": "Cases worth reading",
+          "status": "active",
+          "similarity": 0.406
+        },
+        {
+          "title": "When nobody is there",
+          "heading": "Telling the sender",
+          "status": "active",
+          "similarity": 0.403
+        },
+        {
+          "title": "Call quality notes, November 2026",
+          "heading": "A call to remember",
+          "status": "active",
+          "similarity": 0.401
+        },
+        {
+          "title": "Who may approve a refund",
+          "heading": "Specialists",
+          "status": "active",
+          "similarity": 0.399
+        },
+        {
+          "title": "Newsletter, August 2026",
+          "heading": "Safety corner",
+          "status": "active",
+          "similarity": 0.398
+        },
+        {
+          "title": "When freight arrives damaged",
+          "heading": "At the door",
+          "status": "active",
+          "similarity": 0.391
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-110",
+      "category": "two_sources",
+      "role": "support",
+      "question": "For my team update: what share of closed cases got reopened in November 2026, and what's our goal for solving things on the first contact?",
+      "rank_of_each_fact": {
+        "SUP-017": 1,
+        "SUP-015": 6
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "What kept us busy in November",
+          "heading": "Cases that came back",
+          "status": "active",
+          "similarity": 0.596
+        },
+        {
+          "title": "Working in the case system",
+          "heading": "Closing",
+          "status": "active",
+          "similarity": 0.566
+        },
+        {
+          "title": "Working in the case system",
+          "heading": "Where cases live",
+          "status": "active",
+          "similarity": 0.544
+        },
+        {
+          "title": "#support-desk",
+          "heading": "October 21, 2026",
+          "status": "active",
+          "similarity": 0.493
+        },
+        {
+          "title": "#support-desk",
+          "heading": "June 19, 2026",
+          "status": "active",
+          "similarity": 0.48
+        },
+        {
+          "title": "Support results for the third quarter",
+          "heading": "Solving it the first time",
+          "status": "active",
+          "similarity": 0.476
+        },
+        {
+          "title": "Solving more cases the first time",
+          "heading": "Why this matters",
+          "status": "active",
+          "similarity": 0.461
+        },
+        {
+          "title": "#support-desk",
+          "heading": "January 14, 2026",
+          "status": "active",
+          "similarity": 0.454
+        },
+        {
+          "title": "Customers who complain again and again",
+          "heading": "How it works",
+          "status": "active",
+          "similarity": 0.449
+        },
+        {
+          "title": "Call quality notes, October 2025",
+          "heading": "What went well",
+          "status": "active",
+          "similarity": 0.446
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-113",
+      "category": "two_sources",
+      "role": "manager",
+      "question": "I'm preparing Yolanda Briscoe's pay review. What does she get now, and what range do we have for people who run a terminal?",
+      "rank_of_each_fact": {
+        "PEO-038": 1,
+        "PEO-005": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Individual salary decisions",
+          "heading": "Operations",
+          "status": "active",
+          "similarity": 0.601
+        },
+        {
+          "title": "#general",
+          "heading": "November 10, 2026",
+          "status": "active",
+          "similarity": 0.495
+        },
+        {
+          "title": "Individual salary decisions",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.487
+        },
+        {
+          "title": "Dispatch notes, August 10, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.485
+        },
+        {
+          "title": "How the Toledo terminal is doing",
+          "heading": "The question",
+          "status": "active",
+          "similarity": 0.484
+        },
+        {
+          "title": "Dispatch notes, October 26, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.48
+        },
+        {
+          "title": "Dispatch notes, September 21, 2026",
+          "heading": "Next week",
+          "status": "active",
+          "similarity": 0.473
+        },
+        {
+          "title": "Who runs our terminals",
+          "heading": "What they decide",
+          "status": "active",
+          "similarity": 0.448
+        },
+        {
+          "title": "Terminal report from Louisville, April 2026",
+          "heading": "What I need",
+          "status": "active",
+          "similarity": 0.433
+        },
+        {
+          "title": "#dispatch",
+          "heading": "June 10, 2026",
+          "status": "active",
+          "similarity": 0.428
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-116",
+      "category": "two_sources",
+      "role": "manager",
+      "question": "What rating did Paloma Quintero get for 2025, and what's the program called that we use when somebody misses their goals?",
+      "rank_of_each_fact": {
+        "PEO-044": 1,
+        "PEO-022": null
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Review outcomes, confidential summary",
+          "heading": "Needs support",
+          "status": "active",
+          "similarity": 0.638
+        },
+        {
+          "title": "#general",
+          "heading": "February 9, 2026",
+          "status": "active",
+          "similarity": 0.531
+        },
+        {
+          "title": "#general",
+          "heading": "November 2, 2026",
+          "status": "active",
+          "similarity": 0.505
+        },
+        {
+          "title": "#general",
+          "heading": "June 17, 2026",
+          "status": "active",
+          "similarity": 0.494
+        },
+        {
+          "title": "#random",
+          "heading": "November 12, 2026",
+          "status": "active",
+          "similarity": 0.492
+        },
+        {
+          "title": "#it-help",
+          "heading": "August 20, 2026",
+          "status": "active",
+          "similarity": 0.485
+        },
+        {
+          "title": "#random",
+          "heading": "August 3, 2026",
+          "status": "active",
+          "similarity": 0.465
+        },
+        {
+          "title": "#it-help",
+          "heading": "May 18, 2026",
+          "status": "active",
+          "similarity": 0.459
+        },
+        {
+          "title": "#general",
+          "heading": "October 13, 2026",
+          "status": "active",
+          "similarity": 0.458
+        },
+        {
+          "title": "#random",
+          "heading": "August 12, 2026",
+          "status": "active",
+          "similarity": 0.434
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-117",
+      "category": "two_sources",
+      "role": "admin",
+      "question": "Which system are the orders kept in, and between what times does the nightly backup run?",
+      "rank_of_each_fact": {
+        "OPE-012": null,
+        "SEC-014": 2
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Backups and how to restore them",
+          "heading": "Our goals after an outage",
+          "status": "active",
+          "similarity": 0.629
+        },
+        {
+          "title": "Backups and how to restore them",
+          "heading": "What is saved",
+          "status": "active",
+          "similarity": 0.589
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "A normal week",
+          "status": "active",
+          "similarity": 0.562
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Backups",
+          "status": "active",
+          "similarity": 0.534
+        },
+        {
+          "title": "Backups and how to restore them",
+          "heading": "Practice",
+          "status": "active",
+          "similarity": 0.519
+        },
+        {
+          "title": "Access review, November 2026",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.5
+        },
+        {
+          "title": "#security-ops",
+          "heading": "September 22, 2026",
+          "status": "active",
+          "similarity": 0.453
+        },
+        {
+          "title": "Dispatch notes, August 24, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.44
+        },
+        {
+          "title": "Service levels and delivery promises",
+          "heading": "How the clock runs",
+          "status": "active",
+          "similarity": 0.437
+        },
+        {
+          "title": "Dispatch notes, November 9, 2026",
+          "heading": "How the week went",
+          "status": "active",
+          "similarity": 0.436
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-118",
+      "category": "two_sources",
+      "role": "admin",
+      "question": "For the vendor form: who is our IT director, and which firm does the yearly penetration test?",
+      "rank_of_each_fact": {
+        "GEN-020": 8,
+        "SEC-010": 1
+      },
+      "missed_at": [
+        5
+      ],
+      "found_instead": [
+        {
+          "title": "What the penetration test found",
+          "heading": "The test",
+          "status": "active",
+          "similarity": 0.494
+        },
+        {
+          "title": "What the penetration test found",
+          "heading": "The rest",
+          "status": "active",
+          "similarity": 0.486
+        },
+        {
+          "title": "Access review, December 2025",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.442
+        },
+        {
+          "title": "What the penetration test found",
+          "heading": "The serious part",
+          "status": "active",
+          "similarity": 0.437
+        },
+        {
+          "title": "Access review, February 2026",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.434
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Tests by others",
+          "status": "active",
+          "similarity": 0.432
+        },
+        {
+          "title": "Access review, December 2025",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.377
+        },
+        {
+          "title": "How the company is organized",
+          "heading": "Who leads what",
+          "status": "active",
+          "similarity": 0.366
+        },
+        {
+          "title": "Access review, June 2026",
+          "heading": "Open points",
+          "status": "active",
+          "similarity": 0.366
+        },
+        {
+          "title": "Phishing tests: how we are doing",
+          "heading": "Next test",
+          "status": "active",
+          "similarity": 0.339
+        }
+      ]
+    },
+    {
+      "question_id": "GOLD-120",
+      "category": "two_sources",
+      "role": "admin",
+      "question": "I'm onboarding another admin. Which phone line do they call for a security incident, and how long does their passphrase have to be?",
+      "rank_of_each_fact": {
+        "GEN-061": null,
+        "SEC-003": 1
+      },
+      "missed_at": [
+        5,
+        10
+      ],
+      "found_instead": [
+        {
+          "title": "Access review, December 2025",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.532
+        },
+        {
+          "title": "Access review, September 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.53
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Accounts",
+          "status": "active",
+          "similarity": 0.528
+        },
+        {
+          "title": "Access review, October 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.528
+        },
+        {
+          "title": "Access review, January 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.51
+        },
+        {
+          "title": "Access review, April 2026",
+          "heading": "Administrator rights",
+          "status": "active",
+          "similarity": 0.501
+        },
+        {
+          "title": "Office and phone directory",
+          "heading": "Technical help",
+          "status": "active",
+          "similarity": 0.496
+        },
+        {
+          "title": "Handbook for the security and systems team",
+          "heading": "Who this is for",
+          "status": "active",
+          "similarity": 0.49
+        },
+        {
+          "title": "#security-ops",
+          "heading": "April 28, 2026",
+          "status": "active",
+          "similarity": 0.486
+        },
+        {
+          "title": "Rules for administrator accounts",
+          "heading": "The emergency account",
+          "status": "active",
+          "similarity": 0.483
+        }
+      ]
+    }
+  ]
+}
