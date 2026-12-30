@@ -358,18 +358,30 @@ def _sent(request: httpx2.Request) -> tuple[dict[str, Any], str]:
     )
 
 
+def _as_link(address: re.Match[str]) -> str:
+    return f"[{address[0].replace('.', chr(92) + '.', 1)}](http://{address[0]})"
+
+
 def as_google_writes(markdown: str) -> str:
-    """The same text with the habits of Google's export."""
-    lines = []
+    """The same text the way the real export wrote it: no line end at the end, and all of this."""
+    lines: list[str] = []
     number = 0
-    for line in markdown.split("\n"):
-        line = re.sub(r"([-.!+])(?=\s|$)", r"\\\1", line) if not line.startswith("- ") else line
-        line = re.sub(r"^- ", "* ", line)
-        if line.startswith("1\\. "):
+    for original in markdown.strip("\n").split("\n"):
+        line = original.replace("$", "\\$")
+        if line.startswith("1. "):
             number += 1
-            line = f"{number}. {line[4:]}"
+            line = f"{number}. {line[3:]}"
         elif line:
             number = 0
-        line = re.sub(r"\bwww\.[\w.]+\w", r"[\g<0>](http://\g<0>)", line)
+        if re.fullmatch(r"\|(?: --- \|)+", line):
+            line = line.replace(" --- ", " :---- ")
+        line = re.sub(r"\bwww\.[\w.]+\w", _as_link, line)
+        # Two spaces at the end of each list item that another one follows.
+        if lines and _is_item(line) and _is_item(lines[-1]):
+            lines[-1] += "  "
         lines.append(line)
-    return "\ufeff" + "\r\n".join(lines) + "\r\n"
+    return "\n".join(lines)
+
+
+def _is_item(line: str) -> bool:
+    return re.match(r"- |\d+\. ", line) is not None

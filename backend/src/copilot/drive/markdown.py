@@ -7,17 +7,14 @@ nothing else is touched, so a real difference in the words stays visible.
 import re
 
 # Raise this when a change to the rules below should read every text again.
-MARKDOWN_VERSION = 1
+MARKDOWN_VERSION = 2
 
 _ANCHOR = re.compile(r"[ \t]*\{#[\w.-]+\}[ \t]*$")
 _HEADING = re.compile(r"^#{1,6}[ \t]")
 _BULLET = re.compile(r"^([ \t]*)[*+][ \t]+")
 _NUMBER = re.compile(r"^([ \t]*)(\d+)\.[ \t]+")
 _TABLE_LINE = re.compile(r"^\|(?:[ \t]*:?-+:?[ \t]*\|)+$")
-# [a@b.c](mailto:a@b.c), which Google makes out of a plain address.
-_ADDRESS = re.compile(r"\[([^\]\s]+@[^\]\s]+)\]\(mailto:\1\)")
-# [www.a.b](http://www.a.b), which it makes out of a plain web address.
-_WEB_ADDRESS = re.compile(r"\[((?:https?://)?[^\]\s]+\.[^\]\s]+)\]\((?:https?://)?\1/?\)")
+_LINK = re.compile(r"(?<!\\)\[([^\]\s]+)\]\(([^)\s]+)\)")
 _ESCAPE = re.compile(r"\\([!-/:-@\[-`{-~])")
 
 
@@ -39,10 +36,27 @@ def from_google(markdown: str) -> str:
             number = 0
         if line.startswith("|"):
             line = _table_line(line)
-        line = _ESCAPE.sub(r"\1", _WEB_ADDRESS.sub(r"\1", _ADDRESS.sub(r"\1", line)))
+        line = _ESCAPE.sub(r"\1", _LINK.sub(_plain_address, line))
         if line or (lines and lines[-1]):  # Several empty lines mean the same as one.
             lines.append(line)
     return "\n".join(lines).strip()
+
+
+def _plain_address(link: re.Match[str]) -> str:
+    """Google makes [www\\.a.b](http://www.a.b) and [a@b.c](mailto:a@b.c) out of plain addresses.
+
+    A link stays as it is if its text is not the address itself.
+    """
+    text, target = _ESCAPE.sub(r"\1", link[1]), link[2]
+    if "@" in text:
+        same = target == f"mailto:{text}"
+    else:
+        same = "." in text and target.removesuffix("/") in (
+            text,
+            f"http://{text}",
+            f"https://{text}",
+        )
+    return text if same else link[0]
 
 
 def _table_line(line: str) -> str:

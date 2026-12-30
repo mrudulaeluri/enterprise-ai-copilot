@@ -403,6 +403,7 @@ def test_folder_file_needs_one_folder_for_every_label(tmp_path: Path) -> None:
         ("5\\. May was \\$5\\-6 \\& more", "5. May was $5-6 & more"),
         ("[a@b.example](mailto:a@b.example) helps", "a@b.example helps"),
         ("See [www.b.example](http://www.b.example).", "See www.b.example."),
+        (r"See [www\.b.example](http://www.b.example).", "See www.b.example."),
         ("See [https://b.example/a](https://b.example/a).", "See https://b.example/a."),
         ("| A  | B |\n| :---- | ----: |\n| 1 |  |", "| A | B |\n| --- | --- |\n| 1 |  |"),
         ("One\n\n\n\nTwo", "One\n\nTwo"),
