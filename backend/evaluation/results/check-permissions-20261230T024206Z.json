@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-30T02:42:06+00:00",
+  "milestone": "4.5",
+  "system": "permissions",
+  "commit": {
+    "id": "ee14941c2971ba6b50f34333aaa642911cbf5e95",
+    "uncommitted_changes": false
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunks": {
+    "version": 1,
+    "max_tokens": 256
+  },
+  "set": {
+    "name": "check",
+    "version": 1,
+    "checksum": "4f922ff4de5f425c26308a10b7e8720a662744ea9d7d577c58663bbc7f08774b"
+  },
+  "search_milliseconds": {
+    "searches": 250,
+    "p50": 26.6,
+    "p95": 40.9
+  },
+  "questions_in_set": 50,
+  "questions_left_out": 0,
+  "overall": {
+    "questions": 50,
+    "recall@5": 0.6,
+    "recall@10": 0.72
+  },
+  "by_category": {
+    "document": {
+      "questions": 27,
+      "recall@5": 0.5556,
+      "recall@10": 0.7407
+    },
+    "slack": {
+      "questions": 9,
+      "recall@5": 0.5556,
+      "recall@10": 0.6667
+    },
+    "two_sources": {
+      "questions": 8,
+      "recall@5": 0.5,
+      "recall@10": 0.5
+    },
+    "changed": {
+      "questions": 6,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    }
+  },
+  "misses": []
+}

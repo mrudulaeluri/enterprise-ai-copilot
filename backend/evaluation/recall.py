@@ -126,14 +126,12 @@ def percentiles(seconds: Sequence[float]) -> dict[str, float]:
     return {"p50": round(cuts[49] * 1000, 1), "p95": round(cuts[94] * 1000, 1)}
 
 
-def measure_time(
-    find: SearchForRole, questions: Sequence[Question], rounds: int = _ROUNDS
-) -> dict[str, float]:
+def measure_time(find: SearchForRole, questions: Sequence[Question]) -> dict[str, float]:
     find(
         questions[0].question, questions[0].role, max(CUTOFFS)
     )  # The first search also loads the model.
     seconds = []
-    for _ in range(rounds):
+    for _ in range(_ROUNDS):
         for question in questions:
             started = time.perf_counter()
             find(question.question, question.role, max(CUTOFFS))

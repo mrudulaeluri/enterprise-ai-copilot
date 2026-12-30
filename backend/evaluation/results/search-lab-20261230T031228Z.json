@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-30T03:12:28+00:00",
+  "commit": {
+    "id": "7b120cf07211824401f35573d20d8f712c413df7",
+    "uncommitted_changes": true
+  },
+  "set": {
+    "name": "tune",
+    "version": 1,
+    "checksum": "4f922ff4de5f425c26308a10b7e8720a662744ea9d7d577c58663bbc7f08774b"
+  },
+  "chunk_tokens": 256,
+  "settings": [
+    {
+      "setting": "current",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "keywords": false,
+      "reranker": null,
+      "candidates": null,
+      "questions": 102,
+      "found_within_5": 56,
+      "found_within_10": 69,
+      "by_category": {
+        "document": [
+          37,
+          57
+        ],
+        "slack": [
+          9,
+          18
+        ],
+        "two_sources": [
+          4,
+          15
+        ],
+        "changed": [
+          6,
+          12
+        ]
+      },
+      "search_milliseconds": {
+        "searches": 102,
+        "p50": 29.0,
+        "p95": 43.5
+      },
+      "missed_at_5": [
+        "SRCH-003",
+        "SRCH-018",
+        "SRCH-031",
+        "SRCH-034",
+        "SRCH-041",
+        "SRCH-042",
+        "SRCH-045",
+        "SRCH-047",
+        "SRCH-054",
+        "SRCH-061",
+        "SRCH-063",
+        "SRCH-066",
+        "SRCH-068",
+        "SRCH-072",
+        "SRCH-073",
+        "SRCH-074",
+        "SRCH-076",
+        "SRCH-080",
+        "SRCH-081",
+        "SRCH-083",
+        "SRCH-086",
+        "SRCH-092",
+        "SRCH-097",
+        "SRCH-101",
+        "SRCH-102",
+        "SRCH-108",
+        "SRCH-109",
+        "SRCH-110",
+        "SRCH-111",
+        "SRCH-113",
+        "SRCH-114",
+        "SRCH-115",
+        "SRCH-116",
+        "SRCH-120",
+        "SRCH-127",
+        "SRCH-129",
+        "SRCH-130",
+        "SRCH-132",
+        "SRCH-133",
+        "SRCH-134",
+        "SRCH-136",
+        "SRCH-140",
+        "SRCH-142",
+        "SRCH-143",
+        "SRCH-145",
+        "SRCH-148"
+      ]
+    },
+    {
+      "setting": "mxbai-20",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "keywords": false,
+      "reranker": "mixedbread-ai/mxbai-rerank-xsmall-v1@b5c6e9da73abc3711f593f705371cdbe9e0fe422",
+      "candidates": 20,
+      "questions": 102,
+      "found_within_5": 69,
+      "found_within_10": 76,
+      "by_category": {
+        "document": [
+          45,
+          57
+        ],
+        "slack": [
+          11,
+          18
+        ],
+        "two_sources": [
+          5,
+          15
+        ],
+        "changed": [
+          8,
+          12
+        ]
+      },
+      "search_milliseconds": {
+        "searches": 102,
+        "p50": 806.6,
+        "p95": 1032.2
+      },
+      "missed_at_5": [
+        "SRCH-003",
+        "SRCH-018",
+        "SRCH-030",
+        "SRCH-031",
+        "SRCH-041",
+        "SRCH-047",
+        "SRCH-054",
+        "SRCH-061",
+        "SRCH-068",
+        "SRCH-074",
+        "SRCH-081",
+        "SRCH-083",
+        "SRCH-086",
+        "SRCH-089",
+        "SRCH-092",
+        "SRCH-097",
+        "SRCH-102",
+        "SRCH-108",
+        "SRCH-111",
+        "SRCH-112",
+        "SRCH-113",
+        "SRCH-114",
+        "SRCH-115",
+        "SRCH-119",
+        "SRCH-129",
+        "SRCH-130",
+        "SRCH-132",
+        "SRCH-133",
+        "SRCH-134",
+        "SRCH-136",
+        "SRCH-142",
+        "SRCH-143",
+        "SRCH-145"
+      ]
+    },
+    {
+      "setting": "mxbai-30",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "keywords": false,
+      "reranker": "mixedbread-ai/mxbai-rerank-xsmall-v1@b5c6e9da73abc3711f593f705371cdbe9e0fe422",
+      "candidates": 30,
+      "questions": 102,
+      "found_within_5": 69,
+      "found_within_10": 78,
+      "by_category": {
+        "document": [
+          44,
+          57
+        ],
+        "slack": [
+          12,
+          18
+        ],
+        "two_sources": [
+          5,
+          15
+        ],
+        "changed": [
+          8,
+          12
+        ]
+      },
+      "search_milliseconds": {
+        "searches": 102,
+        "p50": 1224.9,
+        "p95": 1562.5
+      },
+      "missed_at_5": [
+        "SRCH-003",
+        "SRCH-011",
+        "SRCH-018",
+        "SRCH-030",
+        "SRCH-031",
+        "SRCH-041",
+        "SRCH-047",
+        "SRCH-054",
+        "SRCH-061",
+        "SRCH-068",
+        "SRCH-074",
+        "SRCH-081",
+        "SRCH-083",
+        "SRCH-086",
+        "SRCH-089",
+        "SRCH-097",
+        "SRCH-102",
+        "SRCH-108",
+        "SRCH-111",
+        "SRCH-112",
+        "SRCH-113",
+        "SRCH-114",
+        "SRCH-115",
+        "SRCH-119",
+        "SRCH-120",
+        "SRCH-129",
+        "SRCH-130",
+        "SRCH-132",
+        "SRCH-134",
+        "SRCH-136",
+        "SRCH-142",
+        "SRCH-143",
+        "SRCH-145"
+      ]
+    }
+  ]
+}

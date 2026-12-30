@@ -1,6 +1,7 @@
 """Compares search settings on the side "tune" of the search questions.
 
 Run with: python -m evaluation.search_lab [setting ...]
+The winner, once: python -m evaluation.search_lab --check <setting>
 Delete its databases with: python -m evaluation.search_lab --drop
 
 Each embedding model gets a database of its own next to the real one, with the same tables,
@@ -16,6 +17,7 @@ import argparse
 import json
 import sys
 import tempfile
+import time
 from collections import Counter
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -43,15 +45,13 @@ from evaluation.recall import (
     current_commit,
     describe_set,
     measure,
-    measure_time,
+    percentiles,
 )
 from larkfield.export import export
 
 if TYPE_CHECKING:
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
-SIDE = "tune"
-_ROUNDS = 3
 _DATABASE = "search_lab_"
 CHUNK_TOKENS = 256  # The same for every model, so that all of them search the same chunks.
 _FUSION = 60  # The usual constant of reciprocal rank fusion.
@@ -118,14 +118,16 @@ class Reranker:
             device="cpu",
             max_length=512,
             trust_remote_code=False,
-            model_kwargs={"use_safetensors": True},
+            # Half precision, in which one of the models is stored, is very slow on a CPU.
+            model_kwargs={"use_safetensors": True, "dtype": "float32"},
         )
 
     def order(self, question: str, results: Sequence[SearchResult]) -> list[SearchResult]:
         if not results:
             return []
         pairs = [(question, f"{r.title}\n{r.heading}\n{r.text}") for r in results]
-        scores = self._model.predict(pairs, batch_size=32, show_progress_bar=False)
+        # Sorted by length, so that in small batches one long thread slows down only a few.
+        scores = self._model.predict(pairs, batch_size=4, show_progress_bar=False)
         ranked = sorted(zip(scores, results, strict=True), key=lambda x: (-x[0], x[1].chunk_id))
         return [result for _, result in ranked]
 
@@ -160,6 +162,12 @@ ARCTIC = Model(
     question_prefix=_FOR_SEARCH,
 )
 MARCO = Reranker("cross-encoder/ms-marco-MiniLM-L6-v2", "233902d25c440f23af6f7d6e94d2946bac0bee0a")
+MARCO_4 = Reranker(
+    "cross-encoder/ms-marco-MiniLM-L4-v2", "777b2f369bc1c2f850df8bd367ed1654bda4497b"
+)
+MARCO_2 = Reranker(
+    "cross-encoder/ms-marco-MiniLM-L2-v2", "1b5cd67b15209f24824c50370e0397743aa9b787"
+)
 MXBAI = Reranker("mixedbread-ai/mxbai-rerank-xsmall-v1", "b5c6e9da73abc3711f593f705371cdbe9e0fe422")
 
 
@@ -186,8 +194,18 @@ SETTINGS: dict[str, Setting] = {
     # 3. A reranker
     "marco-20": Setting(reranker=MARCO, candidates=20),
     "marco-30": Setting(reranker=MARCO),
+    "marco4-20": Setting(reranker=MARCO_4, candidates=20),
+    "marco4-30": Setting(reranker=MARCO_4),
+    "marco2-20": Setting(reranker=MARCO_2, candidates=20),
+    "marco2-30": Setting(reranker=MARCO_2),
     "mxbai-20": Setting(reranker=MXBAI, candidates=20),
     "mxbai-30": Setting(reranker=MXBAI),
+    # 4. Combinations
+    "arctic-marco4-20": Setting(ARCTIC, reranker=MARCO_4, candidates=20),
+    "arctic-marco-20": Setting(ARCTIC, reranker=MARCO, candidates=20),
+    "arctic-mxbai-20": Setting(ARCTIC, reranker=MXBAI, candidates=20),
+    "arctic-keywords": Setting(ARCTIC, keywords=True),
+    "arctic-keywords-marco4-20": Setting(ARCTIC, True, True, MARCO_4, 20),
 }
 
 MAY_READ = "c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)"
@@ -294,15 +312,21 @@ def connect_as_app(settings: MigrationSettings) -> Iterator[Connection]:
         yield connection
 
 
-def run(sets: QuestionSets, name: str) -> dict[str, Any]:
+def run(sets: QuestionSets, name: str, side: str) -> dict[str, Any]:
     setting = SETTINGS[name]
     with connect_as_app(prepare(sets, setting.model)) as connection:
+        seconds: list[float] = []
 
         def find(question: str, role: str, k: int) -> list[SearchResult]:
-            return search(connection, setting, question, role, k)
+            started = time.perf_counter()
+            results = search(connection, setting, question, role, k)
+            seconds.append(time.perf_counter() - started)
+            return results
 
-        outcomes = measure(sets, SIDE, find)
-        timing = measure_time(find, counted_questions(sets, SIDE), _ROUNDS)
+        for question in counted_questions(sets, side)[:5]:  # Loads the models.
+            find(question.question, question.role, 10)
+        seconds.clear()
+        outcomes = measure(sets, side, find)
     return {
         "setting": name,
         "embedding_model": setting.model.model if setting.vectors else None,
@@ -318,8 +342,11 @@ def run(sets: QuestionSets, name: str) -> dict[str, Any]:
             category: [sum(o.found_within(5) for o in group), len(group)]
             for category, group in _groups(outcomes).items()
         },
-        "search_milliseconds": timing,
-        "missed_at_5": [o.question.id for o in outcomes if not o.found_within(5)],
+        "search_milliseconds": {"searches": len(seconds), **percentiles(seconds)},
+        # The misses on the side "check" stay hidden, so that nobody tunes to them.
+        "missed_at_5": [
+            o.question.id for o in outcomes if side == "tune" and not o.found_within(5)
+        ],
     }
 
 
@@ -330,7 +357,9 @@ def _groups(outcomes: Sequence[Outcome]) -> dict[str, list[Outcome]]:
     return groups
 
 
-def print_result(sets: QuestionSets, result: dict[str, Any], current: dict[str, Any]) -> None:
+def print_result(
+    sets: QuestionSets, side: str, result: dict[str, Any], current: dict[str, Any]
+) -> None:
     timing, total = result["search_milliseconds"], result["questions"]
     print(
         f"{result['setting']:<22} @5 {result['found_within_5']:>3}/{total}  "
@@ -338,11 +367,13 @@ def print_result(sets: QuestionSets, result: dict[str, Any], current: dict[str, 
         + ", ".join(f"{c} {n}/{of}" for c, (n, of) in result["by_category"].items())
     )
     questions = {q.id: q for q in sets.questions["search"]}
+    if side == "check":
+        return
     before, now = set(current["missed_at_5"]), set(result["missed_at_5"])
     for title, ids in (("fixed", before - now), ("broke", now - before)):
         counts = Counter(questions[name].category for name in ids)
         listed = ", ".join(f"{n} {category}" for category, n in sorted(counts.items()))
-        print(f"    {title} {len(ids)}: {listed} {' '.join(sorted(ids))}")
+        print(f"    {title} {len(ids)}: {listed} {' '.join(sorted(ids))}", flush=True)
 
 
 def drop() -> None:
@@ -355,25 +386,28 @@ def drop() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.search_lab")
     parser.add_argument("settings", nargs="*", metavar="setting", help=", ".join(SETTINGS))
+    parser.add_argument("--check", metavar="setting", help="ask the check questions, only once")
     parser.add_argument("--drop", action="store_true", help="delete the databases of the lab")
     arguments = parser.parse_args()
     if arguments.drop:
         drop()
         return 0
-    if unknown := set(arguments.settings) - SETTINGS.keys():
+    side = "check" if arguments.check else "tune"
+    names = [arguments.check] if arguments.check else arguments.settings or list(SETTINGS)
+    if unknown := set(names) - SETTINGS.keys():
         print(f"unknown settings: {', '.join(sorted(unknown))}")
         return 2
     sets = load_question_sets()
     now = datetime.now(UTC)
     results = []
     # The current search always runs too, for a comparison under the same load.
-    for name in dict.fromkeys(["current", *(arguments.settings or SETTINGS)]):
-        results.append(run(sets, name))
-        print_result(sets, results[-1], results[0])
+    for name in dict.fromkeys(["current", *names]):
+        results.append(run(sets, name, side))
+        print_result(sets, side, results[-1], results[0])
     report = {
         "date": now.isoformat(timespec="seconds"),
         "commit": current_commit(),
-        "set": describe_set(sets, SIDE),
+        "set": describe_set(sets, side),
         "chunk_tokens": CHUNK_TOKENS,
         "settings": results,
     }
