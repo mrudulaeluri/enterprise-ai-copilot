@@ -40,7 +40,8 @@ internal cost is one column of an order, so the support role sees an order witho
 ## How a search is limited
 
 Every document and every channel has a label, which stands for its sharing settings in the
-source. Ingest stores the label with the document and with each of its chunks. The database
+source. In Google Drive, the label comes from the top folder that a file is in, see
+[drive.md](drive.md#how-labels-work). Ingest stores the label with the document and with each of its chunks. The database
 refuses a chunk whose label differs from that of its document. A source with a missing or
 unknown label is left out and reported, and an earlier version of it is removed.
 
@@ -83,7 +84,11 @@ open.
   `kb.label_readers` in one transaction, and removes what is no longer in the file.
   `copilot_app` can read that table but not write to it.
 - **A label:** it changes in the source, and `make ingest` updates the document and its chunks in
-  one transaction. The embeddings stay as they are.
+  one transaction. The embeddings stay as they are. In the live copy of Google Drive, moving a file
+  to another top folder does it, and `make sync` notices it on its own.
+
+The sync also uses the label `withheld`, for a document that nobody may find for the moment. It is not
+in `permissions.yaml`, so no role can read it and both locks hide the row.
 
 ## What it changes
 
