@@ -11,8 +11,9 @@ content by the asker's role before any text reaches the model.
 The assistant itself is not built yet. The repository currently contains a FastAPI
 service with two health endpoints, a PostgreSQL database with the pgvector extension, a
 search index that only returns what the asker's role may read, a first version of answers with
-sources that only the command line can use, a sync that keeps a live copy of a Google Drive folder,
-synthetic data for Larkfield, and the project's quality checks. The permission rules for order data are not enforced yet.
+sources that only the command line can use, a sync that keeps a live copy of a Google Drive
+folder, synthetic data for Larkfield, and the project's quality checks. The permission rules for
+order data are not enforced yet.
 
 ## Getting started
 

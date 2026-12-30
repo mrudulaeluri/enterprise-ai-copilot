@@ -126,7 +126,6 @@ are when Drive says it happened, when the sync noticed it, and when it took effe
 empty if only the complete comparison found the change, because Drive then gives no time. If a
 folder changed, its files get the time of the folder.
 
-
 ## What Google really reports
 
 The documentation does not say whether the files in a moved or deleted folder are reported one by
