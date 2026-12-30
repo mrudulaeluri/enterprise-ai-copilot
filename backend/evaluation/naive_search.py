@@ -29,7 +29,7 @@ def search_everything(
     """The k closest chunks, the closest first. Compares the question with every chunk."""
     if k < 1:
         raise ValueError("k must be at least 1")
-    [vector] = embedder.embed([question])
+    vector = embedder.embed_question(question)
     with connection.cursor(row_factory=class_row(SearchResult)) as cursor:
         values = {"question": str(vector), "model": embedder.model, "k": k}
         return cursor.execute(_SEARCH, values).fetchall()

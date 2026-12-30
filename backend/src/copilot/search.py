@@ -17,7 +17,7 @@ from psycopg.rows import class_row
 
 from copilot.config import Settings
 from copilot.database import DatabasePool, create_pool
-from copilot.embeddings import Embedder, MiniLmEmbedder
+from copilot.embeddings import E5Embedder, Embedder
 from copilot.permissions import Permissions, UnknownRoleError, load_permissions
 
 # Lock 2 reads this setting. "true" limits it to the current transaction, so the next user of
@@ -68,7 +68,7 @@ async def search(
     if k < 1:
         raise ValueError("k must be at least 1")
     _permissions().require_role(role)
-    [vector] = await asyncio.to_thread(embedder.embed, [question])
+    vector = await asyncio.to_thread(embedder.embed_question, question)
     values = {"question": str(vector), "model": embedder.model, "role": role, "k": k}
     async with pool.connection() as connection, connection.transaction():
         await connection.execute(_SET_ROLE, (role,))
@@ -84,7 +84,7 @@ def _permissions() -> Permissions:
 
 async def _search_once(role: str, question: str, k: int) -> list[SearchResult]:
     async with create_pool(Settings()) as pool:
-        return await search(pool, MiniLmEmbedder(), question, role=role, k=k)
+        return await search(pool, E5Embedder(), question, role=role, k=k)
 
 
 def main() -> int:

@@ -1,4 +1,4 @@
-"""Keeps the golden set and the leak attempts from changing unnoticed.
+"""Keeps the golden set, the leak attempts and both sets for search from changing unnoticed.
 
 frozen.yaml holds a version and a checksum for each. The checksum covers the questions,
 the expected answers and the correct sources, so a change to a fact or a document that
@@ -36,6 +36,8 @@ class FrozenSet(_Record):
 class Frozen(_Record):
     golden: FrozenSet
     leaks: FrozenSet
+    search: FrozenSet
+    final: FrozenSet
 
     @classmethod
     def load(cls, root: Traversable) -> Self:
@@ -45,10 +47,12 @@ class Frozen(_Record):
 
 
 def checksums(sets: QuestionSets) -> dict[str, str]:
-    """One checksum for the golden set and one for the leak attempts."""
+    """One checksum for each frozen set."""
     return {
         "golden": checksum_of_questions(sets, "golden"),
         "leaks": checksum_of_leaks(sets, "leaks"),
+        "search": checksum_of_questions(sets, "search"),
+        "final": _checksum([question.model_dump(mode="json") for question in sets.final]),
     }
 
 

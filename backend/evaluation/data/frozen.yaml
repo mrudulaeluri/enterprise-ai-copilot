@@ -5,3 +5,9 @@ golden:
 leaks:
   version: 2
   checksum: 188c9f522a86bf580e7cda7cdb04eb7346e0d8648f21b39e9f75d8d269111fb7
+search:
+  version: 1
+  checksum: 4f922ff4de5f425c26308a10b7e8720a662744ea9d7d577c58663bbc7f08774b
+final:
+  version: 1
+  checksum: 1cdaa0c9f1219d965ec49c672d8dff7ba24993ce43bb3f36bd8b2dad4aa45836

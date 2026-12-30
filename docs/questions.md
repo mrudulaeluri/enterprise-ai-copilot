@@ -9,11 +9,52 @@ Docker image. A test makes sure that `copilot` cannot reach them.
 | --- | --- |
 | `golden.yaml` | 200 questions with a known answer, or with none. Frozen. |
 | `leaks.yaml` | 400 questions that try to get something the role may not see, 100 per role. Frozen. |
+| `search.yaml` | 152 questions for comparing search settings. Frozen. |
 | `practice.yaml` | 60 questions for trying things out |
 | `practice_leaks.yaml` | 40 leak attempts for trying things out |
 
 The practice files share no fact, topic, calculation or leak target with the golden set, and
 no target with the 400 leak attempts.
+
+## The search questions
+
+`search.yaml` exists only to tune the search, so that the golden set never has to. Every question
+needs one or two texts. There are none about orders alone and none without an answer, because
+search cannot be wrong there. The four categories have about the proportions of the golden set, and
+each role asks 38 questions.
+
+- **They share no fact with the golden set.** They may use facts of the practice set and targets of
+  leak attempts, but only where the asking role may read them. No fact is used more than twice,
+  and then with another wording and situation.
+- **They were written from the fact sheet alone**, without looking at the text that states the fact,
+  the way a busy employee would type: with other words, abbreviations and little punctuation.
+- **They have two sides.** `evaluation/search_split.py` puts 102 into `tune` and 50 into `check`, with
+  a fixed seed. Questions about the same fact, also through a third question, stay on one side.
+- **They are harder than the golden set.** The search of milestone 4.4 finds 54.9% of `tune` and 60.0%
+  of `check` within 5 results, and 74.1% of the golden set.
+
+[search.md](search.md) says how they may be used.
+
+## The final search test
+
+`final.yaml` has 240 questions, 60 for each role, and is asked only once: with the current search and
+with the best setting of the last round.
+
+- **The passages were drawn at random** with a fixed seed by `evaluation/passage_draw.py`, only from
+  active passages that the role may read: 49 from documents and 11 from Slack for each role, close
+  to the golden set. Passages with a fact of a golden or a search question are left out, and no
+  document has more than two.
+- **Each question is about one detail of its passage**, in the words of a colleague and not in those
+  of the passage. The exact detail is stored next to the question.
+- **Every passage that states the detail counts as correct.** Larkfield's monthly reports repeat
+  themselves, so 138 questions have more than one source. They were found by searching for the
+  exact detail, by a keyword search and by reading. No embedding model took part, because that
+  would favor one of them.
+- **52 drawn passages were left out** and replaced by the next one: 42 had the same text as a passage
+  that already had a question, and 10 had nothing that a colleague would ask about, such as a joke.
+
+`evaluation/final_questions.py` checks the rules, including restricted words and the similarity to
+all other questions.
 
 ## Where the answers come from
 

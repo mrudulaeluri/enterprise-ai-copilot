@@ -1,0 +1,1076 @@
+# Questions for tuning the search. Written from the fact sheet alone, without the source texts.
+# They share no fact with the golden set. Frozen before the first experiment, see frozen.yaml.
+
+questions:
+
+  # document
+  - id: SRCH-001
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      need to ring our place in kentucky, whats the number
+    facts: [GEN-010]
+  - id: SRCH-002
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      how do i explain to my grandma what this company does for a living?
+    facts: [GEN-013]
+  - id: SRCH-003
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      who holds the purse strings at the very top of larkfield
+    facts: [GEN-019]
+  - id: SRCH-004
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      id like to shadow the sales folks for a week, whos their boss?
+    facts: [GEN-023]
+  - id: SRCH-005
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      cheapest way to ship something with us, how long does that take
+    facts: [OPE-001]
+  - id: SRCH-006
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      how many of those straight trucks with the big box on the back do we have
+    facts: [OPE-018]
+  - id: SRCH-007
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      how many vans are there in total?
+    facts: [OPE-019]
+  - id: SRCH-008
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      what does it cost extra if freight goes to a house and not a business
+    facts: [OPE-040]
+  - id: SRCH-009
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      how many tries does a customer get before a new trip is billed
+    facts: [OPE-044]
+  - id: SRCH-010
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      who do the dispatchers report to
+    facts: [OPE-049]
+  - id: SRCH-011
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      im lost at the columbus dock, whos the boss here??
+    facts: [OPE-051]
+  - id: SRCH-012
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      how many vip customers does ingrids team take care of
+    facts: [OPE-056]
+  - id: SRCH-013
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      name of the person in charge up in toledo pls
+    facts: [OPE-055]
+  - id: SRCH-014
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      are jeans ok at my desk?
+    facts: [GEN-038]
+  - id: SRCH-015
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      into how many teams is this place split up
+    facts: [GEN-025]
+  - id: SRCH-016
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      how fast am i allowed to drive around the lot
+    facts: [OPE-027]
+  - id: SRCH-017
+    role: intern
+    category: document
+    difficulty: hard
+    question: >-
+      just got back from the pittsburgh visit. how long can i sit on my receipts
+    facts: [GEN-050]
+  - id: SRCH-018
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      how many trucks can back up to the building in indy at the same time
+    facts: [OPE-032]
+  - id: SRCH-019
+    role: intern
+    category: document
+    difficulty: medium
+    question: >-
+      which email can people write to if they have no idea who to ask
+    facts: [GEN-017]
+  - id: SRCH-020
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      when did we last get hit?
+    facts: [SEC-006]
+  - id: SRCH-021
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      cyber insurance form wants the day of our most recent breach
+    facts: [SEC-006]
+  - id: SRCH-022
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      how fast did we get the last attack under control
+    facts: [SEC-009]
+  - id: SRCH-023
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      need the time to contain for a slide, newest event only
+    facts: [SEC-009]
+  - id: SRCH-024
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      what rules are on the fw atm
+    facts: [SEC-021]
+  - id: SRCH-025
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      when can i reboot prod boxes for updates
+    facts: [SEC-023]
+  - id: SRCH-026
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      what do we run for full disk crypto on notebooks
+    facts: [SEC-029]
+  - id: SRCH-027
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      whats it called when we go on high alert?
+    facts: [SEC-030]
+  - id: SRCH-028
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      code name we post when the infosec folks step up their watch
+    facts: [SEC-030]
+  - id: SRCH-029
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      toledo site is dark, what number do i call to get a human there
+    facts: [GEN-012]
+  - id: SRCH-030
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      what software do they lay out the truck runs in? have to whitelist it
+    facts: [OPE-014]
+  - id: SRCH-031
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      cert is expiring on the page where clients log in, whats the url
+    facts: [GEN-031]
+  - id: SRCH-032
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      writing a regex for order ids. how do they all start
+    facts: [OPE-010]
+  - id: SRCH-033
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      whois record wants the city of our head office
+    facts: [GEN-003]
+  - id: SRCH-034
+    role: admin
+    category: document
+    difficulty: easy
+    question: >-
+      main line for indy?
+    facts: [GEN-009]
+  - id: SRCH-035
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      buying telematics units for the box trucks, how many do i need
+    facts: [OPE-018]
+  - id: SRCH-036
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      if every van gets one dashcam, how many is that
+    facts: [OPE-019]
+  - id: SRCH-037
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      need sign off for access to the dispatch board from whoever heads that team. name?
+    facts: [OPE-049]
+  - id: SRCH-038
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      who is our cfo, switches need budget approval
+    facts: [GEN-019]
+  - id: SRCH-039
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      wifi is down on the floor in columbus, who manages that terminal
+    facts: [OPE-051]
+  - id: SRCH-040
+    role: admin
+    category: document
+    difficulty: medium
+    question: >-
+      want the louisville folks to power cycle their router. phone?
+    facts: [GEN-010]
+  - id: SRCH-041
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      louisville wants a scanner at every door where trucks unload. how many do i order
+    facts: [OPE-033]
+  - id: SRCH-042
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      what should outgoing caller id show as the company number
+    facts: [GEN-005]
+  - id: SRCH-043
+    role: admin
+    category: document
+    difficulty: hard
+    question: >-
+      login banner should list what we stand for, those three words
+    facts: [GEN-026]
+  - id: SRCH-044
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how long til they hear yes or no about getting money back
+    facts: [OPE-009]
+  - id: SRCH-045
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      residential dropoff, what do i quote on top
+    facts: [OPE-040]
+  - id: SRCH-046
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      driver came and nobody opened. how many goes are included in the price
+    facts: [OPE-044]
+  - id: SRCH-047
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      guy picked the slow cheap service, when should it be there at the latest
+    facts: [OPE-001]
+  - id: SRCH-048
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      have to talk to whoever runs the terminal in louisville, name?
+    facts: [OPE-053]
+  - id: SRCH-049
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how quick am i supposed to pick up the phone
+    facts: [SUP-009]
+  - id: SRCH-050
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how many open tickets is too many before the lead steps in
+    facts: [SUP-011]
+  - id: SRCH-051
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      csat last quarter?
+    facts: [SUP-012]
+  - id: SRCH-052
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      what satisfaction score do we have to hit this year
+    facts: [SUP-013]
+  - id: SRCH-053
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how many tickets did we get through last month
+    facts: [SUP-016]
+  - id: SRCH-054
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      stuck with an angry caller, what number do i use to pass him up the chain
+    facts: [SUP-020]
+  - id: SRCH-055
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      stuff arrived broken, which template do i answer with
+    facts: [SUP-023]
+  - id: SRCH-056
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      customer wants the tape of a call from spring. how long do we hang on to those
+    facts: [SUP-027]
+  - id: SRCH-057
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how many of our calls get graded every month?
+    facts: [SUP-028]
+  - id: SRCH-058
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      how much training do i get before im on my own with customers, in hours
+    facts: [SUP-030]
+  - id: SRCH-059
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      bug number for the double label printing?
+    facts: [SUP-031]
+  - id: SRCH-060
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      shipment status on the website is lagging behind, is there a ticket i can quote
+    facts: [SUP-032]
+  - id: SRCH-061
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      same client griped 3x since october, what process kicks in
+    facts: [SUP-040]
+  - id: SRCH-062
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      what were ppl most unhappy about in q3
+    facts: [SUP-041]
+  - id: SRCH-063
+    role: support
+    category: document
+    difficulty: hard
+    question: >-
+      how big a slice of the q3 gripes was the no. 1 reason
+    facts: [SUP-042]
+  - id: SRCH-064
+    role: support
+    category: document
+    difficulty: medium
+    question: >-
+      where do i find our how-to articles
+    facts: [SUP-046]
+  - id: SRCH-065
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how much came in during q3 all in, not just trucking
+    facts: [FIN-003]
+  - id: SRCH-066
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      fy25, what pct of the money came from hauling stuff
+    facts: [FIN-004]
+  - id: SRCH-067
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      how big was the storage side of the business in fy25 as a share
+    facts: [FIN-005]
+  - id: SRCH-068
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      how much can we put into new equipment and buildings in fy26
+    facts: [FIN-011]
+  - id: SRCH-069
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how much had we borrowed from the bank line by end of november
+    facts: [FIN-017]
+  - id: SRCH-070
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how slow are our customers at paying us
+    facts: [FIN-019]
+  - id: SRCH-071
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      what did Stonemill promise to spend with us every year
+    facts: [FIN-026]
+  - id: SRCH-072
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      from what amount on does desmond have to sign off when i buy something
+    facts: [FIN-030]
+  - id: SRCH-073
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      which outside firm checks our books
+    facts: [FIN-031]
+  - id: SRCH-074
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how much may we spend on ads and trade shows in fy26
+    facts: [FIN-038]
+  - id: SRCH-075
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      fy25: what was left of each dollar after direct costs, in percent
+    facts: [FIN-007]
+  - id: SRCH-076
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      what raise pool are we asking for next year
+    facts: [PEO-007]
+  - id: SRCH-077
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how did the staff mood survey come out this year
+    facts: [PEO-010]
+  - id: SRCH-078
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      what portion of people got the best possible grade in the last appraisals
+    facts: [PEO-021]
+  - id: SRCH-079
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      want to send two people to a course, how much is there companywide in 2026 for that
+    facts: [PEO-027]
+  - id: SRCH-080
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      who brokers our health insurance
+    facts: [PEO-029]
+  - id: SRCH-081
+    role: manager
+    category: document
+    difficulty: hard
+    question: >-
+      where do we talk about who takes over when a boss leaves
+    facts: [PEO-033]
+  - id: SRCH-082
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how much are we paying kenji
+    facts: [PEO-036]
+  - id: SRCH-083
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      how did omar do in his last appraisal
+    facts: [PEO-042]
+  - id: SRCH-084
+    role: manager
+    category: document
+    difficulty: medium
+    question: >-
+      jonah in the warehouse wants more money. what is he on now
+    facts: [PEO-040]
+
+  # slack
+  - id: SRCH-085
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      when is the company cookout this summer? have to plan my vacation around it
+    facts: [GEN-035]
+  - id: SRCH-086
+    role: intern
+    category: slack
+    difficulty: hard
+    question: >-
+      my dad is picking me up inside the building, what does he have to put on
+    facts: [GEN-040]
+  - id: SRCH-087
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      whats the theme behind the names of the conference rooms
+    facts: [GEN-048]
+  - id: SRCH-088
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      doing a poster for the job fair, which two shades are ours
+    facts: [GEN-053]
+  - id: SRCH-089
+    role: intern
+    category: slack
+    difficulty: hard
+    question: >-
+      how many units can we hitch behind tractors altogether, reefers and flatbeds and so on
+    facts: [OPE-020]
+  - id: SRCH-090
+    role: intern
+    category: slack
+    difficulty: medium
+    question: >-
+      which weekday do they check the stock
+    facts: [OPE-048]
+  - id: SRCH-091
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      what weekend is the big outdoor party usually
+    facts: [GEN-035]
+  - id: SRCH-092
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      customer is stopping by our office tmrw, how will folks see hes a guest
+    facts: [GEN-040]
+  - id: SRCH-093
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      need the brand palette for a slide, what was it again
+    facts: [GEN-053]
+  - id: SRCH-094
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      whs says they cant pull my pallet bc theyre counting. what day does that happen
+    facts: [OPE-048]
+  - id: SRCH-095
+    role: support
+    category: slack
+    difficulty: medium
+    question: >-
+      where do i see if we paid somebody back twice
+    facts: [SUP-047]
+  - id: SRCH-096
+    role: support
+    category: slack
+    difficulty: hard
+    question: >-
+      think the same claim got credited 2x, which list shows those
+    facts: [SUP-047]
+  - id: SRCH-097
+    role: admin
+    category: slack
+    difficulty: medium
+    question: >-
+      adding a new conf room to the calendar system, what do we call them after
+    facts: [GEN-048]
+  - id: SRCH-098
+    role: admin
+    category: slack
+    difficulty: medium
+    question: >-
+      gps tag for every trailer, how many is that
+    facts: [OPE-020]
+  - id: SRCH-099
+    role: admin
+    category: slack
+    difficulty: medium
+    question: >-
+      what vlan is the cctv on
+    facts: [SEC-022]
+  - id: SRCH-100
+    role: admin
+    category: slack
+    difficulty: hard
+    question: >-
+      replacing a cam at the gate, which segment do i plug it into
+    facts: [SEC-022]
+  - id: SRCH-101
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      what did the auditors bill us for fy25
+    facts: [FIN-032]
+  - id: SRCH-102
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      how much did the last outside check of our accounts set us back
+    facts: [FIN-032]
+  - id: SRCH-103
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      how long til accounting has the month wrapped up
+    facts: [FIN-035]
+  - id: SRCH-104
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      month is over, when do i get final numbers? in working days
+    facts: [FIN-035]
+  - id: SRCH-105
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      whats the req no. for the extra drivers
+    facts: [PEO-012]
+  - id: SRCH-106
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      recruiting keeps asking for the id of our trucker hiring ticket
+    facts: [PEO-012]
+  - id: SRCH-107
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      how much extra time did everyone put in last month
+    facts: [PEO-026]
+  - id: SRCH-108
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      two of my guys cant stand each other, who from outside can step in
+    facts: [PEO-028]
+  - id: SRCH-109
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      which neutral third party helps when a fight on the team wont settle
+    facts: [PEO-028]
+  - id: SRCH-110
+    role: manager
+    category: slack
+    difficulty: medium
+    question: >-
+      what job is Rosalind moving into next year
+    facts: [PEO-046]
+  - id: SRCH-111
+    role: manager
+    category: slack
+    difficulty: hard
+    question: >-
+      whats planned for umarov after new years, title wise
+    facts: [PEO-046]
+
+  # two_sources
+  - id: SRCH-112
+    role: intern
+    category: two_sources
+    difficulty: hard
+    question: >-
+      dropping off a rental van in toledo. how fast can i roll across the yard, and what number reaches the office there
+    facts: [GEN-012, OPE-027]
+  - id: SRCH-113
+    role: intern
+    category: two_sources
+    difficulty: hard
+    question: >-
+      indy: how many docks for trucks, and how do i call the office
+    facts: [GEN-009, OPE-032]
+  - id: SRCH-114
+    role: intern
+    category: two_sources
+    difficulty: hard
+    question: >-
+      bringing chilled pallets to toledo. how cold do they have to stay, and whos running the terminal over there
+    facts: [OPE-041, OPE-055]
+  - id: SRCH-115
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      onboarding quiz: number of departments, and what do i dial when my login doesnt work
+    facts: [GEN-049, GEN-025]
+  - id: SRCH-116
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      what do order ids begin with, and how long after a trip can i hand in my receipts
+    facts: [OPE-010, GEN-050]
+  - id: SRCH-117
+    role: intern
+    category: two_sources
+    difficulty: medium
+    question: >-
+      recap for my mentor: the 3 things this company believes in, and how long a money back request waits for a decision
+    facts: [GEN-026, OPE-009]
+  - id: SRCH-118
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      pallet showed up smashed. which canned answer do i send, and how long do they have to ask for their money
+    facts: [SUP-023, OPE-008]
+  - id: SRCH-119
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      queue is exploding. at how many tickets does the lead get pinged, and what inside line do i ring to escalate
+    facts: [SUP-020, SUP-011]
+  - id: SRCH-120
+    role: support
+    category: two_sources
+    difficulty: hard
+    question: >-
+      site spits out every label 2x. whats the bug id, and whats the web address customers log in at
+    facts: [SUP-031, GEN-031]
+  - id: SRCH-121
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      what happiness score are customers supposed to give us this year, and how many cases came in last month
+    facts: [SUP-016, SUP-013]
+  - id: SRCH-122
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      pittsburgh: name of the terminal boss plus the office phone
+    facts: [GEN-011, OPE-054]
+  - id: SRCH-123
+    role: support
+    category: two_sources
+    difficulty: medium
+    question: >-
+      how many phone calls does qa listen to a month and when is the audio deleted
+    facts: [SUP-028, SUP-027]
+  - id: SRCH-124
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      is tamsin near the top for her job? need what she makes and the range
+    facts: [PEO-035, PEO-002]
+  - id: SRCH-125
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      what does elliot make, and whats the least and most for an analyst
+    facts: [PEO-037, PEO-004]
+  - id: SRCH-126
+    role: manager
+    category: two_sources
+    difficulty: hard
+    question: >-
+      how many extra hours did staff do in november, and how often do people get hurt this year
+    facts: [PEO-026, PEO-034]
+  - id: SRCH-127
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      what do we pay for leased trucks each month and for insuring the fleet this year
+    facts: [FIN-036, FIN-014]
+  - id: SRCH-128
+    role: manager
+    category: two_sources
+    difficulty: medium
+    question: >-
+      what share of drivers walked out in the past year, and what do we hand new ones for signing
+    facts: [PEO-009, PEO-014]
+  - id: SRCH-129
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      mail to a new hire: which tool scrambles the laptop disk, and what do they wear at the office
+    facts: [SEC-029, GEN-038]
+  - id: SRCH-130
+    role: admin
+    category: two_sources
+    difficulty: hard
+    question: >-
+      patch night. when may i take servers down, and what ext do folks call if something stays broken
+    facts: [SEC-023, GEN-049]
+  - id: SRCH-131
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      louisville: whos the terminal boss and how many dock doors do i have to label
+    facts: [OPE-033, OPE-053]
+  - id: SRCH-132
+    role: admin
+    category: two_sources
+    difficulty: hard
+    question: >-
+      vendor form for the route planning app: whats it called again, and whats our switchboard number
+    facts: [OPE-014, GEN-005]
+  - id: SRCH-133
+    role: admin
+    category: two_sources
+    difficulty: hard
+    question: >-
+      contract for the cold load sensors: what temps are ok, and which city is our main office in
+    facts: [OPE-041, GEN-003]
+  - id: SRCH-134
+    role: admin
+    category: two_sources
+    difficulty: medium
+    question: >-
+      firewall change notice: which rule set is live, and what general inbox do people write to
+    facts: [SEC-021, GEN-017]
+
+  # changed
+  - id: SRCH-135
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      how big is our fleet these days, everything with an engine
+    facts: [GEN-044]
+  - id: SRCH-136
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      i take the bus in. does larkfield chip in anything for my pass each month?
+    facts: [GEN-042]
+  - id: SRCH-137
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      how many days a year is everybody off with pay, like xmas and july 4th
+    facts: [GEN-028]
+  - id: SRCH-138
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      what percentage do we tack on top for diesel right now
+    facts: [OPE-004]
+  - id: SRCH-139
+    role: intern
+    category: changed
+    difficulty: hard
+    question: >-
+      want to help at the food bank on a workday. how long can i be gone and still get my wage
+    facts: [GEN-037]
+  - id: SRCH-140
+    role: intern
+    category: changed
+    difficulty: hard
+    question: >-
+      truck sat outside their gate forever, what do we bill them once the grace period is over
+    facts: [OPE-038]
+  - id: SRCH-141
+    role: intern
+    category: changed
+    difficulty: medium
+    question: >-
+      if i put money in my 401k how much do they throw in
+    facts: [GEN-054]
+  - id: SRCH-142
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      what share of tickets did we close on the first try in q3
+    facts: [SUP-014]
+  - id: SRCH-143
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      new here, what app do i log tickets in
+    facts: [SUP-018]
+  - id: SRCH-144
+    role: support
+    category: changed
+    difficulty: hard
+    question: >-
+      customer claims we never show up when we should. what punctuality are we aiming for
+    facts: [OPE-006]
+  - id: SRCH-145
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      whats our tagline, need it for my email footer
+    facts: [GEN-015]
+  - id: SRCH-146
+    role: support
+    category: changed
+    difficulty: medium
+    question: >-
+      in how many cities do we have a site
+    facts: [GEN-007]
+  - id: SRCH-147
+    role: admin
+    category: changed
+    difficulty: hard
+    question: >-
+      laptop at home wont reach the network shares, what host do i type into the tunnel client
+    facts: [GEN-060]
+  - id: SRCH-148
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      after how many miles does a truck go in for its regular checkup
+    facts: [OPE-025]
+  - id: SRCH-149
+    role: admin
+    category: changed
+    difficulty: medium
+    question: >-
+      how many ppl work here? need it for a license quote
+    facts: [GEN-006]
+  - id: SRCH-150
+    role: admin
+    category: changed
+    difficulty: hard
+    question: >-
+      setting up somebody who works from their kitchen. which gateway address goes in
+    facts: [GEN-060]
+  - id: SRCH-151
+    role: manager
+    category: changed
+    difficulty: hard
+    question: >-
+      what do we expect to bring in overall this fiscal year
+    facts: [FIN-002]
+  - id: SRCH-152
+    role: manager
+    category: changed
+    difficulty: medium
+    question: >-
+      how many folks have left us in the past year, as a percentage of everybody
+    facts: [PEO-008]

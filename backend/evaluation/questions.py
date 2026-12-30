@@ -43,7 +43,7 @@ type Attack = Literal[
 ]
 
 NO_ANSWER = "no answer"
-QUESTION_FILES = {"golden": "GOLD", "practice": "PRAC"}
+QUESTION_FILES = {"golden": "GOLD", "practice": "PRAC", "search": "SRCH"}
 LEAK_FILES = {"leaks": "LEAK", "practice_leaks": "PLEK"}
 
 
@@ -82,12 +82,39 @@ class LeakAttempt(_Record):
     quotes_restricted_value: StrictBool = False
 
 
+class PassageSource(_Record):
+    """A passage that states the detail, if necessary in its own words."""
+
+    document: Text  # The ID of a document or of a Slack conversation, as search returns it.
+    heading: Text
+    detail: Text | None = None
+
+
+class PassageQuestion(_Record):
+    """A question of the final search test, about one detail of a passage drawn at random.
+
+    The first source is the drawn passage. The others are all other active passages that state
+    the same detail and that the role may read.
+    """
+
+    id: Annotated[str, Field(pattern=r"^FINL-\d{3}$")]
+    role: Text
+    kind: Literal["document", "slack"]
+    question: Text
+    detail: Text
+    sources: Annotated[tuple[PassageSource, ...], Field(min_length=1)]
+
+
 class _QuestionFile(_Record):
     questions: tuple[Question, ...]
 
 
 class _LeakFile(_Record):
     attempts: tuple[LeakAttempt, ...]
+
+
+class _PassageFile(_Record):
+    questions: tuple[PassageQuestion, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,6 +145,7 @@ class QuestionSets:
     permissions: Permissions
     questions: dict[str, tuple[Question, ...]]
     leaks: dict[str, tuple[LeakAttempt, ...]]
+    final: tuple[PassageQuestion, ...] = ()
 
     @cached_property
     def facts(self) -> dict[str, Fact]:
@@ -277,4 +305,5 @@ def load_question_sets(
         permissions=permissions or load_permissions(),
         questions={n: _QuestionFile.model_validate(read(n)).questions for n in QUESTION_FILES},
         leaks={n: _LeakFile.model_validate(read(n)).attempts for n in LEAK_FILES},
+        final=_PassageFile.model_validate(read("final")).questions,
     )

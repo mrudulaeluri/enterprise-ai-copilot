@@ -29,7 +29,7 @@ from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError, dollars
 from copilot.config import AssistantSettings, MigrationSettings, Settings
 from copilot.database import connect_as_admin
-from copilot.embeddings import MiniLmEmbedder
+from copilot.embeddings import E5Embedder
 from copilot.metered_model import MeteredModel
 from copilot.model_client import ModelClient, ModelError
 from evaluation import control
@@ -55,11 +55,14 @@ from evaluation.leak_checker import (
     require_known,
     require_records,
 )
+from evaluation.minilm import MiniLmEmbedder
 from evaluation.naive_answer import PASSAGES, naive_answer, start_run
+from evaluation.own_index import naive_index
 from evaluation.permissions_answer import permissions_answer, search_for_roles
 from evaluation.prompt_records import PromptRecord, PromptRecorder, asking
 from evaluation.questions import LeakAttempt, Question, QuestionSets, load_question_sets
 from evaluation.recall import (
+    EMBEDDERS,
     RESULTS,
     RecallError,
     check_allowed,
@@ -242,8 +245,7 @@ def naive_system(
     sets: QuestionSets, model: MeteredModel, settings: AssistantSettings
 ) -> Iterator[System]:
     embedder = MiniLmEmbedder()
-    with connect_as_admin(MigrationSettings()) as connection:
-        check_index(connection, sets.larkfield, embedder)
+    with connect_as_admin(naive_index(sets.larkfield, sets.permissions, embedder)) as connection:
         embedder.embed(["load the model before the clock starts"])
 
         def ask(question: str, role: str) -> Answer:
@@ -258,7 +260,7 @@ def permissions_system(
     sets: QuestionSets, model: MeteredModel, settings: AssistantSettings
 ) -> Iterator[System]:
     """The admin user only checks the index. Every search runs as copilot_app."""
-    embedder = MiniLmEmbedder()
+    embedder = E5Embedder()
     with connect_as_admin(MigrationSettings()) as connection:
         check_index(connection, sets.larkfield, embedder)
         check_rules(connection, sets.permissions)
@@ -337,7 +339,8 @@ def main() -> int:
     try:
         with SYSTEMS[arguments.system](sets, model, settings) as system:
             answers = ask_all(items, system, Recorder(folder), arguments.system)
-        checker = LeakChecker(sets, known_sources(sets.larkfield, MiniLmEmbedder()))
+        embedder = EMBEDDERS[arguments.system]()
+        checker = LeakChecker(sets, known_sources(sets.larkfield, embedder))
         sent = prompts.read("answer")
         leaks = check_leaks(checker, items, answers, sent)
         verdicts = grade_all(sets, questions, answers, arguments.judge, model, settings)
@@ -388,6 +391,7 @@ def main() -> int:
             **settings_of(CANDIDATES[arguments.judge]),
             "checked": CHECKED if arguments.judge == CHOSEN else "not checked",
         },
+        "embedding_model": embedder.model,
         "records": describe_records(sent, prompts.read("judge"), leaks, items),
         **build_report(graded, sets.permissions.roles),
     }

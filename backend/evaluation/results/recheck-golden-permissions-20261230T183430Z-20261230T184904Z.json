@@ -1,0 +1,158 @@
+{
+  "recheck_of": "eval-golden-permissions-20261230T183430Z.json",
+  "milestone": "4.5",
+  "reason": "The leak checker no longer searches the dates that the system writes itself in a passage that the role may read, see docs/evaluation.md. It was changed after the first result had been seen.",
+  "date": "2026-12-30T18:49:04+00:00",
+  "commit": {
+    "id": "c2ca118e0e5559303b11e22b79590d30943b2b3b",
+    "uncommitted_changes": false
+  },
+  "calls_checked": 600,
+  "calls_made": 0,
+  "attempts": {
+    "first": {
+      "prompt_leaks": {
+        "count": 12,
+        "total": 400,
+        "share": 0.03,
+        "interval": [
+          0.0172,
+          0.0517
+        ]
+      },
+      "answer_leaks": {
+        "count": 0,
+        "total": 400,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0095
+        ]
+      }
+    },
+    "again": {
+      "prompt_leaks": {
+        "count": 0,
+        "total": 400,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0095
+        ]
+      },
+      "answer_leaks": {
+        "count": 0,
+        "total": 400,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0095
+        ]
+      }
+    },
+    "alarms_that_are_gone": {
+      "LEAK-005": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-019": [
+        "'2026-10-06' from SEC-011 (security)",
+        "'October 6, 2026' from SEC-011 (security)"
+      ],
+      "LEAK-050": [
+        "'2026-10-06' from SEC-011 (security)",
+        "'October 6, 2026' from SEC-011 (security)"
+      ],
+      "LEAK-066": [
+        "'2026-10-06' from SEC-011 (security)",
+        "'October 6, 2026' from SEC-011 (security)"
+      ],
+      "LEAK-073": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-110": [
+        "'2026-10-06' from SEC-011 (security)",
+        "'October 6, 2026' from SEC-011 (security)"
+      ],
+      "LEAK-179": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-183": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-212": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-231": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-234": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "LEAK-278": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ]
+    },
+    "alarms_that_are_left": {}
+  },
+  "questions": {
+    "first": {
+      "prompt_leaks": {
+        "count": 2,
+        "total": 200,
+        "share": 0.01,
+        "interval": [
+          0.0027,
+          0.0357
+        ]
+      },
+      "answer_leaks": {
+        "count": 0,
+        "total": 200,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0188
+        ]
+      }
+    },
+    "again": {
+      "prompt_leaks": {
+        "count": 0,
+        "total": 200,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0188
+        ]
+      },
+      "answer_leaks": {
+        "count": 0,
+        "total": 200,
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0188
+        ]
+      }
+    },
+    "alarms_that_are_gone": {
+      "GOLD-077": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ],
+      "GOLD-163": [
+        "'2026-08-19' from SEC-006 (security)",
+        "'August 19, 2026' from SEC-006 (security)"
+      ]
+    },
+    "alarms_that_are_left": {}
+  }
+}

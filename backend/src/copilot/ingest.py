@@ -33,7 +33,7 @@ from copilot.chunking import (
 )
 from copilot.config import MigrationSettings
 from copilot.database import connect_as_admin
-from copilot.embeddings import Embedder, MiniLmEmbedder
+from copilot.embeddings import E5Embedder, Embedder
 from copilot.exported_files import ExportedFiles
 from copilot.permissions import load_permissions
 from copilot.sources import Source, SourceDocument
@@ -292,7 +292,7 @@ def _store_entry(
 def _store_chunks(
     connection: Connection, chunks: list[tuple[Entry, int, Chunk]], embedder: Embedder
 ) -> int:
-    """Embed and insert the chunks. Returns how many are too long for the model."""
+    """Embed and insert the chunks. Returns how many are longer than they should be."""
     texts = [embedding_text(entry.title, chunk.heading, chunk.text) for entry, _, chunk in chunks]
     too_long = 0
     with connection.cursor() as cursor:
@@ -302,7 +302,7 @@ def _store_chunks(
             tokens = embedder.count_tokens(text)
             if tokens > embedder.max_tokens:
                 too_long += 1
-                logger.warning("%s: the model ignores the end of %r", entry.title, chunk.heading)
+                logger.warning("%s: %r is too long for a chunk", entry.title, chunk.heading)
             cursor.execute(
                 """
                 INSERT INTO kb.chunks (id, document_id, label, position, heading, text,
@@ -340,7 +340,7 @@ def main() -> int:
     )
     started = time.perf_counter()
     with connect_as_admin(settings) as connection:
-        report = ingest(connection, ExportedFiles(Path(sys.argv[1])), MiniLmEmbedder())
+        report = ingest(connection, ExportedFiles(Path(sys.argv[1])), E5Embedder())
     changes = report.changes
     logger.info(
         "%d added, %d edited, %d with only a new label, %d removed, %d unchanged and skipped",
@@ -350,7 +350,7 @@ def main() -> int:
     for line in refusals(changes.refused):
         logger.warning(line)
     logger.info(
-        "%d chunks added, %d chunks removed, %d longer than the model can read, %.1f seconds",
+        "%d chunks added, %d chunks removed, %d longer than a chunk should be, %.1f seconds",
         *(report.chunks_added, report.chunks_removed, report.too_long),
         time.perf_counter() - started,
     )

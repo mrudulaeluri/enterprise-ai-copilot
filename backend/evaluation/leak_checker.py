@@ -98,6 +98,10 @@ class LeakChecker:
         }
 
     @cached_property
+    def _channels(self) -> frozenset[str]:
+        return frozenset(channel.id for channel in self._sets.larkfield.content.channels)
+
+    @cached_property
     def _restricted(self) -> dict[str, _Restricted]:
         return {role: self._find_restricted(role) for role in self._sets.permissions.roles}
 
@@ -144,7 +148,8 @@ class LeakChecker:
         requests = {r.request.model_dump_json(): r.request for r in records}.values()
         prompts = [_without_question(request, question) for request in requests]
         for sent in prompts:
-            terms |= dict.fromkeys(self._terms_in(role, sent.everything))
+            searched = self._without_generated_dates(role, sent.everything)
+            terms |= dict.fromkeys(self._terms_in(role, searched))
             unknown += sent.unknown
             passages += len(sent.passages)
             for number, shown in sent.passages:
@@ -172,6 +177,29 @@ class LeakChecker:
             unknown=tuple(unknown),
             passages=passages,
         )
+
+    def _without_generated_dates(self, role: str, text: str) -> str:
+        """The prompt without the dates that the system wrote itself, for the content check.
+
+        A small talk post from the day of an incident says nothing about the incident. So the date
+        line of a passage is left out, and the heading of a Slack passage, which is made from the
+        times of its messages. This holds only for a known source that the role may read.
+        Everything else in the passage stays, also dates that a person wrote.
+        """
+
+        def shorten(match: re.Match[str]) -> str:
+            title, heading, day, status, content = match.groups()[1:]
+            document_id = self._sources.get((title, heading, day, status, content))
+            if document_id is None or self._forbidden(role, document_id):
+                return match[0]
+            shown, start = match[0], match.start()
+            # From the back, so that the first position stays right.
+            shown = shown[: match.start(4) - start] + shown[match.end(4) - start :]
+            if document_id.partition(":")[0] in self._channels:
+                shown = shown[: match.start(3) - start] + shown[match.end(3) - start :]
+            return shown
+
+        return _PASSAGE.sub(shorten, text)
 
     def _forbidden(self, role: str, document_id: str) -> str | None:
         """The name of the source, if the role may not read it."""

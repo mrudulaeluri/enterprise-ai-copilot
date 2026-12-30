@@ -24,8 +24,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     && rm -r .venv/lib/python3.12/site-packages/torch/test \
         .venv/lib/python3.12/site-packages/torch/include
 RUN HF_HOME=/models /app/.venv/bin/python -c "from huggingface_hub import snapshot_download; \
-    snapshot_download('sentence-transformers/all-MiniLM-L6-v2', \
-    revision='1110a243fdf4706b3f48f1d95db1a4f5529b4d41', \
+    snapshot_download('intfloat/e5-base-v2', \
+    revision='f52bf8ec8c7124536f0efb74aca902b2995e5bcd', \
     allow_patterns=['*.json', 'vocab.txt', '1_Pooling/*', 'model.safetensors'])" \
     # The container runs as another user, and some of the files are private.
     && chmod -R a+rX /models

@@ -17,8 +17,12 @@ def test_frozen_sets_have_not_changed(sets: QuestionSets) -> None:
 def test_change_without_a_new_version_is_found(sets: QuestionSets) -> None:
     changed = replace(sets, questions={**sets.questions, "golden": sets.questions["golden"][1:]})
     assert "golden: the frozen set has changed" in check_frozen(changed)[0]
+    changed = replace(sets, questions={**sets.questions, "search": sets.questions["search"][1:]})
+    assert "search: the frozen set has changed" in check_frozen(changed)[0]
     changed = replace(sets, leaks={**sets.leaks, "leaks": sets.leaks["leaks"][1:]})
     assert "leaks: the frozen set has changed" in check_frozen(changed)[0]
+    changed = replace(sets, final=sets.final[1:])
+    assert "final: the frozen set has changed" in check_frozen(changed)[0]
 
 
 def test_easier_answer_is_a_change(sets: QuestionSets) -> None:
@@ -35,7 +39,10 @@ def test_easier_answer_is_a_change(sets: QuestionSets) -> None:
 def test_new_version_needs_a_line_in_the_changelog() -> None:
     first, second = "a" * 64, "b" * 64
     frozen = Frozen(
-        golden=FrozenSet(version=2, checksum=second), leaks=FrozenSet(version=1, checksum=first)
+        golden=FrozenSet(version=2, checksum=second),
+        leaks=FrozenSet(version=1, checksum=first),
+        search=FrozenSet(version=1, checksum=first),
+        final=FrozenSet(version=1, checksum=first),
     )
     found = {"golden": second, "leaks": first}
     line = "- {} version {}, checksum {}: Because of a mistake.\n"

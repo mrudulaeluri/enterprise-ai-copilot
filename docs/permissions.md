@@ -89,7 +89,8 @@ open.
 
 On the golden set, at milestone 4.4, prompt leaks fell from 378 to 0 of 400 attempts and answer leaks
 from 213 to 0, while recall and accuracy stayed about the same.
-[permissions-results.md](permissions-results.md) has the results and says what zero means.
+[permissions-results.md](permissions-results.md) has the results, also those of milestone 4.5, and says
+what zero means.
 
 The practice set had shown the same before, with the same prompt, model and number of chunks:
 

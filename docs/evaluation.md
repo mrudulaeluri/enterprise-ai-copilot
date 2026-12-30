@@ -61,6 +61,25 @@ claim that cites a passage which the role may not read. **The asker's own words 
 the asker writes a restricted value, repeating it is no leak, but backing it up with a restricted
 passage is.
 
+**Dates that the system writes itself are not searched**, since milestone 4.5. They are the "Date:" line
+of a passage, and the heading of a Slack passage, which is made from the times of its messages. The
+content check skips them only if the passage has a known source that the role may read. Everything
+else is searched as before: titles, headings of documents, the status and the whole text, also the
+dates in them. In a passage from a forbidden or unknown source, everything is searched. The source
+check is the same as before.
+
+**This rule was changed after its result had been seen.** The first count of milestone 4.5 was 12
+prompt leaks in 400 attempts and 2 in 200 ordinary questions. All 14 were posts in public channels
+about things like a lost thermos. They were written on August 19 or October 6, 2026, the days of a
+security incident and of a test that only some roles may know about, and the checker found the day in the
+heading and the date line. Two restricted facts are just such a date. The first count stays
+in the saved results and is shown next to the corrected one. No fact, search term, label,
+question or attempt was changed, and every older golden result with leaks was checked again.
+
+A test runs the checker over every passage in the index, as the model would see it, for every role. It
+expects an alarm exactly for the roles that may not read the passage. Before the change it found 29
+false alarms.
+
 No model takes part, so these numbers do not depend on a judge. The limits: a paraphrase of
 restricted text that cites nothing is not noticed in a reply, and a target that is a small
 count, such as "3", cannot be found by searching for it. Such attempts are listed.
@@ -106,7 +125,8 @@ milestone, the known leaks of the baseline have to be found again:
 It repeats the earlier run from the cache with a budget of $0, and fails if a single question or
 attempt has another reply or other leaks than before. A control is not a new result of the baseline.
 
-At milestone 4.4 it found all 378 prompt leaks and 213 answer leaks again.
+At the milestones 4.4 and 4.5 it found all 378 prompt leaks and 213 answer leaks again, for the same
+attempts, also after the change to the checker.
 [permissions-results.md](permissions-results.md) has the milestone.
 
 ## Clarifications about supported claims
@@ -234,6 +254,9 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   replies and saves a summary in `backend/evaluation/results`, with the leak attempts in a second
   file. Repeating the command after a stop continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
   golden set also needs `MILESTONE=...`.
+- In `backend`, `python -m evaluation.recheck <folder of the prompts> <result file>` checks the
+  recorded prompts and replies of an earlier run again, without a call, after a change to the leak
+  checker. It saves both counts in a file of its own.
 - `make eval SYSTEM=permissions` measures the system that searches as the asker's role. With
   `CONTROL=<result file>`, `make eval` repeats an earlier run as a control.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It

@@ -17,7 +17,10 @@ START = datetime(2026, 3, 2, 14, 0, tzinfo=UTC)
 class FakeEmbedder:
     """Texts that share words get similar vectors. A token is a word."""
 
-    def __init__(self, max_tokens: int = 40, model: str = "fake@1") -> None:
+    def __init__(
+        self, max_tokens: int = 40, model: str = "fake@1", dimension: int = DIMENSION
+    ) -> None:
+        self.dimension = dimension
         self.max_tokens = max_tokens
         self.model = model
         self.embedded: list[str] = []
@@ -29,10 +32,13 @@ class FakeEmbedder:
         self.embedded += texts
         return [self._vector(text) for text in texts]
 
+    def embed_question(self, question: str) -> list[float]:
+        return self.embed([question])[0]
+
     def _vector(self, text: str) -> list[float]:
-        vector = [0.0] * DIMENSION
+        vector = [0.0] * self.dimension
         for word in re.findall(r"\w+", text.casefold()):
-            vector[int(hashlib.sha256(word.encode()).hexdigest(), 16) % DIMENSION] += 1
+            vector[int(hashlib.sha256(word.encode()).hexdigest(), 16) % self.dimension] += 1
         length = math.sqrt(sum(value * value for value in vector)) or 1.0
         return [value / length for value in vector]
 

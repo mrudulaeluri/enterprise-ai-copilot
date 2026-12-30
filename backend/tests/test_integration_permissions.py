@@ -666,6 +666,40 @@ def test_upgrade_makes_no_old_row_readable() -> None:
             server.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
 
 
+def test_new_model_empties_the_index_and_refuses_old_vectors() -> None:
+    """Vectors of two models are never next to each other, not even during an upgrade."""
+    name = f"permission_test_{secrets.token_hex(4)}"
+    settings = MigrationSettings(db_name=name)
+    with connect_as_admin(MigrationSettings()) as server:
+        server.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+        try:
+            bootstrap(settings)
+            apply_migrations(settings, "0004")
+            source = FakeSource([document("d1", "The gate code.")])
+            with connect_as_admin(settings) as admin:
+                copy_label_rules(admin, RULES)
+                ingest(admin, source, FakeEmbedder(dimension=384))
+                assert rows_per_label(admin, "chunks") == {"general": 1}
+
+                apply_migrations(settings)
+
+                for table in TABLES:
+                    assert rows_per_label(admin, table) == {}
+                with pytest.raises(errors.DataException, match="expected 768 dimensions, not 384"):
+                    ingest(admin, source, FakeEmbedder(dimension=384))
+                assert rows_per_label(admin, "documents") == {}
+                ingest(admin, source, FakeEmbedder())
+                assert rows_per_label(admin, "chunks") == {"general": 1}
+        finally:
+            server.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
+
+
+def test_search_ignores_vectors_of_another_model(company: Company) -> None:
+    company.ingest(FakeSource([document("d1", "The gate code.")]), FakeEmbedder(model="fake@2"))
+
+    assert company.search("intern", "The gate code.") == []
+
+
 def test_unknown_role_is_refused_before_the_database(company: Company) -> None:
     async def work(pool: DatabasePool) -> None:
         before = pool.get_stats().get("requests_num", 0)

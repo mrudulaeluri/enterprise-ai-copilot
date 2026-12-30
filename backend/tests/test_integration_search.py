@@ -4,6 +4,7 @@ The tests that change the index use a fake model, and roll everything back at th
 """
 
 import re
+import secrets
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
@@ -17,7 +18,9 @@ from copilot.database import connect_as_admin
 from copilot.embeddings import MODEL, REVISION
 from copilot.exported_files import ExportedFiles
 from copilot.ingest import find_changes, ingest
+from copilot.permissions import load_permissions
 from evaluation.naive_search import search_everything
+from evaluation.own_index import own_index
 from larkfield.export import export
 from larkfield.load import Larkfield
 
@@ -138,7 +141,7 @@ def test_model_works_without_network_access() -> None:
     images = _run("docker", "compose", "config", "--images", "ingest").split()
     [image] = [name for name in images if name.endswith("ingest")]
     code = (
-        "from copilot.embeddings import MiniLmEmbedder as M; m = M();"
+        "from copilot.embeddings import E5Embedder as M; m = M();"
         "a, b, c = m.embed(['a truck', 'a lorry', 'a salary']);"
         "dot = lambda x, y: sum(i * j for i, j in zip(x, y));"
         "print(len(a), dot(a, b) > dot(a, c))"
@@ -146,13 +149,38 @@ def test_model_works_without_network_access() -> None:
 
     output = _run("docker", "run", "--rm", "--network", "none", image, "python", "-c", code)
 
-    assert output.split() == ["384", "True"]
+    assert output.split() == ["768", "True"]
 
 
 def _run(*command: str) -> str:
     return subprocess.run(  # noqa: S603
         command, cwd=ROOT, check=True, capture_output=True, text=True, timeout=60
     ).stdout
+
+
+def test_baseline_gets_the_same_texts_in_a_database_of_its_own(
+    admin: Connection, larkfield: Larkfield
+) -> None:
+    """With the size of the vectors that its model has. The model itself is a fake here."""
+    name = f"baseline_test_{secrets.token_hex(4)}"
+    embedder = FakeEmbedder(max_tokens=256, dimension=384)
+    documents = "SELECT external_id, label FROM kb.documents ORDER BY external_id"
+    before = chunks_in(admin)
+    try:
+        for _ in range(2):  # The second time nothing is left to do.
+            embedder.embedded.clear()
+            settings = own_index(name, 384, embedder, larkfield, load_permissions())
+        assert embedder.embedded == []
+        with connect_as_admin(settings) as connection:
+            stored = connection.execute(documents).fetchall()
+            assert stored == admin.execute(documents).fetchall() != []
+            size = connection.execute("SELECT DISTINCT vector_dims(embedding) FROM kb.chunks")
+            assert size.fetchall() == [(384,)]
+        assert chunks_in(admin) == before
+    finally:
+        admin.execute(
+            sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(name))
+        )
 
 
 # Incremental ingest
