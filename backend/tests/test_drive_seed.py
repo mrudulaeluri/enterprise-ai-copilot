@@ -14,7 +14,7 @@ from copilot.drive.source import DriveSource
 from larkfield import drive_seed
 from larkfield.content import Document
 from larkfield.drive_compare import compare
-from larkfield.drive_seed import KEY, ROOT_NAME, Seeder, SeedError
+from larkfield.drive_seed import KEY, ROOT_NAME, UNFINISHED, Seeder, SeedError
 from larkfield.load import Larkfield
 
 READER = "reader@example.com"
@@ -87,6 +87,22 @@ def test_only_the_root_is_shared_and_without_an_email(
     assert shared == {folders.root: [{"type": "user", "role": "reader", "emailAddress": READER}]}
 
 
+def test_folder_with_something_foreign_is_not_shared(
+    google: FakeDrive, some: tuple[Document, ...]
+) -> None:
+    folders = Seeder(google.drive()).seed(some, READER)
+    google.permissions.clear()
+    google.add("other", next(iter(folders.labels)), "", foreign=True)
+
+    with pytest.raises(SeedError, match="did not create"):
+        Seeder(google.drive()).seed(some, READER)
+
+    assert not google.permissions[folders.root]
+    google.move("other", None)
+    Seeder(google.drive()).seed(some, READER)
+    assert google.permissions[folders.root]
+
+
 def test_second_run_creates_nothing(google: FakeDrive, some: tuple[Document, ...]) -> None:
     first = Seeder(google.drive()).seed(some, READER)
     google.move(next(i.id for i in google.items.values() if i.mime_type != FOLDER), first.root)
@@ -113,6 +129,24 @@ def test_run_continues_after_a_stop(google: FakeDrive, some: tuple[Document, ...
     keys = [item.properties[KEY] for item in google.items.values()]
     assert len(keys) == len(set(keys)) == before + seeder.report.created
     assert sum(item.mime_type != FOLDER for item in google.items.values()) == len(some)
+
+
+def test_stop_between_the_two_requests_of_a_document(
+    google: FakeDrive, some: tuple[Document, ...]
+) -> None:
+    google.fail("PATCH ", error(403, "storageQuotaExceeded"), skip=3)
+    with pytest.raises(DriveError):
+        Seeder(google.drive()).seed(some, READER)
+    edited = next(item for item in google.items.values() if item.mime_type != FOLDER)
+    google.edit(edited.id, "Somebody has edited a finished document.")
+    when = edited.modified
+
+    folders = Seeder(google.drive()).seed(some, READER)
+
+    assert not [item for item in google.items.values() if UNFINISHED in item.properties]
+    assert (edited.text, edited.modified) == ("Somebody has edited a finished document.", when)
+    result = compare(some, DriveSource(google.drive(), folders).documents(), count_words, 200)
+    assert result.different == 1
 
 
 @pytest.mark.parametrize("happened", [True, False])
@@ -159,7 +193,10 @@ def test_files_of_others_are_left_alone(google: FakeDrive, some: tuple[Document,
 
     assert folders.root != "mine"
     assert google.items["note"].version == 2 and google.items["mine"].version == 2
-    assert {request.method for request in google.requests} == {"GET", "POST"}
+    changed = [request.url.path for request in google.requests if request.method == "PATCH"]
+    assert len(changed) == len(some)
+    assert {request.method for request in google.requests} == {"GET", "POST", "PATCH"}
+    assert not [path for path in changed if path.endswith(("/mine", "/note"))]
 
 
 def test_trash_and_duplicates_are_not_repaired(

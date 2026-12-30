@@ -4,8 +4,12 @@ Run with: make drive-seed
 
 It signs in as the uploader, and Google only lets this app see what it has created itself.
 Every folder and document carries a key as a file property. A second run finds them by this
-key, wherever they are now, and only creates what is missing. Nothing that exists is changed,
-and nothing is ever deleted.
+key, wherever they are now, and only creates what is missing. Nothing that is finished is
+changed, and nothing is ever deleted.
+
+A document needs two requests. Google ignores the date of the last change while it turns
+Markdown into a Google Doc, so the date follows in a second one. Until then the document
+carries a mark, and a run that finds the mark finishes the document.
 
 The access label and the recorded facts of a document stay out of Drive.
 """
@@ -35,6 +39,7 @@ logger = logging.getLogger(__name__)
 
 ROOT_NAME = "Larkfield Logistics"
 KEY = "larkfield_key"
+UNFINISHED = "larkfield_unfinished"
 _WAITS = (2, 5, 10, 20, 40)  # seconds, after a request without a clear answer
 
 
@@ -69,16 +74,31 @@ class Seeder:
             if rest:
                 folders[path] = self._folder(f"folder:{path}", rest, tops[top])
         for number, document in enumerate(documents, 1):
-            self._create(
+            file = self._create(
                 external_id(document.id),
                 document_metadata(document, folders[document.folder]),
                 join_wrapped_lines(document.body) + "\n",
             )
+            if UNFINISHED in file.properties:
+                # A property without a value is removed.
+                finished = {
+                    "modifiedTime": _midnight(document.updated),
+                    "properties": {UNFINISHED: None},
+                }
+                self._drive.update(file.id, finished)
             if number % 25 == 0:
                 logger.info("%d of %d documents are in Drive", number, len(documents))
         # Last, so the reader never sees a folder that is still being filled.
         if reader.casefold() not in self._drive.readers(root):
-            self._drive.share_with_reader(root, reader)
+            try:
+                self._drive.share_with_reader(root, reader)
+            except DriveError as error:
+                if error.reason != "appNotAuthorizedToChild":
+                    raise
+                raise SeedError(
+                    f"{ROOT_NAME} contains something that this program did not create and cannot "
+                    "see. Google does not let it share the folder until that is moved out"
+                ) from None
         return top_folders
 
     def _find_created(self) -> dict[str, DriveFile]:
@@ -128,11 +148,11 @@ def document_metadata(document: Document, folder: str) -> dict[str, Any]:
         "mimeType": DOCUMENT,
         "parents": [folder],
         "createdTime": _midnight(document.created),
-        "modifiedTime": _midnight(document.updated),
         "properties": {
             KEY: external_id(document.id),
             AUTHOR: document.author,
             STATUS: "superseded" if document.superseded_by else "active",
+            UNFINISHED: "yes",
         },
     }
 

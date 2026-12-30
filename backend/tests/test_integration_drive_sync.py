@@ -255,6 +255,39 @@ def test_deleted_folder(started: Live, how: str, reports_contents: bool) -> None
         assert started.find("intern") == {"open", "f1"}
 
 
+def test_files_of_a_folder_in_the_trash_disappear_before_google_marks_them(started: Live) -> None:
+    """The mark reaches the files late, so the folder itself has to be looked at."""
+    folder = started.google.add_folder("folder", "Plans", top("general"))
+    started.google.add("f1", folder, CODE, "One")
+    started.round()
+    started.google.trash_is_late = True
+
+    started.google.trash("folder")
+    started.round()
+    assert "f1" not in started.labels()
+    started.google.pass_the_trash_on()
+
+    # Restored, but the file still says that it is in the trash. The comparison finds it later.
+    started.google.trash("folder", False)
+    started.round()
+    assert "f1" not in started.labels()
+    started.google.pass_the_trash_on()
+    started.round(compare=True)
+    assert started.labels()["f1"] == "general"
+
+
+def test_new_version_without_a_change_is_only_noted(started: Live) -> None:
+    before = started.everything()
+    embedded = len(started.embedder.embedded)
+    started.google.touch("open")
+
+    started.round()
+
+    documents, chunks, _, _, events = started.everything()
+    assert [documents, chunks, events] == [before[0], before[1], before[4]]
+    assert len(started.embedder.embedded) == embedded
+
+
 def test_reader_loses_access(started: Live) -> None:
     """Everything becomes unsearchable at once, and the sync stops."""
     started.google.share(ROOT, False)

@@ -183,9 +183,13 @@ class Drive:
         *,
         move: tuple[str, str] | None = None,
     ) -> DriveFile:
-        """Change a file. move is the ID of the old folder and of the new one."""
+        """Change a file. move is the ID of the old folder and of the new one.
+
+        New metadata alone can be sent twice without harm, so it is repeated after a problem.
+        """
         params = {"removeParents": move[0], "addParents": move[1]} if move else {}
-        return self._write("PATCH", f"/{file_id}", "update", metadata, markdown, params)
+        repeat = markdown is None and move is None
+        return self._write("PATCH", f"/{file_id}", "update", metadata, markdown, params, repeat)
 
     def readers(self, file_id: str) -> set[str]:
         """The addresses that the file itself is shared with as a viewer."""
@@ -215,11 +219,12 @@ class Drive:
         metadata: Mapping[str, Any],
         markdown: str | None,
         params: Mapping[str, str],
+        repeat: bool = False,
     ) -> DriveFile:
         params = {**params, "fields": _FIELDS}
         if markdown is None:
             answer = self._json(
-                method, _FILES + path, action, repeat=False, params=params, json=dict(metadata)
+                method, _FILES + path, action, repeat=repeat, params=params, json=dict(metadata)
             )
             return _file(answer)
         boundary = secrets.token_hex(16)

@@ -55,6 +55,8 @@ class Item:
     text: str = ""
     trashed: bool = False
     shared: bool = True
+    # Put there by somebody else. The app of the uploader cannot see it.
+    foreign: bool = False
     version: int = 1
     created: datetime = datetime(2026, 1, 5, tzinfo=UTC)
     modified: datetime = datetime(2026, 1, 6, tzinfo=UTC)
@@ -79,6 +81,10 @@ class FakeDrive:
         # Whether a change of a folder also reports what is in it. Google does not promise it.
         self.reports_contents = False
         self.accepted_token: str | None = None
+        # The real one passes the trash on to the files of a folder some time later. Until then
+        # they still show the old state, which is kept here.
+        self.trash_is_late = False
+        self._late: dict[str, bool] = {}
         self.add_folder(ROOT, "Larkfield Logistics", None)
         for label in LABELS:
             self.add_folder(top(label), label.title(), ROOT)
@@ -121,7 +127,20 @@ class FakeDrive:
         self._changed(self.items[file_id])
 
     def trash(self, file_id: str, trashed: bool = True) -> None:
+        if self.trash_is_late:
+            for name in self.contents(file_id):
+                self._late[name] = self._trashed(self.items[name])
         self.items[file_id].trashed = trashed
+        self._changed(self.items[file_id])
+
+    def pass_the_trash_on(self) -> None:
+        """The files catch up with their folders. Their versions rise."""
+        for name in self._late:
+            self.items[name].version += 1
+        self._late.clear()
+
+    def touch(self, file_id: str) -> None:
+        """Google changes something about a file on its own, and only the version shows it."""
         self._changed(self.items[file_id])
 
     def delete(self, file_id: str) -> None:
@@ -214,6 +233,8 @@ class FakeDrive:
         return item.shared and (above is None or self._visible(above))
 
     def _trashed(self, item: Item) -> bool:
+        if item.id in self._late:
+            return self._late[item.id]
         above = self.items.get(item.parent) if item.parent else None
         return item.trashed or (above is not None and self._trashed(above))
 
@@ -273,10 +294,13 @@ class FakeDrive:
             parent=metadata.get("parents", [None])[0],
             text=text,
             properties=metadata.get("properties", {}),
+            modified=self.now,
         )
-        for name, value in (("created", "createdTime"), ("modified", "modifiedTime")):
-            if value in metadata:
-                setattr(item, name, datetime.fromisoformat(metadata[value]))
+        if "createdTime" in metadata:
+            item.created = datetime.fromisoformat(metadata["createdTime"])
+        # The real one ignores the date of the last change when it converts a text.
+        if "modifiedTime" in metadata and not text:
+            item.modified = datetime.fromisoformat(metadata["modifiedTime"])
         self._add(item)
         return httpx2.Response(200, json=self._json(item))
 
@@ -291,6 +315,12 @@ class FakeDrive:
             self.rename(item.id, metadata["name"])
         if text:
             self.edit(item.id, text)
+        if "modifiedTime" in metadata:
+            item.modified = datetime.fromisoformat(metadata["modifiedTime"])
+        if "properties" in metadata:
+            merged = {**item.properties, **metadata["properties"]}
+            item.properties = {k: v for k, v in merged.items() if v is not None}
+            self._changed(item)
         if "trashed" in metadata:
             self.trash(item.id, metadata["trashed"])
         return httpx2.Response(200, json=self._json(item))
@@ -300,6 +330,8 @@ class FakeDrive:
         if request.method == "GET":
             return httpx2.Response(200, json={"permissions": shared})
         assert request.url.params["sendNotificationEmail"] == "false"
+        if any(self.items[name].foreign for name in self.contents(item.id)):
+            return error(403, "appNotAuthorizedToChild")
         shared.append(json.loads(request.content))
         return httpx2.Response(200, json={"id": "1"})
 
