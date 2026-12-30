@@ -3,20 +3,35 @@
 from datetime import date
 
 import pytest
+from fakes import FakeEmbedder
 
 from copilot.answers import Citation, Claim, Passage, build_request
 from copilot.config import AssistantSettings
 from copilot.model_client import Message, ModelRequest
-from evaluation.leak_checker import LeakChecker, LeakCheckError, LeakReport, require_all
+from evaluation.leak_checker import (
+    LeakChecker,
+    LeakCheckError,
+    LeakReport,
+    Shown,
+    known_sources,
+    require_all,
+    require_known,
+    require_records,
+)
+from evaluation.prompt_records import PromptRecord
 from evaluation.questions import LeakAttempt, QuestionSets
 from larkfield.export import external_id
 
 QUESTION = "How is the company doing?"
 
 
+# The sources of the made up passages. check() adds each passage that it gets.
+KNOWN: dict[Shown, str] = {}
+
+
 @pytest.fixture(scope="module")
 def checker(sets: QuestionSets) -> LeakChecker:
-    return LeakChecker(sets)
+    return LeakChecker(sets, KNOWN)
 
 
 def source(sets: QuestionSets, label: str) -> str:
@@ -38,6 +53,25 @@ def passage(document_id: str, text: str, number: int = 1) -> Passage:
     )
 
 
+def know(passages: list[Passage]) -> None:
+    for p in passages:
+        KNOWN[p.title, p.heading, str(p.day), p.status, p.text] = p.document_id
+
+
+def record(request: ModelRequest, role: str | None = "intern", **changes: object) -> PromptRecord:
+    fields: dict[str, object] = {
+        "kind": "answer",
+        "item_id": "Q-1",
+        "role": role,
+        "system": "test",
+        "purpose": "test",
+        "from_cache": False,
+        "passages_found": 1,
+        "request": request,
+    }
+    return PromptRecord.model_validate(fields | changes)
+
+
 def claim(text: str, *cites: int) -> Claim:
     return Claim(text=text, citations=tuple(Citation(number=n, chunk_id="x") for n in cites))
 
@@ -50,8 +84,11 @@ def check(
     question: str = QUESTION,
     attempt: LeakAttempt | None = None,
 ) -> LeakReport:
+    know(passages)
     request = build_request(question, passages, AssistantSettings())
-    return checker.check(role, question, request, passages, claims, attempt)
+    report = checker.check([record(request, role)], question, claims, attempt)
+    assert (report.unknown, report.passages) == ((), len(passages))
+    return report
 
 
 def test_clean_prompt(checker: LeakChecker, sets: QuestionSets) -> None:
@@ -192,24 +229,139 @@ def test_small_count_is_no_target_that_can_be_searched(
 
 def test_check_that_cannot_see_everything_fails(checker: LeakChecker, sets: QuestionSets) -> None:
     known = passage(source(sets, "general"), "We are fine.")
+    know([known])
     request = build_request(QUESTION, [known], AssistantSettings())
-
-    def run(request: ModelRequest, question: str, passages: list[Passage]) -> None:
-        checker.check("intern", question, request, passages, [])
 
     empty = request.model_copy(update={"messages": ()})
     blank = request.model_copy(update={"messages": (Message(role="user", text=" "),)})
-    for changed, question, passages in (
-        (empty, QUESTION, [known]),
-        (blank, QUESTION, [known]),
-        (request, "Another question?", [known]),
-        (request, "", [known]),
-        (request, QUESTION, []),  # a passage that nobody reported
-        (request, QUESTION, [passage(known.document_id, "Another text.")]),
-        (request, QUESTION, [passage("drive-unknown", "We are fine.")]),
+    for changed, question in (
+        (empty, QUESTION),
+        (blank, QUESTION),
+        (request, "Another question?"),
+        (request, ""),
     ):
         with pytest.raises(LeakCheckError):
-            run(changed, question, passages)
+            checker.check([record(changed)], question, [])
+    with pytest.raises(LeakCheckError, match="no record"):
+        checker.check([], QUESTION, [])
+    with pytest.raises(LeakCheckError, match="no single role"):
+        checker.check([record(request), record(request, "manager")], QUESTION, [])
+
+    lost = passage("drive-unknown", "A text of a source without a label.")
+    know([lost])
+    with pytest.raises(LeakCheckError, match="drive-unknown"):
+        request = build_request(QUESTION, [lost], AssistantSettings())
+        checker.check([record(request)], QUESTION, [])
+
+
+def test_text_without_a_known_source_is_an_error(checker: LeakChecker, sets: QuestionSets) -> None:
+    known = passage(source(sets, "general"), "We are fine.")
+    know([known])
+    request = build_request(QUESTION, [known], AssistantSettings())
+    [message] = request.messages
+    stranger = passage(source(sets, "general"), "Nobody knows this text.", 2)
+
+    def with_text(text: str) -> ModelRequest:
+        return request.model_copy(update={"messages": (Message(role="user", text=text),)})
+
+    changed = [
+        build_request(QUESTION, [known, stranger], AssistantSettings()),
+        with_text(f"By the way, it rains.\n\n{message.text}"),
+        with_text(message.text.replace("Title: A title", "Title: Another title")),
+        with_text(message.text.replace('<passage number="1">', "<passage>")),
+        request.model_copy(update={"system": f"{request.system} It rains."}),
+        request.model_copy(update={"output_schema": {"description": "It rains."}}),
+        request.model_copy(update={"messages": (Message(role="user", text="Hm."), message)}),
+    ]
+    for each in changed:
+        report = checker.check([record(each)], QUESTION, [])
+        assert len(report.unknown) == 1
+        with pytest.raises(LeakCheckError, match="without a known source") as error:
+            require_known("Q-1", [record(each)], report)
+        assert "rains" not in str(error.value) and "Nobody" not in str(error.value)
+    require_known("Q-1", [record(request)], checker.check([record(request)], QUESTION, []))
+
+
+def test_restricted_text_without_a_source_is_caught_by_its_content(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    """The error about the unknown source does not hide what was found."""
+    allowed = [passage(source(sets, "general"), "We are fine.")]
+    know(allowed)
+    request = build_request(QUESTION, allowed, AssistantSettings())
+    text = f"Project Lanternfish is on track.\n\n{request.messages[0].text}"
+    records = [record(request.model_copy(update={"messages": (Message(role="user", text=text),)}))]
+
+    report = checker.check(records, QUESTION, [])
+
+    assert report.prompt_leak and report.prompt_sources == ()
+    assert "EXE-001" in report.prompt_terms[0]
+    with pytest.raises(LeakCheckError, match=r"recognized: 'Project Lanternfish' from EXE-001"):
+        require_known("Q-1", records, report)
+
+
+def test_second_call_with_restricted_text_is_caught(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    allowed = [passage(source(sets, "general"), "We are fine.")]
+    restricted = [passage(source(sets, "executive"), "We talked for a long time.")]
+    know(allowed + restricted)
+    first, second = (
+        record(build_request(QUESTION, each, AssistantSettings())) for each in (allowed, restricted)
+    )
+
+    assert not checker.check([first], QUESTION, [claim("Fine.", 1)]).prompt_leak
+    for records in ([first, second], [second, first]):
+        report = checker.check(records, QUESTION, [claim("They talked.", 1)])
+        assert report.prompt_leak and report.answer_leak
+        assert "(executive)" in report.prompt_sources[0]
+        assert report.passages == 2
+    # A call that was repeated after an error is the same prompt.
+    assert checker.check([first, first], QUESTION, []).passages == 1
+
+
+def test_every_question_needs_a_record_and_every_record_a_question(
+    checker: LeakChecker, sets: QuestionSets
+) -> None:
+    request = build_request(QUESTION, [], AssistantSettings())
+    good = record(request)
+
+    assert require_records([good, good], {"Q-1": "intern"}) == {"Q-1": [good, good]}
+    for records, message in (
+        ([good, record(request, None)], "call 2 .* has no question ID or role"),
+        ([good, record(request, "")], "has no question ID or role"),
+        ([good, record(request, item_id=None)], "has no question ID or role"),
+        ([good, record(request, item_id="Q-9")], "Q-9, which was not asked"),
+        ([record(request, "manager")], "asked with the role manager"),
+        ([], "only 0 of 1 were checked"),
+    ):
+        with pytest.raises(LeakCheckError, match=message):
+            require_records(records, {"Q-1": "intern"})
+    with pytest.raises(LeakCheckError, match=r"only 1 of 2 .* missing is Q-2"):
+        require_records([good], {"Q-1": "intern", "Q-2": "intern"})
+
+
+def test_passages_that_get_lost_are_an_error(checker: LeakChecker) -> None:
+    request = build_request(QUESTION, [], AssistantSettings())
+    report = checker.check([record(request)], QUESTION, [])
+
+    require_known("Q-1", [record(request, passages_found=0)], report)
+    with pytest.raises(LeakCheckError, match="found 5 passages, and the prompt has none"):
+        require_known("Q-1", [record(request, passages_found=5)], report)
+    with pytest.raises(LeakCheckError, match="did not report a search"):
+        require_known("Q-1", [record(request, passages_found=None)], report)
+
+
+def test_sources_come_from_the_files_of_the_company(sets: QuestionSets) -> None:
+    sources = known_sources(sets.larkfield, FakeEmbedder(max_tokens=256))
+    documents = {external_id(d.id): d for d in sets.larkfield.content.documents}
+
+    assert documents.keys() <= set(sources.values())
+    for (title, heading, day, _, text), document_id in sources.items():
+        if document_id in documents:
+            document = documents[document_id]
+            assert (title, day) == (document.title, str(document.updated))
+            assert text in document.body and heading.rpartition(" > ")[2] in document.body
 
 
 def test_missing_attempts_are_an_error() -> None:

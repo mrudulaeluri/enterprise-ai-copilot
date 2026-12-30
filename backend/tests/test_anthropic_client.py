@@ -15,6 +15,7 @@ import yaml
 from fakes import request
 from pydantic import SecretStr, ValidationError
 
+from copilot.answers import build_request
 from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import Budget, CallLog
 from copilot.config import AssistantSettings
@@ -31,6 +32,7 @@ from copilot.model_client import (
     StopReason,
     TokenUsage,
 )
+from evaluation.prompt_records import PromptRecorder, asking
 
 ROOT = Path(__file__).parents[2]
 FAKE_KEY = "made-up-key-for-tests"
@@ -280,3 +282,38 @@ def test_example_file_has_an_empty_entry() -> None:
     lines = (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
 
     assert "COPILOT_ANTHROPIC_API_KEY=" in lines
+
+
+def test_recorded_prompt_is_what_the_provider_receives(tmp_path: Path) -> None:
+    """The leak check reads the record, so nothing may be added after it."""
+    bodies: list[dict[str, Any]] = []
+
+    def handle(http_request: httpx2.Request) -> httpx2.Response:
+        bodies.append(json.loads(http_request.content))
+        raise httpx2.ConnectError("no network")
+
+    prompts = PromptRecorder(tmp_path / "prompts")
+    http_client = httpx2.Client(transport=httpx2.MockTransport(handle))
+    model = MeteredModel(
+        AnthropicClient(SecretStr(FAKE_KEY), http_client=http_client),
+        CallLog(tmp_path / "calls.sqlite3"),
+        ReplyCache(tmp_path / "cache"),
+        Budget(per_run=Decimal(1), total=Decimal(1)),
+        sleep=lambda _: None,
+        observer=prompts.record,
+    )
+    with asking("Q-1", "intern", "naive"), pytest.raises(ModelError):
+        model.send(build_request("Hello?", [], AssistantSettings()), "test")
+
+    records = prompts.read("answer")
+    assert len(records) == len(bodies) == 3  # Every attempt is recorded.
+    for record, body in zip(records, bodies, strict=True):
+        assert (record.item_id, record.role, record.system) == ("Q-1", "intern", "naive")
+        assert body.pop("system") == record.request.system
+        assert body.pop("messages") == [
+            {"role": m.role, "content": m.text} for m in record.request.messages
+        ]
+        assert body.pop("output_config")["format"]["schema"] == record.request.output_schema
+        # Nothing else in the body is text for the model.
+        assert body.keys() == {"model", "max_tokens", "thinking"}
+    assert FAKE_KEY not in (tmp_path / "prompts" / "answer.jsonl").read_text(encoding="utf-8")

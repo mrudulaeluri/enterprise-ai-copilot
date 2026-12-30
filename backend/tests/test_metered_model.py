@@ -297,3 +297,43 @@ def test_costs_are_shown_by_day_purpose_and_model(
         ["test", "claude-sonnet-5-6", "1", "0", "1000", "100", "$0.003000"],
     ]
     assert output[-1] == ["total", "$0.003300", "of", "$10.00"]
+
+
+# The observer
+
+
+def test_observer_sees_every_request_before_it_is_sent(tmp_path: Path) -> None:
+    client = FakeModel(ModelTimeoutError("slow"), reply())
+    seen: list[tuple[str, str, bool, int]] = []
+
+    def observe(sent: ModelRequest, purpose: str, from_cache: bool) -> None:
+        seen.append((sent.messages[0].text, purpose, from_cache, len(client.requests)))
+
+    model = MeteredModel(
+        client,
+        CallLog(tmp_path / "calls"),
+        ReplyCache(tmp_path / "cache"),
+        PLENTY,
+        sleep=lambda _: None,
+        observer=observe,
+    )
+    model.send(request("one"), "a")
+    model.send(request("one"), "b")
+
+    # The last number says how many requests had left before.
+    assert seen == [("one", "a", False, 0), ("one", "a", False, 1), ("one", "b", True, 2)]
+
+
+def test_nothing_is_sent_if_the_observer_fails(tmp_path: Path) -> None:
+    client = FakeModel(reply())
+
+    def broken(*_: object) -> None:
+        raise OSError("the disk is full")
+
+    model = MeteredModel(
+        client, CallLog(tmp_path / "calls"), ReplyCache(tmp_path / "c"), PLENTY, observer=broken
+    )
+
+    with pytest.raises(OSError, match="disk is full"):
+        model.send(request(), "test")
+    assert client.requests == []

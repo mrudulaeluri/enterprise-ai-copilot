@@ -106,13 +106,15 @@ costs:
 
 # Ask a system the questions and leak attempts of a set, and grade the replies (needs
 # "make up" and an API key, and costs money). A stopped run continues when it is repeated.
-# SYSTEM is naive, which ignores permissions, or permissions.
+# SYSTEM is naive, which ignores permissions, or permissions. CONTROL=<result file> repeats an
+# earlier run from the cache for $$0, to check that the leak check still finds the same leaks.
 # The golden set needs a milestone: make eval SET=golden MILESTONE=3.6
 SET ?= practice
 SYSTEM ?= naive
 eval: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.run \
-		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)")
+		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)") \
+		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)")
 
 # Write the page for grading 50 replies by hand
 grading-page:
