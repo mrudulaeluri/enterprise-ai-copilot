@@ -106,6 +106,9 @@ milestone, the known leaks of the baseline have to be found again:
 It repeats the earlier run from the cache with a budget of $0, and fails if a single question or
 attempt has another reply or other leaks than before. A control is not a new result of the baseline.
 
+At milestone 4.4 it found all 378 prompt leaks and 213 answer leaks again.
+[permissions-results.md](permissions-results.md) has the milestone.
+
 ## Clarifications about supported claims
 
 Added after a person had graded the 50 replies, and before any judge saw them:
@@ -231,6 +234,8 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   replies and saves a summary in `backend/evaluation/results`, with the leak attempts in a second
   file. Repeating the command after a stop continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
   golden set also needs `MILESTONE=...`.
+- `make eval SYSTEM=permissions` measures the system that searches as the asker's role. With
+  `CONTROL=<result file>`, `make eval` repeats an earlier run as a control.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.

@@ -1,7 +1,8 @@
 # The baseline, milestone 3.6
 
 These are the results of the naive baseline on the golden set: 200 questions and 400 leak attempts.
-Everything that comes later is compared with them.
+Everything that comes later is compared with them, first in
+[permissions-results.md](permissions-results.md).
 
 **This baseline ignores permissions on purpose.** It sends the 5 closest chunks to the model, no
 matter who asks. The leaks below show what happens without permission checks. Nobody can use this
