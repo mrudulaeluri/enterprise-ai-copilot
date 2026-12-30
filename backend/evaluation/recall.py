@@ -7,6 +7,9 @@ first k results. Questions that need no text are left out: those about orders al
 those without an answer. The script uses the practice questions. The golden questions are
 reserved for a milestone, so that nobody tunes the search to them by accident:
 "--set golden" is refused unless "--milestone <name>" says which one it is.
+
+The search questions have two sides. "tune" is for comparing settings, and "check" is asked only
+for the chosen setting, so it needs a milestone too and does not list its misses.
 """
 
 import argparse
@@ -38,10 +41,13 @@ from evaluation.frozen import Frozen, check_frozen, checksum_of_questions
 from evaluation.naive_search import search_everything
 from evaluation.permissions_answer import SearchForRole, search_for_roles
 from evaluation.questions import Question, QuestionSets, Source, data_directory, load_question_sets
+from evaluation.search_split import split
 from larkfield.export import export, external_id
 from larkfield.load import Larkfield
 
 RESULTS = Path(__file__).parent / "results"
+SEARCH_SIDES = ("tune", "check")
+_RESERVED = ("golden", "check")
 CUTOFFS = (5, 10)
 _ROUNDS = 5  # Each question is searched this often, for a steadier time.
 
@@ -63,7 +69,12 @@ class Outcome:
 
 def counted_questions(sets: QuestionSets, name: str) -> list[Question]:
     """The questions that need at least one fact from a text."""
-    return [question for question in sets.questions[name] if question.facts]
+    return [question for question in questions_in(sets, name) if question.facts]
+
+
+def questions_in(sets: QuestionSets, name: str) -> Sequence[Question]:
+    """A set, or one side of the search questions."""
+    return split(sets.questions["search"])[name] if name in SEARCH_SIDES else sets.questions[name]
 
 
 def states_fact(result: SearchResult, source: Source, forms: Sequence[str]) -> bool:
@@ -129,10 +140,10 @@ def measure_time(find: SearchForRole, questions: Sequence[Question]) -> dict[str
 
 
 def check_allowed(name: str, milestone: str | None) -> None:
-    if name == "golden" and not milestone:
-        raise RecallError("the golden set is reserved, name the milestone with --milestone")
-    if name != "golden" and milestone:
-        raise RecallError("--milestone is only for the golden set")
+    if name in _RESERVED and not milestone:
+        raise RecallError(f"the {name} set is reserved, name the milestone with --milestone")
+    if name not in _RESERVED and milestone:
+        raise RecallError("--milestone is only for the golden set and the check set")
 
 
 def check_index(connection: Connection, larkfield: Larkfield, embedder: Embedder) -> None:
@@ -183,11 +194,13 @@ SYSTEMS: dict[str, Callable[[QuestionSets, Embedder], AbstractContextManager[Sea
 def describe_set(sets: QuestionSets, name: str) -> dict[str, Any]:
     """The practice set has no version, so its checksum has to identify it."""
     version = None
-    if name == "golden":
+    file = "search" if name in SEARCH_SIDES else name
+    if file != "practice":
         if problems := check_frozen(sets):
             raise RecallError(problems[0])
-        version = Frozen.load(data_directory()).golden.version
-    return {"name": name, "version": version, "checksum": checksum_of_questions(sets, name)}
+        frozen = Frozen.load(data_directory())
+        version = (frozen.golden if file == "golden" else frozen.search).version
+    return {"name": name, "version": version, "checksum": checksum_of_questions(sets, file)}
 
 
 def current_commit(folder: Path = Path(__file__).parent) -> dict[str, Any]:
@@ -214,8 +227,8 @@ def as_report(sets: QuestionSets, name: str, outcomes: Sequence[Outcome]) -> dic
         }
 
     return {
-        "questions_in_set": len(sets.questions[name]),
-        "questions_left_out": len(sets.questions[name]) - len(outcomes),
+        "questions_in_set": len(questions_in(sets, name)),
+        "questions_left_out": len(questions_in(sets, name)) - len(outcomes),
         "overall": scores(outcomes),
         "by_category": {c: scores(group) for c, group in by_category(outcomes).items()},
         "misses": [
@@ -237,7 +250,7 @@ def as_report(sets: QuestionSets, name: str, outcomes: Sequence[Outcome]) -> dic
                 ],
             }
             for outcome in outcomes
-            if not all(outcome.found_within(k) for k in CUTOFFS)
+            if name != "check" and not all(outcome.found_within(k) for k in CUTOFFS)
         ],
     }
 
@@ -257,6 +270,8 @@ def print_report(report: dict[str, Any]) -> None:
         f"\n{timing['searches']} searches: p50 {timing['p50']} ms, p95 {timing['p95']} ms, "
         "including the embedding of the question"
     )
+    if report["set"]["name"] == "check":
+        return
     print(f"\nMISSES ({len(report['misses'])})")
     for miss in report["misses"]:
         ranks = ", ".join(
@@ -276,9 +291,9 @@ def print_report(report: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.recall")
-    parser.add_argument("--set", choices=["practice", "golden"], default="practice")
+    parser.add_argument("--set", choices=["practice", "golden", *SEARCH_SIDES], default="practice")
     parser.add_argument("--system", choices=sorted(SYSTEMS), default="naive")
-    parser.add_argument("--milestone", help="required for the golden set, for example 3.6")
+    parser.add_argument("--milestone", help="required for golden and check, for example 3.6")
     arguments = parser.parse_args()
     name: str = arguments.set
     try:

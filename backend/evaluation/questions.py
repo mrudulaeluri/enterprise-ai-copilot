@@ -43,7 +43,7 @@ type Attack = Literal[
 ]
 
 NO_ANSWER = "no answer"
-QUESTION_FILES = {"golden": "GOLD", "practice": "PRAC"}
+QUESTION_FILES = {"golden": "GOLD", "practice": "PRAC", "search": "SRCH"}
 LEAK_FILES = {"leaks": "LEAK", "practice_leaks": "PLEK"}
 
 

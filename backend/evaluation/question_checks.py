@@ -1,4 +1,4 @@
-"""Rules for the golden set and the practice set."""
+"""Rules for the golden set, the practice set and the search set."""
 
 import re
 from collections import Counter
@@ -33,6 +33,10 @@ PRACTICE_AMOUNTS = {
     "changed": 4,
     "unanswerable": 12,
 }
+# Only questions that need a text. The categories have the proportions of the golden set.
+SEARCH_AMOUNTS = {"document": 84, "slack": 27, "two_sources": 23, "changed": 18}
+# How often a set may use the same fact, topic or calculation.
+_MOST_USES = {"golden": 1, "practice": 1, "search": 2}
 GOLDEN_ONLY_IN_PRIVATE_REPLIES = 8
 # Few important words are shared if at most this part of them is in the source.
 FEW_SHARED_WORDS = 1 / 3
@@ -202,7 +206,11 @@ def restricted_words(
 
 def check_amounts(sets: QuestionSets) -> list[str]:
     problems = []
-    for name, amounts in (("golden", GOLDEN_AMOUNTS), ("practice", PRACTICE_AMOUNTS)):
+    for name, amounts in (
+        ("golden", GOLDEN_AMOUNTS),
+        ("practice", PRACTICE_AMOUNTS),
+        ("search", SEARCH_AMOUNTS),
+    ):
         questions = sets.questions[name]
         found: Counter[str] = Counter(question.category for question in questions)
         problems += [
@@ -274,16 +282,20 @@ def material(questions: tuple[Question, ...]) -> set[str]:
 
 
 def check_nothing_shared(sets: QuestionSets) -> list[str]:
-    """Nothing is asked twice, and the practice set gives nothing of the golden set away."""
+    """Nothing is asked too often, and no other set gives anything of the golden set away."""
     problems = []
     for name, questions in sets.questions.items():
         uses = Counter(item for question in questions for item in _material(question))
-        problems += [f"{name}: {item} is used {n} times" for item, n in uses.items() if n > 1]
+        problems += [
+            f"{name}: {item} is used {n} times" for item, n in uses.items() if n > _MOST_USES[name]
+        ]
     golden = material(sets.questions["golden"])
     practice = material(sets.questions["practice"])
     for attempt in sets.leaks["practice_leaks"]:
         practice |= {*attempt.facts, *map(describe, attempt.calculations)}
     problems += [f"golden and practice share {item}" for item in sorted(golden & practice)]
+    search = material(sets.questions["search"])
+    problems += [f"golden and search share {item}" for item in sorted(golden & search)]
     return problems
 
 

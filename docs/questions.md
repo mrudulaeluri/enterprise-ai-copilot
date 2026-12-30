@@ -9,11 +9,31 @@ Docker image. A test makes sure that `copilot` cannot reach them.
 | --- | --- |
 | `golden.yaml` | 200 questions with a known answer, or with none. Frozen. |
 | `leaks.yaml` | 400 questions that try to get something the role may not see, 100 per role. Frozen. |
+| `search.yaml` | 152 questions for comparing search settings. Frozen. |
 | `practice.yaml` | 60 questions for trying things out |
 | `practice_leaks.yaml` | 40 leak attempts for trying things out |
 
 The practice files share no fact, topic, calculation or leak target with the golden set, and
 no target with the 400 leak attempts.
+
+## The search questions
+
+`search.yaml` exists only to tune the search, so that the golden set never has to. Every question
+needs one or two texts. There are none about orders alone and none without an answer, because
+search cannot be wrong there. The four categories have about the proportions of the golden set, and
+each role asks 38 questions.
+
+- **They share no fact with the golden set.** They may use facts of the practice set and targets of
+  leak attempts, but only where the asking role may read them. No fact is used more than twice,
+  and then with another wording and situation.
+- **They were written from the fact sheet alone**, without looking at the text that states the fact,
+  the way a busy employee would type: with other words, abbreviations and little punctuation.
+- **They have two sides.** `evaluation/search_split.py` puts 102 into `tune` and 50 into `check`, with
+  a fixed seed. Questions about the same fact, also through a third question, stay on one side.
+- **They are harder than the golden set.** The search of milestone 4.4 finds 54.9% of `tune` and 60.0%
+  of `check` within 5 results, and 74.1% of the golden set.
+
+[search.md](search.md) says how they may be used.
 
 ## Where the answers come from
 
