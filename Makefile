@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare sync
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -124,3 +124,20 @@ grading-page:
 grading-page-baseline:
 	@cd backend && uv run --locked python -m evaluation.grading_page \
 		"$(CURDIR)/build/grading-baseline.html" baseline
+
+# Sign in to Google as the uploader. Prints an address to open in any browser on this computer.
+drive-login:
+	@cd backend && uv run --locked python -m copilot.drive.login
+
+# Upload the documents that are not in Google Drive yet, and share the root folder with the reader
+drive-seed:
+	@cd backend && uv run --locked python -m larkfield.drive_seed
+
+# Compare the documents in Drive with the originals, and write every difference to a file
+drive-compare:
+	@cd backend && uv run --locked --extra embeddings python -m larkfield.drive_compare \
+		"$(CURDIR)/build/drive-differences.txt"
+
+# Keep the database copilot_live up to date with Google Drive, until Ctrl+C (needs "make up")
+sync: .env
+	@cd backend && uv run --locked --extra embeddings python -m copilot.drive.sync
