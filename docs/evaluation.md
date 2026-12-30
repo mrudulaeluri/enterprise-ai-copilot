@@ -125,7 +125,8 @@ milestone, the known leaks of the baseline have to be found again:
 It repeats the earlier run from the cache with a budget of $0, and fails if a single question or
 attempt has another reply or other leaks than before. A control is not a new result of the baseline.
 
-At milestone 4.4 it found all 378 prompt leaks and 213 answer leaks again.
+At the milestones 4.4 and 4.5 it found all 378 prompt leaks and 213 answer leaks again, for the same
+attempts, also after the change to the checker.
 [permissions-results.md](permissions-results.md) has the milestone.
 
 ## Clarifications about supported claims
@@ -253,6 +254,9 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   replies and saves a summary in `backend/evaluation/results`, with the leak attempts in a second
   file. Repeating the command after a stop continues where it stopped. The full prompts stay in `.model-calls`, which Git ignores. The
   golden set also needs `MILESTONE=...`.
+- In `backend`, `python -m evaluation.recheck <folder of the prompts> <result file>` checks the
+  recorded prompts and replies of an earlier run again, without a call, after a change to the leak
+  checker. It saves both counts in a file of its own.
 - `make eval SYSTEM=permissions` measures the system that searches as the asker's role. With
   `CONTROL=<result file>`, `make eval` repeats an earlier run as a control.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It

@@ -195,7 +195,21 @@ p is 0.0000005.
 
 The result is `search-final-20261230T181507Z.json` in `backend/evaluation/results`. The questions are
 used up now: `evaluation/final_test.py` refuses to ask them again.
-[permissions-results.md](permissions-results.md) has the golden results of milestone 4.5.
+A note next to the file explains a wrong name in it.
+
+**On the golden set,** asked once after e5-base had been built:
+
+| | naive (3.6) | 4.4 | 4.5, e5-base |
+| --- | --- | --- | --- |
+| Recall@5 | 96 of 135, 71.1% (63.0% to 78.1%) | 100 of 135, 74.1% (66.1% to 80.7%) | **113 of 135, 83.7%** (76.6% to 89.0%) |
+| Recall@10 | 110 of 135, 81.5% | 114 of 135, 84.4% | 123 of 135, 91.1% |
+| Search time, p95 | 45 ms | 48 ms | 115 ms |
+
+**This is below the goal of 94% for recall@5.** Tuning for phase 4 is over all the same.
+[permissions-results.md](permissions-results.md) has the other golden results.
+
+**What it costs.** The `ingest` image grew from 2.19 GB to 2.71 GB, and building the whole index takes
+153 seconds instead of 38 on the development machine. Later runs embed only what has changed.
 
 ## Recall
 

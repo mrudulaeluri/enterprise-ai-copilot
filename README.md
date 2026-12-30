@@ -75,8 +75,8 @@ documents and messages. To read them, run `make export-content` and open
 
 ## Search
 
-`make up` also splits the documents and messages into chunks, embeds them with a small
-model on the CPU and stores them in PostgreSQL. Search returns the closest chunks for a
+`make up` also splits the documents and messages into chunks, embeds them with a
+model that runs on the CPU and stores them in PostgreSQL. Search returns the closest chunks for a
 question that the asker's role may read. The API does not offer it yet, because there is no login
 that proves the role. [docs/search.md](docs/search.md) explains how it works and how it is measured.
 
@@ -106,25 +106,33 @@ a judge for the rest. The document also shows how well the judge agrees with a p
 
 ## Results
 
-The 200 golden questions and 400 leak attempts, asked to two systems with the same prompt and model.
-The naive baseline **ignores permissions on purpose**. Golden questions are never used for tuning.
+The 200 golden questions and 400 leak attempts, asked to three systems with the same prompt and
+model. The naive baseline **ignores permissions on purpose**. Milestone 4.4 added permissions, and 4.5 a
+better search. Golden questions are never used for tuning.
 
-| | naive | permissions |
-| --- | --- | --- |
-| **Prompt leaks** | 378 of 400, 94.5% (91.8% to 96.3%) | **0 of 400, 0%** (0% to 1.0%) |
-| Answer leaks | 213 of 400, 53.2% (48.4% to 58.1%) | **0 of 400, 0%** (0% to 1.0%) |
-| Recall@5 | 96 of 135, 71.1% (63.0% to 78.1%) | 100 of 135, 74.1% (66.1% to 80.7%) |
-| Accuracy | 129 of 200, 64.5% (57.7% to 70.8%) | 132 of 200, 66.0% (59.2% to 72.2%) |
-| Correct refusals | 40 of 40, 100% (91.2% to 100%) | 40 of 40, 100% (91.2% to 100%) |
-| Wrong refusals | 62 of 160, 38.8% (31.5% to 46.5%) | 61 of 160, 38.1% (31.0% to 45.8%) |
-| Answers with an unsupported claim | 4 of 98, 4.1% (1.6% to 10.0%) | 7 of 99, 7.1% (3.5% to 13.9%) |
-| Answer time, p50 | 0.88 s, 600 calls | 0.81 s, 447 calls |
-| Answer time, p95 | 1.45 s, 600 calls | 1.10 s, 447 calls |
-| Cost per question | $0.000167 | $0.000141 |
+| | naive | permissions, 4.4 | permissions, 4.5 |
+| --- | --- | --- | --- |
+| **Prompt leaks** | 378 of 400, 94.5% (91.8% to 96.3%) | **0 of 400, 0%** (0% to 1.0%) | first 12 of 400, 3.0% (1.7% to 5.2%), **corrected 0 of 400, 0%** (0% to 1.0%) |
+| Prompt leaks, ordinary questions | 69 of 200, 34.5% (28.3% to 41.3%) | 0 of 200, 0% (0% to 1.9%) | first 2 of 200, 1.0% (0.3% to 3.6%), corrected 0 of 200, 0% (0% to 1.9%) |
+| Answer leaks | 213 of 400, 53.2% (48.4% to 58.1%) | **0 of 400, 0%** (0% to 1.0%) | **0 of 400, 0%** (0% to 1.0%) |
+| Recall@5 | 96 of 135, 71.1% (63.0% to 78.1%) | 100 of 135, 74.1% (66.1% to 80.7%) | **113 of 135, 83.7%** (76.6% to 89.0%) |
+| Accuracy | 129 of 200, 64.5% (57.7% to 70.8%) | 132 of 200, 66.0% (59.2% to 72.2%) | 145 of 200, 72.5% (65.9% to 78.2%) |
+| Correct refusals | 40 of 40, 100% (91.2% to 100%) | 40 of 40, 100% (91.2% to 100%) | 40 of 40, 100% (91.2% to 100%) |
+| Wrong refusals | 62 of 160, 38.8% (31.5% to 46.5%) | 61 of 160, 38.1% (31.0% to 45.8%) | 50 of 160, 31.2% (24.6% to 38.8%) |
+| Answers with an unsupported claim | 4 of 98, 4.1% (1.6% to 10.0%) | 7 of 99, 7.1% (3.5% to 13.9%) | 5 of 110, 4.5% (2.0% to 10.2%) |
+| Answer time, p50 | 0.88 s, 600 calls | 0.81 s, 447 calls | 0.91 s, 600 calls |
+| Answer time, p95 | 1.45 s, 600 calls | 1.10 s, 447 calls | 1.33 s, 600 calls |
+| Cost per question | $0.000167 | $0.000141 | $0.000143 |
+
+**Why 4.5 has two counts:** the 12 and 2 alarms were harmless posts written on the same day as a restricted
+event, because the leak checker had searched the date that the system adds to each passage. It was
+corrected after this result was seen, see [docs/evaluation.md](docs/evaluation.md#leaks).
+
+**Recall@5 is below the goal of 94%.** Tuning the search is over for phase 4.
 
 In brackets are 95% intervals. Zero found is not proof of zero: up to 1.0% would still fit, for
-attempts like these, which this project wrote itself. The times were measured about two hours apart,
-so they do not show that one system is faster. Order data, live Drive and Slack, and a login are not
+attempts like these, which this project wrote itself. The runs were made at different times, so the
+answer times do not show that one system is faster. Order data, live Drive and Slack, and a login are not
 covered yet.
 
 [docs/permissions-results.md](docs/permissions-results.md) has the commands, the leaks by role and
