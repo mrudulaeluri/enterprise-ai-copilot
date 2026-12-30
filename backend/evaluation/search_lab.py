@@ -1,7 +1,8 @@
-"""Compares search settings on the side "tune" of the search questions.
+"""Compares search settings on the search questions.
 
 Run with: python -m evaluation.search_lab [setting ...]
-The winner, once: python -m evaluation.search_lab --check <setting>
+The first round, on its side "tune": python -m evaluation.search_lab --side tune [setting ...]
+The winner of the first round, once: python -m evaluation.search_lab --check <setting>
 Delete its databases with: python -m evaluation.search_lab --drop
 
 Each embedding model gets a database of its own next to the real one, with the same tables,
@@ -9,8 +10,9 @@ labels, rules and chunks, so vectors of different models never meet. Every searc
 copilot_app and has both locks: the filter by role inside each query, before its limit, and
 row-level security. The reranker only gets what these queries return.
 
-No score uses statistics over all texts. PostgreSQL's ts_rank looks at one text at a time, so a
-restricted text cannot change the rank of another one.
+No score uses statistics over all texts, so a restricted text cannot change the rank of another
+one. PostgreSQL's ts_rank looks at one text at a time, and BY_RARE_WORDS counts how rare a word is
+only in the chunks that the role may read.
 """
 
 import argparse
@@ -84,11 +86,14 @@ class Model:
             revision=self.revision,
             device="cpu",
             trust_remote_code=False,
-            model_kwargs={"use_safetensors": True},
+            # Half precision, in which some models are stored, is very slow on a CPU.
+            model_kwargs={"use_safetensors": True, "dtype": "float32"},
         )
 
     def count_tokens(self, text: str) -> int:
-        return len(self._transformer.tokenizer.encode(text, truncation=False, verbose=False))
+        """Counted by the current model for every model, so that the chunks stay the same."""
+        tokenizer = MINILM._transformer.tokenizer
+        return len(tokenizer.encode(text, truncation=False, verbose=False))
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         return self._embed([self.passage_prefix + text for text in texts])
@@ -161,6 +166,20 @@ ARCTIC = Model(
     768,
     question_prefix=_FOR_SEARCH,
 )
+E5_BASE = Model(
+    "e5_base",
+    "intfloat/e5-base-v2",
+    "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+    768,
+    question_prefix="query: ",
+    passage_prefix="passage: ",
+)
+GTE = Model(
+    "gte",
+    "Alibaba-NLP/gte-modernbert-base",
+    "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+    768,
+)
 MARCO = Reranker("cross-encoder/ms-marco-MiniLM-L6-v2", "233902d25c440f23af6f7d6e94d2946bac0bee0a")
 MARCO_4 = Reranker(
     "cross-encoder/ms-marco-MiniLM-L4-v2", "777b2f369bc1c2f850df8bd367ed1654bda4497b"
@@ -180,6 +199,8 @@ class Setting:
     keywords: bool = False
     reranker: Reranker | None = None
     candidates: int = 30  # What the reranker gets.
+    rare_words: bool = False  # Whether keywords count more if few readable chunks have them.
+    keyword_weight: float = 1.0  # In the fusion, where the vectors have the weight 1.
 
 
 SETTINGS: dict[str, Setting] = {
@@ -206,6 +227,11 @@ SETTINGS: dict[str, Setting] = {
     "arctic-mxbai-20": Setting(ARCTIC, reranker=MXBAI, candidates=20),
     "arctic-keywords": Setting(ARCTIC, keywords=True),
     "arctic-keywords-marco4-20": Setting(ARCTIC, True, True, MARCO_4, 20),
+    # The last round
+    "arctic-rare": Setting(ARCTIC, keywords=True, rare_words=True),
+    "arctic-rare-low": Setting(ARCTIC, keywords=True, rare_words=True, keyword_weight=0.2),
+    "e5-base": Setting(E5_BASE),
+    "gte": Setting(GTE),
 }
 
 MAY_READ = "c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)"
@@ -234,15 +260,54 @@ BY_KEYWORDS = f"""{_COLUMNS}, ts_rank(c.words, q.words, 1)::float8 AS similarity
     LIMIT %(k)s
 """
 
+# BM25 with its usual constants. "allowed" comes first, and everything after it, also how rare a
+# word is and how long a text usually is, sees nothing but the chunks that the role may read.
+BY_RARE_WORDS = f"""
+    WITH asked AS (
+        SELECT replace(plainto_tsquery('english', %(question)s)::text, ' & ', ' | ')::tsquery
+               AS any_word,
+               tsvector_to_array(to_tsvector('english', %(question)s)) AS words
+    ), allowed AS MATERIALIZED (
+        SELECT c.id, c.words, c.word_count FROM kb.chunks c WHERE {MAY_READ}
+    ), usual AS (
+        SELECT count(*)::float8 AS chunks, avg(word_count)::float8 AS length FROM allowed
+    ), hits AS (
+        SELECT a.id, a.word_count, w.lexeme, cardinality(w.positions) AS times
+        FROM allowed a
+        CROSS JOIN asked
+        CROSS JOIN LATERAL unnest(a.words) AS w(lexeme, positions, weights)
+        WHERE a.words @@ asked.any_word AND w.lexeme = ANY (asked.words)
+    ), rarity AS (
+        SELECT h.lexeme, ln(1 + (u.chunks - count(*) + 0.5) / (count(*) + 0.5)) AS weight
+        FROM hits h CROSS JOIN usual u
+        GROUP BY h.lexeme, u.chunks
+    ), scores AS (
+        SELECT h.id, round(sum(r.weight * h.times * 2.2
+               / (h.times + 1.2 * (0.25 + 0.75 * h.word_count / u.length)))::numeric, 9) AS score
+        FROM hits h JOIN rarity r USING (lexeme) CROSS JOIN usual u
+        GROUP BY h.id
+        ORDER BY score DESC, h.id
+        LIMIT %(k)s
+    )
+    {_COLUMNS}, s.score::float8 AS similarity
+    FROM scores s
+    JOIN kb.chunks c ON c.id = s.id
+    JOIN kb.documents d ON d.external_id = c.document_id
+    WHERE {MAY_READ}
+    ORDER BY s.score DESC, c.id
+"""  # noqa: S608
 
-def fuse(lists: Sequence[Sequence[SearchResult]]) -> list[SearchResult]:
+
+def fuse(
+    lists: Sequence[Sequence[SearchResult]], weights: Sequence[float] = (1, 1)
+) -> list[SearchResult]:
     """Reciprocal rank fusion. Only the ranks count, because the scores are not comparable."""
     scores: dict[str, float] = {}
     results: dict[str, SearchResult] = {}
-    for found in lists:
+    for found, weight in zip(lists, weights, strict=True):
         for rank, result in enumerate(found, 1):
             score = scores.get(result.chunk_id, 0.0)
-            scores[result.chunk_id] = score + 1 / (_FUSION + rank)
+            scores[result.chunk_id] = score + weight / (_FUSION + rank)
             results.setdefault(result.chunk_id, result)
     return [results[name] for name in sorted(scores, key=lambda name: (-scores[name], name))]
 
@@ -261,8 +326,9 @@ def search(
             query = {**values, "vector": vector, "model": setting.model.model}
             lists.append(cursor.execute(BY_VECTOR, query).fetchall())
         if setting.keywords:
-            lists.append(cursor.execute(BY_KEYWORDS, values).fetchall())
-    found = fuse(lists)[:amount] if both else lists[0]
+            by_words = BY_RARE_WORDS if setting.rare_words else BY_KEYWORDS
+            lists.append(cursor.execute(by_words, values).fetchall())
+    found = fuse(lists, (1, setting.keyword_weight))[:amount] if both else lists[0]
     return (setting.reranker.order(question, found) if setting.reranker else found)[:k]
 
 
@@ -294,6 +360,13 @@ def prepare(sets: QuestionSets, model: Model) -> MigrationSettings:
             UPDATE kb.chunks c
             SET words = to_tsvector('english', d.title || E'\\n' || c.heading || E'\\n' || c.text)
             FROM kb.documents d WHERE d.external_id = c.document_id AND c.words IS NULL
+        """)
+        connection.execute("ALTER TABLE kb.chunks ADD COLUMN IF NOT EXISTS word_count int")
+        connection.execute("""
+            UPDATE kb.chunks c
+            SET word_count = (SELECT coalesce(sum(cardinality(w.positions)), 0)
+                              FROM unnest(c.words) AS w(lexeme, positions, weights))
+            WHERE c.word_count IS NULL
         """)
         connection.execute("VACUUM ANALYZE kb.chunks")
     return settings
@@ -331,6 +404,8 @@ def run(sets: QuestionSets, name: str, side: str) -> dict[str, Any]:
         "setting": name,
         "embedding_model": setting.model.model if setting.vectors else None,
         "keywords": setting.keywords,
+        "rare_words": setting.rare_words,
+        "keyword_weight": setting.keyword_weight if setting.keywords else None,
         "reranker": f"{setting.reranker.name}@{setting.reranker.revision}"
         if setting.reranker
         else None,
@@ -345,7 +420,7 @@ def run(sets: QuestionSets, name: str, side: str) -> dict[str, Any]:
         "search_milliseconds": {"searches": len(seconds), **percentiles(seconds)},
         # The misses on the side "check" stay hidden, so that nobody tunes to them.
         "missed_at_5": [
-            o.question.id for o in outcomes if side == "tune" and not o.found_within(5)
+            o.question.id for o in outcomes if side != "check" and not o.found_within(5)
         ],
     }
 
@@ -386,13 +461,14 @@ def drop() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.search_lab")
     parser.add_argument("settings", nargs="*", metavar="setting", help=", ".join(SETTINGS))
+    parser.add_argument("--side", choices=["search", "tune"], default="search")
     parser.add_argument("--check", metavar="setting", help="ask the check questions, only once")
     parser.add_argument("--drop", action="store_true", help="delete the databases of the lab")
     arguments = parser.parse_args()
     if arguments.drop:
         drop()
         return 0
-    side = "check" if arguments.check else "tune"
+    side: str = "check" if arguments.check else arguments.side
     names = [arguments.check] if arguments.check else arguments.settings or list(SETTINGS)
     if unknown := set(names) - SETTINGS.keys():
         print(f"unknown settings: {', '.join(sorted(unknown))}")
