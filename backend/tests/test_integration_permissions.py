@@ -32,6 +32,9 @@ from copilot.permissions import Permissions, UnknownRoleError, load_permissions
 from copilot.search import SearchResult, search
 from copilot.slack.channels import SavedChannel, SavedChannels
 from copilot.slack.sync import SlackSync
+from evaluation.leak_checker import known_sources
+from evaluation.live_copy import as_in_drive, check_live_copy, live_settings
+from evaluation.recall import RecallError
 from larkfield import slack_seed
 from larkfield.drive_seed import Seeder
 from larkfield.load import Larkfield
@@ -283,6 +286,28 @@ def test_index_has_rows_with_every_label(
             )
             by_source: dict[str, int] = dict(sources.fetchall())
             assert by_source["drive"] == documents and by_source["slack"] > 0
+
+
+def test_practice_run_accepts_the_live_copy_only_with_our_texts(
+    filled_by_both_syncs: MigrationSettings, larkfield: Larkfield
+) -> None:
+    """The leak checker knows no other texts, so it could not judge a prompt that has one."""
+    embedder = FakeEmbedder(max_tokens=256, model=f"{MODEL}@{REVISION}")
+    sources = known_sources(as_in_drive(larkfield), embedder)
+    with connect_as_admin(filled_by_both_syncs) as connection:
+        check_live_copy(connection, sources)
+        with connection.transaction(force_rollback=True):
+            connection.execute(
+                "UPDATE kb.chunks SET text = 'Something else'"
+                " WHERE id = (SELECT max(id) FROM kb.chunks)"
+            )
+            with pytest.raises(RecallError, match="1 are unknown and 1 missing"):
+                check_live_copy(connection, sources)
+            connection.execute("DELETE FROM sync.comparisons WHERE source = 'drive'")
+            with pytest.raises(RecallError, match="not been compared"):
+                check_live_copy(connection, sources)
+    with pytest.raises(RecallError, match="not the live copy"):
+        live_settings("copilot")
 
 
 @pytest.mark.parametrize("table", TABLES)

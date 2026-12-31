@@ -455,3 +455,21 @@ def test_refusals_from_recall_are_shown(
 def test_leak_sets_have_checksums(sets: QuestionSets) -> None:
     assert checksum_of_leaks(sets, "leaks") == checksums(sets)["leaks"]
     assert checksum_of_leaks(sets, "practice_leaks") != checksums(sets)["leaks"]
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["--set", "golden", "--milestone", "5.4", "--system", "permissions"],
+        ["--system", "naive"],
+        ["--system", "permissions", "--control", "earlier.json"],
+    ],
+)
+def test_live_copy_is_only_for_the_practice_set_with_permissions(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], arguments: list[str]
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["run", *arguments, "--database", "copilot_live"])
+
+    assert run.main() == 1
+
+    assert "only for the practice set" in capsys.readouterr().out

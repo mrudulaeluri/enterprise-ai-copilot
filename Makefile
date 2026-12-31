@@ -109,12 +109,14 @@ costs:
 # SYSTEM is naive, which ignores permissions, or permissions. CONTROL=<result file> repeats an
 # earlier run from the cache for $$0, to check that the leak check still finds the same leaks.
 # The golden set needs a milestone: make eval SET=golden MILESTONE=3.6
+# DATABASE=copilot_live asks the live copy of Drive and Slack, for the practice set only.
 SET ?= practice
 SYSTEM ?= naive
 eval: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.run \
 		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)") \
-		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)")
+		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)") \
+		$(if $(DATABASE),--database "$(DATABASE)")
 
 # Write the page for grading 50 replies by hand
 grading-page:
