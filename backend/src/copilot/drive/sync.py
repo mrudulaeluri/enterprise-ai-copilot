@@ -103,6 +103,7 @@ class DriveSync:
 
     def check(self, *, compare: bool = False) -> None:
         """Read the changes and settle every label. compare also looks at the complete list."""
+        started = self._live.now()
         changes: list[Change] = []
         position = self._position
         if position is not None:
@@ -155,6 +156,8 @@ class DriveSync:
         self._position = position
         if compare or folders:
             self._compared = noticed
+            # Every file was looked at. The changes alone would not do, Drive could miss one.
+            self._live.save_checked(started)
 
     def _require_root(self) -> None:
         root = self._drive.get(self._folders.root)

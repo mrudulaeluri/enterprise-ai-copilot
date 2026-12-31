@@ -29,11 +29,12 @@ from copilot.ingest import Report, ingest
 from copilot.live import prepare_database
 from copilot.migrate import apply_migrations, bootstrap, copy_label_rules
 from copilot.permissions import Permissions, UnknownRoleError, load_permissions
-from copilot.search import SearchResult, search
+from copilot.search import SearchResult, SearchResults, search
 from copilot.slack.channels import SavedChannel, SavedChannels
 from copilot.slack.sync import SlackSync
 from evaluation.leak_checker import known_sources
 from evaluation.live_copy import as_in_drive, check_live_copy, live_settings
+from evaluation.permissions_answer import StaleSourceError, search_for_roles
 from evaluation.recall import RecallError
 from larkfield import slack_seed
 from larkfield.drive_seed import Seeder
@@ -467,6 +468,180 @@ def test_each_lock_alone_holds_for_drive_and_slack_together(
     assert ids(none) == {name for name, _, _ in rows} > allowed
 
 
+# A live source that nobody has checked lately
+
+LOCKS = ("both", "only the query", "only the database")
+FRESH, STALE = "1 minute", "16 minutes"
+
+
+@pytest.fixture
+def two_sources(company: Company) -> Iterator[Company]:
+    """The same texts in Drive, in Slack and in the export, with every label."""
+    company.ingest(FakeSource(one_per_label()))
+    exported = [document(f"e-{label}", "The gate code.", "Gate", label) for label in RULES.labels]
+    ingest(company.admin, FakeSource(exported), FakeEmbedder())
+    yield company
+    company.admin.execute("DELETE FROM kb.source_checks")
+
+
+in_two_sources = pytest.mark.parametrize("company", ["live"], indirect=True)
+
+
+def set_age(company: Company, source: str, age: str | None) -> None:
+    company.admin.execute(
+        "UPDATE kb.source_checks SET checked_at = clock_timestamp() - %s::interval"
+        " WHERE source = %s",
+        (age, source),
+    )
+
+
+def look(
+    company: Company, lock: str, role: str, monkeypatch: pytest.MonkeyPatch
+) -> tuple[dict[str, set[str]], tuple[str, ...]]:
+    """The labels that a role finds in each source, and what search says was left out."""
+
+    async def work(pool: DatabasePool) -> SearchResults:
+        return await search(pool, FakeEmbedder(), "gate code", role=role, k=100)
+
+    with monkeypatch.context() as patch:
+        if lock == "only the database":
+            query = search_module._SEARCH
+            assert query.count(search_module._WAS_CHECKED) == 1
+            patch.setattr(
+                search_module, "_SEARCH", query.replace(search_module._WAS_CHECKED, "true")
+            )
+        run = with_admin_pool if lock == "only the query" else with_pool
+        results = run(company.settings, work)
+    rows = company.admin.execute("SELECT external_id, source, label FROM kb.documents").fetchall()
+    where = {name: (source, label) for name, source, label in rows}
+    found: dict[str, set[str]] = {}
+    for result in results:
+        source, label = where[result.document_id]
+        found.setdefault(source, set()).add(label)
+    return found, results.left_out
+
+
+@in_two_sources
+@pytest.mark.parametrize("lock", LOCKS)
+@pytest.mark.parametrize(
+    ("age", "is_found"),
+    [
+        *(("1 second", True), ("14 minutes 50 seconds", True)),
+        *(("15 minutes 1 second", False), ("3 days", False)),
+        *(("-10 seconds", False), ("-3 days", False), (None, False)),  # The future, and never.
+    ],
+)
+def test_live_source_is_only_found_within_15_minutes_of_its_last_check(
+    two_sources: Company,
+    monkeypatch: pytest.MonkeyPatch,
+    lock: str,
+    age: str | None,
+    is_found: bool,
+) -> None:
+    set_age(two_sources, "slack", age)
+
+    for role in ROLES:
+        found, left_out = look(two_sources, lock, role, monkeypatch)
+        allowed = set(RULES.readable_labels(role))
+        assert found == {
+            **{"drive": allowed, "export": allowed},
+            **({"slack": allowed} if is_found else {}),
+        }
+        assert left_out == (() if is_found else ("slack",))
+
+
+@in_two_sources
+def test_without_both_locks_a_stale_source_is_found(
+    two_sources: Company, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Shows that the test above really takes a lock away."""
+    set_age(two_sources, "slack", STALE)
+    query = search_module._SEARCH.replace(search_module._WAS_CHECKED, "true")
+    monkeypatch.setattr(search_module, "_SEARCH", query)
+
+    results = with_admin_pool(
+        two_sources.settings,
+        lambda pool: search(pool, FakeEmbedder(), "gate code", role="manager", k=100),
+    )
+
+    assert len(results) == 3 * len(RULES.readable_labels("manager"))
+
+
+@in_two_sources
+@pytest.mark.parametrize("lock", LOCKS)
+def test_source_without_a_row_for_its_time_is_never_found(
+    two_sources: Company, monkeypatch: pytest.MonkeyPatch, lock: str
+) -> None:
+    two_sources.admin.execute("DELETE FROM kb.source_checks WHERE source = 'drive'")
+
+    for role in ROLES:
+        assert set(look(two_sources, lock, role, monkeypatch)[0]) == {"slack", "export"}
+
+
+@in_two_sources
+@pytest.mark.parametrize("lock", LOCKS)
+def test_sources_go_and_come_back_one_by_one(
+    two_sources: Company, monkeypatch: pytest.MonkeyPatch, lock: str
+) -> None:
+    def sources() -> tuple[set[str], tuple[str, ...]]:
+        found, left_out = look(two_sources, lock, "manager", monkeypatch)
+        return set(found), left_out
+
+    set_age(two_sources, "drive", STALE)
+    assert sources() == ({"slack", "export"}, ("drive",))
+    set_age(two_sources, "slack", STALE)
+    assert sources() == ({"export"}, ("drive", "slack"))
+    set_age(two_sources, "drive", FRESH)
+    assert sources() == ({"drive", "export"}, ("slack",))
+    set_age(two_sources, "slack", FRESH)
+    assert sources() == ({"drive", "slack", "export"}, ())
+
+
+@in_two_sources
+def test_what_was_left_out_does_not_depend_on_the_rows(
+    two_sources: Company, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Otherwise it would tell an intern whether something restricted was there."""
+    set_age(two_sources, "slack", STALE)
+    seen = {look(two_sources, "both", role, monkeypatch)[1] for role in ROLES}
+    two_sources.admin.execute("DELETE FROM kb.documents WHERE source = 'slack'")
+    seen |= {look(two_sources, "both", role, monkeypatch)[1] for role in ROLES}
+
+    assert seen == {("slack",)}
+
+
+@in_two_sources
+def test_long_transaction_does_not_keep_a_source_alive(two_sources: Company) -> None:
+    """The clock counts at every statement and not at the start of the transaction."""
+    set_age(two_sources, "slack", "14 minutes 59 seconds")
+    query = "SELECT DISTINCT source FROM kb.{} ORDER BY 1"
+    with connect_as_app(two_sources.settings) as app, app.transaction():
+        app.execute(SET_ROLE, ("manager",))
+        app.execute("SELECT pg_sleep(1.2)")
+        for table in TABLES:
+            rows = app.execute(sql.SQL(query).format(sql.Identifier(table))).fetchall()
+            assert rows == [("drive",), ("export",)]
+
+
+def test_index_of_the_measurements_has_no_live_source() -> None:
+    with connect_as_admin(MigrationSettings()) as connection:
+        assert connection.execute("SELECT count(*) FROM kb.source_checks").fetchone() == (0,)
+        rows = connection.execute("SELECT DISTINCT source FROM kb.documents").fetchall()
+        assert rows == [("export",)]
+        with pytest.raises(errors.CheckViolation):
+            connection.execute("INSERT INTO kb.source_checks VALUES ('export', NULL)")
+
+
+@in_two_sources
+def test_measurement_stops_if_a_source_was_left_out(two_sources: Company) -> None:
+    """Otherwise it would report that nothing leaks from a source that nobody could find."""
+    with search_for_roles(two_sources.settings, FakeEmbedder()) as find:
+        assert find("gate code", "intern", 5)
+        set_age(two_sources, "drive", STALE)
+        with pytest.raises(StaleSourceError, match="drive"):
+            find("gate code", "intern", 5)
+
+
 @both_ways
 def test_search_returns_5_allowed_results_behind_closer_restricted_ones(company: Company) -> None:
     close = [document(f"r{n}", "The gate code.", "Gate", "security") for n in range(20)]
@@ -584,7 +759,12 @@ def test_roles_that_search_at_the_same_time_stay_apart(company: Company) -> None
         "INSERT INTO kb.label_readers VALUES ('intern', 'finance')",
         "UPDATE kb.label_readers SET role = 'intern'",
         "DELETE FROM kb.label_readers",
+        "INSERT INTO kb.source_checks VALUES ('other', now())",
+        "UPDATE kb.source_checks SET checked_at = now()",
+        "DELETE FROM kb.source_checks",
         "ALTER POLICY role_may_read_label ON kb.documents USING (true)",
+        "ALTER POLICY source_was_checked ON kb.documents USING (true)",
+        "DROP POLICY source_was_checked ON kb.chunks",
         "DROP POLICY role_may_read_label ON kb.chunks",
         "CREATE POLICY open ON kb.chunks FOR SELECT USING (true)",
         "ALTER TABLE kb.documents DISABLE ROW LEVEL SECURITY",
@@ -660,7 +840,10 @@ def test_app_user_has_only_select(admin: Connection) -> None:
         {"role": APP_ROLE},
     ).fetchone()
 
-    assert rows == [("chunks", "SELECT"), ("documents", "SELECT"), ("label_readers", "SELECT")]
+    assert rows == [
+        *(("chunks", "SELECT"), ("documents", "SELECT")),
+        *(("label_readers", "SELECT"), ("source_checks", "SELECT")),
+    ]
     assert columns == (0,)
     assert schemas == (False, False)
 
@@ -673,11 +856,19 @@ def test_every_table_with_texts_has_row_security(admin: Connection) -> None:
     ).fetchall()
     policies = admin.execute(
         "SELECT tablename, cmd, permissive, roles::text[] FROM pg_policies"
-        " WHERE schemaname = 'kb' ORDER BY tablename"
+        " WHERE schemaname = 'kb' ORDER BY tablename, permissive"
     ).fetchall()
 
-    assert rows == [("chunks", True), ("documents", True), ("label_readers", False)]
-    assert policies == [(t, "SELECT", "PERMISSIVE", [APP_ROLE]) for t in ("chunks", "documents")]
+    assert rows == [
+        *(("chunks", True), ("documents", True)),
+        *(("label_readers", False), ("source_checks", False)),  # Names and times, no texts.
+    ]
+    # One for the role, and one that also has to hold and hides what nobody has checked lately.
+    assert policies == [
+        (table, "SELECT", kind, [APP_ROLE])
+        for table in ("chunks", "documents")
+        for kind in ("PERMISSIVE", "RESTRICTIVE")
+    ]
 
 
 # Changes of labels and rules
