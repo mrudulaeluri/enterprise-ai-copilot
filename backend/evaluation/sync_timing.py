@@ -39,6 +39,7 @@ from copilot.drive.source import AUTHOR, http_client
 from copilot.drive.tokens import UploaderTokens
 from copilot.embeddings import E5Embedder, Embedder
 from copilot.live import prepare_database
+from copilot.log_ids import log_without_ids
 from copilot.permissions import load_permissions
 from copilot.search import search
 from copilot.slack.api import Slack
@@ -875,7 +876,7 @@ def main() -> int:
     parser.add_argument("--small", type=Path, help="try the program out, and save the result here")
     parser.add_argument("--clean", action="store_true", help="only remove what a crash has left")
     arguments = parser.parse_args()
-    logging.basicConfig(level=logging.WARNING)
+    log_without_ids(logging.WARNING, "%(levelname)s %(message)s")
     for name in ("httpx2", "httpcore2", "alembic", "sentence_transformers"):
         logging.getLogger(name).setLevel(logging.WARNING)
     if arguments.clean:

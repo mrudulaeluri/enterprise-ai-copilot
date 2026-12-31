@@ -23,6 +23,7 @@ from copilot.drive.markdown import join_wrapped_lines
 from copilot.drive.source import DriveSource, http_client, open_reader
 from copilot.drive.tokens import SignInError
 from copilot.embeddings import E5Embedder
+from copilot.log_ids import log_without_ids
 from copilot.sources import SourceDocument
 from larkfield.content import Document
 from larkfield.load import load_larkfield
@@ -103,7 +104,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         print("usage: python -m larkfield.drive_compare <report file>")
         return 2
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+    log_without_ids(logging.WARNING, "%(levelname)s %(message)s")
     embedder = E5Embedder()
     try:
         with http_client() as http:
