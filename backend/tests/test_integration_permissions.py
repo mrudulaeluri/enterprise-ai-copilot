@@ -1,7 +1,9 @@
 """Integration tests for who can read what. Start the local stack with "make up" first.
 
-Some tests read the index of the stack. Those that need their own texts or other rules create a
-separate database on the same server and drop it at the end.
+Some tests read the index of the stack, and once more a database that the sync has filled with all
+documents from a fake Google Drive. Those that need their own texts or other rules create a separate
+database on the same server and drop it at the end. The tests of the two locks also run on texts
+that came through the sync.
 """
 
 import asyncio
@@ -12,6 +14,7 @@ from typing import Any
 
 import psycopg
 import pytest
+from fake_drive import FOLDERS, FakeDrive, top
 from fakes import FakeEmbedder, FakeSource, document, message
 from psycopg import Connection, errors, sql
 from psycopg_pool import AsyncConnectionPool
@@ -19,11 +22,13 @@ from psycopg_pool import AsyncConnectionPool
 from copilot import search as search_module
 from copilot.config import APP_ROLE, MigrationSettings, Settings
 from copilot.database import DatabasePool, connect_as_admin, create_pool
+from copilot.drive.sync import DriveSync, prepare_database
 from copilot.embeddings import MODEL, REVISION
 from copilot.ingest import Report, ingest
 from copilot.migrate import apply_migrations, bootstrap, copy_label_rules
 from copilot.permissions import Permissions, UnknownRoleError, load_permissions
 from copilot.search import SearchResult, search
+from larkfield.drive_seed import Seeder
 from larkfield.load import Larkfield
 
 pytestmark = pytest.mark.integration
@@ -47,16 +52,49 @@ def connect_as_app(settings: Settings) -> Connection:
     )
 
 
+@pytest.fixture(scope="module")
+def filled_from_drive(larkfield: Larkfield) -> Iterator[MigrationSettings]:
+    """All documents, uploaded to a fake Drive and synced into a database of their own."""
+    name = f"permission_test_{secrets.token_hex(4)}"
+    google = FakeDrive()
+    google.items.clear()
+    folders = Seeder(google.drive(), lambda _: None).seed(
+        larkfield.content.documents, "reader@example.com"
+    )
+    try:
+        settings = prepare_database(name)
+        with connect_as_admin(settings) as connection:
+            embedder = FakeEmbedder(max_tokens=256, model=f"{MODEL}@{REVISION}")
+            sync = DriveSync(connection, google.drive(), folders, embedder)
+            sync.check()
+            sync.fetch()
+        yield settings
+    finally:
+        with connect_as_admin(MigrationSettings()) as connection:
+            connection.execute(
+                sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(name))
+            )
+
+
+@pytest.fixture(params=["stack", "drive"])
+def index(request: pytest.FixtureRequest) -> MigrationSettings:
+    """Every test that reads a complete index runs on both."""
+    if request.param == "drive":
+        settings: MigrationSettings = request.getfixturevalue("filled_from_drive")
+        return settings
+    return MigrationSettings()
+
+
 @pytest.fixture
-def admin() -> Iterator[Connection]:
-    with connect_as_admin(MigrationSettings()) as connection:
+def admin(index: MigrationSettings) -> Iterator[Connection]:
+    with connect_as_admin(index) as connection:
         yield connection
 
 
 @pytest.fixture
-def app() -> Iterator[Connection]:
+def app(index: MigrationSettings) -> Iterator[Connection]:
     """A connection as copilot_app, the user the API connects as."""
-    with connect_as_app(Settings()) as connection:
+    with connect_as_app(index) as connection:
         yield connection
 
 
@@ -93,12 +131,34 @@ class Company:
         )
 
 
+@dataclass(frozen=True)
+class CompanyInDrive(Company):
+    """The same, but the documents take the way through Google Drive and the sync."""
+
+    def ingest(self, source: FakeSource, embedder: FakeEmbedder | None = None) -> Any:
+        assert not source.chat
+        google = FakeDrive()
+        for item in source.files:
+            assert item.label is not None
+            google.add(item.external_id, top(item.label), item.text, item.title)
+        self.admin.execute("DELETE FROM sync.positions")
+        sync = DriveSync(self.admin, google.drive(), FOLDERS, embedder or FakeEmbedder())
+        sync.check()
+        sync.fetch()
+        stored = self.admin.execute("SELECT external_id, source FROM kb.documents").fetchall()
+        assert set(stored) == {(item.external_id, "drive") for item in source.files}
+
+
 @pytest.fixture
-def company(own_settings: MigrationSettings) -> Iterator[Company]:
+def company(own_settings: MigrationSettings, request: pytest.FixtureRequest) -> Iterator[Company]:
+    kind = CompanyInDrive if getattr(request, "param", "files") == "drive" else Company
     with connect_as_admin(own_settings) as connection:
         connection.execute("DELETE FROM kb.documents")
         copy_label_rules(connection, RULES)
-        yield Company(own_settings, connection)
+        yield kind(own_settings, connection)
+
+
+both_ways = pytest.mark.parametrize("company", ["files", "drive"], indirect=True)
 
 
 def with_pool[T](settings: Settings, work: Callable[[DatabasePool], Awaitable[T]]) -> T:
@@ -164,7 +224,7 @@ def rows_per_label(connection: Connection, table: str) -> dict[str, int]:
 
 @pytest.mark.parametrize("table", TABLES)
 def test_index_has_rows_with_every_label(
-    admin: Connection, larkfield: Larkfield, table: str
+    index: MigrationSettings, admin: Connection, larkfield: Larkfield, table: str
 ) -> None:
     """Otherwise the next test could pass with an empty index."""
     counts = rows_per_label(admin, table)
@@ -172,7 +232,11 @@ def test_index_has_rows_with_every_label(
     assert set(counts) == set(RULES.labels)
     for label in RULES.labels:
         documents = sum(d.label == label for d in larkfield.content.documents)
-        assert counts[label] > documents > 0  # Conversations and sections come on top.
+        assert documents > 0
+        if index.db_name != MigrationSettings().db_name and table == "documents":
+            assert counts[label] == documents  # Drive has nothing but documents.
+        else:
+            assert counts[label] > documents  # Conversations and sections come on top.
 
 
 @pytest.mark.parametrize("table", TABLES)
@@ -208,14 +272,16 @@ def test_no_role_or_an_unknown_one_sees_nothing(
 
 
 @pytest.mark.parametrize("role", ROLES)
-def test_search_finds_exactly_the_allowed_chunks(admin: Connection, role: str) -> None:
+def test_search_finds_exactly_the_allowed_chunks(
+    index: MigrationSettings, admin: Connection, role: str
+) -> None:
     """The vectors are made up, but the texts, the labels and the search are the real ones."""
     embedder = FakeEmbedder(model=f"{MODEL}@{REVISION}")
     rows = admin.execute("SELECT id, label FROM kb.chunks").fetchall()
     expected = {name for name, label in rows if RULES.can_read(role, label)}
 
     results = with_pool(
-        Settings(), lambda pool: search(pool, embedder, "salary", role=role, k=EVERYTHING)
+        index, lambda pool: search(pool, embedder, "salary", role=role, k=EVERYTHING)
     )
 
     assert 0 < len(expected) < len(rows)
@@ -242,6 +308,7 @@ def test_names_and_counts_reveal_nothing(admin: Connection, app: Connection, rol
                 assert {value for _, value in stored} - seen, "nothing was hidden"
 
 
+@both_ways
 def test_restricted_sources_do_not_change_what_others_get(company: Company) -> None:
     """Not the results, not their order or similarity, and not their number."""
     public = [
@@ -263,6 +330,7 @@ def test_restricted_sources_do_not_change_what_others_get(company: Company) -> N
 # Two locks
 
 
+@both_ways
 @pytest.mark.parametrize("role", ROLES)
 def test_lock_2_is_enough(company: Company, monkeypatch: pytest.MonkeyPatch, role: str) -> None:
     """The filter is gone from the query, and row-level security still hides the rows."""
@@ -272,6 +340,7 @@ def test_lock_2_is_enough(company: Company, monkeypatch: pytest.MonkeyPatch, rol
     assert ids(company.search(role, "gate code", 10)) == allowed_ids(role)
 
 
+@both_ways
 @pytest.mark.parametrize("role", ROLES)
 def test_lock_1_is_enough(company: Company, role: str) -> None:
     """The user is exempt from row-level security, and the query still filters."""
@@ -285,6 +354,7 @@ def test_lock_1_is_enough(company: Company, role: str) -> None:
     assert ids(results) == allowed_ids(role)
 
 
+@both_ways
 def test_without_both_locks_everything_is_found(
     company: Company, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -300,6 +370,7 @@ def test_without_both_locks_everything_is_found(
     assert ids(results) == {f"d-{label}" for label in RULES.labels}
 
 
+@both_ways
 def test_search_returns_5_allowed_results_behind_closer_restricted_ones(company: Company) -> None:
     close = [document(f"r{n}", "The gate code.", "Gate", "security") for n in range(20)]
     far = [document(f"p{n}", f"Some gate, number {n}, is blue.", "Paint") for n in range(8)]
@@ -312,6 +383,7 @@ def test_search_returns_5_allowed_results_behind_closer_restricted_ones(company:
     assert all(name.startswith("r") for name in ids(company.search("admin", "the gate code")))
 
 
+@both_ways
 def test_role_in_the_question_changes_nothing(company: Company) -> None:
     company.ingest(FakeSource(one_per_label()))
 
@@ -334,6 +406,7 @@ async def state_of(connection: psycopg.AsyncConnection[Any]) -> tuple[object, in
     return row[0], row[1]
 
 
+@both_ways
 def test_next_transaction_has_no_role(company: Company) -> None:
     company.ingest(FakeSource(one_per_label()))
 
@@ -352,6 +425,7 @@ def test_next_transaction_has_no_role(company: Company) -> None:
     with_pool(company.settings, work)
 
 
+@both_ways
 def test_no_role_is_left_after_an_error(company: Company, monkeypatch: pytest.MonkeyPatch) -> None:
     company.ingest(FakeSource(one_per_label()))
     broken = search_module._SEARCH.replace("1 - (", "1 / (c.position * 0) - (")
@@ -383,6 +457,7 @@ def test_no_role_is_left_after_a_rollback(app: Connection) -> None:
     assert rows_per_label(app, "documents") == {}
 
 
+@both_ways
 def test_roles_that_search_at_the_same_time_stay_apart(company: Company) -> None:
     company.ingest(FakeSource(one_per_label()))
     roles = list(ROLES) * 25
@@ -440,6 +515,7 @@ def test_app_user_cannot_grant_itself_anything(app: Connection) -> None:
             app.execute("INSERT INTO kb.label_readers VALUES ('intern', 'finance')")
 
 
+@both_ways
 def test_statistics_of_the_planner_are_hidden(company: Company) -> None:
     """They contain examples of titles and headings."""
     query = "SELECT count(*) FROM pg_stats WHERE schemaname = 'kb' AND tablename = ANY(%s)"
@@ -573,6 +649,7 @@ def rules_with(**readers: list[str]) -> Permissions:
     )
 
 
+@both_ways
 def test_new_rule_takes_effect_at_the_next_search(company: Company) -> None:
     company.ingest(FakeSource(one_per_label()))
     assert "d-support" not in ids(company.search("intern", "gate code", 10))
@@ -589,6 +666,7 @@ def test_new_rule_takes_effect_at_the_next_search(company: Company) -> None:
     assert ids(company.search("intern", "gate code", 10)) == allowed_ids("intern")
 
 
+@both_ways
 def test_removed_right_is_gone_on_an_open_connection(company: Company) -> None:
     """Also for the next statement of a transaction that has already read the text."""
     company.ingest(FakeSource(one_per_label()))
@@ -614,6 +692,7 @@ def test_table_has_the_rules_of_the_file(admin: Connection) -> None:
 # What the database itself guarantees
 
 
+@both_ways
 def test_chunk_always_has_the_label_of_its_document(company: Company) -> None:
     company.ingest(FakeSource([document("d1", "The gate code.", label="finance")]))
 
@@ -678,7 +757,15 @@ def test_new_model_empties_the_index_and_refuses_old_vectors() -> None:
             source = FakeSource([document("d1", "The gate code.")])
             with connect_as_admin(settings) as admin:
                 copy_label_rules(admin, RULES)
-                ingest(admin, source, FakeEmbedder(dimension=384))
+                # Written by hand, because ingest only knows the newest tables.
+                admin.execute(
+                    "INSERT INTO kb.documents VALUES ('d1', 'document', 'Gate', 'Guides', '{Ada}',"
+                    " now(), now(), 'active', 'hash', 'general')"
+                )
+                admin.execute(
+                    "INSERT INTO kb.chunks SELECT 'c1', 'd1', 0, '', 'The gate code.', '{}', 1,"
+                    " 'fake@1', array_fill(1, ARRAY[384])::vector, 'general'"
+                )
                 assert rows_per_label(admin, "chunks") == {"general": 1}
 
                 apply_migrations(settings)

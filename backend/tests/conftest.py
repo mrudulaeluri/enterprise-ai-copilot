@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx2
 import pytest
 
-from copilot.config import AssistantSettings, MigrationSettings, Settings
+from copilot.config import AssistantSettings, DriveSettings, MigrationSettings, Settings
 from evaluation.questions import QuestionSets, load_question_sets
 from larkfield.load import Larkfield, load_larkfield
 
@@ -17,7 +17,7 @@ def isolated_settings(request: pytest.FixtureRequest, monkeypatch: pytest.Monkey
     if request.node.get_closest_marker("integration"):
         return
     # Pydantic gives each subclass its own copy of the configuration.
-    for settings_class in (Settings, MigrationSettings, AssistantSettings):
+    for settings_class in (Settings, MigrationSettings, AssistantSettings, DriveSettings):
         monkeypatch.setitem(settings_class.model_config, "env_file", None)
     for name in os.environ:
         if name.startswith("COPILOT_"):
@@ -34,6 +34,12 @@ def no_model_calls(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
     monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", refuse)
     monkeypatch.setenv("COPILOT_MODEL_CALLS_FOLDER", str(tmp_path / "model-calls"))
+
+
+@pytest.fixture(autouse=True)
+def no_real_drive(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """No test may find the credentials for Google Drive, also not an integration test."""
+    monkeypatch.setenv("COPILOT_DRIVE_FOLDER", str(tmp_path / "drive"))
 
 
 @pytest.fixture(scope="session")

@@ -94,3 +94,35 @@ class AssistantSettings(BaseSettings):
     @property
     def reply_cache_folder(self) -> Path:
         return self.model_calls_folder / "cache"
+
+
+class DriveSettings(BaseSettings):
+    """Settings for Google Drive. The credential files stay outside of the repository."""
+
+    model_config = _CONFIG
+
+    drive_folder: Path = Path("~/.config/larkfield")
+    # The live copy has a database of its own, so it can never change a measurement.
+    live_db_name: str = "copilot_live"
+
+    def _file(self, name: str) -> Path:
+        return self.drive_folder.expanduser() / name
+
+    @property
+    def uploader_file(self) -> Path:
+        """The OAuth client of the desktop app, which signs a person in."""
+        return self._file("drive-uploader.json")
+
+    @property
+    def uploader_token_file(self) -> Path:
+        return self._file("drive-token.json")
+
+    @property
+    def reader_file(self) -> Path:
+        """The key of the service account that the sync reads with."""
+        return self._file("drive-reader.json")
+
+    @property
+    def folders_file(self) -> Path:
+        """The IDs of the root and the top folders, each top folder with its label."""
+        return self._file("drive-folders.json")
