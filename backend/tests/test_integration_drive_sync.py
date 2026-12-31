@@ -725,6 +725,27 @@ def test_every_change_has_its_times(started: Live) -> None:
     assert isinstance(noticed, datetime) and noticed < done
 
 
+def test_time_of_a_comparison_is_saved_when_every_text_is_stored(live: Live) -> None:
+    def compared() -> list[Any]:
+        return live.connection.execute(
+            "SELECT source, compared_at FROM sync.comparisons"
+        ).fetchall()
+
+    live.connection.execute("DELETE FROM sync.comparisons")
+    live.google.add("open", top("general"), CODE, "Open gate")
+    live.google.fail("/export", error(500), times=2)
+
+    live.round(compare=True)
+    assert compared() == []
+    live.round()
+    [(source, first)] = compared()
+    assert source == SOURCE
+    live.round()  # Only asks for changes, which is no comparison.
+    assert compared() == [(SOURCE, first)]
+    live.round(compare=True)
+    assert compared()[0][1] > first
+
+
 def test_logs_contain_no_title_and_no_text(live: Live, caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.DEBUG)
     long = "Marrowbone " * 60
