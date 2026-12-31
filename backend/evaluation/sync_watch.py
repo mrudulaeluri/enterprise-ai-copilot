@@ -18,6 +18,15 @@ from collections import Counter
 from collections.abc import Awaitable, Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 
+
+def stopwatch() -> float:
+    """The raw clock of the hardware.
+
+    time.monotonic() is corrected towards the right time of day and ran 0.4% too slowly here.
+    """
+    return time.clock_gettime(time.CLOCK_MONOTONIC_RAW)
+
+
 MARK = re.compile(r"zq[0-9a-f]{12}")
 
 GOAL_SECONDS = 300.0
@@ -102,7 +111,7 @@ class Watcher:
         self,
         look: Look,
         roles: Iterable[str],
-        clock: Callable[[], float] = time.monotonic,
+        clock: Callable[[], float] = stopwatch,
         period: float = PERIOD_SECONDS,
     ) -> None:
         self._look = look
@@ -186,7 +195,7 @@ async def measure(
     entry: Try,
     expected: Expected,
     change: Callable[[], None],
-    clock: Callable[[], float] = time.monotonic,
+    clock: Callable[[], float] = stopwatch,
     give_up: float = GIVE_UP_SECONDS,
     hold: float = HOLD_SECONDS,
 ) -> float | None:

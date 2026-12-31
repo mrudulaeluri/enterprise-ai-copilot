@@ -44,7 +44,7 @@ from copilot.search import search
 from copilot.slack.api import Slack
 from copilot.slack.channels import load_channels
 from copilot.slack.source import read_token
-from evaluation.sync_watch import MARK, Expected, Try, View, Watcher, measure, summarize
+from evaluation.sync_watch import MARK, Expected, Try, View, Watcher, measure, stopwatch, summarize
 
 RESULTS = Path(__file__).parent / "results"
 RULES = load_permissions()
@@ -232,14 +232,14 @@ class SyncProcess:
     def __init__(self, folder: Path) -> None:
         self._folder = folder
         self._process: subprocess.Popen[bytes] | None = None
-        self.started = 0.0  # on time.monotonic()
+        self.started = 0.0  # on stopwatch()
         self.stop_seconds: list[float] = []
 
     def start(self, *, blind: bool = False) -> None:
         assert self._process is None  # noqa: S101
         command = [sys.executable, "-m", "evaluation.timed_sync", str(self._folder)]
         with (self._folder / "sync.log").open("ab") as log:
-            self.started = time.monotonic()
+            self.started = stopwatch()
             self._process = subprocess.Popen(  # noqa: S603
                 [*command, *(["--blind"] if blind else [])], stdout=log, stderr=log
             )
@@ -248,10 +248,10 @@ class SyncProcess:
         if self._process is None:
             return
         process, self._process = self._process, None
-        begun = time.monotonic()
+        begun = stopwatch()
         process.send_signal(signal.SIGTERM)
         code = await asyncio.to_thread(process.wait, 120)
-        self.stop_seconds.append(time.monotonic() - begun)
+        self.stop_seconds.append(stopwatch() - begun)
         if code != 0:
             raise RuntimeError(f"the sync ended with {code}")
 
@@ -295,7 +295,7 @@ class Run:
             phase=phase,
             source=source,
             kind=kind,
-            at=time.monotonic() - self.watcher.started,
+            at=stopwatch() - self.watcher.started,
             since_comparison=None if last is None else time.time() - last,
         )
         confirmed = await measure(self.watcher, entry, expected, change)
@@ -616,13 +616,13 @@ class Run:
 
     async def silence(self, connection: Connection) -> None:
         await self.process.stop()
-        stopped = time.monotonic()
+        stopped = stopwatch()
         checks = connection.execute(
             "SELECT source, extract(epoch FROM clock_timestamp() - checked_at)::float8"
             " FROM kb.source_checks"
         ).fetchall()
         ages: dict[str, float] = dict(checks)
-        checked = {source: time.monotonic() - age for source, age in ages.items()}
+        checked = {source: stopwatch() - age for source, age in ages.items()}
         found = {"drive": "documents", "slack": "conversations"}
 
         def visible(source: str) -> bool:
@@ -630,13 +630,13 @@ class Run:
 
         async def until(source: str, is_visible: bool) -> float:
             await self.watcher.wait_for(lambda: visible(source) is is_visible, 1200)
-            return time.monotonic()
+            return stopwatch()
 
         hidden = await asyncio.gather(*(until(source, False) for source in found))
         before = Counter(self.watcher.searches)
         results = 0
         ends = max(max(checked.values()) + STALE_SECONDS, *hidden) + 60
-        while time.monotonic() < ends:
+        while stopwatch() < ends:
             await self.watcher.next_round()
             views = self.watcher.views.values()
             results += sum(view.documents + view.conversations for view in views)
@@ -672,9 +672,16 @@ class Run:
         while not self._ended("slack") or not self._ended("drive"):
             await asyncio.sleep(1)
 
+    async def nothing_left(self) -> None:
+        def nothing() -> bool:
+            return not any(view.marks for view in self.watcher.views.values())
+
+        if not await self.watcher.wait_for(nothing, 600):
+            raise RuntimeError("search still finds texts of a test")
+
     def _ended(self, source: str) -> bool:
         lines = [line for line in self.process.lines("comparisons") if line["source"] == source]
-        own = time.time() - (time.monotonic() - self.process.started)
+        own = time.time() - (stopwatch() - self.process.started)
         return any("seconds" in line and line["started"] >= own for line in lines)
 
 
@@ -744,7 +751,7 @@ def report(run: Run, started: datetime, seed: int, problem: str) -> dict[str, An
     measured = [entry for entry in run.tries if entry.phase != "prepared"]
     return {
         "started": started.isoformat(timespec="seconds"),
-        "minutes": round((time.monotonic() - watcher.started) / 60, 1),
+        "minutes": round((stopwatch() - watcher.started) / 60, 1),
         "ended_early": problem,
         "amounts": asdict(run.amounts),
         "random_seed": seed,
@@ -793,10 +800,9 @@ async def run_everything(amounts: Amounts, phases: Sequence[str], result: Path) 
                 documents = sum(result.kind == "document" for result in results)
                 return View(marks, documents, len(results) - documents, results.left_out)
 
-            watcher = Watcher(look, RULES.roles)
             process = SyncProcess(folder)
             run = Run(
-                watcher,
+                Watcher(look, RULES.roles),
                 files,
                 messages,
                 process,
@@ -813,11 +819,16 @@ async def run_everything(amounts: Amounts, phases: Sequence[str], result: Path) 
             assert this is not None  # noqa: S101
             for number in (signal.SIGINT, signal.SIGTERM):
                 loop.add_signal_handler(number, this.cancel)
-            watching = asyncio.create_task(watcher.run())
+            watching = asyncio.create_task(run.watcher.run())
             try:
-                await asyncio.sleep(2)
                 process.start()
                 await run.both_checked()
+                # An earlier run that crashed may have left something. It has to be gone first.
+                await run.nothing_left()
+                watching.cancel()
+                run.watcher = Watcher(look, RULES.roles)
+                watching = asyncio.create_task(run.watcher.run())
+                await run.watcher.next_round()
                 if "single" in phases:
                     await run.single_changes()
                 if "burst" in phases:
@@ -832,13 +843,20 @@ async def run_everything(amounts: Amounts, phases: Sequence[str], result: Path) 
                 problem = type(error).__name__
                 raise
             finally:
+                cleaned = await asyncio.to_thread(clean, files, messages, saved.channels)
+                print(f"Cleaned {cleaned}", flush=True)
+                if not problem:
+                    try:
+                        await run.nothing_left()
+                        print("No role finds any test text", flush=True)
+                    except RuntimeError as error:
+                        problem = str(error)
                 await process.stop()
                 watching.cancel()
                 result.write_text(json.dumps(report(run, started, seed, problem), indent=1) + "\n")
                 print(f"Saved {result}")
                 print("\n".join(table(run.tries)))
-                print(f"Found without access: {len(watcher.violations)}")
-                print(f"Cleaned {await asyncio.to_thread(clean, files, messages, saved.channels)}")
+                print(f"Found without access: {len(run.watcher.violations)}")
     return 0
 
 
