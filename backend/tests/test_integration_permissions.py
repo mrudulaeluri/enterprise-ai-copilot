@@ -1,9 +1,9 @@
 """Integration tests for who can read what. Start the local stack with "make up" first.
 
-Some tests read the index of the stack, and once more a database that the sync has filled with all
-documents from a fake Google Drive. Those that need their own texts or other rules create a separate
-database on the same server and drop it at the end. The tests of the two locks also run on texts
-that came through the sync.
+Some tests read the index of the stack, and once more a database that both syncs have filled with
+all documents from a fake Google Drive and all messages from a fake Slack. Those that need their own
+texts or other rules create a separate database on the same server and drop it at the end. The tests
+of the two locks also run on texts that came through the syncs.
 """
 
 import asyncio
@@ -15,6 +15,7 @@ from typing import Any
 import psycopg
 import pytest
 from fake_drive import FOLDERS, FakeDrive, top
+from fake_slack import FakeSlack
 from fakes import FakeEmbedder, FakeSource, document, message
 from psycopg import Connection, errors, sql
 from psycopg_pool import AsyncConnectionPool
@@ -22,12 +23,16 @@ from psycopg_pool import AsyncConnectionPool
 from copilot import search as search_module
 from copilot.config import APP_ROLE, MigrationSettings, Settings
 from copilot.database import DatabasePool, connect_as_admin, create_pool
-from copilot.drive.sync import DriveSync, prepare_database
+from copilot.drive.sync import DriveSync
 from copilot.embeddings import MODEL, REVISION
 from copilot.ingest import Report, ingest
+from copilot.live import prepare_database
 from copilot.migrate import apply_migrations, bootstrap, copy_label_rules
 from copilot.permissions import Permissions, UnknownRoleError, load_permissions
 from copilot.search import SearchResult, search
+from copilot.slack.channels import SavedChannel, SavedChannels
+from copilot.slack.sync import SlackSync
+from larkfield import slack_seed
 from larkfield.drive_seed import Seeder
 from larkfield.load import Larkfield
 
@@ -53,14 +58,23 @@ def connect_as_app(settings: Settings) -> Connection:
 
 
 @pytest.fixture(scope="module")
-def filled_from_drive(larkfield: Larkfield) -> Iterator[MigrationSettings]:
-    """All documents, uploaded to a fake Drive and synced into a database of their own."""
+def filled_by_both_syncs(larkfield: Larkfield) -> Iterator[MigrationSettings]:
+    """Everything, uploaded to a fake Drive and a fake Slack and synced into one new database."""
     name = f"permission_test_{secrets.token_hex(4)}"
     google = FakeDrive()
     google.items.clear()
     folders = Seeder(google.drive(), lambda _: None).seed(
         larkfield.content.documents, "reader@example.com"
     )
+    slack = FakeSlack()
+    seeder = slack.slack("seeder-token")
+    saved = slack_seed.Seeder(
+        seeder,
+        seeder.identity(),
+        slack.slack().identity(),
+        save=lambda _: None,
+        sleep=lambda _: None,
+    ).seed(larkfield.content.channels, larkfield.content.messages)
     try:
         settings = prepare_database(name)
         with connect_as_admin(settings) as connection:
@@ -68,6 +82,14 @@ def filled_from_drive(larkfield: Larkfield) -> Iterator[MigrationSettings]:
             sync = DriveSync(connection, google.drive(), folders, embedder)
             sync.check()
             sync.fetch()
+            now = [0.0]
+
+            def sleep(seconds: float) -> None:
+                now[0] += seconds
+
+            SlackSync(
+                connection, slack.slack(), saved, embedder, clock=lambda: now[0], sleep=sleep
+            ).compare()
         yield settings
     finally:
         with connect_as_admin(MigrationSettings()) as connection:
@@ -76,11 +98,11 @@ def filled_from_drive(larkfield: Larkfield) -> Iterator[MigrationSettings]:
             )
 
 
-@pytest.fixture(params=["stack", "drive"])
+@pytest.fixture(params=["stack", "live"])
 def index(request: pytest.FixtureRequest) -> MigrationSettings:
     """Every test that reads a complete index runs on both."""
-    if request.param == "drive":
-        settings: MigrationSettings = request.getfixturevalue("filled_from_drive")
+    if request.param == "live":
+        settings: MigrationSettings = request.getfixturevalue("filled_by_both_syncs")
         return settings
     return MigrationSettings()
 
@@ -151,12 +173,33 @@ class CompanyInDrive(Company):
 
 @pytest.fixture
 def company(own_settings: MigrationSettings, request: pytest.FixtureRequest) -> Iterator[Company]:
-    kind = CompanyInDrive if getattr(request, "param", "files") == "drive" else Company
+    kinds = {"files": Company, "drive": CompanyInDrive, "live": CompanyInDriveAndSlack}
+    kind = kinds[getattr(request, "param", "files")]
     with connect_as_admin(own_settings) as connection:
         connection.execute("DELETE FROM kb.documents")
         copy_label_rules(connection, RULES)
         yield kind(own_settings, connection)
 
+
+@dataclass(frozen=True)
+class CompanyInDriveAndSlack(CompanyInDrive):
+    """Every document in Drive, and next to it the same text as a message in Slack."""
+
+    def ingest(self, source: FakeSource, embedder: FakeEmbedder | None = None) -> Any:
+        super().ingest(source, embedder)
+        slack = FakeSlack()
+        channels = {}
+        for number, label in enumerate(RULES.labels):
+            channel_id = slack.add_channel(f"C{number}", label, label not in PUBLIC)
+            channels[channel_id] = SavedChannel(label, label not in PUBLIC, label)
+            for item in source.files:
+                if item.label == label:
+                    slack.say(channel_id, item.text)
+        saved = SavedChannels("TWORKSPACE", "BSEEDER", channels)
+        SlackSync(self.admin, slack.slack(), saved, FakeEmbedder()).compare()
+
+
+PUBLIC = ("general", "operations")
 
 both_ways = pytest.mark.parametrize("company", ["files", "drive"], indirect=True)
 
@@ -233,10 +276,13 @@ def test_index_has_rows_with_every_label(
     for label in RULES.labels:
         documents = sum(d.label == label for d in larkfield.content.documents)
         assert documents > 0
-        if index.db_name != MigrationSettings().db_name and table == "documents":
-            assert counts[label] == documents  # Drive has nothing but documents.
-        else:
-            assert counts[label] > documents  # Conversations and sections come on top.
+        assert counts[label] > documents  # Conversations and sections come on top.
+        if index.db_name != MigrationSettings().db_name:
+            sources = admin.execute(
+                "SELECT source, count(*) FROM kb.documents WHERE label = %s GROUP BY 1", (label,)
+            )
+            by_source: dict[str, int] = dict(sources.fetchall())
+            assert by_source["drive"] == documents and by_source["slack"] > 0
 
 
 @pytest.mark.parametrize("table", TABLES)
@@ -368,6 +414,32 @@ def test_without_both_locks_everything_is_found(
     )
 
     assert ids(results) == {f"d-{label}" for label in RULES.labels}
+
+
+@pytest.mark.parametrize("company", ["live"], indirect=True)
+@pytest.mark.parametrize("role", ROLES)
+def test_each_lock_alone_holds_for_drive_and_slack_together(
+    company: Company, monkeypatch: pytest.MonkeyPatch, role: str
+) -> None:
+    company.ingest(FakeSource(one_per_label()))
+    rows = company.admin.execute("SELECT external_id, label, source FROM kb.documents").fetchall()
+    assert {source for _, _, source in rows} == {"drive", "slack"}
+    assert len(rows) == 2 * len(RULES.labels)
+    allowed = {name for name, label, _ in rows if RULES.can_read(role, label)}
+
+    only_lock_1 = with_admin_pool(
+        company.settings,
+        lambda pool: search(pool, FakeEmbedder(), "gate code", role=role, k=50),
+    )
+    remove_lock_1(monkeypatch)
+    only_lock_2 = company.search(role, "gate code", 50)
+    none = with_admin_pool(
+        company.settings,
+        lambda pool: search(pool, FakeEmbedder(), "gate code", role=role, k=50),
+    )
+
+    assert ids(only_lock_1) == ids(only_lock_2) == allowed
+    assert ids(none) == {name for name, _, _ in rows} > allowed
 
 
 @both_ways
