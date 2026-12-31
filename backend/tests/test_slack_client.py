@@ -35,6 +35,7 @@ from copilot.slack.channels import (
     save_channels,
 )
 from copilot.slack.messages import (
+    Names,
     as_source_messages,
     escape,
     message_metadata,
@@ -330,7 +331,7 @@ def read(fake: FakeSlack) -> list[Any]:
         channel_name="gate",
         label="general",
         seeder_bot="BSEEDER",
-        user_name=slack.user_name,
+        names=Names(slack),
     )
 
 
@@ -369,12 +370,18 @@ def test_original_time_and_author_count_for_the_seeder_only(fake: FakeSlack) -> 
     fake.say(GATE, "Five", user=SEEDER, metadata=broken)
     fake.say(GATE, "Six", user=SEEDER, metadata={**metadata, "event_type": "other"})
 
+    fake.say(GATE, "Seven", user="UOTHER", username="Ada Original")
+    fake.names["USILENT"] = ""
+    fake.say(GATE, "Eight", user="USILENT")
+
     messages = read(fake)
 
     names = ["Ada Original", "Pia Person", "Other App", "Seeder App", "Seeder App", "Seeder App"]
+    # Any app can write any name on a message, so the name of the app counts.
+    names += ["Other App", "Unknown"]
     assert [message.author for message in messages] == names
     original = datetime.fromtimestamp(1700000000.000001, UTC)
-    assert [message.created_at == original for message in messages] == [True] + [False] * 5
+    assert [message.created_at == original for message in messages] == [True] + [False] * 7
     assert all(message.created_at.year == 2027 for message in messages[1:])
 
 

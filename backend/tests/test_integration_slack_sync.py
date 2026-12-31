@@ -468,6 +468,20 @@ def test_slack_that_lags_behind_its_own_event(live: Live, talk: Talk) -> None:
     assert "4711" not in str(live.everything("kb.chunks"))
 
 
+def test_lag_after_the_first_message_of_a_thread_is_deleted(live: Live, talk: Talk) -> None:
+    """Slack reports this as a change, so the event itself does not say that a text is gone."""
+    live.fake.delete(CLOSED, talk.secret_root)
+    assert [event["subtype"] for event in live.fake.events] == ["message_changed"]
+    live.fake.lag = 1
+
+    live.round()
+
+    assert "Who has the gate code?" not in live.find_as_anybody()
+    live.round(seconds=10)
+    assert "Who has the gate code?" not in live.find_as_anybody()
+    assert "4711" in live.find("manager")
+
+
 @pytest.mark.parametrize("event", [{}, {"ts": "x"}, {"subtype": "message_changed"}])
 def test_event_that_cannot_be_understood_leads_to_a_comparison(
     live: Live, talk: Talk, event: dict[str, Any]

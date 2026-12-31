@@ -7,9 +7,10 @@ the text of a private channel into a public one, so copilot.slack.api does not e
 import re
 from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, datetime
+from functools import cache
 from typing import Any, Final
 
-from copilot.slack.api import Posted
+from copilot.slack.api import Posted, Slack
 from copilot.sources import SourceMessage
 
 # The metadata that make slack-seed adds. It holds our ID, the original time and the author.
@@ -22,8 +23,23 @@ _WRITTEN = {"", "bot_message", "file_share", "me_message", "thread_broadcast"}
 
 _SPECIAL = re.compile(r"<([^<>]+)>")
 
-# Finds the name of a user by the ID.
-type UserName = Callable[[str], str]
+# Finds a name by an ID.
+type Name = Callable[[str], str]
+
+
+class Names:
+    """The names of users and apps. Each one is only asked for once."""
+
+    def __init__(self, slack: Slack) -> None:
+        self.user: Name = cache(slack.user_name)
+        self.app: Name = cache(slack.app_name)
+
+    def author(self, message: Posted) -> str:
+        """An app that posts under a name of its choice gives no user, only itself."""
+        name = self.user(message.user) if message.user else ""
+        if not name and message.bot_id:
+            name = self.app(message.bot_id)
+        return name or "Unknown"
 
 
 def is_written(message: Posted) -> bool:
@@ -35,7 +51,7 @@ def in_thread(message: Posted) -> bool:
     return message.is_reply or message.reply_count > 0
 
 
-def own_text(raw: str, user_name: UserName) -> str:
+def own_text(raw: str, user_name: Name) -> str:
     """The text as it was typed. Slack marks up links and names, and escapes three characters."""
 
     def undo(match: re.Match[str]) -> str:
@@ -67,7 +83,7 @@ def as_source_messages(
     channel_name: str,
     label: str | None,
     seeder_bot: str,
-    user_name: UserName,
+    names: Names,
 ) -> list[SourceMessage]:
     """Everything that somebody has written, with the label of the channel."""
     result = []
@@ -76,7 +92,7 @@ def as_source_messages(
             continue
         original = _original(message, seeder_bot)
         sent_at = original[0] if original else _moment(message.ts)
-        author = original[1] if original else (user_name(message.user) or "Unknown")
+        author = original[1] if original else names.author(message)
         root = message.thread_ts if message.is_reply else message.ts
         result.append(
             SourceMessage(
@@ -87,7 +103,7 @@ def as_source_messages(
                 created_at=sent_at,
                 updated_at=_moment(message.edited) if message.edited else sent_at,
                 status="active",
-                text=own_text(message.text, user_name),
+                text=own_text(message.text, names.user),
                 label=label,
                 channel_id=channel_id,
                 ts=message.ts,

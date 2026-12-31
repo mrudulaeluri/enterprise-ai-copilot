@@ -3,7 +3,6 @@
 import logging
 import time
 from collections.abc import Callable, Iterator
-from functools import cache
 from typing import Final
 
 import httpx2
@@ -12,7 +11,7 @@ from copilot.config import SlackSettings
 from copilot.drive.tokens import read_json, text_field
 from copilot.slack.api import Slack
 from copilot.slack.channels import ChannelError, SavedChannels, find_access, load_channels
-from copilot.slack.messages import as_source_messages, in_thread
+from copilot.slack.messages import Names, as_source_messages, in_thread
 from copilot.sources import SourceDocument, SourceMessage
 
 logger = logging.getLogger(__name__)
@@ -37,7 +36,7 @@ class SlackSource:
         return iter(())
 
     def messages(self) -> Iterator[SourceMessage]:
-        user_name = cache(self._slack.user_name)
+        names = Names(self._slack)
         for channel_id in self._saved.channels:
             info = self._slack.channel(channel_id)
             access = find_access(channel_id, info, self._saved)
@@ -56,7 +55,7 @@ class SlackSource:
                 channel_name=info.name,
                 label=access.label,
                 seeder_bot=self._saved.seeder_bot,
-                user_name=user_name,
+                names=names,
             )
 
 

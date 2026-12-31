@@ -224,6 +224,21 @@ class Slack:
             raise SlackError("users.info", "unreadable_answer")
         return str(user.get("real_name") or user.get("name") or "")
 
+    def app_name(self, bot_id: str) -> str:
+        """The name of the app that has written a message, or an empty text.
+
+        A message can carry another name, which the app has chosen. That one proves nothing.
+        """
+        try:
+            bot = self.call("bots.info", {"bot": bot_id}).get("bot")
+        except SlackError as error:
+            if error.reason == "bot_not_found":
+                return ""
+            raise
+        if not isinstance(bot, dict):
+            raise SlackError("bots.info", "unreadable_answer")
+        return str(bot.get("name") or "")
+
     def open_socket(self) -> str:
         """An address for Socket Mode. It works like a password, so never log it."""
         return _text(self.call("apps.connections.open", post=True), "url", "apps.connections.open")

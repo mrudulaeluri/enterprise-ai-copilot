@@ -1,8 +1,9 @@
 """A small Slack workspace that lives in memory and answers HTTP requests without a network.
 
 It behaves like the real one where the seeder and the sync depend on it: pages, threads, the
-place of a deleted message, markup in texts, previews and events. It can also misbehave on
-request. FakeSocket stands for the WebSocket connection.
+place of a deleted message, markup in texts, previews and events. docs/slack.md lists what was
+learned from the real one. It can also misbehave on request. FakeSocket stands for the WebSocket
+connection.
 """
 
 import json
@@ -100,6 +101,8 @@ class FakeSlack:
         message = {"type": "message", "user": user, "text": as_slack_writes(text), "ts": ts}
         if user in BOTS:
             message["bot_id"] = BOTS[user]
+            if "username" in more:
+                del message["user"]  # An app that chooses a name gives no user.
         if thread is not None:
             message["thread_ts"] = thread
             if broadcast:
@@ -148,6 +151,7 @@ class FakeSlack:
         self._remember()
         messages = self.channels[channel_id].messages
         previous = messages[ts]
+        when = self.tick()
         if self._replies(channel_id, ts):
             messages[ts] = {
                 "type": "message",
@@ -156,10 +160,12 @@ class FakeSlack:
                 "text": "This message was deleted.",
                 "ts": ts,
                 "thread_ts": ts,
+                "hidden": True,
             }
-        else:
-            del messages[ts]
-        when = self.tick()
+            # The real Slack reports this as a change and not as a deletion.
+            self._changed(channel_id, messages[ts], previous, when)
+            return
+        del messages[ts]
         self._event(
             {
                 "type": "message",
@@ -171,6 +177,13 @@ class FakeSlack:
                 "previous_message": previous,
             }
         )
+        root = previous.get("thread_ts", ts)
+        if root != ts and root in messages:
+            # The first message has one reply less. An empty place of a deleted one goes too.
+            if messages[root].get("subtype") == "tombstone" and not self._replies(channel_id, root):
+                self.delete(channel_id, root)
+            else:
+                self._changed(channel_id, messages[root], dict(messages[root]), when)
 
     def tell(self, kind: str, channel_id: str) -> None:
         """An event about a channel."""
@@ -253,6 +266,11 @@ class FakeSlack:
     def _users_info(self, me: str, values: dict[str, Any]) -> dict[str, Any] | str:
         name = self.names.get(values["user"])
         return {"user": {"id": values["user"], "real_name": name}} if name else "user_not_found"
+
+    def _bots_info(self, me: str, values: dict[str, Any]) -> dict[str, Any] | str:
+        users = {bot: user for user, bot in BOTS.items()}
+        user = users.get(values["bot"])
+        return {"bot": {"id": values["bot"], "name": self.names[user]}} if user else "bot_not_found"
 
     def _conversations_list(self, me: str, values: dict[str, Any]) -> dict[str, Any]:
         seen = [c for c in self.channels.values() if not c.private or me in c.members]

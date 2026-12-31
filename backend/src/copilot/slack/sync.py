@@ -24,7 +24,6 @@ import time
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
-from functools import cache
 from typing import Any
 
 import httpx2
@@ -37,7 +36,7 @@ from copilot.ingest import conversation_entry, store_entries
 from copilot.live import WITHHELD, Interrupt, LiveRows, Seen, go_on
 from copilot.slack.api import ChannelInfo, History, Posted, Slack, SlackError
 from copilot.slack.channels import SavedChannels, find_access
-from copilot.slack.messages import as_source_messages, in_thread, is_written
+from copilot.slack.messages import Names, as_source_messages, in_thread, is_written
 from copilot.slack.socket import Feed, Received
 from copilot.slack.source import SOURCE, open_reader, read_token
 from copilot.sources import SourceMessage
@@ -107,7 +106,7 @@ class SlackSync:
         self._interrupt = interrupt
         self._clock = clock
         self._sleep = sleep
-        self._user_name = cache(slack.user_name)
+        self._names = Names(slack)
         self._open: dict[str, tuple[ChannelInfo, str]] = {}  # with the label
         self._reported: dict[str, str] = {}
         self._hints: list[_Hint] = []
@@ -409,7 +408,7 @@ class SlackSync:
             channel_name=info.name,
             label=label,
             seeder_bot=self._saved.seeder_bot,
-            user_name=self._user_name,
+            names=self._names,
         )
         return group_messages(messages)
 
@@ -533,6 +532,8 @@ def _read_event(event: Mapping[str, Any], at: datetime) -> _Hint | None:
     if not isinstance(message, dict) or not isinstance(channel_id, str):
         return None
     thread_ts, edited = message.get("thread_ts"), message.get("edited")
+    # A first message that is deleted while it has replies is reported as a change of its place.
+    gone = subtype == "message_deleted" or message.get("subtype") == "tombstone"
     try:
         float(ts)
         float(thread_ts or 0)
@@ -545,7 +546,7 @@ def _read_event(event: Mapping[str, Any], at: datetime) -> _Hint | None:
         thread_ts=thread_ts,
         seen=Seen(happened, at),
         takes_away=subtype in ("message_changed", "message_deleted"),
-        gone=subtype == "message_deleted",
+        gone=gone,
         edited=edited.get("ts") if isinstance(edited, dict) else None,
     )
 
