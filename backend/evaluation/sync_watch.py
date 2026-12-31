@@ -114,7 +114,7 @@ class Watcher:
         self.violations: list[Violation] = []
         self.searches: Counter[str] = Counter()
         self.longest_gap = 0.0
-        self.long_gaps = 0
+        self.long_gaps: list[tuple[float, str, float]] = []  # time, role, seconds
         # Whenever the sources change that search leaves out, with the time.
         self.left_out: list[tuple[float, tuple[str, ...]]] = []
         self._asked: dict[str, float] = {}
@@ -146,7 +146,8 @@ class Watcher:
         now = self._clock()
         gap = now - self._asked.get(role, now)
         self.longest_gap = max(self.longest_gap, gap)
-        self.long_gaps += gap > 1
+        if gap > 1:
+            self.long_gaps.append((round(now - self.started, 1), role, round(gap, 2)))
         self._asked[role] = now
         self.searches[role] += 1
         self.views[role] = view

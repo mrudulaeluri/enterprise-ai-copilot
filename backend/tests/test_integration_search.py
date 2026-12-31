@@ -32,7 +32,7 @@ COLUMNS = {
     "documents": "external_id kind title container authors created_at updated_at status "
     "content_hash label source",
     "chunks": "id document_id position heading text message_timestamps token_count "
-    "embedding_model embedding label",
+    "embedding_model embedding label source",
 }
 GATE = "## Gate\n\nStop at the gate and show your badge.\n\n"
 DOCKS = "## Docks\n\nBack in slowly.\n\n"

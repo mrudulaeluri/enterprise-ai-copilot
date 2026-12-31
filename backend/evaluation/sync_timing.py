@@ -755,7 +755,7 @@ def report(run: Run, started: datetime, seed: int, problem: str) -> dict[str, An
         "searches": dict(watcher.searches),
         "sources_left_out_of_search": watcher.left_out,
         "longest_seconds_between_two_searches": round(watcher.longest_gap, 2),
-        "times_more_than_a_second_between_two_searches": watcher.long_gaps,
+        "gaps_of_more_than_a_second": watcher.long_gaps,
         "stop_of_the_sync_seconds": [round(t, 1) for t in run.process.stop_seconds],
         "after_15_minutes_without_a_sync": run.stops,
         "comparisons": describe_comparisons(run.process),
