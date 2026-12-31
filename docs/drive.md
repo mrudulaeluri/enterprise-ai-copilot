@@ -35,7 +35,7 @@ To search the live copy, run
 
 Everything secret stays in `~/.config/larkfield`, outside of the repository: the two credential
 files, the token of the sign-in and `drive-folders.json` with the IDs of the folders. The programs
-never log a token, an answer of Google, a title or a text. The secret scan knows what a service
+never log a token, an ID, an answer of Google, a title or a text. The secret scan knows what a service
 account key, an OAuth client secret and a Google token look like.
 
 ## Two identities
@@ -124,12 +124,39 @@ What keeps it safe:
 - **Only one sync runs** on a database at a time.
 - **Every row knows its source.** Bringing Drive up to date never touches the rows of Slack.
 
+### What counts as checked
+
+Search leaves Drive out if its access was not checked in the last 15 minutes, see
+[permissions.md](permissions.md#sources-that-nobody-has-checked-lately). For Drive, a check counts only if
+
+- the root folder was there and shared with the reader,
+- the **complete** list of files was read, every page of it, and compared with the index,
+- the label of each file that differed is stored, and each file that has to go is removed.
+
+That happens every 4 minutes, and whenever a folder has changed. A round that only asks Drive for changes does
+not count, because Drive could have missed one. Neither does a round in which a single file could not be
+read. New texts may still be missing, because they say nothing about access. The time that counts is the
+start of the check.
+
 `sync.comparisons` has the time when Drive was last compared completely and no text was missing.
 
 `sync.events` records each change: what happened, the old and the new label, and three times. These
 are when Drive says it happened, when the sync noticed it, and when it took effect. The first one is
 empty if only the complete comparison found the change, because Drive then gives no time. If a
 folder changed, its files get the time of the folder.
+
+### Finding a file from the log
+
+The log has no ID, because an ID leads straight to a file. It shows a code like `#1a2b3c4d` instead, which
+is always the same for the same file. The admin user finds the ID in the live database:
+
+```sql
+SELECT DISTINCT source, external_id FROM sync.events
+WHERE left(encode(sha256(convert_to(external_id, 'UTF8')), 'hex'), 8) = '1a2b3c4d';
+```
+
+A file that never was searchable, such as a PDF in a new place, is not in this table. The log then says only
+what is wrong with it.
 
 ## What Google really reports
 
@@ -146,21 +173,19 @@ A folder was never deleted for good, because this project does not do that. The 
 tests covers both cases, with and without the files. The complete comparison after each change of a
 folder makes the sync independent of it.
 
-## First timing
+## Timing
 
-One run on December 30, 2026, in seconds from the request to Drive until search showed the right
-result. The question was asked again and again, as an intern and as a manager.
+From the answer of Google until search was right, with 10 tries for each change:
 
-| Change | intern | manager |
+| Change | Median | Slowest |
 | --- | --- | --- |
-| new file in General | 35.9 | 35.9 |
-| new text | 30.1 | 30.2 |
-| moved from General to Finance | 28.6 (gone) | 30.0 (found, with the new folder) |
-| moved to the trash | was hidden already | 29.1 |
+| new file | 12.8 s | 23.3 s |
+| edited text | 21.3 s | 32.7 s |
+| moved to a more restricted folder, gone for those who may not read it | 17.6 s | 25.5 s |
+| moved to the trash | 13.8 s | 25.5 s |
+| Drive reports nothing, found by the comparison (15 tries) | 125.3 s | 238.7 s |
 
-This is one try each and not a measurement. Each change came right after the one before had arrived, so
-it always waited almost a full round of 30 seconds. A change at a random moment waits 15 seconds
-on average.
+[sync-timing.md](sync-timing.md) has the plan, all changes, a burst, the stops and what was not tested.
 
 ## Limits
 
@@ -170,9 +195,9 @@ on average.
   they are made up. That is why author and status are file properties. They cannot be seen or changed
   in the normal Drive window, and a new file without them gets the name of its owner as the author.
 - **There is a delay.** A change needs up to 30 seconds and the time to read it. Until then the old label
-  counts. If Drive does not report a change, the comparison finds it after 4 minutes.
-- **Nothing is updated while the sync does not run.** Search keeps answering from the last state, with
-  the last labels.
+  counts. If Drive does not report a change, the comparison finds it after up to about 4 minutes.
+- **Nothing is updated while the sync does not run.** Search answers from the last state for up to 15 minutes
+  after the last complete check. Then no role finds anything from Drive until the sync has checked it again.
 - **Texts are read one after the other,** about 1.7 seconds each. The first run takes about 9 minutes,
   and a new file waits if many others changed before it. Labels and removals do not wait for texts.
 - Comments, suggestions and images are not part of the index. A text of more than 10 MB

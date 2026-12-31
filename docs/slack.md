@@ -25,7 +25,8 @@ make sync           # keep copilot_live up to date with Drive and Slack, until C
 
 Everything secret stays in `~/.config/larkfield`, outside of the repository. That is also the place
 of `slack-channels.json`, which has the ID and the label of each channel. The programs never log a
-token, the address of the socket, a name or a text. The secret scan finds every kind of Slack token
+token, the address of the socket, an ID, a name or a text. Instead of an ID the log has a short code, see
+[drive.md](drive.md#finding-a-file-from-the-log). The secret scan finds every kind of Slack token
 and that address.
 
 ## Two apps
@@ -96,9 +97,13 @@ reachable from the internet. For Slack, the sync does this:
 2. **An event is only a hint.** It is acknowledged at once. Then the message, its thread or its day
    is read from Slack again, and only that is stored. So an event may come twice, late or in the
    wrong order.
-3. **Everything is compared** at the start, after every new connection and every 10 minutes,
-   because events can be missed. Threads need one request each, and Slack allows about 50 a minute.
-   So this takes about 3 minutes. Events are followed in the meantime.
+3. **Everything is compared** at the start, after every new connection and every 4 minutes, counted
+   from start to start, because events can be missed. Threads need one request each, and Slack allows
+   about 50 a minute. So this takes about 3 minutes. Events are followed in the meantime, also while a
+   rate limit has to be waited out.
+4. **What takes a text away goes first.** In a comparison, conversations that are gone are settled before
+   the threads are read. Among events, deletions come first, then edits, then new messages. If many
+   messages belong to one conversation, reading it once is enough for all of them.
 
 What keeps it safe:
 
@@ -114,6 +119,21 @@ What keeps it safe:
 - **The time is saved last.** `sync.comparisons` has the time for each source when everything was last
   compared. A comparison that fails does not count.
 - **Every row knows its source.** Neither sync touches rows of the other one.
+
+### What counts as checked
+
+Search leaves Slack out if its access was not checked in the last 15 minutes, see
+[permissions.md](permissions.md#sources-that-nobody-has-checked-lately). For Slack, a check counts only if one
+complete comparison ended without any error. That means:
+
+- the labels of all channels were settled, and the rows of closed channels are gone,
+- the messages of every open channel were read, every page of them, and **every single thread**,
+- every deletion and every edit that this showed is stored.
+
+Following events does not count, because one can be missed, and neither does the look at the channels every 30
+seconds. The time that counts is the start of the comparison. So the saved time is normally 3 to 7 minutes
+old, and one failed comparison does not hide Slack. After a longer stop, Slack comes back when the first
+comparison has ended.
 
 `sync.events` records each change with the same three times as for Drive: when it happened, when it was
 noticed and when it took effect. A change that only a comparison finds has no first time.
@@ -139,27 +159,28 @@ that were removed afterwards. The fake Slack of the tests does the same.
   posts such a link may get a preview, which was not tried. So the protection was also tested with an
   attachment that carries a made-up private text: it was in Slack, and no search of an intern found it.
 
-## First timing
+## Timing
 
-One run on December 30, 2026, in seconds from the request to Slack until search showed the right result.
-The question was asked again and again, as an intern and as a manager.
+From the answer of Slack until search was right, with 20 tries for each change:
 
-| Change | intern | manager |
+| Change | Median | Slowest |
 | --- | --- | --- |
-| new message in #general | 1.4 | 1.5 |
-| edited, only the new text is found | 1.1 | 1.1 |
-| deleted | 0.7 (gone) | 0.7 (gone) |
-| reply in a private thread of finance-close | never found, in 45 searches | 0.8 |
-| that reply deleted | never found | 0.9 (gone) |
+| new message | 1.0 s | 3.9 s |
+| edit | 0.9 s | 1.7 s |
+| deletion | 0.8 s | 1.9 s |
+| new reply in a private thread | 0.9 s | 1.3 s |
+| that reply deleted | 0.6 s | 0.8 s |
+| the event is lost, found by the comparison (15 tries) | 100.6 s | 238.0 s |
 
-This is one try each and not a measurement. The first comparison of an empty copy took 4 minutes and
-44 seconds, because it embeds every conversation. The next one took 3 minutes and 3 seconds and wrote
-nothing but its time. The same changes, made in the middle of a comparison, took 0.9 to 1.5 seconds.
+[sync-timing.md](sync-timing.md) has the plan, a burst, the stops, how close the comparison comes to
+Slack's limit, and what was not tested.
+
+## The live copy next to the original
 
 All 1,245 messages, 691 conversations and 691 chunks were the same as the originals, and each label
 has as many conversations as in the main database.
 
-The 60 practice questions and 40 practice leak attempts were asked to both databases on that evening,
+The 60 practice questions and 40 practice leak attempts were asked to both databases on December 30, 2026,
 with the same embedding model. Each of the 100 got the same five passages from both.
 
 | | main database | live copy |
@@ -181,7 +202,9 @@ and zero of 40 still allows a true rate of up to 8.8%.
 - **Slack's own times are newer than the original ones.** All messages were posted on one evening. The
   original times are in the metadata, and search and answers use those.
 - **The free plan hides messages after 90 days.** See the next section.
-- **Nothing is updated while the sync does not run.** Search keeps answering from the last state.
+- **Nothing is updated while the sync does not run.** Search answers from the last state for up to 15 minutes
+  after the start of the last complete comparison. Then no role finds anything from Slack until the next one
+  has ended.
 - **An event can come late.** If a connection ends, Slack sends what it had sent there again after about a
   minute. The comparison after each new connection usually finds the change before that.
 - A new name of a user or an app is noticed at the next start. A new name of a channel is noticed within 30

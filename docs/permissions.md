@@ -43,7 +43,7 @@ Every document and every channel has a label, which stands for its sharing setti
 source. In Google Drive, the label comes from the top folder that a file is in, see
 [drive.md](drive.md#how-labels-work). In Slack, it is the label of the channel, which is known by its
 saved ID, see [slack.md](slack.md#who-may-read-what). Ingest stores the label with the document and with each of its chunks. The database
-refuses a chunk whose label differs from that of its document. A source with a missing or
+refuses a chunk whose label or source differs from that of its document. A source with a missing or
 unknown label is left out and reported, and an earlier version of it is removed.
 
 `copilot.search` needs a role, and there is no default. An unknown role is an error before any
@@ -56,6 +56,53 @@ locks apply:
    This is PostgreSQL's row-level security. The role is set for one transaction only, so the next
    user of the same connection starts without one. Without a role there are no rows.
 
+### Sources that nobody has checked lately
+
+`copilot_live` follows Google Drive and Slack. If the sync stops, somebody may lose access to a file there,
+and search would not know. So a live source that was not checked in the last 15 minutes is not found by
+any role. **Both locks have this rule, next to the one for the role, and each one alone is enough.**
+
+Lock 1, in the search query (`c` is a chunk):
+
+```sql
+c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)
+AND (c.source = 'export' OR c.source IN (
+    SELECT s.source FROM kb.source_checks s
+    WHERE s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
+                           AND statement_timestamp()))
+```
+
+Lock 2, as two policies on `kb.documents` and on `kb.chunks`. The second one is restrictive, which means that a
+row has to pass both:
+
+```sql
+CREATE POLICY role_may_read_label ON kb.chunks
+    FOR SELECT TO copilot_app
+    USING (label IN (
+        SELECT r.label FROM kb.label_readers r
+        WHERE r.role = current_setting('copilot.role', true)));
+
+CREATE POLICY source_was_checked ON kb.chunks AS RESTRICTIVE
+    FOR SELECT TO copilot_app
+    USING (source = 'export' OR source IN (
+        SELECT s.source FROM kb.source_checks s
+        WHERE s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
+                               AND statement_timestamp()));
+```
+
+- **What counts as checked** is a complete check of access and removals without any error. The exact
+  meaning is in [drive.md](drive.md#what-counts-as-checked) and
+  [slack.md](slack.md#what-counts-as-checked). The saved time is that of its start.
+- **No time, no row for the source and a time in the future** all count as not checked. The time comes from the
+  clock of the database, the same one that search compares it with.
+- **The other source stays searchable.** Every source has its own time.
+- **The export is not a live source.** It is a fixed copy in the main database, and nothing changes for it.
+  A source that is not the export needs a time, also one that is added later.
+- **`copilot_app` may read the times and never write them.**
+- **Search names what it left out.** `search()` returns the results with `left_out`, for example `("slack",)`. It
+  is the same for every role and comes from the times alone, so it does not say whether anything
+  restricted was among it. A measurement stops with an error if a source was left out.
+
 ### Why two locks
 
 Each one covers for a mistake in the other. If somebody writes a new query and forgets the filter,
@@ -67,7 +114,8 @@ the other one is enough.
 
 - Code that runs as `copilot_app` chooses the role itself. The second lock protects against a
   wrong or missing filter, not against somebody who has taken over the API.
-- Both locks read the same table of rules, so a wrong rule opens both.
+- Both locks read the same table of rules, so a wrong rule opens both. They also read the same table of
+  times, so a sync that saves a time without having checked would open both.
 - There is no login yet. A role in a request could be made up, so no endpoint of the API answers
   questions.
 - The admin user sees every row. Only the one-time jobs and the measurements use it.
