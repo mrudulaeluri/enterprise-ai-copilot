@@ -18,7 +18,6 @@ The logs contain file IDs, never a title or a text.
 """
 
 import logging
-import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -26,38 +25,24 @@ from datetime import UTC, datetime
 from functools import cache
 from typing import NoReturn
 
-from psycopg import Connection, sql
+import httpx2
+from psycopg import Connection
 
 from copilot.chunking import CHUNKING_VERSION
-from copilot.config import DriveSettings, MigrationSettings
-from copilot.database import connect_as_admin
+from copilot.config import DriveSettings
 from copilot.drive.api import Change, Drive, DriveError, DriveFile
-from copilot.drive.folders import FolderError, Place, TopFolders, find_place
+from copilot.drive.folders import Place, TopFolders, find_place
 from copilot.drive.markdown import MARKDOWN_VERSION
-from copilot.drive.source import SOURCE, as_document, http_client, open_reader
+from copilot.drive.source import SOURCE, as_document, open_reader
 from copilot.drive.tokens import SignInError
-from copilot.embeddings import E5Embedder, Embedder
+from copilot.embeddings import Embedder
 from copilot.ingest import document_entry, store_entries
-from copilot.migrate import apply_migrations, bootstrap, copy_label_rules
-from copilot.permissions import load_permissions
+from copilot.live import WITHHELD, Interrupt, LiveRows, Seen, go_on
 
 logger = logging.getLogger(__name__)
 
 POLL_SECONDS = 30
 COMPARE_SECONDS = 240
-
-# Not a label of permissions.yaml, so no role may read it and both locks hide the row.
-WITHHELD = "withheld"
-
-_LOCK = 7_310_301  # Held for as long as a sync runs.
-
-
-class AccessLostError(Exception):
-    """Drive suddenly shows nothing. All rows of Drive have been withheld."""
-
-
-class AlreadyRunningError(Exception):
-    """Another sync holds the lock of this database."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,32 +58,28 @@ class _Row:
 
 
 @dataclass(frozen=True, slots=True)
-class _Seen:
-    """A file that needs a look, and when the change happened and was noticed."""
-
-    happened: datetime | None
-    noticed: datetime
-
-
-@dataclass(frozen=True, slots=True)
 class _Job:
     """A text to fetch."""
 
     file: DriveFile
     place: Place
-    seen: _Seen
+    seen: Seen
 
 
 class DriveSync:
     """One sync of Drive into one database. The connection needs the admin user."""
 
     def __init__(
-        self, connection: Connection, drive: Drive, folders: TopFolders, embedder: Embedder
+        self,
+        connection: Connection,
+        drive: Drive,
+        folders: TopFolders,
+        embedder: Embedder,
+        interrupt: Interrupt = go_on,
     ) -> None:
-        taken = connection.execute("SELECT pg_try_advisory_lock(%s)", (_LOCK,)).fetchone()
-        if taken != (True,):
-            raise AlreadyRunningError("another sync is running on this database")
+        self._live = LiveRows(connection, SOURCE)
         self._connection = connection
+        self._interrupt = interrupt
         self._drive = drive
         self._folders = folders
         self._embedder = embedder
@@ -110,6 +91,8 @@ class DriveSync:
         self._position = self._saved_position()
         self._jobs: dict[str, _Job] = {}
         self._reported: dict[str, str] = {}
+        # When the comparison began that waits for its last texts.
+        self._compared: datetime | None = None
 
     @property
     def waiting(self) -> int:
@@ -137,7 +120,7 @@ class DriveSync:
         self._require_root()
 
         rows = self._rows()
-        seen = {change.file_id: _Seen(change.time, noticed) for change in changes}
+        seen = {change.file_id: Seen(change.time, noticed) for change in changes}
         # A deleted folder comes without a type, so every unknown ID could be one.
         folders = [
             change
@@ -150,7 +133,7 @@ class DriveSync:
             # If a folder is moved, Drive reports only the folder and none of the files in it.
             happened = min((change.time for change in folders), default=None)
             for file_id in self._differences(rows, listed, {c.file_id for c in folders}):
-                seen.setdefault(file_id, _Seen(happened, noticed))
+                seen.setdefault(file_id, Seen(happened, noticed))
 
         reported = {change.file_id: change.file for change in changes}
         folder = self._fresh_folders()
@@ -170,6 +153,8 @@ class DriveSync:
         if problems:
             raise problems[0]  # The position stays, so the next round reads this again.
         self._position = position
+        if compare or folders:
+            self._compared = noticed
 
     def _require_root(self) -> None:
         root = self._drive.get(self._folders.root)
@@ -183,27 +168,7 @@ class DriveSync:
         return listed
 
     def _withhold_everything(self, reason: str) -> NoReturn:
-        now = datetime.now(UTC)
-        with self._connection.transaction():
-            rows = self._connection.execute(
-                """
-                WITH old AS (
-                    SELECT external_id, label FROM kb.documents
-                    WHERE source = %(source)s AND label <> %(withheld)s FOR UPDATE
-                ), changed AS (
-                    UPDATE kb.documents d SET label = %(withheld)s
-                    FROM old WHERE d.external_id = old.external_id
-                    RETURNING d.external_id, old.label
-                )
-                INSERT INTO sync.events
-                    (source, external_id, action, old_label, new_label, noticed_at, done_at)
-                SELECT %(source)s, external_id, 'withheld', label, %(withheld)s, %(now)s,
-                       clock_timestamp()
-                FROM changed
-                """,
-                {"source": SOURCE, "withheld": WITHHELD, "now": now},
-            ).rowcount
-        raise AccessLostError(f"{reason}. {rows} documents of Drive were made unsearchable")
+        self._live.withhold_everything(reason)
 
     def _differences(
         self, rows: dict[str, _Row], listed: dict[str, DriveFile], changed_folders: set[str]
@@ -239,7 +204,7 @@ class DriveSync:
         self,
         file_id: str,
         file: DriveFile | None,
-        seen: _Seen,
+        seen: Seen,
         folder: Callable[[str], DriveFile | None],
     ) -> bool:
         """Store the label or remove the file. Returns whether its text has to be fetched."""
@@ -267,27 +232,18 @@ class DriveSync:
         self._jobs[file_id] = _Job(file, place, earlier.seen if earlier else seen)
         return True
 
-    def _remove(self, file_id: str, row: _Row, seen: _Seen) -> None:
-        # The foreign keys delete the chunks and the version along with it.
-        self._connection.execute(
-            "DELETE FROM kb.documents WHERE external_id = %s AND source = %s", (file_id, SOURCE)
-        )
-        self._record("removed", file_id, row.label, None, seen)
+    def _remove(self, file_id: str, row: _Row, seen: Seen) -> None:
+        self._live.remove(file_id, row.label, seen)
 
-    def _relabel(self, file_id: str, row: _Row, label: str, seen: _Seen) -> None:
-        # The foreign key passes the label on to the chunks.
-        self._connection.execute(
-            "UPDATE kb.documents SET label = %s WHERE external_id = %s AND source = %s",
-            (label, file_id, SOURCE),
-        )
-        action = "withheld" if label == WITHHELD else "relabeled"
-        self._record(action, file_id, row.label, label, seen)
+    def _relabel(self, file_id: str, row: _Row, label: str, seen: Seen) -> None:
+        self._live.relabel(file_id, row.label, label, seen)
 
     # Step 3: texts
 
     def fetch(self, *, until: float | None = None) -> None:
         """Fetch the texts that are waiting. until is a time of time.monotonic()."""
         for file_id in list(self._jobs):
+            self._interrupt()
             if until is not None and time.monotonic() >= until:
                 break
             try:
@@ -297,6 +253,9 @@ class DriveSync:
                 logger.error("The text of file %s could not be fetched: %s", file_id, error)
         if not self._jobs:
             self._save_position()
+            if self._compared is not None:
+                self._live.save_compared(self._compared)
+                self._compared = None
 
     def _fetch(self, file_id: str) -> None:
         for _ in range(3):
@@ -323,7 +282,7 @@ class DriveSync:
             return
         logger.warning("File %s keeps changing, it is tried again later", file_id)
 
-    def _give_up(self, file_id: str, seen: _Seen) -> None:
+    def _give_up(self, file_id: str, seen: Seen) -> None:
         """An outdated text of a file that cannot be read any more is not kept."""
         with self._connection.transaction():
             row = self._row(file_id)
@@ -413,18 +372,9 @@ class DriveSync:
         return {row[0] for row in rows}
 
     def _record(
-        self, action: str, file_id: str, old: str | None, new: str | None, seen: _Seen
+        self, action: str, file_id: str, old: str | None, new: str | None, seen: Seen
     ) -> None:
-        """Part of the transaction that makes the change, so one never exists without the other."""
-        self._connection.execute(
-            """
-            INSERT INTO sync.events (source, external_id, action, old_label, new_label,
-                                     happened_at, noticed_at, done_at)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, clock_timestamp())
-            """,
-            (SOURCE, file_id, action, old, new, seen.happened, seen.noticed),
-        )
-        logger.info("File %s: %s, label %s to %s", file_id, action, old, new)
+        self._live.record(action, file_id, old, new, seen)
 
     def _report(self, file: DriveFile, place: Place) -> None:
         """Say once why nobody can find a file."""
@@ -458,50 +408,15 @@ def run(
         sleep(max(started + POLL_SECONDS - clock(), 0))
 
 
-def prepare_database(name: str) -> MigrationSettings:
-    """Create the live database if needed, with the same migrations, rules and locks."""
-    main = MigrationSettings()
-    if name == main.db_name:
-        raise ValueError("the live copy needs a database of its own")
-    settings = MigrationSettings(db_name=name)
-    with connect_as_admin(main) as connection:
-        found = connection.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,))
-        if found.fetchone() is None:
-            connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-    bootstrap(settings)
-    apply_migrations(settings)
-    with connect_as_admin(settings) as connection:
-        copy_label_rules(connection, load_permissions())
-    return settings
-
-
-def main() -> int:
-    drive_settings = DriveSettings()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    # These would log every address, which contains IDs.
-    for name in ("httpx2", "httpcore2", "alembic", "sentence_transformers"):
-        logging.getLogger(name).setLevel(logging.WARNING)
-    embedder = E5Embedder()
-    embedder.embed(["warm up"])  # Loading the model takes some seconds.
-    try:
-        with http_client() as http:
-            drive, folders = open_reader(drive_settings, http)
-            settings = prepare_database(drive_settings.live_db_name)
-            with connect_as_admin(settings) as connection:
-                sync = DriveSync(connection, drive, folders, embedder)
-                logger.info("Syncing Drive into %s, stop with Ctrl+C", settings.db_name)
-                run(sync)
-    except AccessLostError as error:
-        logger.critical("SYNC STOPPED: %s", error)
-        logger.critical("Check that the root folder is shared with the reader, then start again")
-        return 1
-    except (AlreadyRunningError, FolderError, SignInError) as error:
-        logger.error("The sync cannot run: %s", error)
-        return 1
-    except KeyboardInterrupt:
-        logger.info("Stopped. The next start continues here")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+def follow(
+    connection: Connection,
+    http: httpx2.Client,
+    settings: DriveSettings,
+    embedder: Embedder,
+    wait: Callable[[float], None],
+) -> None:
+    """Keep the rows of Drive up to date. wait sleeps, and raises StoppedError to stop."""
+    drive, folders = open_reader(settings, http, wait)
+    sync = DriveSync(connection, drive, folders, embedder, interrupt=lambda: wait(0))
+    logger.info("Syncing Drive")
+    run(sync, sleep=wait)

@@ -1,7 +1,8 @@
 """Google Drive as a source of documents."""
 
 import logging
-from collections.abc import Iterator
+import time
+from collections.abc import Callable, Iterator
 from functools import cache
 from typing import Final
 
@@ -72,7 +73,9 @@ def http_client(timeout: float = 60) -> httpx2.Client:
     return httpx2.Client(timeout=timeout, follow_redirects=False)
 
 
-def open_reader(settings: DriveSettings, http: httpx2.Client) -> tuple[Drive, TopFolders]:
+def open_reader(
+    settings: DriveSettings, http: httpx2.Client, sleep: Callable[[float], None] = time.sleep
+) -> tuple[Drive, TopFolders]:
     """Drive as the reader sees it, and the folders with their labels."""
     folders = load_top_folders(settings.folders_file)
-    return Drive(http, ServiceAccountTokens(http, settings.reader_file)), folders
+    return Drive(http, ServiceAccountTokens(http, settings.reader_file), sleep), folders

@@ -23,15 +23,9 @@ from copilot.database import connect_as_admin, create_pool
 from copilot.drive import sync as sync_module
 from copilot.drive.api import SHORTCUT, DriveError
 from copilot.drive.source import SOURCE, DriveSource
-from copilot.drive.sync import (
-    WITHHELD,
-    AccessLostError,
-    AlreadyRunningError,
-    DriveSync,
-    prepare_database,
-    run,
-)
+from copilot.drive.sync import DriveSync, run
 from copilot.ingest import IngestError, ingest
+from copilot.live import WITHHELD, AccessLostError, AlreadyRunningError, prepare_database
 from copilot.permissions import load_permissions
 from copilot.search import search
 
@@ -804,7 +798,7 @@ def test_app_user_cannot_see_the_state_of_the_sync(live_settings: MigrationSetti
             " WHERE relnamespace = 'sync'::regnamespace AND relkind = 'r'",
             {"role": APP_ROLE},
         ).fetchone()
-    assert tables == (3, False, False)
+    assert tables == (4, False, False)
 
 
 def test_live_copy_never_uses_the_main_database() -> None:

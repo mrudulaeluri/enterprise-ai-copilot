@@ -126,3 +126,21 @@ class DriveSettings(BaseSettings):
     def folders_file(self) -> Path:
         """The IDs of the root and the top folders, each top folder with its label."""
         return self._file("drive-folders.json")
+
+
+class SlackSettings(BaseSettings):
+    """Settings for Slack. The tokens stay outside of the repository."""
+
+    model_config = _CONFIG
+
+    slack_folder: Path = Path("~/.config/larkfield")
+
+    @property
+    def tokens_file(self) -> Path:
+        """The tokens of the seeder and of the reader."""
+        return self.slack_folder.expanduser() / "slack.json"
+
+    @property
+    def channels_file(self) -> Path:
+        """The IDs of the channels, each with its label."""
+        return self.slack_folder.expanduser() / "slack-channels.json"
