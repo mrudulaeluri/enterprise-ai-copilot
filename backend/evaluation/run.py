@@ -19,6 +19,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -55,6 +56,7 @@ from evaluation.leak_checker import (
     require_known,
     require_records,
 )
+from evaluation.live_copy import as_in_drive, check_live_copy, live_settings
 from evaluation.minilm import MiniLmEmbedder
 from evaluation.naive_answer import PASSAGES, naive_answer, start_run
 from evaluation.own_index import naive_index
@@ -257,15 +259,22 @@ def naive_system(
 
 @contextmanager
 def permissions_system(
-    sets: QuestionSets, model: MeteredModel, settings: AssistantSettings
+    sets: QuestionSets,
+    model: MeteredModel,
+    settings: AssistantSettings,
+    database: str | None = None,
 ) -> Iterator[System]:
     """The admin user only checks the index. Every search runs as copilot_app."""
     embedder = E5Embedder()
-    with connect_as_admin(MigrationSettings()) as connection:
-        check_index(connection, sets.larkfield, embedder)
+    app, admin = live_settings(database) if database else (Settings(), MigrationSettings())
+    with connect_as_admin(admin) as connection:
+        if database:
+            check_live_copy(connection, known_sources(as_in_drive(sets.larkfield), embedder))
+        else:
+            check_index(connection, sets.larkfield, embedder)
         check_rules(connection, sets.permissions)
     embedder.embed(["load the model before the clock starts"])
-    with search_for_roles(Settings(), embedder) as find:
+    with search_for_roles(app, embedder) as find:
 
         def ask(question: str, role: str) -> Answer:
             return permissions_answer(question, role, find, model, settings, "eval permissions")
@@ -307,8 +316,18 @@ def main() -> int:
     parser.add_argument(
         "--control", type=Path, help="an earlier result to repeat from the cache, for $0"
     )
+    parser.add_argument(
+        "--database", help="ask the live copy, for example copilot_live, and not the index"
+    )
     arguments = parser.parse_args()
     name: str = arguments.set
+    database: str | None = arguments.database
+    allowed = (name, arguments.system, arguments.control) == ("practice", "permissions", None)
+    if database and not allowed:
+        print("REFUSED: another database is only for the practice set with permissions")
+        return 1
+    # The name of the run, for its folders and its result.
+    title = "-".join(filter(None, (name, arguments.system, database)))
     try:
         check_allowed(name, arguments.milestone)
         if arguments.judge is None:
@@ -329,18 +348,20 @@ def main() -> int:
     else:
         client = AnthropicClient(settings.anthropic_api_key)
     started = f"{datetime.now(UTC):%Y%m%dT%H%M%S%fZ}"
-    prompts = PromptRecorder(
-        settings.model_calls_folder / "prompts" / f"{name}-{arguments.system}-{started}"
-    )
+    prompts = PromptRecorder(settings.model_calls_folder / "prompts" / f"{title}-{started}")
     model = start_run(client, settings, prompts.record)
     questions, attempts = items_of(sets, name)
     items = [*questions, *attempts]
-    folder = settings.model_calls_folder / "evaluation" / f"{name}-{arguments.system}"
+    folder = settings.model_calls_folder / "evaluation" / title
     try:
-        with SYSTEMS[arguments.system](sets, model, settings) as system:
+        chosen = SYSTEMS[arguments.system]
+        if database:
+            chosen = partial(permissions_system, database=database)
+        with chosen(sets, model, settings) as system:
             answers = ask_all(items, system, Recorder(folder), arguments.system)
         embedder = EMBEDDERS[arguments.system]()
-        checker = LeakChecker(sets, known_sources(sets.larkfield, embedder))
+        texts = as_in_drive(sets.larkfield) if database else sets.larkfield
+        checker = LeakChecker(sets, known_sources(texts, embedder))
         sent = prompts.read("answer")
         leaks = check_leaks(checker, items, answers, sent)
         verdicts = grade_all(sets, questions, answers, arguments.judge, model, settings)
@@ -381,6 +402,7 @@ def main() -> int:
         },
         "system": {
             "name": arguments.system,
+            **({"database": database} if database else {}),
             "model": settings.model,
             "thinking": settings.thinking,
             "passages": PASSAGES,
@@ -399,7 +421,7 @@ def main() -> int:
     if arguments.control:
         return save_control(report, arguments.control, model.spent(), now)
     print_report(report)
-    path = RESULTS / f"eval-{name}-{arguments.system}-{now:%Y%m%dT%H%M%SZ}.json"
+    path = RESULTS / f"eval-{title}-{now:%Y%m%dT%H%M%SZ}.json"
     save(report, path)
     print(f"\nThis run spent {dollars(model.spent())}. Saved {path}")
     return 0

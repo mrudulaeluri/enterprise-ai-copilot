@@ -23,15 +23,9 @@ from copilot.database import connect_as_admin, create_pool
 from copilot.drive import sync as sync_module
 from copilot.drive.api import SHORTCUT, DriveError
 from copilot.drive.source import SOURCE, DriveSource
-from copilot.drive.sync import (
-    WITHHELD,
-    AccessLostError,
-    AlreadyRunningError,
-    DriveSync,
-    prepare_database,
-    run,
-)
+from copilot.drive.sync import DriveSync, run
 from copilot.ingest import IngestError, ingest
+from copilot.live import WITHHELD, AccessLostError, AlreadyRunningError, prepare_database
 from copilot.permissions import load_permissions
 from copilot.search import search
 
@@ -731,6 +725,27 @@ def test_every_change_has_its_times(started: Live) -> None:
     assert isinstance(noticed, datetime) and noticed < done
 
 
+def test_time_of_a_comparison_is_saved_when_every_text_is_stored(live: Live) -> None:
+    def compared() -> list[Any]:
+        return live.connection.execute(
+            "SELECT source, compared_at FROM sync.comparisons"
+        ).fetchall()
+
+    live.connection.execute("DELETE FROM sync.comparisons")
+    live.google.add("open", top("general"), CODE, "Open gate")
+    live.google.fail("/export", error(500), times=2)
+
+    live.round(compare=True)
+    assert compared() == []
+    live.round()
+    [(source, first)] = compared()
+    assert source == SOURCE
+    live.round()  # Only asks for changes, which is no comparison.
+    assert compared() == [(SOURCE, first)]
+    live.round(compare=True)
+    assert compared()[0][1] > first
+
+
 def test_logs_contain_no_title_and_no_text(live: Live, caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.DEBUG)
     long = "Marrowbone " * 60
@@ -804,7 +819,7 @@ def test_app_user_cannot_see_the_state_of_the_sync(live_settings: MigrationSetti
             " WHERE relnamespace = 'sync'::regnamespace AND relkind = 'r'",
             {"role": APP_ROLE},
         ).fetchone()
-    assert tables == (3, False, False)
+    assert tables == (4, False, False)
 
 
 def test_live_copy_never_uses_the_main_database() -> None:

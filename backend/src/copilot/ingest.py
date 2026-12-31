@@ -147,20 +147,7 @@ def read_entries(source: Source) -> tuple[list[Entry], list[Refused]]:
             channel = f"channel {messages[0].channel_id}"
             refused.append(Refused(conversation.external_id, channel, _describe(labels)))
             continue
-        entries.append(
-            Entry(
-                external_id=conversation.external_id,
-                kind="thread" if conversation.is_thread else "channel_day",
-                title=messages[0].title,
-                container=messages[0].container,
-                authors=tuple(dict.fromkeys(message.author for message in messages)),
-                created_at=messages[0].created_at,
-                updated_at=max(message.updated_at for message in messages),
-                status="active",
-                label=label,
-                source=conversation,
-            )
-        )
+        entries.append(conversation_entry(conversation, label))
     names = Counter([e.external_id for e in entries] + [r.external_id for r in refused])
     repeated = [name for name, n in names.items() if n > 1]
     if repeated:
@@ -180,6 +167,22 @@ def document_entry(document: SourceDocument, label: str) -> Entry:
         status=document.status,
         label=label,
         source=document,
+    )
+
+
+def conversation_entry(conversation: Conversation, label: str) -> Entry:
+    messages = conversation.messages
+    return Entry(
+        external_id=conversation.external_id,
+        kind="thread" if conversation.is_thread else "channel_day",
+        title=messages[0].title,
+        container=messages[0].container,
+        authors=tuple(dict.fromkeys(message.author for message in messages)),
+        created_at=messages[0].created_at,
+        updated_at=max(message.updated_at for message in messages),
+        status="active",
+        label=label,
+        source=conversation,
     )
 
 

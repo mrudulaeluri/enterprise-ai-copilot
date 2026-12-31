@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare sync
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync
 
 # Install the locked dependencies and the git hooks
 setup:
@@ -109,12 +109,14 @@ costs:
 # SYSTEM is naive, which ignores permissions, or permissions. CONTROL=<result file> repeats an
 # earlier run from the cache for $$0, to check that the leak check still finds the same leaks.
 # The golden set needs a milestone: make eval SET=golden MILESTONE=3.6
+# DATABASE=copilot_live asks the live copy of Drive and Slack, for the practice set only.
 SET ?= practice
 SYSTEM ?= naive
 eval: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.run \
 		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)") \
-		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)")
+		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)") \
+		$(if $(DATABASE),--database "$(DATABASE)")
 
 # Write the page for grading 50 replies by hand
 grading-page:
@@ -138,6 +140,16 @@ drive-compare:
 	@cd backend && uv run --locked --extra embeddings python -m larkfield.drive_compare \
 		"$(CURDIR)/build/drive-differences.txt"
 
-# Keep the database copilot_live up to date with Google Drive, until Ctrl+C (needs "make up")
+# Create the channels in Slack and post the messages that are missing. Takes about 30 minutes.
+slack-seed:
+	@cd backend && uv run --locked python -m larkfield.slack_seed
+
+# Compare the conversations in Slack with the originals, and write every difference to a file
+slack-compare:
+	@cd backend && uv run --locked --extra embeddings python -m larkfield.slack_compare \
+		"$(CURDIR)/build/slack-differences.txt"
+
+# Keep the database copilot_live up to date with Google Drive and Slack, until Ctrl+C (needs
+# "make up")
 sync: .env
-	@cd backend && uv run --locked --extra embeddings python -m copilot.drive.sync
+	@cd backend && uv run --locked --extra embeddings python -m copilot.sync

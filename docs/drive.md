@@ -19,8 +19,11 @@ make drive-login    # sign in as the uploader, in any browser on this computer
 make drive-seed     # upload what is missing and share the root folder with the reader
 make drive-compare  # compare every document with the original, chunk by chunk
 make up             # start the database
-make sync           # keep copilot_live up to date, until Ctrl+C
+make sync           # keep copilot_live up to date with Drive and Slack, until Ctrl+C
 ```
+
+`make sync` also follows [Slack](slack.md). Without its files, that part stops with an error and Drive
+goes on.
 
 `make drive-login` prints an address, because Ubuntu under Windows may not be able to open the
 browser. While the app has the status "Testing", Google ends a sign-in after 7 days. The sync does
@@ -119,7 +122,9 @@ What keeps it safe:
 - **If the reader suddenly sees nothing,** all rows of Drive get the label `withheld` and the sync
   stops with an error. When the access is back, the next start gives the labels back.
 - **Only one sync runs** on a database at a time.
-- **Every row knows its source.** Bringing Drive up to date never touches rows of another source.
+- **Every row knows its source.** Bringing Drive up to date never touches the rows of Slack.
+
+`sync.comparisons` has the time when Drive was last compared completely and no text was missing.
 
 `sync.events` records each change: what happened, the old and the new label, and three times. These
 are when Drive says it happened, when the sync noticed it, and when it took effect. The first one is
@@ -172,4 +177,3 @@ on average.
   and a new file waits if many others changed before it. Labels and removals do not wait for texts.
 - Comments, suggestions and images are not part of the index. A text of more than 10 MB
   cannot be exported and is left out.
-- Slack is not connected yet.
