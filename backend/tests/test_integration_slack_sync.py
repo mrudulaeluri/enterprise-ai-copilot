@@ -1088,6 +1088,61 @@ def test_many_messages_in_one_conversation_are_read_once(live: Live, talk: Talk)
     assert all(f"Number {number} is here" in live.find("intern") for number in range(50))
 
 
+@pytest.mark.parametrize("action", ["change", "delete"])
+def test_change_after_the_read_is_not_taken_for_done(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch, action: str
+) -> None:
+    """The first event reads the whole day. What happens after that needs another look."""
+    first = live.fake.say(OPEN, "Number 1111")
+    second = live.fake.say(OPEN, "Number 2222")
+    live.deliver()
+    original = live.sync._follow
+    followed: list[str] = []
+
+    def follow(hint: Any) -> None:
+        original(hint)
+        followed.append(hint.ts)
+        if len(followed) == 1:
+            # Slack does not mark this as an edit, so the event is all there is to see.
+            if action == "change":
+                live.fake.change_quietly(OPEN, second, text="Number 3333")
+            else:
+                live.fake.delete(OPEN, second)
+            live.deliver()
+
+    monkeypatch.setattr(live.sync, "_follow", follow)
+
+    live.sync._work_until(live.now)
+
+    assert followed == [first, second]
+    found = live.find("intern")
+    assert "1111" in found and "2222" not in found
+    assert ("3333" in found) == (action == "change")
+
+
+def test_comparison_hides_what_was_lost_before_it_stores_what_is_new(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for channel_id in SAVED.channels:
+        if channel_id != CLOSED:
+            live.fake.say(channel_id, f"News in {channel_id}")
+    live.fake.say(CLOSED, "This one stays")
+    live.fake.delete(CLOSED, talk.secret_single)
+    live.fake.events.clear()
+    seen: list[bool] = []
+    original = live.embedder.embed
+
+    def embed(texts: Any) -> Any:
+        seen.append("The gate costs 900." in "".join(live.texts()))
+        return original(texts)
+
+    monkeypatch.setattr(live.embedder, "embed", embed)
+
+    live.sync.compare()
+
+    assert len(seen) == len(SAVED.channels) and not any(seen)
+
+
 # When the source was last checked
 
 

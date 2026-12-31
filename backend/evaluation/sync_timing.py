@@ -806,7 +806,13 @@ async def run_everything(amounts: Amounts, phases: Sequence[str], result: Path) 
             )
             started, problem = datetime.now(UTC), ""
             # Many changes of the burst are sent at the same time.
-            asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(40))
+            loop = asyncio.get_running_loop()
+            loop.set_default_executor(ThreadPoolExecutor(40))
+            # Stops the sync and cleans up. A program in the background would ignore Ctrl+C.
+            this = asyncio.current_task()
+            assert this is not None  # noqa: S101
+            for number in (signal.SIGINT, signal.SIGTERM):
+                loop.add_signal_handler(number, this.cancel)
             watching = asyncio.create_task(watcher.run())
             try:
                 await asyncio.sleep(2)
@@ -822,7 +828,7 @@ async def run_everything(amounts: Amounts, phases: Sequence[str], result: Path) 
                     await run.lost_events()
                 if "silence" in phases:
                     await run.silence(connection)
-            except Exception as error:
+            except BaseException as error:
                 problem = type(error).__name__
                 raise
             finally:
