@@ -258,7 +258,9 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   recorded prompts and replies of an earlier run again, without a call, after a change to the leak
   checker. It saves both counts in a file of its own.
 - `make eval SYSTEM=permissions` measures the system that searches as the asker's role. With
-  `CONTROL=<result file>`, `make eval` repeats an earlier run as a control.
+  `CONTROL=<result file>`, `make eval` repeats an earlier run as a control. With
+  `DATABASE=copilot_live` it asks the live copy of Drive and Slack, for the practice set only. It first
+  checks that every text there is one of ours, because the leak checker knows no others.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.

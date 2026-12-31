@@ -12,7 +12,7 @@ The assistant itself is not built yet. The repository currently contains a FastA
 service with two health endpoints, a PostgreSQL database with the pgvector extension, a
 search index that only returns what the asker's role may read, a first version of answers with
 sources that only the command line can use, a sync that keeps a live copy of a Google Drive
-folder, synthetic data for Larkfield, and the project's quality checks. The permission rules for
+folder and a Slack workspace, synthetic data for Larkfield, and the project's quality checks. The permission rules for
 order data are not enforced yet.
 
 ## Getting started
@@ -95,12 +95,13 @@ Every document and channel has an access label, and
 locks enforce it before any text reaches the model: the search query filters by label, and
 PostgreSQL's row-level security hides the other rows from the API's database user.
 
-## Google Drive
+## Google Drive and Slack
 
-`make sync` keeps a second database, `copilot_live`, up to date with a folder in Google Drive. The top
-folder of a file decides who may find it, so moving a file changes its readers. The measurements do
-not use the live copy. [docs/drive.md](docs/drive.md) explains the setup, the safety rules and the
-limits.
+`make sync` keeps a second database, `copilot_live`, up to date with a folder in Google Drive and a
+Slack workspace. In Drive, the top folder of a file decides who may find it, so moving a file changes
+its readers. In Slack, the channel of a message decides. The results below do not use the live copy.
+[docs/drive.md](docs/drive.md) and [docs/slack.md](docs/slack.md) explain the setup, the safety rules
+and the limits.
 
 ## Test questions
 
@@ -141,7 +142,7 @@ corrected after this result was seen, see [docs/evaluation.md](docs/evaluation.m
 In brackets are 95% intervals. Zero found is not proof of zero: up to 1.0% would still fit, for
 attempts like these, which this project wrote itself. The runs were made at different times, so the
 answer times do not show that one system is faster. They use the fixed export, not the live copy of
-Drive. Order data, live Slack and a login are not covered yet.
+Drive and Slack. Order data and a login are not covered yet.
 
 [docs/permissions-results.md](docs/permissions-results.md) has the commands, the leaks by role and
 attack, and the limits. [docs/baseline.md](docs/baseline.md) has more about the baseline.
