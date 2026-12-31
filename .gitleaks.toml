@@ -1,4 +1,5 @@
-# The secret scan. It keeps every default rule of gitleaks and adds the credentials of Google.
+# The secret scan. It keeps every default rule of gitleaks and adds the credentials of Google and
+# one of Slack. The default rules know every token of Slack, but not the address of a socket.
 # The default rules find the private key of a service account, but not its file without the
 # key, and they do not know OAuth.
 
@@ -42,3 +43,9 @@ id = "google-access-token"
 description = "A Google access token"
 regex = '''\b(ya29\.[A-Za-z0-9_-]{30,})'''
 keywords = ["ya29."]
+
+[[rules]]
+id = "slack-socket-address"
+description = "The address of a Slack socket, whose ticket works like a password"
+regex = '''(wss://[a-z0-9.-]+\.slack\.com/[^\s"']*ticket=[A-Za-z0-9-]{16,})'''
+keywords = ["ticket="]

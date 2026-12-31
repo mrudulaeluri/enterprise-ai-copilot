@@ -1,12 +1,14 @@
-"""Shows that the secret scan finds the credentials of Google. Needs Docker, like the scan.
+"""Shows that the secret scan finds the credentials of Google and Slack.
 
-The credentials are made up while the test runs, so none is in the repository.
+It needs Docker, like the scan itself. The credentials are made up while the test runs, so none
+is in the repository.
 """
 
 import json
 import re
 import secrets
 import shutil
+import string
 import subprocess
 from pathlib import Path
 
@@ -18,8 +20,11 @@ pytestmark = pytest.mark.integration
 ROOT = Path(__file__).parents[2]
 
 
-def scan(folder: Path) -> list[str]:
-    """The rules that find something in the history, with the same image as make scan-secrets."""
+def scan(folder: Path, by_file: bool = False) -> list[str]:
+    """The rules that find something in the history, or the files with it.
+
+    It uses the same image as make scan-secrets.
+    """
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     [image] = re.findall(r"^GITLEAKS_IMAGE := (\S+)$", makefile, re.MULTILINE)
     shutil.copy(ROOT / ".gitleaks.toml", folder)
@@ -39,7 +44,8 @@ def scan(folder: Path) -> list[str]:
     )
     output = result.stdout + result.stderr
     assert "1 commits scanned" in output
-    found = re.findall(r"^RuleID:\s+(\S+)$", output, re.MULTILINE)
+    name = "File" if by_file else "RuleID"
+    found = re.findall(rf"^{name}:\s+(\S+)$", output, re.MULTILINE)
     assert result.returncode == (1 if found else 0)
     return found
 
@@ -77,8 +83,48 @@ def test_made_up_credentials_are_found(tmp_path: Path) -> None:
     } <= set(found)
 
 
+def numbers(count: int) -> str:
+    return "".join(secrets.choice(string.digits) for _ in range(count))
+
+
+def letters(count: int) -> str:
+    return "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(count))
+
+
+def slack_secrets() -> dict[str, str]:
+    """One of every kind that Slack gives out, in the form that it has today."""
+    x = "xo" + "x"
+    ids = f"{numbers(13)}-{numbers(13)}"
+    return {
+        "bot": f"{x}b-{ids}-{letters(24)}",
+        "user": f"{x}p-{ids}-{numbers(13)}-{secrets.token_hex(16)}",
+        "app": "xa" + f"pp-1-A{letters(10).upper()}-{numbers(13)}-{secrets.token_hex(32)}",
+        "rotating-bot": f"{x}e.{x}b-1-{letters(166).upper()}",
+        "rotating-user": f"{x}e.{x}p-1-{letters(166).upper()}",
+        "refresh": f"{x}e-1-{letters(146).upper()}",
+        "legacy-workspace": f"{x}a-2-{ids}-{letters(32)}",
+        "legacy": f"{x}s-{ids}-{numbers(13)}-{secrets.token_hex(5)}",
+        "webhook": f"https://hooks.slack.com/services/T{letters(10).upper()}/B{letters(10).upper()}"
+        f"/{letters(24)}",
+        "socket": f"wss://wss-primary.slack.com/link/?ticket={secrets.token_hex(16)}&app_id=A1",
+    }
+
+
+def test_every_kind_of_slack_token_is_found(tmp_path: Path) -> None:
+    kinds = slack_secrets()
+    for kind, secret in kinds.items():
+        (tmp_path / f"{kind}.txt").write_text(f"The value is {secret} here\n", encoding="utf-8")
+    fields = {"reader_app_token": kinds["app"], "reader_bot_token": kinds["bot"]}
+    (tmp_path / "slack.json").write_text(json.dumps(fields), encoding="utf-8")
+
+    found = scan(tmp_path, by_file=True)
+
+    assert set(found) == {*(f"{kind}.txt" for kind in kinds), "slack.json"}
+
+
 def test_harmless_text_is_not_found(tmp_path: Path) -> None:
     text = "client_secret and private_key are names of fields, and GOCSPX- is a prefix.\n"
+    text += "The tokens begin with xoxb- and xapp-, and reader_bot_token is a field.\n"
     (tmp_path / "notes.md").write_text(text, encoding="utf-8")
 
     assert scan(tmp_path) == []
