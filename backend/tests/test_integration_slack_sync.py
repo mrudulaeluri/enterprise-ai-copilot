@@ -472,7 +472,7 @@ def test_lag_after_the_first_message_of_a_thread_is_deleted(live: Live, talk: Ta
     """Slack reports this as a change, so the event itself does not say that a text is gone."""
     live.fake.delete(CLOSED, talk.secret_root)
     assert [event["subtype"] for event in live.fake.events] == ["message_changed"]
-    live.fake.lag = 1
+    live.fake.lag = 2
 
     live.round()
 
