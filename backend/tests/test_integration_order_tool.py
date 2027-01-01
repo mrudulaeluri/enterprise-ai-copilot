@@ -657,21 +657,32 @@ def test_slow_query_is_stopped_and_blocks_nobody() -> None:
 
 
 def test_one_session_runs_one_query_at_a_time(admin: Connection) -> None:
-    async def work() -> int:
+    mark = 10**9 + secrets.randbelow(10**9)  # finds these queries among those of other sessions
+
+    def running() -> int:
+        row = admin.execute(
+            "SELECT count(*) FROM pg_stat_activity WHERE usename = %s AND strpos(query, %s) > 0",
+            (user_name("support"), str(mark)),
+        ).fetchone()
+        assert row is not None
+        return int(row[0])
+
+    async def work() -> set[int]:
         async with Client(open_session(LocalProgram("support"), resources())) as client:
-            tasks = [asyncio.create_task(send(client, HUGE_JOIN)) for _ in range(5)]
-            await asyncio.sleep(1)
-            row = admin.execute(
-                "SELECT count(*) FROM pg_stat_activity WHERE usename = %s",
-                (user_name("support"),),
-            ).fetchone()
+            query = HUGE_JOIN.replace("= 7", f"= {mark}")
+            tasks = [asyncio.create_task(send(client, query)) for _ in range(5)]
+            while not running():
+                await asyncio.sleep(0.02)
+            seen = set()
+            for _ in range(50):
+                seen.add(running())
+                await asyncio.sleep(0.02)
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
-            assert row is not None
-            return int(row[0])
+            return seen
 
-    assert asyncio.run(work()) == 1
+    assert max(asyncio.run(work())) == 1
 
 
 @pytest.mark.parametrize("role", WITH_ORDERS)
