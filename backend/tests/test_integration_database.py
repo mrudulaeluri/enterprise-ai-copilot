@@ -112,6 +112,11 @@ def test_bootstrap_is_repeatable_and_quotes_the_password(admin_connection: Conne
 
         ensure_app_role(admin_connection, role, tricky)
 
+        # Nobody may connect without this right, see restrict_connections.
+        database = sql.Identifier(Settings().db_name)
+        admin_connection.execute(
+            sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(database, sql.Identifier(role))
+        )
         with connect(Settings(), role, tricky) as connection:
             row = connection.execute(
                 "SELECT rolsuper, rolbypassrls, rolcreatedb FROM pg_roles"
@@ -119,4 +124,5 @@ def test_bootstrap_is_repeatable_and_quotes_the_password(admin_connection: Conne
             ).fetchone()
         assert row == (False, False, False)
     finally:
-        admin_connection.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(role)))
+        admin_connection.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(role)))
+        admin_connection.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(role)))

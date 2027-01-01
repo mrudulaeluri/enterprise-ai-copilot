@@ -1,3 +1,13 @@
+x-admin-environment: &admin-environment
+  COPILOT_ENVIRONMENT: ${COPILOT_ENVIRONMENT:-local}
+  COPILOT_LOG_LEVEL: ${COPILOT_LOG_LEVEL:-INFO}
+  COPILOT_DB_HOST: db
+  COPILOT_DB_PORT: "5432"
+  COPILOT_DB_NAME: ${COPILOT_DB_NAME:-copilot}
+  COPILOT_DB_APP_PASSWORD: ${COPILOT_DB_APP_PASSWORD:?Set it in .env}
+  COPILOT_DB_ADMIN_USER: ${COPILOT_DB_ADMIN_USER:-copilot_admin}
+  COPILOT_DB_ADMIN_PASSWORD: ${COPILOT_DB_ADMIN_PASSWORD:?Set it in .env}
+
 services:
   db:
     image: pgvector/pgvector:0.8.6-pg18
@@ -21,15 +31,11 @@ services:
   migrate:
     build: ./backend
     command: ["python", "-m", "copilot.migrate"]
-    environment: &admin-environment
-      COPILOT_ENVIRONMENT: ${COPILOT_ENVIRONMENT:-local}
-      COPILOT_LOG_LEVEL: ${COPILOT_LOG_LEVEL:-INFO}
-      COPILOT_DB_HOST: db
-      COPILOT_DB_PORT: "5432"
-      COPILOT_DB_NAME: ${COPILOT_DB_NAME:-copilot}
-      COPILOT_DB_APP_PASSWORD: ${COPILOT_DB_APP_PASSWORD:?Set it in .env}
-      COPILOT_DB_ADMIN_USER: ${COPILOT_DB_ADMIN_USER:-copilot_admin}
-      COPILOT_DB_ADMIN_PASSWORD: ${COPILOT_DB_ADMIN_PASSWORD:?Set it in .env}
+    environment:
+      <<: *admin-environment
+      # No default here, so that "make down" also works without them. The job refuses to run then.
+      COPILOT_DB_ORDERS_SUPPORT_PASSWORD: ${COPILOT_DB_ORDERS_SUPPORT_PASSWORD:-}
+      COPILOT_DB_ORDERS_MANAGER_PASSWORD: ${COPILOT_DB_ORDERS_MANAGER_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy

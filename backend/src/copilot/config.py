@@ -54,6 +54,28 @@ class MigrationSettings(Settings):
     db_admin_password: SecretStr = Field(min_length=1)
 
 
+class OrderSettings(BaseSettings):
+    """The passwords of the database users that query orders. The API does not get them."""
+
+    model_config = _CONFIG
+
+    db_orders_support_password: SecretStr | None = None
+    db_orders_manager_password: SecretStr | None = None
+
+    def password(self, role: str) -> SecretStr:
+        """Raises MissingPasswordError, which names the variable."""
+        value = getattr(self, f"db_orders_{role}_password", None)
+        if not isinstance(value, SecretStr) or not value.get_secret_value():
+            raise MissingPasswordError(
+                f'COPILOT_DB_ORDERS_{role.upper()}_PASSWORD is not set, run "make setup" first'
+            )
+        return value
+
+
+class MissingPasswordError(ValueError):
+    """A role may read orders, but there is no password for its database user."""
+
+
 class AssistantSettings(BaseSettings):
     """Settings for calling a language model. No container gets them yet."""
 

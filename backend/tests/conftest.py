@@ -10,6 +10,7 @@ from copilot.config import (
     AssistantSettings,
     DriveSettings,
     MigrationSettings,
+    OrderSettings,
     Settings,
     SlackSettings,
 )
@@ -26,6 +27,7 @@ def isolated_settings(request: pytest.FixtureRequest, monkeypatch: pytest.Monkey
     for settings_class in (
         Settings,
         MigrationSettings,
+        OrderSettings,
         AssistantSettings,
         DriveSettings,
         SlackSettings,
