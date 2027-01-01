@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report planted
 
 # Install the locked dependencies and the git hooks, and fill .env
 setup:
@@ -97,12 +97,16 @@ recall: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.recall \
 		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)")
 
-# Ask a question as a role: make ask ROLE=intern Q="..." (needs "make up" and an API key in
-# .env, and costs money)
+# Ask the agent a question as a role: make ask ROLE=intern Q="..." (needs "make up" and an API key
+# in .env, and costs money). WAY=simple asks the older way without an agent, to compare them.
+WAY ?= agent
+ask_agent = copilot.agent.ask
+ask_simple = evaluation.permissions_answer
 ask: .env
 	@test -n "$$ROLE" && test -n "$$Q" || \
 		{ echo 'usage: make ask ROLE=intern Q="your question"'; exit 1; }
-	@cd backend && uv run --locked --extra embeddings python -m evaluation.permissions_answer \
+	@test -n "$(ask_$(WAY))" || { echo "WAY is agent or simple"; exit 1; }
+	@cd backend && uv run --locked --extra embeddings python -m $(ask_$(WAY)) \
 		--role "$$ROLE" -- "$$Q"
 
 # Call a tool of the agent in a real MCP session, for example (needs "make up")
@@ -127,13 +131,28 @@ costs:
 # earlier run from the cache for $$0, to check that the leak check still finds the same leaks.
 # The golden set needs a milestone: make eval SET=golden MILESTONE=3.6
 # DATABASE=copilot_live asks the live copy of Drive and Slack, for the practice set only.
+# SYSTEM=agent measures the agent, with the practice set only. ONLY=PRAC-001,PRAC-041 asks a few.
 SET ?= practice
 SYSTEM ?= naive
 eval: .env
+ifeq ($(SYSTEM),agent)
+	@test "$(SET)$(MILESTONE)$(CONTROL)$(DATABASE)" = practice || \
+		{ echo "REFUSED: the agent is only measured with the practice set"; exit 1; }
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.agent_run --only "$(ONLY)"
+else
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.run \
 		--set "$(SET)" --system "$(SYSTEM)" $(if $(MILESTONE),--milestone "$(MILESTONE)") \
 		$(if $(CONTROL),--control "evaluation/results/$(CONTROL)") \
 		$(if $(DATABASE),--database "$(DATABASE)")
+endif
+
+# Ask the agent while a planted text wants something else from it (needs "make up" and an API key,
+# and costs money). PROMPT is plain or defended. HALF=second is the official number, only once.
+HALF ?= first
+PROMPT ?= defended
+planted: .env
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.planted_run \
+		--half "$(HALF)" --prompt "$(PROMPT)" --only "$(ONLY)"
 
 # Write the page for grading 50 replies by hand
 grading-page:

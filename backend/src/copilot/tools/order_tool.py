@@ -166,7 +166,7 @@ async def run_query(database: OrderDatabase, query: str) -> OrderRows:
         size += len(text)
         if len(text) > MAX_ROW_CHARACTERS or size > MAX_CHARACTERS:
             break
-        rows.append(_cells(text))
+        rows.append(read_cells(text))
     return OrderRows(notice=_NOTICE, note=_note(len(rows), len(found)), columns=columns, rows=rows)
 
 
@@ -181,7 +181,7 @@ def _note(shown: int, found: int) -> str | None:
     return None
 
 
-def _cells(text: str) -> list[Cell]:
+def read_cells(text: str) -> list[Cell]:
     # A list of pairs, because two columns may have the same name.
     pairs: list[tuple[str, Any]] = json.loads(
         text, object_pairs_hook=lambda found: found, parse_float=Decimal
