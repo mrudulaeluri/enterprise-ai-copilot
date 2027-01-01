@@ -38,6 +38,9 @@ class _Draft(_Strict):
     claims: list[_DraftClaim]
 
 
+ANSWER_SCHEMA = _Draft.model_json_schema()
+
+
 class Passage(_Strict):
     number: int
     chunk_id: str
@@ -108,7 +111,7 @@ def build_request(
         max_output_tokens=settings.max_output_tokens,
         system=SYSTEM_PROMPT.format(today=f"{today:%B} {today.day}, {today.year}"),
         messages=(Message(role="user", text=f"{shown}\n\nQuestion: {question}"),),
-        output_schema=_Draft.model_json_schema(),
+        output_schema=ANSWER_SCHEMA,
     )
 
 
@@ -122,7 +125,7 @@ def answer(
     """Ask the model, and match its citations to the passages."""
     request = build_request(question, passages, settings)
     response = model.send(request, purpose)
-    outcome, claims = _read(response, passages)
+    outcome, claims = read_reply(response, passages)
     return Answer(
         question=question,
         outcome=outcome,
@@ -133,13 +136,16 @@ def answer(
     )
 
 
-def _read(response: MeteredReply, passages: Sequence[Passage]) -> tuple[Outcome, tuple[Claim, ...]]:
+def read_reply(
+    response: MeteredReply, passages: Sequence[Passage]
+) -> tuple[Outcome, tuple[Claim, ...]]:
+    """The claims of a reply that follows ANSWER_SCHEMA, each citation matched to a passage."""
     match response.reply.stop_reason:
         case StopReason.REFUSED:
             return Outcome.REFUSED, ()
         case StopReason.CUT_OFF:
             return Outcome.CUT_OFF, ()
-        case StopReason.SCHEMA_FAILED | StopReason.OTHER:
+        case StopReason.SCHEMA_FAILED | StopReason.TOOL_CALLS | StopReason.OTHER:
             return Outcome.UNREADABLE, ()
     try:
         draft = _Draft.model_validate_json(response.reply.text)

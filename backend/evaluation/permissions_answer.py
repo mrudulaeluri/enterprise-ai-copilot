@@ -21,11 +21,11 @@ from copilot.call_log import BudgetError
 from copilot.config import AssistantSettings, Settings
 from copilot.database import create_pool
 from copilot.embeddings import E5Embedder, Embedder
-from copilot.metered_model import MeteredModel
+from copilot.metered_model import MeteredModel, start_run
 from copilot.model_client import ModelError
 from copilot.permissions import UnknownRoleError, load_permissions
 from copilot.search import SearchResult, search
-from evaluation.naive_answer import PASSAGES, as_passages, as_text, start_run
+from evaluation.naive_answer import PASSAGES, as_passages, as_text
 from evaluation.prompt_records import note_search
 
 

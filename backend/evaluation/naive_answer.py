@@ -12,11 +12,10 @@ from collections.abc import Sequence
 from psycopg import Connection
 
 from copilot.answers import Answer, Passage, answer
-from copilot.call_log import Budget, CallLog, dollars
+from copilot.call_log import dollars
 from copilot.config import AssistantSettings
 from copilot.embeddings import Embedder
-from copilot.metered_model import MeteredModel, Observer, ReplyCache
-from copilot.model_client import ModelClient
+from copilot.metered_model import MeteredModel
 from copilot.search import SearchResult
 from evaluation.naive_search import search_everything
 from evaluation.prompt_records import note_search
@@ -53,18 +52,6 @@ def as_passages(results: Sequence[SearchResult]) -> list[Passage]:
         )
         for number, result in enumerate(results, 1)
     ]
-
-
-def start_run(
-    client: ModelClient, settings: AssistantSettings, observer: Observer | None = None
-) -> MeteredModel:
-    return MeteredModel(
-        client,
-        CallLog(settings.call_log_file),
-        ReplyCache(settings.reply_cache_folder),
-        Budget(per_run=settings.run_budget_usd, total=settings.total_budget_usd),
-        observer=observer,
-    )
 
 
 def as_text(result: Answer) -> str:

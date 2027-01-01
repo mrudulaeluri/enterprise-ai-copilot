@@ -13,6 +13,7 @@ from copilot import call_log
 from copilot.call_log import Budget, BudgetError, CallLog
 from copilot.metered_model import ATTEMPTS, MeteredModel, ReplyCache
 from copilot.model_client import (
+    Message,
     ModelError,
     ModelRequest,
     ModelTimeoutError,
@@ -22,6 +23,9 @@ from copilot.model_client import (
     SpendLimitError,
     StopReason,
     TokenUsage,
+    ToolCall,
+    ToolDefinition,
+    ToolResult,
 )
 from copilot.pricing import PRICES, UnknownModelError, cost, highest_cost
 
@@ -217,6 +221,28 @@ def test_call_with_an_unknown_cost_counts_as_the_highest(
 
 # Cache
 
+# fakes.request() as it was stored before requests had an effort or tools.
+OLD_FIELDS = {
+    "model": "claude-haiku-5-5",
+    "thinking": "disabled",
+    "max_output_tokens": 1000,
+    "system": "Be brief.",
+    "messages": [{"role": "user", "text": "Hello"}],
+    "output_schema": None,
+}
+TOOL = ToolDefinition(name="t", description="d", input_schema={"type": "object"})
+CALL = ToolCall(id="1", name="t", input={})
+RESULT = ToolResult(call_id="1", text="r")
+
+
+def test_request_without_tools_keeps_the_key_that_it_always_had(tmp_path: Path) -> None:
+    """The key as it was before requests could have tools, computed without our own code."""
+    key = hashlib.sha256(json.dumps(["fake", OLD_FIELDS], sort_keys=True).encode()).hexdigest()
+
+    ReplyCache(tmp_path).put("fake", request(), reply())
+
+    assert [file.stem for file in tmp_path.glob("*.json")] == [key]
+
 
 def test_identical_request_is_free(tmp_path: Path) -> None:
     client = FakeModel(reply("first"), reply("second"))
@@ -243,10 +269,16 @@ def test_identical_request_is_free(tmp_path: Path) -> None:
         {"system": "Be kind."},
         {"messages": request("Other").messages},
         {"output_schema": {"type": "object"}},
+        {"tools": (TOOL,)},
+        {"may_call_tools": False},
+        {"messages": (Message(role="user", text="Hello", tool_results=(RESULT,)),)},
+        {"messages": (Message(role="user", text="Hello", tool_calls=(CALL,)),)},
+        {"messages": (Message(role="user", text="Hello", provider_parts=({"type": "x"},)),)},
     ],
 )
 def test_any_change_to_the_request_is_a_new_call(tmp_path: Path, change: dict[str, object]) -> None:
-    assert len(ModelRequest.model_fields) == 7  # A new field needs a case here.
+    # A new field needs a case here.
+    assert (len(ModelRequest.model_fields), len(Message.model_fields)) == (9, 5)
     run = Run(tmp_path, FakeModel(reply("one"), reply("two")))
     run.model.send(request(), "test")
 
@@ -262,8 +294,7 @@ def test_effort_is_part_of_the_cache_key(tmp_path: Path) -> None:
 
     assert cache.get("fake", low) is None
     # The key from before the setting existed, so that older replies are still found.
-    fields = plain.model_dump(mode="json", exclude={"effort"})
-    content = json.dumps(["fake", fields], sort_keys=True)
+    content = json.dumps(["fake", OLD_FIELDS], sort_keys=True)
     assert (tmp_path / f"{hashlib.sha256(content.encode()).hexdigest()}.json").exists()
 
 

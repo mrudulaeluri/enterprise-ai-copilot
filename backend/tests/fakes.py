@@ -1,6 +1,7 @@
 """Stand-ins that keep the tests small and fast."""
 
 import hashlib
+import json
 import math
 import re
 from collections.abc import Iterable, Sequence
@@ -8,7 +9,14 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from copilot.embeddings import DIMENSION
-from copilot.model_client import Message, ModelReply, ModelRequest, StopReason, TokenUsage
+from copilot.model_client import (
+    Message,
+    ModelReply,
+    ModelRequest,
+    StopReason,
+    TokenUsage,
+    ToolCall,
+)
 from copilot.sources import SourceDocument, SourceMessage
 
 START = datetime(2026, 3, 2, 14, 0, tzinfo=UTC)
@@ -129,3 +137,14 @@ class FakeModel:
         if isinstance(result, BaseException):
             raise result
         return result
+
+
+def calls(*wanted: ToolCall, text: str = "") -> ModelReply:
+    """A reply that asks for tools."""
+    return reply(text, StopReason.TOOL_CALLS).model_copy(update={"tool_calls": wanted})
+
+
+def final(*claims: tuple[str, list[int]], can_answer: bool = True) -> ModelReply:
+    """A reply in the form of copilot.answers."""
+    drafted = [{"text": text, "sources": sources} for text, sources in claims]
+    return reply(json.dumps({"can_answer": can_answer, "claims": drafted}))

@@ -20,9 +20,37 @@ class _Frozen(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
 
+class ToolDefinition(_Frozen):
+    """A tool that the model may ask for. Our own program runs it, and never the provider."""
+
+    name: str
+    description: str
+    input_schema: dict[str, Any]
+
+
+class ToolCall(_Frozen):
+    """What the model asks for. It can name a tool that does not exist, or a wrong input."""
+
+    id: str
+    name: str
+    input: dict[str, Any]
+
+
+class ToolResult(_Frozen):
+    call_id: str
+    text: str
+    is_error: bool = False
+
+
 class Message(_Frozen):
+    """One turn. An assistant can ask for tools, and the next user turn has all their results."""
+
     role: Literal["user", "assistant"]
     text: str
+    tool_calls: tuple[ToolCall, ...] = ()
+    tool_results: tuple[ToolResult, ...] = ()
+    # Parts of a reply that only its provider understands, such as thinking. They go back unchanged.
+    provider_parts: tuple[dict[str, Any], ...] = ()
 
 
 class ModelRequest(_Frozen):
@@ -38,6 +66,9 @@ class ModelRequest(_Frozen):
     messages: tuple[Message, ...]
     # A JSON schema that the reply has to follow.
     output_schema: dict[str, Any] | None = None
+    tools: tuple[ToolDefinition, ...] = ()
+    # False for the last request of a conversation with tools, which still has to list them.
+    may_call_tools: bool = True
 
 
 class TokenUsage(_Frozen):
@@ -51,6 +82,7 @@ class TokenUsage(_Frozen):
 
 class StopReason(StrEnum):
     COMPLETE = "complete"
+    TOOL_CALLS = "tool_calls"  # Only now may the calls of the reply be run.
     CUT_OFF = "cut_off"  # by the token limit
     REFUSED = "refused"
     SCHEMA_FAILED = "schema_failed"  # the provider could not make the reply follow the schema
@@ -61,6 +93,8 @@ class ModelReply(_Frozen):
     text: str
     stop_reason: StopReason
     usage: TokenUsage
+    tool_calls: tuple[ToolCall, ...] = ()
+    provider_parts: tuple[dict[str, Any], ...] = ()
     # The category of a refusal, or the provider's own name for another stop reason.
     detail: str | None = None
 
