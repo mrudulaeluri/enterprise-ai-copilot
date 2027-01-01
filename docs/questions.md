@@ -92,6 +92,8 @@ store the new checksum from the error message, and explain the change in `CHANGE
 - `make review-sheet` writes 30 golden questions and 20 leak attempts to
   `build/review-sheet.md`, to check them by hand. It never overwrites a sheet with notes.
 - `uv run python -m evaluation.check` in `backend` checks all files and counts what they cover.
+- `make tool-report` sends the practice questions about orders through the tool `query_orders`, with the role of the
+  question, and measures the other tools, see [tools.md](tools.md).
 - `uv run python -m evaluation.sql_check` in `backend` runs the SQL queries. It needs the
   local stack.
 
