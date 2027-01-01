@@ -135,6 +135,39 @@ A key account looks to support exactly like a customer that does not exist, also
 numbers count up, so **gaps show that there are other orders**. Hiding that would need other numbers for
 support, and then they would not match the ones that customers know.
 
+## Measured without a model
+
+`make tool-report` gives every question the right tool. An agent has to choose it itself, so this shows what the
+tools can do and not what an agent will make of them. It uses the practice questions and the 152 search questions,
+never the golden set.
+
+**Recall@5**, next to the search over everything:
+
+| | Questions | Right tool | Everything |
+| --- | --- | --- | --- |
+| **Search questions** | 152 | **119, 78.3%** | 106, 69.7% |
+| changed | 18 | 88.9% | 83.3% |
+| document | 84 | 81.0% | 73.8% |
+| slack | 27 | 81.5% | 66.7% |
+| two sources | 23 | 56.5% | 47.8% |
+| **Practice questions** | 40 | **37, 92.5%** | 35, 87.5% |
+
+Part of the gain comes from more passages and not from a better choice: questions with two sources count for both
+tools together, so they get up to 10 passages and not 5.
+
+**Orders:** all 8 practice questions about orders get the expected answer, with the role of the question.
+
+**Time per call**, including the protocol and the embedding on a CPU, 120 calls each:
+
+| | p50 | p95 |
+| --- | --- | --- |
+| `search_documents` | 95 ms | 129 ms |
+| `search_slack` | 89 ms | 120 ms |
+| `query_orders` | 25 ms | 35 ms |
+
+The saved queries of the practice questions are right and fast. A model will also write wrong and slow ones.
+The full result is `backend/evaluation/results/tools-20270101T222742Z.json`.
+
 ## The parser has another license
 
 This project has the MIT license. pglast is licensed under the GPL, version 3 or later. This matters if somebody
