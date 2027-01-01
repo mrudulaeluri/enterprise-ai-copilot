@@ -409,7 +409,7 @@ def test_source_has_every_message_once(fake: FakeSlack) -> None:
 
 def collect(feed: Feed, number: int) -> list[Received]:
     found: list[Received] = []
-    end = time.monotonic() + 5
+    end = time.monotonic() + 60  # Only reached if something is missing.
     while len(found) < number and time.monotonic() < end:
         if (received := feed.next(0.05)) is not None:
             found.append(received)

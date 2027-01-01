@@ -1,4 +1,7 @@
-"""Tests for the program that times the sync. Nothing here needs a network or a database."""
+"""Tests for the program that times the sync. Nothing here needs a network or a database.
+
+The tests about times run on a virtual clock, so they do not depend on the speed of the computer.
+"""
 
 import asyncio
 import json
@@ -8,6 +11,7 @@ from pathlib import Path
 
 import httpx2
 import pytest
+import virtual_time
 from fake_drive import FakeDrive, top
 from fake_slack import FakeSlack
 
@@ -34,6 +38,18 @@ ALL = frozenset({"intern", "manager"})
 MANAGER = frozenset({"manager"})
 NOBODY: frozenset[str] = frozenset()
 
+PERIOD = 0.005  # from one search to the next
+
+
+@pytest.fixture(autouse=True)
+def changes_take_no_time(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("evaluation.sync_watch.asyncio.to_thread", virtual_time.at_once)
+
+
+def seen_after(seconds: float) -> object:
+    """The next search notices a change, so never before it and at most one period later."""
+    return pytest.approx(seconds + PERIOD / 2, abs=PERIOD / 2 + 1e-6)
+
 
 class Search:
     """What each role finds, as a list of moments. Changes are planned after a change is made."""
@@ -57,10 +73,10 @@ def try_out(
     entry = Try("single", "drive", "new file", 0, None)
 
     async def run() -> Watcher:
-        watcher = Watcher(search.look, ["intern", "manager"], period=0.005)
+        watcher = Watcher(search.look, ["intern", "manager"], virtual_time.now, PERIOD)
         watching = asyncio.create_task(watcher.run())
         measuring = asyncio.create_task(
-            measure(watcher, entry, expected, change, give_up=0.5, hold=0.1)
+            measure(watcher, entry, expected, change, virtual_time.now, give_up=0.5, hold=0.1)
         )
         passed = 0.0
         for after, action in script:
@@ -71,7 +87,7 @@ def try_out(
         watching.cancel()
         return watcher
 
-    return entry, asyncio.run(run())
+    return entry, virtual_time.run(run())
 
 
 def show(role: str, *marks: str, place: str = "General") -> Callable[[Search], None]:
@@ -91,10 +107,8 @@ def test_each_role_has_its_own_time() -> None:
 
     entry, watcher = try_out(new, [(0.1, show("intern", "a")), (0.2, show("manager", "a"))])
 
-    intern, manager = entry.seconds["intern"], entry.seconds["manager"]
-    assert intern is not None and manager is not None
-    assert 0.09 < intern < 0.17 and 0.19 < manager < 0.27
-    assert entry.slowest("finds") == manager and entry.slowest("loses") is None
+    assert entry.seconds == {"intern": seen_after(0.1), "manager": seen_after(0.2)}
+    assert entry.slowest("finds") == entry.seconds["manager"] and entry.slowest("loses") is None
     assert entry.reached_goal and watcher.violations == []
 
 
@@ -117,7 +131,7 @@ def test_change_that_arrives_wrongly_is_a_failure() -> None:
 
     entry, watcher = try_out(edit, [(0.05, show("manager", "new"))], search)
 
-    assert entry.seconds == {"intern": pytest.approx(0, abs=0.1), "manager": None}
+    assert entry.seconds == {"intern": seen_after(0), "manager": None}
     assert entry.groups == {"intern": "never", "manager": "finds"}
     assert not entry.reached_goal and watcher.violations == []
 
@@ -133,8 +147,8 @@ def test_move_counts_when_the_new_place_is_shown() -> None:
     )
 
     assert entry.groups == {"intern": "loses", "manager": "finds"}
-    lost, found = entry.slowest("loses"), entry.slowest("finds")
-    assert lost is not None and found is not None and 0.09 < lost < 0.17 < found
+    assert entry.slowest("loses") == seen_after(0.1)
+    assert entry.slowest("finds") == seen_after(0.2)
     assert watcher.violations == []
 
 
@@ -150,7 +164,7 @@ def test_result_that_does_not_stay_is_timed_until_it_does() -> None:
     )
 
     assert entry.returns == 1
-    assert (entry.seconds["manager"] or 0) > 0.19
+    assert entry.seconds["manager"] == seen_after(0.2)
 
 
 def test_role_without_access_is_noticed_at_any_moment() -> None:
@@ -169,11 +183,18 @@ def test_text_that_comes_back_after_it_was_gone_is_noticed() -> None:
     show("manager", "a")(search)
 
     async def run() -> Watcher:
-        watcher = Watcher(search.look, ["intern", "manager"], period=0.005)
+        watcher = Watcher(search.look, ["intern", "manager"], virtual_time.now, PERIOD)
         watching = asyncio.create_task(watcher.run())
         gone = Expected(before=MANAGER, after=NOBODY, hides=frozenset({"a"}))
         entry = Try("single", "drive", "trash", 0, None)
-        await measure(watcher, entry, gone, lambda: hide("manager", "a")(search), hold=0.02)
+        await measure(
+            watcher,
+            entry,
+            gone,
+            lambda: hide("manager", "a")(search),
+            virtual_time.now,
+            hold=0.02,
+        )
         assert entry.reached_goal and not watcher.violations
         show("manager", "a")(search)
         await watcher.next_round()
@@ -181,7 +202,7 @@ def test_text_that_comes_back_after_it_was_gone_is_noticed() -> None:
         watching.cancel()
         return watcher
 
-    assert [v.role for v in asyncio.run(run()).violations] == ["manager"]
+    assert [v.role for v in virtual_time.run(run()).violations] == ["manager"]
 
 
 def test_change_that_the_source_refuses_is_kept_as_a_failure() -> None:
