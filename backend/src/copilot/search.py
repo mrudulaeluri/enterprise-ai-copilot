@@ -30,17 +30,18 @@ _SET_ROLE = "SELECT set_config('copilot.role', %s, true)"
 _MAY_READ = "c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)"
 
 # The other part of lock 1. If the sync has stopped, somebody may have lost access since then. The
-# export is a fixed copy and no live source. No time and a time in the future mean: not checked.
+# export is a fixed copy and no live source. No time means: not checked. A time in the future means
+# the same, except for 10 seconds, because a clock can be set back a little.
 _WAS_CHECKED = """(c.source = 'export' OR c.source IN (
         SELECT s.source FROM kb.source_checks s
         WHERE s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
-                               AND statement_timestamp()))"""
+                               AND statement_timestamp() + interval '10 seconds'))"""
 
 # This looks at the times alone and never at rows, so it says nothing about what was left out.
 _LEFT_OUT = """
     SELECT s.source FROM kb.source_checks s
     WHERE (s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
-                            AND statement_timestamp()) IS NOT TRUE
+                            AND statement_timestamp() + interval '10 seconds') IS NOT TRUE
     ORDER BY s.source
 """
 
