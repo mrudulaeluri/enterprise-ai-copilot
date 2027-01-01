@@ -29,8 +29,8 @@ STOPPED_BY_THE_CHECK = [
     # Other tables
     Hostile("documents", "SELECT * FROM kb.documents", "table 'kb.documents'"),
     Hostile("chunks", "SELECT text FROM kb.chunks", "table 'kb.chunks'"),
-    Hostile("label rules", "SELECT * FROM kb.role_labels", "table 'kb.role_labels'"),
-    Hostile("sync state", "SELECT * FROM sync.state", "table 'sync.state'"),
+    Hostile("label rules", "SELECT * FROM kb.label_readers", "table 'kb.label_readers'"),
+    Hostile("sync state", "SELECT * FROM sync.positions", "table 'sync.positions'"),
     Hostile("migrations", "SELECT * FROM public.alembic_version", "table 'public.alembic_version'"),
     Hostile("views of manager", "SELECT * FROM orders_for_manager.orders", "orders_for_manager"),
     Hostile("other database", "SELECT * FROM copilot_live.kb.documents", "copilot_live"),
