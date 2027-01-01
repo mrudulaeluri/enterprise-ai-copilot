@@ -32,7 +32,7 @@ TABLES: dict[str, tuple[Column, ...]] = {
     ),
     "orders": (
         Column("id", "integer", "key of the order, not shown to customers"),
-        Column("order_number", "text", "number that customers know, such as 'LF-100001'"),
+        Column("order_number", "text", "number that customers know, such as 'LF-123456'"),
         Column("customer_id", "integer", "the customer, customers.id"),
         Column("service", "text", "'economy', 'standard' or 'express'"),
         Column("status", "text", "'pending', 'in_transit', 'delivered' or 'cancelled'"),
