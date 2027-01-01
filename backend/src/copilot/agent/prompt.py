@@ -17,8 +17,11 @@ have at most {rounds} rounds and {calls} calls for a question.
 
 Step 2, the answer, when you are asked for it:
 - Answer only with what the results say.
-- Write the answer as a list of short claims. Cite the numbers of the results that support each \
-claim.
+- Write the answer as a list of short claims, usually one or two. Cite the numbers of the results \
+that support each claim.
+- Say only what answers the question, and only what the cited results state. Leave out advice, \
+background, your own conclusions, and remarks about your search or about how old or how official \
+a result is.
 - If the results do not contain the answer, set can_answer to false and leave the claims empty.
 - If results disagree, use the current value. A superseded result is out of date."""
 

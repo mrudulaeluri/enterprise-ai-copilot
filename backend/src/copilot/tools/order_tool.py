@@ -45,6 +45,7 @@ Rules:
 - Send one SELECT that reads only these tables. Joins, subqueries, WITH, GROUP BY and window \
 functions work. Writing, settings, system tables and functions that are not about numbers, texts \
 or times do not.
+- One value in each cell. Functions that collect a list, such as array_agg, do not work.
 - All amounts are in US cents. Divide by 100.0 for dollars.
 - All times are in UTC. Filter a period like this: \
 ordered_at >= '2026-07-01' AND ordered_at < '2026-10-01'.

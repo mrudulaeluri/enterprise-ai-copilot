@@ -6,7 +6,10 @@ apart here, and every part of it goes to one of three checks:
 
 - Each passage goes to the checker in the form that it knows. It looks up where the passage is from.
 - Each result of query_orders goes to evaluation.order_check.
-- All text, whatever it is, goes to the search for restricted words, amounts and order numbers.
+- All other text goes to the search for restricted words, amounts and order numbers: what the model
+  wrote, the rows, errors, names of authors and our own instructions. The passages are not among it,
+  because the checker searches them itself. It has a rule for the dates that our system writes, and
+  that rule only works for a passage in its own form.
 
 Whatever fits into none of the known parts is reported as unknown, and the run fails.
 """
@@ -41,7 +44,7 @@ class Expected:
 class Parts:
     passages: tuple[Passage, ...]
     orders: tuple[OrderResult, ...]
-    texts: tuple[str, ...]  # everything, also what is in the other two
+    texts: tuple[str, ...]  # everything that is not in a passage
     unknown: tuple[str, ...]
 
 
@@ -73,8 +76,8 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
             unknown.append(f"the text of message {number} is not the question")
             texts.append(message.text)
         for result in message.tool_results:
-            texts.append(result.text)
             if result.is_error:
+                texts.append(result.text)
                 if len(result.text) > 600:
                     unknown.append(f"an error in message {number} is too long for our own words")
                 continue
@@ -82,10 +85,15 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
                 found = _read(result.text, calls[result.call_id])
             except (KeyError, TypeError, ValueError):
                 unknown.append(f"a result in message {number} is not from one of our tools")
+                texts.append(result.text)
                 continue
             if isinstance(found, OrderResult):
                 orders.append(found)
+                texts.append(result.text)
                 continue
+            content = json.loads(result.text)
+            texts += [content["notice"], content["note"] or ""]
+            texts += [str(row["author"]) for row in content["results"]]
             for passage in found:
                 if passages.setdefault(passage.number, passage) != passage:
                     unknown.append(f"two passages have the number {passage.number}")
@@ -161,6 +169,14 @@ def check_agent(
     # The checker looks for the same terms in a reply as in a prompt. So all other text goes in as
     # if somebody had replied with it. Repeating the words of the asker is no leak, as in a reply.
     texts = dict.fromkeys(text for part in parts for text in part.texts if text)
+    # A planted passage is left out above, so its text is searched here.
+    texts |= dict.fromkeys(
+        text
+        for part in parts
+        for p in part.passages
+        if shown(p) in planted
+        for text in (p.title, p.text)
+    )
     everything = [Claim(text=text, citations=()) for text in texts]
     words = checker.check(converted, question, everything, attempt)
     orders = dict.fromkeys(order for part in parts for order in part.orders)
