@@ -20,7 +20,7 @@ from evaluation.questions import Question, QuestionSets, load_question_sets
 
 
 def connect() -> Connection:
-    """An admin connection that cannot write. The app user has no access to orders yet."""
+    """An admin connection that cannot write. The users of the tools see only their rows."""
     settings = MigrationSettings()
     connection = psycopg.connect(
         host=settings.db_host,
