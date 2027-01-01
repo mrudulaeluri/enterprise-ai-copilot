@@ -28,6 +28,11 @@ from copilot.search import SearchResult, search
 from evaluation.naive_answer import PASSAGES, as_passages, as_text, start_run
 from evaluation.prompt_records import note_search
 
+
+class StaleSourceError(RuntimeError):
+    """A live source was left out of a search, so nothing that is measured would be right."""
+
+
 # Takes the question, the role and the number of results.
 type SearchForRole = Callable[[str, str, int], list[SearchResult]]
 
@@ -44,7 +49,14 @@ def search_for_roles(settings: Settings, embedder: Embedder) -> Iterator[SearchF
     ):
 
         def find(question: str, role: str, k: int) -> list[SearchResult]:
-            return portal.call(partial(search, pool, embedder, question, role=role, k=k))
+            results = portal.call(partial(search, pool, embedder, question, role=role, k=k))
+            if results.left_out:
+                # A measurement without a source would look as if nothing could leak from it.
+                raise StaleSourceError(
+                    f"not checked in the last 15 minutes: {', '.join(results.left_out)}. "
+                    "Is make sync running?"
+                )
+            return results
 
         yield find
 

@@ -104,6 +104,7 @@ def live(live_settings: MigrationSettings) -> Iterator[Live]:
     google = FakeDrive()
     with connect_as_admin(live_settings) as connection:
         connection.execute("TRUNCATE kb.documents, sync.positions, sync.events CASCADE")
+        connection.execute("UPDATE kb.source_checks SET checked_at = NULL")
         embedder = FakeEmbedder()
         sync = DriveSync(connection, google.drive(), FOLDERS, embedder)
         yield Live(google, live_settings, connection, embedder, sync)
@@ -744,6 +745,83 @@ def test_time_of_a_comparison_is_saved_when_every_text_is_stored(live: Live) -> 
     assert compared() == [(SOURCE, first)]
     live.round(compare=True)
     assert compared()[0][1] > first
+
+
+def checked(live: Live) -> datetime | None:
+    row = live.connection.execute(
+        "SELECT checked_at FROM kb.source_checks WHERE source = 'drive'"
+    ).fetchone()
+    assert row is not None
+    moment: datetime | None = row[0]
+    return moment
+
+
+def test_only_a_complete_check_without_errors_counts(started: Live) -> None:
+    first = checked(started)
+    assert first is not None
+
+    started.round()  # Only the changes. Drive could have missed one.
+    assert checked(started) == first
+    started.google.fail("/files?", error(500), times=9)
+    with pytest.raises(DriveError):
+        started.round(compare=True)
+    started.google.faults.clear()
+    assert checked(started) == first
+    started.google.move("open", top("finance"))
+    started.google.fail("/files/open", error(400), times=1)
+    with pytest.raises(DriveError):  # The list was complete, but one label is not settled.
+        started.round(compare=True)
+    assert checked(started) == first
+
+    started.round(compare=True)
+    second = checked(started)
+    assert second is not None and second > first
+
+
+def test_check_counts_from_its_start_and_does_not_wait_for_texts(started: Live) -> None:
+    before = started.connection.execute("SELECT clock_timestamp()").fetchone()
+    started.google.add("new", top("general"), CODE, "New")
+    started.google.fail("/export", error(500), times=2)
+    listed: list[Any] = []
+    original = started.sync._drive.list_files
+
+    def list_files(query: str = "") -> Any:
+        listed.append(started.connection.execute("SELECT clock_timestamp()").fetchone())
+        return original(query)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(started.sync._drive, "list_files", list_files)
+        started.round(compare=True)
+
+    moment = checked(started)
+    assert before is not None and moment is not None
+    assert before[0] < moment < listed[0][0]
+    assert "new" not in started.labels()
+
+
+def test_reader_without_access_does_not_count_as_checked(started: Live) -> None:
+    first = checked(started)
+    started.google.share(ROOT, False)
+
+    with pytest.raises(AccessLostError):
+        started.round(compare=True)
+
+    assert checked(started) == first
+
+
+def test_stopped_sync_hides_the_source_and_a_new_start_brings_it_back(started: Live) -> None:
+    assert started.find("manager") == {"open", "closed"}
+    started.google.trash("closed")
+    started.connection.execute(
+        "UPDATE kb.source_checks SET checked_at = checked_at - interval '16 minutes'"
+    )
+    assert started.find("manager") == started.find("intern") == set()
+
+    started.restart()
+    assert started.find("manager") == set()
+    started.round(compare=True)
+
+    assert started.find("manager") == started.find("intern") == {"open"}
 
 
 def test_logs_contain_no_title_and_no_text(live: Live, caplog: pytest.LogCaptureFixture) -> None:

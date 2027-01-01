@@ -122,6 +122,27 @@ class LiveRows:
         many = _WORDS[self._source][1]
         raise AccessLostError(f"{reason}. {rows} {many} were made unsearchable")
 
+    def now(self) -> datetime:
+        """The time of the database, because search compares with that clock."""
+        row = self._connection.execute("SELECT clock_timestamp()").fetchone()
+        assert row is not None  # noqa: S101
+        moment: datetime = row[0]
+        return moment
+
+    def save_checked(self, started: datetime) -> None:
+        """All labels and removals are settled as they were at this time, taken from now().
+
+        Search leaves the source out if this is more than 15 minutes ago. So call it only after a
+        complete check in which nothing failed.
+        """
+        self._connection.execute(
+            """
+            INSERT INTO kb.source_checks (source, checked_at) VALUES (%s, %s)
+            ON CONFLICT (source) DO UPDATE SET checked_at = EXCLUDED.checked_at
+            """,
+            (self._source, started),
+        )
+
     def save_compared(self, started: datetime) -> None:
         """The last step of a complete comparison, when every difference is stored."""
         self._connection.execute(
@@ -147,4 +168,10 @@ def prepare_database(name: str) -> MigrationSettings:
     apply_migrations(settings)
     with connect_as_admin(settings) as connection:
         copy_label_rules(connection, load_permissions())
+        # Known from the start, so search can say that they are missing.
+        connection.execute(
+            "INSERT INTO kb.source_checks (source) SELECT unnest(%s::text[])"
+            " ON CONFLICT DO NOTHING",
+            (list(_LOCKS),),
+        )
     return settings

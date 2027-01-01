@@ -21,6 +21,7 @@ from copilot.drive.source import http_client
 from copilot.drive.tokens import SignInError
 from copilot.embeddings import E5Embedder
 from copilot.ingest import conversation_entry
+from copilot.log_ids import log_without_ids
 from copilot.slack.api import SlackError
 from copilot.slack.channels import ChannelError
 from copilot.slack.source import SlackSource, open_reader
@@ -131,7 +132,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         print("usage: python -m larkfield.slack_compare <report file>")
         return 2
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+    log_without_ids(logging.WARNING, "%(levelname)s %(message)s")
     embedder = E5Embedder()
     try:
         with http_client() as http:

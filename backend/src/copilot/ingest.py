@@ -336,14 +336,15 @@ def _store_chunks(
                 logger.warning("%s: chunk %d is too long", entry.external_id, position + 1)
             cursor.execute(
                 """
-                INSERT INTO kb.chunks (id, document_id, label, position, heading, text,
+                INSERT INTO kb.chunks (id, document_id, label, source, position, heading, text,
                                        message_timestamps, token_count, embedding_model, embedding)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::vector)
+                SELECT %s, external_id, label, source, %s, %s, %s, %s, %s, %s, %s::vector
+                FROM kb.documents WHERE external_id = %s
                 """,
                 (
-                    *(chunk.id, entry.external_id, entry.label),
-                    *(position, chunk.heading, chunk.text),
+                    *(chunk.id, position, chunk.heading, chunk.text),
                     *(list(chunk.message_timestamps), tokens, embedder.model, str(vector)),
+                    entry.external_id,
                 ),
             )
     return too_long

@@ -26,6 +26,7 @@ from copilot.drive.source import http_client
 from copilot.drive.tokens import SignInError
 from copilot.embeddings import E5Embedder, Embedder
 from copilot.live import AccessLostError, AlreadyRunningError, StoppedError, prepare_database
+from copilot.log_ids import log_without_ids
 from copilot.slack import sync as slack_sync
 from copilot.slack.api import SlackError
 from copilot.slack.channels import ChannelError
@@ -143,7 +144,7 @@ def describe(error: BaseException) -> str:
 
 
 def main() -> int:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    log_without_ids(logging.INFO, "%(asctime)s %(levelname)s %(message)s")
     # These would log addresses, which contain IDs, or in the case of Slack a secret.
     for name in ("httpx2", "httpcore2", "websockets", "alembic", "sentence_transformers"):
         logging.getLogger(name).setLevel(logging.WARNING)

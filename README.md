@@ -93,13 +93,20 @@ what was spent. [docs/answers.md](docs/answers.md) explains it.
 Every document and channel has an access label, and
 [docs/permissions.md](docs/permissions.md) shows which role may read which one. Two independent
 locks enforce it before any text reaches the model: the search query filters by label, and
-PostgreSQL's row-level security hides the other rows from the API's database user.
+PostgreSQL's row-level security hides the other rows from the API's database user. Both also hide Google Drive
+or Slack if its access was not checked in the last 15 minutes, for example because the sync has stopped.
 
 ## Google Drive and Slack
 
 `make sync` keeps a second database, `copilot_live`, up to date with a folder in Google Drive and a
 Slack workspace. In Drive, the top folder of a file decides who may find it, so moving a file changes
 its readers. In Slack, the channel of a message decides. The results below do not use the live copy.
+
+The goal is that every change takes effect in search in less than 5 minutes. In the official timing all 275
+changes did. Single changes took 0.6 to 1.0 seconds in Slack and 13 to 26 seconds in Drive, as medians for each
+kind. If an event was lost, the slowest one took 239 seconds. [docs/sync-timing.md](docs/sync-timing.md) has all
+numbers and what was not tested.
+
 [docs/drive.md](docs/drive.md) and [docs/slack.md](docs/slack.md) explain the setup, the safety rules
 and the limits.
 

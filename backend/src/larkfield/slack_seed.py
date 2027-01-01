@@ -19,6 +19,7 @@ from typing import Final
 from copilot.config import SlackSettings
 from copilot.drive.source import http_client
 from copilot.drive.tokens import SignInError
+from copilot.log_ids import log_without_ids
 from copilot.permissions import load_permissions
 from copilot.slack.api import ChannelInfo, History, Identity, Posted, Slack, SlackError
 from copilot.slack.channels import (
@@ -235,7 +236,7 @@ class Seeder:
 
 def main() -> int:
     settings = SlackSettings()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    log_without_ids(logging.INFO, "%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     larkfield = load_larkfield()
     if check_larkfield_content(larkfield, load_permissions()):

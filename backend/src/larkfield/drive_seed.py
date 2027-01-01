@@ -31,6 +31,7 @@ from copilot.drive.folders import TopFolders, save_top_folders
 from copilot.drive.markdown import join_wrapped_lines
 from copilot.drive.source import AUTHOR, STATUS, http_client
 from copilot.drive.tokens import SignInError, UploaderTokens, read_json, text_field
+from copilot.log_ids import log_without_ids
 from copilot.permissions import load_permissions
 from larkfield.content import Document
 from larkfield.export import external_id
@@ -187,7 +188,7 @@ def _top_folder_labels(documents: tuple[Document, ...]) -> dict[str, str]:
 
 def main() -> int:
     settings = DriveSettings()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    log_without_ids(logging.INFO, "%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     larkfield = load_larkfield()
     if check_larkfield_content(larkfield, load_permissions()):

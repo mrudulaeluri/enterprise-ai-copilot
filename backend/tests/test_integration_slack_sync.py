@@ -10,6 +10,7 @@ import secrets
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from itertools import pairwise
 from typing import Any
 
 import httpx2
@@ -132,6 +133,13 @@ class Live:
         )
         return {text for (text,) in rows}
 
+    def texts_of(self, channel_id: str) -> str:
+        rows = self.connection.execute(
+            "SELECT text FROM kb.chunks WHERE starts_with(document_id, %s) AND label <> 'withheld'",
+            (f"{channel_id}:",),
+        )
+        return "\n".join(text for (text,) in rows)
+
     def find(self, role: str, question: str = "gate code 4711") -> str:
         """All texts that a real search returns to the role, with both locks."""
 
@@ -176,6 +184,7 @@ def live(live_settings: MigrationSettings) -> Iterator[Live]:
         connection.execute(
             "TRUNCATE kb.documents, sync.positions, sync.events, sync.comparisons CASCADE"
         )
+        connection.execute("UPDATE kb.source_checks SET checked_at = NULL")
         yield Live(fake, live_settings, connection)
 
 
@@ -871,20 +880,20 @@ def test_events_are_followed_during_a_comparison(live: Live, talk: Talk) -> None
         root = live.fake.say(OPEN, f"Question {number}")
         live.fake.say(OPEN, f"Answer {number}", thread=root)
     live.restart()
-    original = live.sync._slack.thread
+    original = Slack.thread
     calls: list[str] = []
 
-    def thread(channel_id: str, root: str) -> Any:
+    def thread(slack: Slack, channel_id: str, root: str) -> Any:
         calls.append(root)
         if len(calls) == 2:
             live.fake.delete(CLOSED, talk.secret_single)
             live.deliver()
         if len(calls) == 3:
             assert "900" not in live.find_as_anybody()
-        return original(channel_id, root)
+        return original(slack, channel_id, root)
 
     with pytest.MonkeyPatch.context() as monkey:
-        monkey.setattr(live.sync._slack, "thread", thread)
+        monkey.setattr(Slack, "thread", thread)
         live.sync.compare()
 
     assert len(calls) > 3
@@ -928,6 +937,278 @@ def test_step_compares_regularly_and_soon_after_an_error(live: Live, talk: Talk)
     live.now += 61
     live.sync.step()
     assert live.compared() != first
+
+
+def test_comparisons_start_4_minutes_apart(live: Live, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Counted from start to start, however long one takes."""
+    for number in range(60):
+        root = live.fake.say(OPEN, f"Question {number}")
+        live.fake.say(OPEN, f"Answer {number}", thread=root)
+    live.restart()
+    starts: list[float] = []
+    original = live.sync.compare
+
+    def compare() -> None:
+        starts.append(live.now)
+        original()
+
+    monkeypatch.setattr(live.sync, "compare", compare)
+    while live.now < 800:
+        live.sync.step()
+
+    assert len(starts) == 4 and starts[0] == 0
+    gaps = [later - earlier for earlier, later in pairwise(starts)]
+    assert all(240 <= gap < 243 for gap in gaps)
+
+
+@pytest.mark.parametrize("which", ["thread", "day", "one of a day"])
+def test_what_is_gone_leaves_before_the_threads_are_read(live: Live, which: str) -> None:
+    """Without its event, a deletion would else wait for minutes behind every thread."""
+    for number in range(20):
+        root = live.fake.say(OPEN, f"Question {number}")
+        live.fake.say(OPEN, f"Answer {number}", thread=root)
+    if which == "thread":
+        ts = live.fake.say(CLOSED, "Gone 5555")
+        reply = live.fake.say(CLOSED, "Gone too 5555", thread=ts)
+    else:
+        ts = live.fake.say(CLOSED, "Gone 5555")
+        if which == "one of a day":
+            live.fake.say(CLOSED, "This one stays")
+    live.restart()
+    live.sync.compare()
+    if which == "thread":
+        live.fake.delete(CLOSED, reply)
+    live.fake.delete(CLOSED, ts)
+    live.fake.events.clear()
+    seen: list[bool] = []
+    original = Slack.thread
+
+    def thread(slack: Slack, channel_id: str, root: str) -> Any:
+        if channel_id == OPEN:
+            seen.append("5555" in live.find("manager"))
+        return original(slack, channel_id, root)
+
+    with pytest.MonkeyPatch.context() as monkey:
+        monkey.setattr(Slack, "thread", thread)
+        live.sync.compare()
+
+    assert seen == [False] * 20
+
+
+def test_events_are_followed_while_a_comparison_waits_for_the_rate_limit(
+    live: Live, talk: Talk
+) -> None:
+    live.fake.fail(
+        "conversations.replies", refused("ratelimited", 429, **{"Retry-After": "30"}), channel=OPEN
+    )
+    original = live.sync._take_events
+    gone_after: list[float] = []
+
+    def take_events(timeout: float) -> None:
+        if not gone_after and live.fake.count("conversations.replies") > replies:
+            live.fake.delete(CLOSED, talk.secret_single)
+            live.deliver()
+            gone_after.append(live.now)
+        original(timeout)
+        if len(gone_after) == 1 and "900" not in live.texts_of(CLOSED):
+            gone_after.append(live.now)
+
+    replies = live.fake.count("conversations.replies")
+    with pytest.MonkeyPatch.context() as monkey:
+        monkey.setattr(live.sync, "_take_events", take_events)
+        live.sync.compare()
+
+    assert len(gone_after) == 2 and gone_after[1] - gone_after[0] < 5
+
+
+# Many changes at once
+
+
+def test_removals_do_not_wait_behind_new_texts(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for number in range(20):
+        live.fake.say(OPEN, f"News {number}", thread=talk.root)
+        live.fake.say(CLOSED, f"Numbers {number}")
+    live.fake.edit(OPEN, talk.single, "The gate is yellow.")
+    live.fake.delete(CLOSED, talk.secret_reply)
+    order: list[str] = []
+    original = live.sync._follow
+
+    def follow(hint: Any) -> None:
+        order.append("gone" if hint.gone else "edited" if hint.takes_away else "new")
+        original(hint)
+
+    monkeypatch.setattr(live.sync, "_follow", follow)
+
+    live.round()
+
+    assert order[0] == "gone" and order.index("new") > max(
+        i for i, kind in enumerate(order) if kind != "new"
+    )
+    found = live.find("manager")
+    assert "4711" not in found and "blue" not in found and "yellow" in found
+    assert all(f"News {n}" in found and f"Numbers {n}" in found for n in range(20))
+
+
+def test_deletion_that_arrives_among_new_texts_is_followed_next(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for channel_id in list(SAVED.channels)[:6]:
+        live.fake.say(channel_id, "News")
+    live.deliver()
+    order: list[str] = []
+    original = live.sync._follow
+
+    def follow(hint: Any) -> None:
+        order.append("gone" if hint.gone else "new")
+        original(hint)
+        if len(order) == 1:
+            live.fake.delete(CLOSED, talk.secret_reply)
+
+    monkeypatch.setattr(live.sync, "_follow", follow)
+    monkeypatch.setattr(live.sync, "_take_events", lambda _: live.deliver())
+
+    live.sync.follow_hints()
+
+    assert order[:2] == ["new", "gone"]
+    assert "4711" not in live.find_as_anybody() and not live.sync._hints
+    assert all("News" in live.texts_of(channel_id) for channel_id in list(SAVED.channels)[:6])
+
+
+def test_many_messages_in_one_conversation_are_read_once(live: Live, talk: Talk) -> None:
+    """Slack allows about 50 requests a minute, and 50 messages must not need 150."""
+    for number in range(50):
+        live.fake.say(OPEN, f"Number {number} is here")
+    live.fake.requests.clear()
+
+    live.round()
+
+    assert live.fake.count("conversations.history") <= 3
+    assert all(f"Number {number} is here" in live.find("intern") for number in range(50))
+
+
+@pytest.mark.parametrize("action", ["change", "delete"])
+def test_change_after_the_read_is_not_taken_for_done(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch, action: str
+) -> None:
+    """The first event reads the whole day. What happens after that needs another look."""
+    first = live.fake.say(OPEN, "Number 1111")
+    second = live.fake.say(OPEN, "Number 2222")
+    live.deliver()
+    original = live.sync._follow
+    followed: list[str] = []
+
+    def follow(hint: Any) -> None:
+        original(hint)
+        followed.append(hint.ts)
+        if len(followed) == 1:
+            # Slack does not mark this as an edit, so the event is all there is to see.
+            if action == "change":
+                live.fake.change_quietly(OPEN, second, text="Number 3333")
+            else:
+                live.fake.delete(OPEN, second)
+            live.deliver()
+
+    monkeypatch.setattr(live.sync, "_follow", follow)
+
+    live.sync._work_until(live.now)
+
+    assert followed == [first, second]
+    found = live.find("intern")
+    assert "1111" in found and "2222" not in found
+    assert ("3333" in found) == (action == "change")
+
+
+def test_comparison_hides_what_was_lost_before_it_stores_what_is_new(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for channel_id in SAVED.channels:
+        if channel_id != CLOSED:
+            live.fake.say(channel_id, f"News in {channel_id}")
+    live.fake.say(CLOSED, "This one stays")
+    live.fake.delete(CLOSED, talk.secret_single)
+    live.fake.events.clear()
+    seen: list[bool] = []
+    original = live.embedder.embed
+
+    def embed(texts: Any) -> Any:
+        seen.append("The gate costs 900." in "".join(live.texts()))
+        return original(texts)
+
+    monkeypatch.setattr(live.embedder, "embed", embed)
+
+    live.sync.compare()
+
+    assert len(seen) == len(SAVED.channels) and not any(seen)
+
+
+# When the source was last checked
+
+
+def checked(live: Live) -> datetime | None:
+    row = live.connection.execute(
+        "SELECT checked_at FROM kb.source_checks WHERE source = 'slack'"
+    ).fetchone()
+    assert row is not None
+    moment: datetime | None = row[0]
+    return moment
+
+
+@pytest.mark.parametrize(
+    "method", ["conversations.list", "conversations.history", "conversations.replies"]
+)
+def test_only_a_complete_comparison_without_errors_counts(
+    live: Live, talk: Talk, method: str
+) -> None:
+    first = checked(live)
+    assert first is not None
+    live.fake.say(OPEN, "New")
+    live.round(seconds=31)  # Events and access alone do not count.
+    assert checked(live) == first
+
+    live.fake.fail(method, refused("unknown_problem"))
+    with pytest.raises(SlackError):
+        live.sync.compare()
+    assert checked(live) == first
+
+    live.sync.compare()
+    second = checked(live)
+    assert second is not None and second > first
+
+
+def test_check_counts_from_the_start_of_the_comparison(
+    live: Live, talk: Talk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    listed: list[Any] = []
+    original = live.sync._slack.channels
+
+    def channels() -> Any:
+        listed.append(live.connection.execute("SELECT clock_timestamp()").fetchone())
+        return original()
+
+    monkeypatch.setattr(live.sync._slack, "channels", channels)
+
+    live.sync.compare()
+
+    moment = checked(live)
+    assert moment is not None and moment < listed[0][0]
+
+
+def test_stopped_sync_hides_slack_and_a_new_start_brings_it_back(live: Live, talk: Talk) -> None:
+    assert "4711" in live.find("manager") and "blue" in live.find("intern")
+    live.fake.delete(CLOSED, talk.secret_reply)
+    live.connection.execute(
+        "UPDATE kb.source_checks SET checked_at = checked_at - interval '16 minutes'"
+    )
+    assert all(live.find(role) == "" for role in RULES.roles)
+
+    live.restart()
+    live.sync.check_access()
+    assert live.find("manager") == ""  # The labels are right, but a removal could be missing.
+    live.sync.compare()
+
+    assert "blue" in live.find("intern") and "4711" not in live.find_as_anybody()
 
 
 # A crash between two steps
