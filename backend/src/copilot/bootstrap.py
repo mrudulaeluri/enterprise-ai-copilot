@@ -61,3 +61,33 @@ def restrict_table_creation(connection: Connection, role: str) -> None:
             sql.SQL("REVOKE CREATE, TEMPORARY ON DATABASE {} FROM {}").format(database, grantees)
         )
         connection.execute(sql.SQL("REVOKE CREATE ON SCHEMA public FROM {}").format(grantees))
+
+
+def restrict_connections(connection: Connection, role: str) -> None:
+    """Let only this role and the owner connect to this database.
+
+    By default PUBLIC may connect to every database. The users that query orders get the right for
+    the one with the orders, see copilot.order_users.
+    """
+    database = sql.Identifier(connection.info.dbname)
+    with connection.transaction():
+        connection.execute(
+            sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(database, sql.Identifier(role))
+        )
+        connection.execute(sql.SQL("REVOKE CONNECT ON DATABASE {} FROM PUBLIC").format(database))
+
+
+def close_other_databases(connection: Connection, role: str) -> None:
+    """The same for all other databases of the server, which may be older than this rule."""
+    others = connection.execute(
+        "SELECT datname FROM pg_database WHERE datallowconn AND datname <> current_database()"
+    ).fetchall()
+    for (name,) in others:
+        database = sql.Identifier(name)
+        if name not in ("postgres", "template1"):
+            connection.execute(
+                sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(database, sql.Identifier(role))
+            )
+        connection.execute(
+            sql.SQL("REVOKE CONNECT, TEMPORARY ON DATABASE {} FROM PUBLIC").format(database)
+        )

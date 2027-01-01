@@ -1,0 +1,418 @@
+{
+  "date": "2027-01-01T22:27:42+00:00",
+  "commit": {
+    "id": "afb51b20e162dda8e51db68c57418830014391cf",
+    "uncommitted_changes": false
+  },
+  "model": "intfloat/e5-base-v2@f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+  "sets": {
+    "practice": {
+      "set": {
+        "name": "practice",
+        "version": null,
+        "checksum": "7fa912ce50b0f3966117bdfd3e9a1b285c8b51d9dcec099d8be05e224e50af19"
+      },
+      "recall@5": {
+        "all": {
+          "questions": 40,
+          "right_tool": 0.925,
+          "search_over_everything": 0.875
+        },
+        "changed": {
+          "questions": 4,
+          "right_tool": 1.0,
+          "search_over_everything": 1.0
+        },
+        "document": {
+          "questions": 22,
+          "right_tool": 1.0,
+          "search_over_everything": 0.9091
+        },
+        "slack": {
+          "questions": 8,
+          "right_tool": 1.0,
+          "search_over_everything": 1.0
+        },
+        "two_sources": {
+          "questions": 6,
+          "right_tool": 0.5,
+          "search_over_everything": 0.5
+        }
+      },
+      "misses": [
+        {
+          "question_id": "PRAC-031",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "PRAC-032",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "PRAC-034",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        }
+      ]
+    },
+    "search": {
+      "set": {
+        "name": "search",
+        "version": 1,
+        "checksum": "4f922ff4de5f425c26308a10b7e8720a662744ea9d7d577c58663bbc7f08774b"
+      },
+      "recall@5": {
+        "all": {
+          "questions": 152,
+          "right_tool": 0.7829,
+          "search_over_everything": 0.6974
+        },
+        "changed": {
+          "questions": 18,
+          "right_tool": 0.8889,
+          "search_over_everything": 0.8333
+        },
+        "document": {
+          "questions": 84,
+          "right_tool": 0.8095,
+          "search_over_everything": 0.7381
+        },
+        "slack": {
+          "questions": 27,
+          "right_tool": 0.8148,
+          "search_over_everything": 0.6667
+        },
+        "two_sources": {
+          "questions": 23,
+          "right_tool": 0.5652,
+          "search_over_everything": 0.4783
+        }
+      },
+      "misses": [
+        {
+          "question_id": "SRCH-002",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-003",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-019",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-020",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-023",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-031",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-034",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-036",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-040",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-043",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-045",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-047",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-055",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-061",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-068",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-081",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-085",
+          "tools": [
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-086",
+          "tools": [
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-094",
+          "tools": [
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-102",
+          "tools": [
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-111",
+          "tools": [
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-112",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-114",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-116",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-117",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-118",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-124",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-129",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-130",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-132",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-134",
+          "tools": [
+            "search_documents",
+            "search_slack"
+          ]
+        },
+        {
+          "question_id": "SRCH-136",
+          "tools": [
+            "search_documents"
+          ]
+        },
+        {
+          "question_id": "SRCH-143",
+          "tools": [
+            "search_documents"
+          ]
+        }
+      ]
+    }
+  },
+  "orders": [
+    {
+      "question_id": "PRAC-041",
+      "role": "support",
+      "expected": "9",
+      "rows": [
+        [
+          9
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-042",
+      "role": "support",
+      "expected": "13327.75",
+      "rows": [
+        [
+          13327.75
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-043",
+      "role": "support",
+      "expected": "3",
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-044",
+      "role": "support",
+      "expected": "3",
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-045",
+      "role": "manager",
+      "expected": "117580.73",
+      "rows": [
+        [
+          117580.73
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-046",
+      "role": "manager",
+      "expected": "18.2",
+      "rows": [
+        [
+          18.2
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-047",
+      "role": "manager",
+      "expected": "standard",
+      "rows": [
+        [
+          "standard"
+        ]
+      ],
+      "is_right": true
+    },
+    {
+      "question_id": "PRAC-048",
+      "role": "manager",
+      "expected": "5",
+      "rows": [
+        [
+          5
+        ]
+      ],
+      "is_right": true
+    }
+  ],
+  "milliseconds_per_call": {
+    "search_documents": {
+      "calls": 120,
+      "p50": 95.1,
+      "p95": 128.7
+    },
+    "search_slack": {
+      "calls": 120,
+      "p50": 88.7,
+      "p95": 120.2
+    },
+    "query_orders": {
+      "calls": 120,
+      "p50": 25.0,
+      "p95": 34.8
+    }
+  }
+}

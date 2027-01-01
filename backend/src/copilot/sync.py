@@ -12,7 +12,7 @@ import signal
 import sys
 import threading
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from types import FrameType
 
 import httpx2
@@ -24,7 +24,7 @@ from copilot.drive import sync as drive_sync
 from copilot.drive.folders import FolderError
 from copilot.drive.source import http_client
 from copilot.drive.tokens import SignInError
-from copilot.embeddings import E5Embedder, Embedder
+from copilot.embeddings import E5Embedder, Embedder, SharedEmbedder
 from copilot.live import AccessLostError, AlreadyRunningError, StoppedError, prepare_database
 from copilot.log_ids import log_without_ids
 from copilot.slack import sync as slack_sync
@@ -41,28 +41,6 @@ _NEEDS_HELP = (AccessLostError, AlreadyRunningError, ChannelError, FolderError)
 
 type Wait = Callable[[float], None]
 type Follow = Callable[[Connection, httpx2.Client, Embedder, Wait], None]
-
-
-class SharedEmbedder:
-    """One model for both threads. Its tokenizer must not be used twice at the same time."""
-
-    def __init__(self, embedder: Embedder) -> None:
-        self._embedder = embedder
-        self._lock = threading.Lock()
-        self.model = embedder.model
-        self.max_tokens = embedder.max_tokens
-
-    def count_tokens(self, text: str) -> int:
-        with self._lock:
-            return self._embedder.count_tokens(text)
-
-    def embed(self, texts: Sequence[str]) -> list[list[float]]:
-        with self._lock:
-            return self._embedder.embed(texts)
-
-    def embed_question(self, question: str) -> list[float]:
-        with self._lock:
-            return self._embedder.embed_question(question)
 
 
 class Runner:

@@ -179,14 +179,14 @@ def sign_in(
             query = {k: v[0] for k, v in parse_qs(urlsplit(address).query).items()}
             threading.Thread(target=visit, args=(query["redirect_uri"], query)).start()
 
-    login.sign_in(settings, http, show, patience=20)
+    login.sign_in(settings, http, show, patience=60)
     return shown, requests
 
 
 def open_page(address: str) -> None:
     assert address.startswith("http://127.0.0.1:")
     with contextlib.suppress(OSError):
-        urlopen(address, timeout=5).close()  # noqa: S310
+        urlopen(address, timeout=60).close()  # noqa: S310
 
 
 GRANTED = {

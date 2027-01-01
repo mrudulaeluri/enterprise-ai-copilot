@@ -4,8 +4,9 @@ The rules live in `backend/src/copilot/permissions.yaml`. The tables below are g
 from that file, and a test fails if they differ. To print them again, run
 `uv run python -m copilot.permissions` in `backend`.
 
-The rules for texts are enforced in every search for a user. **The rules for order data are not
-enforced yet**, so the API's database user has no access to orders at all.
+The rules for texts are enforced in every search for a user. The rules for order data are enforced in
+the tool `query_orders`, see [below](#how-order-data-is-limited). The API's database user has no access to
+orders at all.
 
 ## Who may read which text
 
@@ -117,7 +118,7 @@ the other one is enough.
 - Both locks read the same table of rules, so a wrong rule opens both. They also read the same table of
   times, so a sync that saves a time without having checked would open both.
 - There is no login yet. A role in a request could be made up, so no endpoint of the API answers
-  questions.
+  questions. The [tools](tools.md) have the same limit, so only local programs may start a session.
 - The admin user sees every row. Only the one-time jobs and the measurements use it.
 
 ### Why a chunk stores a label and not a list of roles
@@ -140,6 +141,19 @@ open.
 The sync also uses the label `withheld`, for a document or a conversation that nobody may find for the
 moment, for example because its old text was deleted and the new one is not stored yet. It is not
 in `permissions.yaml`, so no role can read it and both locks hide the row.
+
+## How order data is limited
+
+The SQL for orders will come from a language model. Any SQL can change the setting `copilot.role`, so the
+second lock of the search would not hold here. The order data has two locks of its own:
+
+1. **Our check** reads the SQL with PostgreSQL's parser. Only one plain `SELECT` passes, on views that have only
+   the rows and columns of the role.
+2. **The database user.** Support and manager have one PostgreSQL user each, with a policy for the rows and a
+   right for every single column. Intern and admin have no user.
+
+The `migrate` job makes the users, the policies and the views from `permissions.yaml`, so after a change
+run `make up`. [tools.md](tools.md#the-order-tool) explains the locks, the limits and what a role can still notice.
 
 ## What it changes
 

@@ -1,4 +1,4 @@
-"""Prepare the database: create the application user, apply the migrations, copy the rules.
+"""Prepare the database: create the users, apply the migrations, copy the rules.
 
 Run with: python -m copilot.migrate
 """
@@ -11,9 +11,15 @@ from alembic.config import Config
 from psycopg import Connection
 from sqlalchemy import URL, create_engine
 
-from copilot.bootstrap import ensure_app_role, restrict_table_creation
-from copilot.config import APP_ROLE, MigrationSettings
+from copilot.bootstrap import (
+    close_other_databases,
+    ensure_app_role,
+    restrict_connections,
+    restrict_table_creation,
+)
+from copilot.config import APP_ROLE, MigrationSettings, OrderSettings
 from copilot.database import connect_as_admin
+from copilot.order_users import apply_order_rules
 from copilot.permissions import Permissions, load_permissions
 
 logger = logging.getLogger(__name__)
@@ -31,6 +37,7 @@ def bootstrap(settings: MigrationSettings) -> None:
     ) as connection:
         ensure_app_role(connection, APP_ROLE, settings.db_app_password.get_secret_value())
         restrict_table_creation(connection, APP_ROLE)
+        restrict_connections(connection, APP_ROLE)
 
 
 def apply_migrations(settings: MigrationSettings, revision: str = "head") -> None:
@@ -76,18 +83,35 @@ def copy_label_rules(connection: Connection, permissions: Permissions) -> tuple[
     return added, removed
 
 
+def order_passwords(permissions: Permissions, settings: OrderSettings) -> dict[str, str]:
+    """One for each role that may read orders. A missing one is an error."""
+    return {
+        role: settings.password(role).get_secret_value()
+        for role in permissions.roles
+        if permissions.order_access(role).customer_tiers
+    }
+
+
 def main() -> None:
     settings = MigrationSettings()
     logging.basicConfig(
         level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
+    permissions = load_permissions()
+    passwords = order_passwords(permissions, OrderSettings())  # before anything is changed
     bootstrap(settings)
     logger.info("Database user %s is ready", APP_ROLE)
     apply_migrations(settings)
     logger.info("Migrations are up to date")
     with connect_as_admin(settings) as connection:
-        added, removed = copy_label_rules(connection, load_permissions())
-    logger.info("Label rules are up to date, %d added, %d removed", added, removed)
+        added, removed = copy_label_rules(connection, permissions)
+        logger.info("Label rules are up to date, %d added, %d removed", added, removed)
+        # Only here, and not for the live copy of Drive and Slack, which has no orders.
+        users, gone = apply_order_rules(connection, permissions, passwords)
+        close_other_databases(connection, APP_ROLE)
+    logger.info("Users for orders are ready: %s", ", ".join(users) or "none")
+    if gone:
+        logger.info("Removed users for orders: %s", ", ".join(gone))
 
 
 if __name__ == "__main__":

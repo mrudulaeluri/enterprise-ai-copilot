@@ -12,8 +12,8 @@ The assistant itself is not built yet. The repository currently contains a FastA
 service with two health endpoints, a PostgreSQL database with the pgvector extension, a
 search index that only returns what the asker's role may read, a first version of answers with
 sources that only the command line can use, a sync that keeps a live copy of a Google Drive
-folder and a Slack workspace, synthetic data for Larkfield, and the project's quality checks. The permission rules for
-order data are not enforced yet.
+folder and a Slack workspace, three tools for the future agent, synthetic data for Larkfield, and the
+project's quality checks.
 
 ## Getting started
 
@@ -21,7 +21,7 @@ You need git, make, [uv](https://docs.astral.sh/uv/) and Docker with Compose. uv
 downloads Python 3.12 if it is missing.
 
 ```sh
-make setup   # install dependencies and git hooks
+make setup   # install dependencies and git hooks, and fill .env
 make check   # run lint, format check, type check and unit tests (no Docker needed)
 ```
 
@@ -38,7 +38,8 @@ make down    # stop, keep the data
 make reset   # stop and delete the local data
 ```
 
-`make up` creates `.env` from `.env.example` if it is missing. Edit `.env` to
+`make setup` and `make up` create `.env` from `.env.example` if it is missing, and add random passwords for the
+two users that query orders. They show only the names of what they added. Edit `.env` to
 change the ports, which are only open on 127.0.0.1. The database admin password
 is set when the data is first created, so run `make reset` after changing it.
 
@@ -95,6 +96,20 @@ Every document and channel has an access label, and
 locks enforce it before any text reaches the model: the search query filters by label, and
 PostgreSQL's row-level security hides the other rows from the API's database user. Both also hide Google Drive
 or Slack if its access was not checked in the last 15 minutes, for example because the sync has stopped.
+
+## Tools for the agent
+
+An MCP server offers `search_documents`, `search_slack` and `query_orders`. The role is fixed when a session
+starts, and no tool has an input for it. Support and manager can query orders with SQL, which passes our own check
+and then runs as a database user that can only read the rows and columns of the role. Support never sees the
+internal cost or a key account.
+
+```sh
+make tool ROLE=support TOOL=query_orders INPUT='{"sql": "SELECT count(*) FROM orders"}'
+```
+
+There is no agent and no login yet, so only local programs can start a session.
+[docs/tools.md](docs/tools.md) explains the tools, the locks and the limits.
 
 ## Google Drive and Slack
 

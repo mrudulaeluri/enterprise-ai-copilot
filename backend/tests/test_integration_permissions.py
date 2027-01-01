@@ -538,9 +538,8 @@ def test_live_source_is_only_found_within_15_minutes_of_its_last_check(
     age: str | None,
     is_found: bool,
 ) -> None:
-    set_age(two_sources, "slack", age)
-
     for role in ROLES:
+        set_age(two_sources, "slack", age)  # Each time, because the age goes on while this runs.
         found, left_out = look(two_sources, lock, role, monkeypatch)
         allowed = set(RULES.readable_labels(role))
         assert found == {

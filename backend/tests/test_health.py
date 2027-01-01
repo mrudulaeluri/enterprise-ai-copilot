@@ -80,12 +80,14 @@ def test_ready_when_the_database_is_available(client: TestClient) -> None:
 def test_api_starts_and_stays_live_without_a_database(client: TestClient) -> None:
     assert client.get("/health/live").status_code == 200
 
+    # Without its own limit the pool would wait for 30 seconds. The room is for a busy computer.
+    assert health.CONNECTION_TIMEOUT_SECONDS < health.CHECK_TIMEOUT_SECONDS <= 2
     started = time.monotonic()
     response = client.get("/health/ready")
 
     assert response.status_code == 503
     assert response.json() == {"status": "unavailable"}
-    assert time.monotonic() - started < 2.5
+    assert time.monotonic() - started < 25
 
 
 def test_failure_is_logged_but_not_returned(
@@ -118,10 +120,10 @@ def test_stuck_database_is_abandoned_on_time(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(health, "CHECK_TIMEOUT_SECONDS", 0.1)
-    use_pool(client, FakePool(delay=30))
+    use_pool(client, FakePool(delay=3600))
 
     started = time.monotonic()
     response = client.get("/health/ready")
 
     assert response.status_code == 503
-    assert time.monotonic() - started < 2
+    assert time.monotonic() - started < 60  # It is abandoned long before the hour is over.

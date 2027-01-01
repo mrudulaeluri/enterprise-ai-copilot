@@ -4,6 +4,7 @@ The model and its exact revision are fixed here. The Dockerfile downloads the sa
 revision into the image, so the container needs no network access to use it.
 """
 
+import threading
 from collections.abc import Sequence
 from functools import cached_property
 from typing import TYPE_CHECKING, Protocol
@@ -82,3 +83,25 @@ class E5Embedder:
             return []
         vectors = self._transformer.encode(texts, batch_size=64, show_progress_bar=False)
         return [[float(value) for value in vector] for vector in vectors]
+
+
+class SharedEmbedder:
+    """One model for several threads. Its tokenizer must not be used twice at the same time."""
+
+    def __init__(self, embedder: Embedder) -> None:
+        self._embedder = embedder
+        self._lock = threading.Lock()
+        self.model = embedder.model
+        self.max_tokens = embedder.max_tokens
+
+    def count_tokens(self, text: str) -> int:
+        with self._lock:
+            return self._embedder.count_tokens(text)
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        with self._lock:
+            return self._embedder.embed(texts)
+
+    def embed_question(self, question: str) -> list[float]:
+        with self._lock:
+            return self._embedder.embed_question(question)

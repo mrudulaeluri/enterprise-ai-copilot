@@ -10,7 +10,7 @@ docs/permissions.md explains both.
 
 import asyncio
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from functools import cache
@@ -58,6 +58,9 @@ _SEARCH = f"""
     LIMIT %(k)s
 """  # noqa: S608
 
+# For a search in one kind of source. It is part of the query too, so the limit counts only these.
+_OF_THESE_KINDS = "AND d.kind = ANY(%(kinds)s)\n    ORDER BY c.embedding"
+
 
 @dataclass(frozen=True, slots=True)
 class SearchResult:
@@ -87,9 +90,18 @@ class SearchResults(list[SearchResult]):
 
 
 async def search(
-    pool: DatabasePool, embedder: Embedder, question: str, *, role: str, k: int = 5
+    pool: DatabasePool,
+    embedder: Embedder,
+    question: str,
+    *,
+    role: str,
+    k: int = 5,
+    kinds: Sequence[str] | None = None,
 ) -> SearchResults:
     """The k closest chunks that the role may read, the closest first.
+
+    kinds limits the search to some kinds of documents, see kb.documents. Without it, the query is
+    the same as if this did not exist.
 
     The caller must know the role from a trusted place, never from the text of the question.
     An unknown role raises UnknownRoleError before any query runs.
@@ -98,13 +110,22 @@ async def search(
         raise ValueError("k must be at least 1")
     _permissions().require_role(role)
     vector = await asyncio.to_thread(embedder.embed_question, question)
-    values = {"question": str(vector), "model": embedder.model, "role": role, "k": k}
+    values: dict[str, object] = {
+        "question": str(vector),
+        "model": embedder.model,
+        "role": role,
+        "k": k,
+    }
+    query = _SEARCH
+    if kinds is not None:
+        query = query.replace("ORDER BY c.embedding", _OF_THESE_KINDS, 1)
+        values["kinds"] = list(kinds)
     async with pool.connection() as connection, connection.transaction():
         # Both queries see the same state, so no source can be missing without being named.
         await connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
         await connection.execute(_SET_ROLE, (role,))
         async with connection.cursor(row_factory=class_row(SearchResult)) as cursor:
-            await cursor.execute(_SEARCH, values)
+            await cursor.execute(query.encode(), values)
             results = await cursor.fetchall()
         left_out = await (await connection.execute(_LEFT_OUT)).fetchall()
     return SearchResults(results, [source for (source,) in left_out])

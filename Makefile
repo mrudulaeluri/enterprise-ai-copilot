@@ -3,12 +3,13 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report
 
-# Install the locked dependencies and the git hooks
+# Install the locked dependencies and the git hooks, and fill .env
 setup:
 	cd backend && uv sync --locked
 	cd backend && uv run --locked pre-commit install --install-hooks
+	@$(MAKE) --no-print-directory env
 
 # Format code and apply safe lint fixes
 format:
@@ -48,17 +49,21 @@ scan-secrets:
 .env:
 	cp .env.example .env
 
+# Add passwords that are missing in .env, with random values. Shows only their names.
+env: .env
+	@cd backend && uv run --locked python -m copilot.env_file "$(CURDIR)/.env"
+
 # Build and start the local stack, wait until it is healthy and print its address
-up: .env
+up: env
 	docker compose up --build --detach --wait --wait-timeout 180
 	@echo "API: http://$$(docker compose port api 8000)"
 
 # Replace the orders in the local database with freshly generated, identical ones
-seed: .env
+seed: env
 	docker compose run --rm --build seed
 
 # Bring the search index up to date with the documents and messages
-ingest: .env
+ingest: env
 	docker compose run --rm --build ingest
 
 # Stop the local stack and keep its data
@@ -99,6 +104,18 @@ ask: .env
 		{ echo 'usage: make ask ROLE=intern Q="your question"'; exit 1; }
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.permissions_answer \
 		--role "$$ROLE" -- "$$Q"
+
+# Call a tool of the agent in a real MCP session, for example (needs "make up")
+#   make tool ROLE=support TOOL=query_orders INPUT='{"sql": "SELECT count(*) FROM orders"}'
+# Without TOOL it shows the tools of the role. DATABASE=copilot_live searches the live copy.
+tool: .env
+	@test -n "$$ROLE" || { echo "usage: make tool ROLE=support TOOL=query_orders INPUT='{...}'"; exit 1; }
+	@cd backend && uv run --locked --extra embeddings python -m copilot.tools.try_it \
+		--role "$$ROLE" --tool "$$TOOL" --input "$$INPUT" --search-database "$$DATABASE"
+
+# Measure the tools without a language model and save the result (needs "make up")
+tool-report: .env
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.tool_report
 
 # Show what the model calls have cost
 costs:

@@ -17,7 +17,8 @@ readers:
   executive: []
 
 # Rows and columns of the customers, orders and refunds tables that each role may
-# read. Every role needs an entry. These rules are not enforced yet.
+# read. Every role needs an entry. The migrate job makes a database user from each entry with
+# a tier, see copilot.order_users.
 #   customer_tiers: the role sees rows that belong to customers of these tiers
 #   can_read_cost:  whether the role sees the internal cost of an order
 order_data:
