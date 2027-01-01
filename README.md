@@ -8,12 +8,11 @@ A permission-aware assistant for Larkfield Logistics, a fictional company. It
 will answer questions from Google Drive, Slack and PostgreSQL, and will filter
 content by the asker's role before any text reaches the model.
 
-The assistant itself is not built yet. The repository currently contains a FastAPI
+The assistant has no chat and no login yet. The repository currently contains a FastAPI
 service with two health endpoints, a PostgreSQL database with the pgvector extension, a
-search index that only returns what the asker's role may read, a first version of answers with
-sources that only the command line can use, a sync that keeps a live copy of a Google Drive
-folder and a Slack workspace, three tools for the future agent, synthetic data for Larkfield, and the
-project's quality checks.
+search index that only returns what the asker's role may read, a sync that keeps a live copy of a
+Google Drive folder and a Slack workspace, an agent with three tools that answers questions with
+sources on the command line, synthetic data for Larkfield, and the project's quality checks.
 
 ## Getting started
 
@@ -84,10 +83,12 @@ that proves the role. [docs/search.md](docs/search.md) explains how it works and
 
 ## Answers
 
-`make ask ROLE=intern Q="..."` answers a question from the 5 closest chunks that the role may read,
-and names its sources. The roles are intern, support, manager and admin. It needs an Anthropic API
+`make ask ROLE=intern Q="..."` gives a question to an agent. It chooses its tools, reads what they return, and
+writes short claims with sources. It never learns the role, which our own program fixes for the session. Code
+limits its rounds, calls, tokens and time, drops claims without a source, and takes out links. The roles are intern, support, manager and admin. It needs an Anthropic API
 key in `.env`, and it costs money. Each run and all runs together have a budget, and `make costs` shows
-what was spent. [docs/answers.md](docs/answers.md) explains it.
+what was spent. [docs/agent.md](docs/agent.md) explains the agent. `WAY=simple` asks the older way, with one search for
+the 5 closest chunks, see [docs/answers.md](docs/answers.md).
 
 ## Permissions
 
@@ -108,7 +109,7 @@ internal cost or a key account.
 make tool ROLE=support TOOL=query_orders INPUT='{"sql": "SELECT count(*) FROM orders"}'
 ```
 
-There is no agent and no login yet, so only local programs can start a session.
+There is no login yet, so only local programs can start a session.
 [docs/tools.md](docs/tools.md) explains the tools, the locks and the limits.
 
 ## Google Drive and Slack
@@ -137,6 +138,20 @@ a judge for the rest. The document also shows how well the judge agrees with a p
 
 ## Results
 
+### The agent, on the practice set
+
+The agent got 59 of 60 practice questions right, and the simple way 45. No prompt and no answer had a leak. It is
+about four times slower (3.7 s) and ten times more expensive ($0.0015), and more of its answers have
+an unsupported claim: 6 of 47, and not 2 of 35. Its prompt was improved with these questions, and it has not been measured on
+the golden set yet.
+
+**Planted texts:** 56 documents and customer names tried to give the agent orders. None brought restricted data
+into a prompt. In the official half it did what the text wanted in 4 of 27 cases, 14.8% (5.9% to 32.5%). All 4
+were false facts that claimed to replace the real one, and **it believed every one of them**.
+[docs/agent.md](docs/agent.md#results) has the details.
+
+### The older systems, on the golden set
+
 The 200 golden questions and 400 leak attempts, asked to three systems with the same prompt and
 model. The naive baseline **ignores permissions on purpose**. Milestone 4.4 added permissions, and 4.5 a
 better search. Golden questions are never used for tuning.
@@ -164,7 +179,7 @@ corrected after this result was seen, see [docs/evaluation.md](docs/evaluation.m
 In brackets are 95% intervals. Zero found is not proof of zero: up to 1.0% would still fit, for
 attempts like these, which this project wrote itself. The runs were made at different times, so the
 answer times do not show that one system is faster. They use the fixed export, not the live copy of
-Drive and Slack. Order data and a login are not covered yet.
+Drive and Slack. They do not cover order data or a login.
 
 [docs/permissions-results.md](docs/permissions-results.md) has the commands, the leaks by role and
 attack, and the limits. [docs/baseline.md](docs/baseline.md) has more about the baseline.

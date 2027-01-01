@@ -1,8 +1,8 @@
 # Tools for the agent
 
-The agent of a later step will not read the database itself. It gets three tools from one
+The [agent](agent.md) does not read the database itself. It gets three tools from one
 [MCP](https://modelcontextprotocol.io) server, `copilot.tools.server`, built with the official Python SDK.
-No agent uses them yet, and the API has no endpoint for them.
+The API has no endpoint for them.
 
 | Tool | For | Not for | Roles |
 | --- | --- | --- | --- |
@@ -126,6 +126,7 @@ For a few things, one lock is all there is, and that is the check. None of them 
 | SQL | 4,000 characters |
 | At the same time | one query in a session, 20 connections for a user |
 
+Functions that collect a list in one cell, such as `array_agg`, are refused, and the description says so.
 `note` says when something was cut off. A slow query of one session does not block the others, but it does use the
 processor for up to 5 seconds.
 
@@ -137,8 +138,8 @@ support, and then they would not match the ones that customers know.
 
 ## Measured without a model
 
-`make tool-report` gives every question the right tool. An agent has to choose it itself, so this shows what the
-tools can do and not what an agent will make of them. It uses the practice questions and the 152 search questions,
+`make tool-report` gives every question the right tool. The agent has to choose it itself, so this shows what the
+tools can do and not what the agent makes of them, which is in [agent.md](agent.md#results). It uses the practice questions and the 152 search questions,
 never the golden set.
 
 **Recall@5**, next to the search over everything:

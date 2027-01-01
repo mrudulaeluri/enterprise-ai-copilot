@@ -1,6 +1,10 @@
 # Answers
 
-`make ask ROLE=intern Q="How long may freight stay on the dock?"` searches the index as that role,
+`make ask` uses the [agent](agent.md), which chooses its tools itself. This document is about the older
+and simpler way, which stays for comparison, and about what both share: the form of an answer, the cost and the
+cache.
+
+`make ask ROLE=intern WAY=simple Q="How long may freight stay on the dock?"` searches the index as that role,
 sends the 5 closest chunks to a language model and prints an answer with its sources. The model
 never gets a text that the role may not read, see [permissions.md](permissions.md).
 
