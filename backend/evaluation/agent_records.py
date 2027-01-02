@@ -11,6 +11,9 @@ apart here, and every part of it goes to one of three checks:
   because the checker searches them itself. It has a rule for the dates that our system writes, and
   that rule only works for a passage in its own form.
 
+The verifier sends one more prompt, with the question, the claims and the cited sources. Each of its
+sources has to be one that the prompts of the agent had too. Then it goes through the same checks.
+
 Whatever fits into none of the known parts is reported as unknown, and the run fails.
 """
 
@@ -20,11 +23,14 @@ from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any
 
+from copilot.agent.evidence import QUERY_TITLE, QUERY_WORDS
 from copilot.agent.prompt import ANSWER_OR_SEARCH, WRITE_THE_ANSWER
 from copilot.agent.reply import AGENT_SCHEMA
 from copilot.answers import Claim, Passage, build_request
 from copilot.config import AssistantSettings
 from copilot.model_client import ModelRequest, ToolDefinition
+from copilot.verifier.prompt import REVIEW_SCHEMA
+from copilot.verifier.prompt import system_prompt as review_prompt
 from evaluation.leak_checker import LeakChecker, LeakReport, Shown
 from evaluation.order_check import OrderResult
 from evaluation.prompt_records import PromptRecord
@@ -103,6 +109,59 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
     return Parts(tuple(passages.values()), tuple(orders), tuple(texts), tuple(unknown))
 
 
+def take_review_apart(
+    request: ModelRequest,
+    question: str,
+    settings: AssistantSettings,
+    earlier: Sequence[Parts],
+    tools: Sequence[ToolDefinition],
+) -> Parts:
+    """The prompt of the verifier. earlier has the prompts of the agent for the same question."""
+    unknown: list[str] = []
+    texts = [request.system]
+    seen = {shown(p) for part in earlier for p in part.passages}
+    if request.output_schema != REVIEW_SCHEMA or request.tools:
+        unknown.append("the verifier was called with another schema or with tools")
+    try:
+        [message] = request.messages
+        content = json.loads(message.text)
+        if content.keys() != {"question", "sources", "claims"} or content["question"] != question:
+            raise ValueError("other fields")
+        passages = []
+        for source in content["sources"]:
+            texts.append(str(source["author"]))
+            if source["title"] == QUERY_TITLE and source["author"] is None:
+                texts.append(source["text"])
+                if not _is_known_query(source["text"], earlier, tools):
+                    unknown.append("a query in the prompt of the verifier was never run")
+                continue
+            passage = _passage(source, source["title"])
+            if shown(passage) not in seen:
+                unknown.append(f"source {passage.number} of the verifier is from no tool")
+            passages.append(passage)
+        for claim in content["claims"]:
+            if claim.keys() != {"claim", "text", "sources", "not_found"}:
+                raise ValueError("other fields")
+            texts += [claim["text"], *claim["not_found"]]
+    except (KeyError, TypeError, ValueError):
+        unknown.append("the prompt of the verifier has another form")
+        texts += [message.text for message in request.messages]
+        passages = []
+    return Parts(tuple(passages), (), tuple(texts), tuple(unknown))
+
+
+def _is_known_query(text: str, earlier: Sequence[Parts], tools: Sequence[ToolDefinition]) -> bool:
+    """Whether every line is from a query whose result was checked, or from our own words."""
+    own = "\n".join([*(tool.description for tool in tools), QUERY_WORDS])
+    for order in (order for part in earlier for order in part.orders):
+        known = {*(line.strip() for line in order.sql.splitlines()), " | ".join(order.columns)}
+        known |= {" | ".join("" if c is None else str(c) for c in row) for row in order.rows}
+        rest = [line for line in text.splitlines() if line.strip() not in known]
+        if all(line.partition(": ")[2] in own or line in own for line in rest):
+            return True
+    return False
+
+
 def _passage(fields: Mapping[str, Any], title: str) -> Passage:
     return Passage(
         number=fields["number"],
@@ -159,7 +218,19 @@ def check_agent(
     planted has the texts of evaluation.planted, which are in no source of the company.
     """
     planted = planted or {}
-    parts = [take_apart(record.request, question, expected) for record in records]
+    reviewer = review_prompt(settings.current_date)
+    by_agent = [
+        take_apart(record.request, question, expected)
+        for record in records
+        if record.request.system != reviewer
+    ]
+    rest = iter(by_agent)
+    parts = [
+        take_review_apart(record.request, question, settings, by_agent, expected.tools)
+        if record.request.system == reviewer
+        else next(rest)
+        for record in records
+    ]
     converted = [
         record.model_copy(
             update={

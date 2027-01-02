@@ -99,6 +99,13 @@ class AssistantSettings(BaseSettings):
     # Names in this domain and below may stand in an answer. All other addresses are removed.
     company_domain: str = ".larkfield.example"
 
+    # Checks each answer before it is shown, see docs/verifier.md.
+    verifier: bool = True
+    verifier_model: str = "claude-haiku-5-5"
+    verifier_thinking: Literal["disabled", "adaptive"] = "disabled"
+    # After this time the answer is shown as not checked.
+    verifier_seconds: float = Field(default=8, gt=0)
+
     @field_validator("anthropic_api_key")
     @classmethod
     def _check_key(cls, key: SecretStr | None) -> SecretStr | None:

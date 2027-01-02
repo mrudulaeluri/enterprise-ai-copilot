@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report planted
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report planted verify-eval
 
 # Install the locked dependencies and the git hooks, and fill .env
 setup:
@@ -155,6 +155,13 @@ PROMPT ?= defended
 planted: .env
 	@cd backend && uv run --locked --extra embeddings python -m evaluation.planted_run \
 		--half "$(HALF)" --prompt "$(PROMPT)" --only "$(ONLY)"
+
+# Measure the verifier on the same answers, without it and with it (needs "make up" and an API key in
+# .env, and costs money). SET is fresh, practice or disagreements. PART=official is asked only once.
+verify-eval: SET := $(if $(filter command line,$(origin SET)),$(SET),fresh)
+verify-eval: .env
+	@cd backend && uv run --locked --extra embeddings python -m evaluation.verifier_run \
+		--set "$(SET)" --part "$(or $(PART),development)" --only "$(ONLY)"
 
 # Write the page for grading 50 replies by hand
 grading-page:
