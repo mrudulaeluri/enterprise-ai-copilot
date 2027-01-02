@@ -20,6 +20,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from copilot.agent.graph import AgentAnswer, Model
+from copilot.agent.reply import OtherValue
 from copilot.agent.safe_text import safe_text
 from copilot.answers import Claim, Outcome, Passage
 from copilot.config import AssistantSettings
@@ -139,7 +140,7 @@ async def check_answer(
         other.model_copy(update={"claim": new_number[other.claim]})
         for other in draft.other_values
         if other.claim in new_number
-    ]
+    ] + _from_removed_claims(draft, kept)
     result = CheckedAnswer(
         draft=draft,
         state=CheckState.NOT_CHECKED if problem else CheckState.CHECKED,
@@ -196,6 +197,7 @@ def _decide(
             return removed("code", "the shorter text was more than a part of the claim")
         if missing_values(shorter, sources):
             return removed("code", values)
+        shorter = shorter[:1].upper() + shorter[1:] if claim.text[:1].isupper() else shorter
         changed = claim.model_copy(update={"text": shorter})
         reason = review.uncovered or "only a part is supported"
         return changed, Change(before=claim, after=shorter, decided_by="model", reason=reason)
@@ -204,6 +206,20 @@ def _decide(
     if missing:
         return removed("code", values)
     return claim, None
+
+
+def _from_removed_claims(draft: AgentAnswer, kept: Sequence[tuple[int, Claim]]) -> list[OtherValue]:
+    """The agent said that claim 1 and result 7 disagree. If claim 1 is removed, and another claim
+    cites result 7, then the sources of claim 1 are the other side now."""
+    removed = {number for number, _ in enumerate(draft.claims, 1)} - {number for number, _ in kept}
+    return [
+        OtherValue(claim=new, source=citation.number, value=draft.claims[other.claim - 1].text)
+        for other in draft.other_values
+        if other.claim in removed
+        for new, (_, claim) in enumerate(kept, 1)
+        if other.source in {c.number for c in claim.citations}
+        for citation in draft.claims[other.claim - 1].citations
+    ]
 
 
 def _closest(draft: AgentAnswer) -> tuple[Passage, ...]:

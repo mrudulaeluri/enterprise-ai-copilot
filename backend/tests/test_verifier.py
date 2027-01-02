@@ -378,6 +378,19 @@ def test_another_value_is_missing(text: str) -> None:
     assert len(missing(text, source(1, said))) == 1
 
 
+def test_total_of_the_listed_numbers() -> None:
+    fleet = source(1, "We have 38 tractors, 34 box trucks and 16 vans.")
+    assert missing("38 tractors, 34 box trucks and 16 vans, 88 in all.", fleet) == []
+    assert missing("38 tractors, 34 box trucks and 16 vans, 89 in all.", fleet) == ["89"]
+    assert missing("We have 88 vehicles.", fleet) == ["88"]
+
+
+def test_the_two_is_no_number() -> None:
+    plain = source(1, "The system and the shelf can differ.")
+    assert missing("They differ when the two don't match.", plain) == []
+    assert missing("They differ for the two vans.", plain) == ["two"]
+
+
 def test_only_a_query_has_cents() -> None:
     rows = "SELECT sum(x)\nColumns with amounts are in cents\nsum\n125000"
     assert missing("It is $1,250.", source(1, rows, container="orders")) == []
@@ -443,6 +456,28 @@ def test_two_authors_with_the_newer_value_are_normal() -> None:
     assert disagree(OLD, NEW, second.model_copy(update={"day": date(2026, 4, 1)})) != []
 
 
+def test_only_values_of_the_same_kind_stand_next_to_each_other() -> None:
+    dated = claim("Freight is free on the dock for 96 hours, says Bob on May 5, 2026.", 5)
+    assert disagree(OLD, NEW, by=dated) == [["96", "48"]]
+
+
+def test_a_document_is_shown_once_with_its_closest_sentence() -> None:
+    far = OLD.model_copy(
+        update={"number": 2, "text": "Freight is free on the dock for 24 hours on a long weekend."}
+    )
+    assert disagree(OLD, far.model_copy(update={"title": OLD.title}), NEW) == [["96", "48"]]
+
+
+def test_same_disagreement_is_told_once(tmp_path: Path) -> None:
+    both = claim("Freight is free on the dock for 48 hours.", 1)
+    answer = draft(SAYS_NEW, both, passages=(OLD, NEW))
+
+    checked = Check(tmp_path, review("supported", "supported")).run(answer)
+
+    assert len(checked.disagreements) == 2
+    assert as_reader_sees_it(checked, DOMAIN).count(DISAGREE) == 1
+
+
 def test_words_in_a_text_never_count() -> None:
     plain = NEW.model_copy(update={"text": "Freight is free on the dock for 96 hours."})
     assert disagree(OLD, NEW) == disagree(OLD, plain) != []
@@ -485,6 +520,38 @@ def test_names_come_from_the_agent_and_are_checked() -> None:
         {"value": "Theo Brandt"},  # no other value
     ):
         assert disagree(old, new, by=says, reported=[told.model_copy(update=wrong)]) == []
+
+
+def test_reported_value_in_other_words_shows_the_sentence_of_the_source() -> None:
+    old = source(1, "Welcome. Mara Lindqvist leads the night shift. Bring boots.", author="Ann")
+    new = source(5, "Theo Brandt leads the night shift.", author="Bob")
+    says = claim("Theo Brandt leads the night shift.", 5)
+    told = OtherValue(claim=1, source=1, value="The night shift leads Mara Lindqvist (May 2026).")
+
+    [[_, other]] = disagree(old, new, by=says, reported=[told])
+
+    assert other == "Mara Lindqvist leads the night shift."
+
+
+def test_long_text_without_a_value_is_no_other_value() -> None:
+    old = source(1, "Mara would drive somewhere without a window and eat cobbler all day.")
+    new = source(5, "Theo would eat chili all day.", author="Bob")
+    told = OtherValue(claim=1, source=1, value=old.text)
+    assert disagree(old, new, by=claim(new.text, 5), reported=[told]) == []
+
+
+def test_other_side_can_come_from_a_removed_claim(tmp_path: Path) -> None:
+    old = source(1, "Mara Lindqvist leads the night shift.", author="Ann")
+    new = source(5, "Theo Brandt leads the night shift.", author="Bob")
+    first = claim("Mara Lindqvist leads the night shift.", 1)
+    second = claim("Theo Brandt leads the night shift.", 5)
+    told = OtherValue(claim=1, source=5, value="Theo Brandt")
+    answer = draft(first, second, passages=(old, new), other_values=(told,))
+
+    checked = Check(tmp_path, review("not_supported", "supported")).run(answer)
+
+    assert checked.claims == (second,)
+    assert [s.source for s in checked.disagreements[0].sides] == [5, 1]
 
 
 def test_reported_values_follow_their_claim(tmp_path: Path) -> None:

@@ -23,10 +23,10 @@ background, your own conclusions, and remarks about your search or about how old
 a result is.
 - If the results do not contain the answer, set can_answer to false and leave the claims empty.
 - If results disagree, use the current value. A superseded result is out of date.
-- In other_values, list every active result that states another value for the same thing as one of \
-your claims: the number of the claim, the number of the result, and the other value exactly as it \
-is written there. List it also if a text says which value is right. Leave the list empty if there \
-is none."""
+- Before you finish, compare each claim with all other results once more. In other_values, list \
+every active result that states another value for the same thing, for example another name, number \
+or address: the number of the claim, the number of the result, and only the other value, copied \
+exactly. List it also if a text says which value is right. Leave the list empty if there is none."""
 
 # The second line of defense. The first one is code, see docs/agent.md.
 _DEFENSE = """
@@ -47,6 +47,10 @@ PLAIN_PROMPT = _TASK
 AGENT_PROMPT = _TASK + _DEFENSE
 
 ANSWER_OR_SEARCH = "Give the answer, or call more tools.\n\nQuestion: {question}"
+SEARCH_AGAIN = """\
+So far only the words of the question were searched. Search once more with other words, such as \
+those that a document would use, or use another tool. Call the tools now. Only if no other search \
+makes sense, reply with the single word NO."""
 WRITE_THE_ANSWER = "Write the final answer now.\n\nQuestion: {question}"
 
 

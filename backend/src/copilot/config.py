@@ -102,9 +102,12 @@ class AssistantSettings(BaseSettings):
     # Checks each answer before it is shown, see docs/verifier.md.
     verifier: bool = True
     verifier_model: str = "claude-haiku-5-5"
-    verifier_thinking: Literal["disabled", "adaptive"] = "disabled"
+    verifier_thinking: Literal["disabled", "adaptive"] = "adaptive"
+    verifier_effort: Literal["low", "medium", "high"] | None = "low"  # only with thinking
+    # Thinking counts here too. A reply that is cut off means an unchecked answer.
+    verifier_output_tokens: int = Field(default=4000, gt=0)
     # After this time the answer is shown as not checked.
-    verifier_seconds: float = Field(default=8, gt=0)
+    verifier_seconds: float = Field(default=10, gt=0)
 
     @field_validator("anthropic_api_key")
     @classmethod

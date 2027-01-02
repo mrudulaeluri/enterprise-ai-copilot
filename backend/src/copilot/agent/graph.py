@@ -28,8 +28,14 @@ from mcp import MCPError
 from mcp.types import CallToolResult, ListToolsResult, TextContent
 
 from copilot.agent.evidence import UnreadableResultError, number_result
-from copilot.agent.prompt import AGENT_PROMPT, ANSWER_OR_SEARCH, WRITE_THE_ANSWER, system_prompt
-from copilot.agent.reply import AGENT_SCHEMA, OtherValue, read_agent_reply
+from copilot.agent.prompt import (
+    AGENT_PROMPT,
+    ANSWER_OR_SEARCH,
+    SEARCH_AGAIN,
+    WRITE_THE_ANSWER,
+    system_prompt,
+)
+from copilot.agent.reply import AGENT_SCHEMA, OtherValue, gives_up, read_agent_reply
 from copilot.agent.safe_text import safe_text
 from copilot.agent.trace import Step, Trace
 from copilot.answers import Answer, Claim, Outcome, Passage
@@ -138,6 +144,8 @@ class _State(TypedDict):
     calls: int
     tokens: int
     limit: str | None  # the one that ended the search
+    again: bool  # the model gave up too early, and has to look once more
+    gave_up: tuple[ModelRequest, MeteredReply] | None  # this first answer
     steps: Annotated[tuple[Step, ...], operator.add]
     incomplete: Annotated[tuple[str, ...], operator.add]
     result: tuple[ModelRequest, MeteredReply] | None
@@ -154,13 +162,14 @@ async def _decide(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
     except TimeoutError:
         # The call itself goes on in its thread, and the cost log still gets its price.
         step = _model_step("decide", state["rounds"] + 1, started, context, None)
-        return {"pending": (), "limit": "time", "steps": (step,)}
+        return {"pending": (), "again": False, "limit": "time", "steps": (step,)}
     reply = response.reply
     step = _model_step("decide", state["rounds"] + 1, started, context, response)
     changes: dict[str, Any] = {
         "tokens": state["tokens"] + _tokens(response),
         "steps": (step,),
         "pending": (),
+        "again": False,
     }
     # Only a reply that ended with calls may run them. Others can hold half of one.
     if reply.stop_reason is StopReason.TOOL_CALLS and reply.tool_calls:
@@ -175,7 +184,21 @@ async def _decide(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
             ),
         )
     elif reply.stop_reason is StopReason.COMPLETE:
-        changes["result"] = (request, response)
+        is_told = state["messages"][-1].text.startswith(SEARCH_AGAIN)
+        if is_told:  # Only a word, because it does not want to search. The first answer stays.
+            changes["result"] = state["gave_up"]
+        elif state["rounds"] == 1 and not state["gave_up"] and gives_up(reply.text):
+            # So far only our own searches ran, with the words of the question and no others.
+            text = ANSWER_OR_SEARCH.format(question=context.question)
+            changes["again"] = True
+            changes["gave_up"] = (request, response)
+            changes["messages"] = (
+                *state["messages"],
+                Message(role="assistant", text=reply.text, provider_parts=reply.provider_parts),
+                Message(role="user", text=f"{SEARCH_AGAIN}\n\n{text}"),
+            )
+        else:
+            changes["result"] = (request, response)
     return changes
 
 
@@ -270,9 +293,11 @@ async def _answer(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
     }
 
 
-def _after_decide(state: _State) -> Literal["run_tools", "answer", "__end__"]:
+def _after_decide(state: _State) -> Literal["decide", "run_tools", "answer", "__end__"]:
     if state["result"]:
         return "__end__"
+    if state["again"]:
+        return "decide"
     return "run_tools" if state["pending"] else "answer"
 
 
@@ -336,6 +361,8 @@ async def ask_agent(
         "calls": 0,
         "tokens": 0,
         "limit": None,
+        "again": False,
+        "gave_up": None,
         "steps": (),
         "incomplete": (),
         "result": None,
@@ -419,9 +446,11 @@ def _request(
         max_output_tokens=settings.max_output_tokens,
         system=context.system,
         messages=messages,
-        output_schema=AGENT_SCHEMA,
+        # The form would lead it straight to the same answer again.
+        output_schema=None if messages[-1].text.startswith(SEARCH_AGAIN) else AGENT_SCHEMA,
         tools=context.tools,
         may_call_tools=not is_final,
+        keep_prefix=True,  # The same for every question of a role. docs/agent.md has the numbers.
     )
 
 

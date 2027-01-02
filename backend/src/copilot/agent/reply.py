@@ -36,6 +36,14 @@ class _Draft(_Strict):
 AGENT_SCHEMA = _Draft.model_json_schema()
 
 
+def gives_up(text: str) -> bool:
+    """Whether the reply has the right form and says that the results have no answer."""
+    try:
+        return not _Draft.model_validate_json(text).can_answer
+    except ValidationError:
+        return False
+
+
 def read_agent_reply(
     response: MeteredReply, passages: Sequence[Passage]
 ) -> tuple[Outcome, tuple[Claim, ...], tuple[OtherValue, ...]]:

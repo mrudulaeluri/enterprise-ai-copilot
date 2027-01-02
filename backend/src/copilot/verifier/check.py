@@ -33,11 +33,16 @@ def missing_values(text: str, sources: Iterable[Passage]) -> list[str]:
     """The values of the text that stand in none of the sources."""
     sources = list(sources)
     known = [(s, find_values(text_of(s))) for s in sources]
-    return [
-        value.text
-        for value in find_values(text)
-        if not any(_has(source, values, value) for source, values in known)
-    ]
+    values = find_values(text)
+    missing = [v for v in values if not any(_has(source, there, v) for source, there in known)]
+    found = [v for v in values if v not in missing]
+    return [v.text for v in missing if not _is_total(v, found)]
+
+
+def _is_total(value: Value, found: Sequence[Value]) -> bool:
+    """A claim may add up what it lists, such as "38 tractors, 34 trucks and 16 vans, 88 in all"."""
+    parts = [v.amount for v in found if v.kind == value.kind and v.amount is not None]
+    return len(parts) > 1 and sum(parts) == value.amount
 
 
 def _has(source: Passage, known: Sequence[Value], value: Value) -> bool:

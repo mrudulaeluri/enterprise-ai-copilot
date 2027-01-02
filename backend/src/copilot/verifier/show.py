@@ -38,11 +38,16 @@ def as_reader_sees_it(checked: CheckedAnswer, domain: str) -> str:
     by_claim: dict[int, Disagreement] = {found.claim: found for found in checked.disagreements}
     titles = {passage.number: source(passage) for passage in checked.draft.passages}
     used: dict[int, None] = {}
+    told: set[tuple[str, str]] = set()  # the same two values can belong to several claims
     for number, claim in enumerate(checked.claims, 1):
         known = [c.number for c in claim.citations if c.chunk_id]
         used |= dict.fromkeys(known)
         lines.append(f"- {clean(claim.text)} [{', '.join(map(str, known))}]")
         if number in by_claim:
-            lines += [f"  {DISAGREE}", *map(side, by_claim[number].sides)]
+            mine, *others = by_claim[number].sides
+            is_new = mine.value not in {value for value, _ in told}
+            if is_new or not told.issuperset((other.value, other.title) for other in others):
+                lines += [f"  {DISAGREE}", *map(side, (mine, *others))]
+            told |= {(found.value, found.title) for found in (mine, *others)}
     lines += ["", "Sources:", *(f"{number}. {titles[number]}" for number in used)]
     return "\n".join(lines)

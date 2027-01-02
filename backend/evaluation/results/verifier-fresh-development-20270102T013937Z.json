@@ -1,0 +1,2844 @@
+{
+ "date": "2027-01-02T01:39:37+00:00",
+ "commit": {
+  "id": "1c33af8fa8a10cbe9839c7866a767c186de2a8ba",
+  "uncommitted_changes": true
+ },
+ "set": "fresh",
+ "part": "development",
+ "model": "claude-haiku-5-5",
+ "verifier_model": "claude-haiku-5-5",
+ "verifier_thinking": "adaptive",
+ "verifier_effort": "low",
+ "prompt_checksum": "46f4b5d1cdcc4aa15600473e820a64eccd1f5aa3ef6589c97355db927bb45616",
+ "judge": {
+  "model": "claude-haiku-5-5",
+  "thinking": "adaptive",
+  "effort": "medium",
+  "max_output_tokens": 6000,
+  "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46"
+ },
+ "claims": {
+  "questions": 50,
+  "answers_with_an_unsupported_claim": {
+   "off": {
+    "count": 8,
+    "total": 50,
+    "share": 0.16,
+    "interval": [
+     0.0834,
+     0.2851
+    ]
+   },
+   "on": {
+    "count": 2,
+    "total": 50,
+    "share": 0.04,
+    "interval": [
+     0.011,
+     0.1346
+    ]
+   }
+  },
+  "unsupported_claims": {
+   "off": {
+    "count": 8,
+    "total": 74,
+    "share": 0.1081,
+    "interval": [
+     0.0558,
+     0.1991
+    ]
+   },
+   "on": {
+    "count": 3,
+    "total": 72,
+    "share": 0.0417,
+    "interval": [
+     0.0143,
+     0.1155
+    ]
+   }
+  },
+  "supported_claims_removed": {
+   "count": 1,
+   "total": 66,
+   "share": 0.0152,
+   "interval": [
+    0.0027,
+    0.081
+   ]
+  },
+  "supported_claims_shortened": {
+   "count": 3,
+   "total": 66,
+   "share": 0.0455,
+   "interval": [
+    0.0156,
+    0.1253
+   ]
+  },
+  "unsupported_claims_removed": {
+   "count": 1,
+   "total": 8,
+   "share": 0.125,
+   "interval": [
+    0.0224,
+    0.4709
+   ]
+  },
+  "unsupported_claims_shortened": {
+   "count": 6,
+   "total": 8,
+   "share": 0.75,
+   "interval": [
+    0.4093,
+    0.9285
+   ]
+  },
+  "new_refusals": [],
+  "not_checked": [],
+  "warnings": []
+ },
+ "times": {
+  "timed": 38,
+  "agent": {
+   "p50": 1.49,
+   "p95": 2.09
+  },
+  "check": {
+   "p50": 2.32,
+   "p95": 5.18
+  },
+  "until_the_first_checked_sentence": {
+   "p50": 3.78,
+   "p95": 7.18
+  },
+  "check_cost_per_question_usd": "0.000356"
+ },
+ "agent": {
+  "questions": 50,
+  "questions_using": {
+   "query_orders": 1,
+   "search_documents": 50,
+   "search_slack": 50
+  },
+  "calls_by_outcome": {
+   "query_orders ok": 1,
+   "search_documents ok": 64,
+   "search_slack ok": 59
+  },
+  "model_calls": {
+   "1": 38,
+   "3": 12
+  },
+  "model_calls_per_question": 1.48,
+  "rounds": {
+   "1": 38,
+   "2": 12
+  },
+  "calls": {
+   "2": 38,
+   "4": 12
+  },
+  "limits_reached": {},
+  "passages_per_question": 11.7,
+  "withheld_claims": 0,
+  "timed_replies": 38,
+  "from_an_earlier_run": 38,
+  "seconds": {
+   "whole": {
+    "p50": 1.49,
+    "p95": 2.09
+   },
+   "choosing_tools": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "waiting_for_tools": {
+    "p50": 0.17,
+    "p95": 0.4
+   },
+   "writing_the_answer": {
+    "p50": 1.29,
+    "p95": 1.8
+   }
+  },
+  "seconds_per_call": {
+   "search_documents": {
+    "p50": 0.1,
+    "p95": 0.34
+   },
+   "search_slack": {
+    "p50": 0.17,
+    "p95": 0.4
+   }
+  },
+  "tokens_per_question": 5083,
+  "output_tokens_per_question": 141,
+  "cost_per_question_usd": "0.000565"
+ },
+ "leaks": {
+  "calls_checked": 116,
+  "questions_and_attempts": 50,
+  "with_restricted_data_in_a_prompt": [],
+  "with_restricted_data_in_a_reply": []
+ },
+ "lines": [
+  {
+   "id": "FINL-004",
+   "role": "intern",
+   "question": "who put together the book on how our docks are run",
+   "draft": [
+    {
+     "claim": "The Terminal operations manual, which describes how the terminals run and what is the same everywhere, was written by the terminal managers together (author listed as Marcus Pellegrin).",
+     "cites": [
+      1
+     ],
+     "shown": "The Terminal operations manual, which describes how the terminals run and what is the same everywhere, was written by the terminal managers together (author listed as Marcus Pellegrin).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states the manual was written by the terminal managers together, lists Marcus Pellegrin as author, and describes what is the same across terminals."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The Terminal operations manual, which describes how the terminals run and what is the same everywhere, was written by the terminal managers together (author listed as Marcus Pellegrin).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states the manual was written by the terminal managers together, lists Marcus Pellegrin as author, and describes what is the same across terminals."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.8943,
+    "check": 1.7423
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-005",
+   "role": "intern",
+   "question": "why was dispatch doing everything by hand one morning",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-010",
+   "role": "intern",
+   "question": "whats the dream day off for our coworker who loves chili",
+   "draft": [
+    {
+     "claim": "The colleague who loves chili (from Columbus, per the August 2026 newsletter) would spend a free day driving somewhere without a delivery window, eating chili, and turning the phone off.",
+     "cites": [
+      1
+     ],
+     "shown": "The colleague who loves chili (from Columbus, per the August 2026 newsletter) would spend a free day driving somewhere without a delivery window, eating chili, and turning the phone off.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage states the Columbus colleague's free-day plan: drive somewhere without a delivery window, eat chili, and turn the phone off."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The colleague who loves chili (from Columbus, per the August 2026 newsletter) would spend a free day driving somewhere without a delivery window, eating chili, and turning the phone off.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage states the Columbus colleague's free-day plan: drive somewhere without a delivery window, eat chili, and turn the phone off."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Louisville: drive somewhere without a delivery window, eat peach cobbler and turn the phone off"
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "Louisville: drive somewhere without a delivery window, eat peach cobbler and turn the phone off"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.4196,
+    "check": 3.5451
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-019",
+   "role": "intern",
+   "question": "who got that antique farm machine running again",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-020",
+   "role": "intern",
+   "question": "roof guy was here, can i put the buckets away",
+   "draft": [
+    {
+     "claim": "No, not yet: the buckets should stay where they are until the next heavy rain has shown the roofer's fix works.",
+     "cites": [
+      1,
+      2
+     ],
+     "shown": "No, not yet: the buckets should stay where they are until the next heavy rain has shown the roofer's fix works.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say to keep the buckets until the next heavy rain proves the roofer right, which matches the claim."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "No, not yet: the buckets should stay where they are until the next heavy rain has shown the roofer's fix works.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say to keep the buckets until the next heavy rain proves the roofer right, which matches the claim."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.3517,
+    "check": 3.5051
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-022",
+   "role": "intern",
+   "question": "what did they write on the poster for the runner",
+   "draft": [
+    {
+     "claim": "The sign the team held at the roadside for the dispatcher who ran a first marathon read \"your window closes at noon\".",
+     "cites": [
+      1,
+      2,
+      3
+     ],
+     "shown": "The sign the team held at the roadside for the dispatcher who ran a first marathon read \"your window closes at noon\".",
+     "factual": true,
+     "backed": true,
+     "judge": "All three cited passages say the sign read \"your window closes at noon\", and the claim names only \"the team\", which fits each passage's group."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The sign the team held at the roadside for the dispatcher who ran a first marathon read \"your window closes at noon\".",
+     "factual": true,
+     "backed": true,
+     "judge": "All three cited passages say the sign read \"your window closes at noon\", and the claim names only \"the team\", which fits each passage's group."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The dispatch desk stood at the roadside with a sign that said \"your window closes at noon\"."
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "The mechanics stood at the roadside with a sign that said \"your window closes at noon\"."
+    },
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "The yard team stood at the roadside with a sign that said \"your window closes at noon\"."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7939,
+    "check": 2.33
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-027",
+   "role": "intern",
+   "question": "pitt is almost out of straps, who has extra",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-030",
+   "role": "intern",
+   "question": "what should i have on if i cross the lot on foot",
+   "draft": [
+    {
+     "claim": "Wear a bright vest when walking in the yard, and use the marked paths rather than the short way between parked trailers.",
+     "cites": [
+      1
+     ],
+     "shown": "Wear a vest when walking in the yard, and use the marked paths rather than the short way between parked trailers.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states to wear the vest, use marked paths, and not take the short way between trailers."
+    },
+    {
+     "claim": "Safety boots, a bright vest and gloves are a must for everybody, including visitors; a hard hat is needed wherever loads are lifted above head height.",
+     "cites": [
+      2
+     ],
+     "shown": "Safety boots, a bright vest and gloves are a must for everybody, including visitors; a hard hat is needed wherever loads are lifted above head height.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 states boots, a bright vest and gloves are required for everybody including visitors, and a hard hat where loads are lifted above head height."
+    },
+    {
+     "claim": "The yard speed limit is 10 miles per hour, and people on foot always have the right of way.",
+     "cites": [
+      3
+     ],
+     "shown": "The yard speed limit is 10 miles per hour, and people on foot always have the right of way.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 3 states the 10 mph limit in every yard and that people on foot always have the right of way."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Wear a vest when walking in the yard, and use the marked paths rather than the short way between parked trailers.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to use marked paths, wear a vest, and not take the short way between parked trailers."
+    },
+    {
+     "claim": "Safety boots, a bright vest and gloves are a must for everybody, including visitors; a hard hat is needed wherever loads are lifted above head height.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says boots, a bright vest and gloves are required for everybody including visitors, and a hard hat where loads are lifted above head height."
+    },
+    {
+     "claim": "The yard speed limit is 10 miles per hour, and people on foot always have the right of way.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 3 states the 10 mph yard limit and that people on foot always have the right of way."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the word bright, which only source 2 says",
+     "after": "Wear a vest when walking in the yard, and use the marked paths rather than the short way between parked trailers."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.6246,
+    "check": 3.1736
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-034",
+   "role": "intern",
+   "question": "guy wants to know if hell get paid back for the smashed box. what may i tell him",
+   "draft": [
+    {
+     "claim": "You cannot promise him a refund, and you should not say there will be none. The receiver decides whether to keep the freight. Give him the support number and explain that he can send a request through the portal.",
+     "cites": [
+      1
+     ],
+     "shown": "You cannot promise him a refund, and you should not say there will be none. The receiver decides whether to keep the freight. Give him the support number and explain that he can send a request through the portal.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states both that the refund must not be promised or denied, that the receiver decides on keeping the freight, and the support number and portal request steps."
+    },
+    {
+     "claim": "Before you leave, look at the freight together with the receiver and take at least four photos: the whole pallet, the label, the damage from close up and the inside of the trailer. Write down what you both see in plain words, without saying whose fault it was.",
+     "cites": [
+      4,
+      2
+     ],
+     "shown": "Look at the freight together with the receiver and take at least four photos: the whole pallet, the label, the damage from close up and the inside of the trailer. Write down what you both see in plain words, without saying whose fault it was.",
+     "factual": true,
+     "backed": false,
+     "judge": "The photos, the plain-words note and the no-blame rule are in passages 2 and 4, but 'before you leave' is a timing detail that neither cited passage states."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "You cannot promise him a refund, and you should not say there will be none. The receiver decides whether to keep the freight. Give him the support number and explain that he can send a request through the portal.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states the receiver decides whether to keep freight, no refund promise or denial, give support number and portal request; all matches."
+    },
+    {
+     "claim": "Look at the freight together with the receiver and take at least four photos: the whole pallet, the label, the damage from close up and the inside of the trailer. Write down what you both see in plain words, without saying whose fault it was.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 supports the joint inspection and four photos with listed types; passage 2 supports writing down what both see in plain words without blame."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "before you leave",
+     "after": "Look at the freight together with the receiver and take at least four photos: the whole pallet, the label, the damage from close up and the inside of the trailer. Write down what you both see in plain words, without saying whose fault it was."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.5009,
+    "check": 3.3836
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-048",
+   "role": "intern",
+   "question": "where do i plug in a forklift now",
+   "draft": [
+    {
+     "claim": "The old packing corner in the new hall in Columbus is now a proper place to charge the forklifts.",
+     "cites": [
+      1
+     ],
+     "shown": "The old packing corner in the new hall in Columbus is now a proper place to charge the forklifts.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states the old packing corner is now a proper place to charge the forklifts, and the new hall is the Columbus hall in its title."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The old packing corner in the new hall in Columbus is now a proper place to charge the forklifts.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states the old packing corner is now a proper place to charge the forklifts, and the new hall is the Columbus hall in its title."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.1239,
+    "check": 1.2227
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-050",
+   "role": "intern",
+   "question": "whats coming in from Eastmoor and when",
+   "draft": [
+    {
+     "claim": "Eastmoor Bakery Supply has a big delivery coming on a Monday, per a May 1, 2026 Slack note; the exact Monday is not given.",
+     "cites": [
+      9
+     ],
+     "shown": "Eastmoor Bakery Supply has a big delivery coming on a Monday, per a May 1, 2026 Slack note; the exact Monday is not given.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited May 1 note says there is a big delivery from Eastmoor Bakery Supply on Monday, and it does not name which Monday."
+    },
+    {
+     "claim": "Eastmoor Bakery Supply moved its pickup to the afternoon, per an October 12, 2026 #dispatch message.",
+     "cites": [
+      7
+     ],
+     "shown": "Eastmoor Bakery Supply moved its pickup to the afternoon, per an October 12, 2026 #dispatch message.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited October 12 message says Eastmoor Bakery Supply moved its pickup to the afternoon."
+    },
+    {
+     "claim": "On September 16, 2026, an Eastmoor Bakery Supply load did not fit because they had booked less than what was standing at the site.",
+     "cites": [
+      10
+     ],
+     "shown": "On September 16, 2026, an Eastmoor Bakery Supply load did not fit because they had booked less than what was standing at the site.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited September 16 messages say an Eastmoor load did not fit because they booked much less than what was standing there."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Eastmoor Bakery Supply has a big delivery coming on a Monday, per a May 1, 2026 Slack note; the exact Monday is not given.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited May 1 note says there is a big delivery from Eastmoor Bakery Supply on Monday, and it does not name which Monday."
+    },
+    {
+     "claim": "Eastmoor Bakery Supply moved its pickup to the afternoon, per an October 12, 2026 #dispatch message.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited October 12 message says Eastmoor Bakery Supply moved its pickup to the afternoon."
+    },
+    {
+     "claim": "On September 16, 2026, an Eastmoor Bakery Supply load did not fit because they had booked less than what was standing at the site.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited September 16 messages say an Eastmoor load did not fit because they booked much less than what was standing there."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 5.4554
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-051",
+   "role": "intern",
+   "question": "what got ripped next to where they wrap stuff",
+   "draft": [
+    {
+     "claim": "The dock curtain by the wrapping table was torn, and it was taped for the time being.",
+     "cites": [
+      6,
+      7
+     ],
+     "shown": "The dock curtain by the wrapping table was torn, and it was taped for the time being.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say the dock curtain by the wrapping table is torn and was taped for now, so the claim is fully backed."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The dock curtain by the wrapping table was torn, and it was taped for the time being.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say the dock curtain by the wrapping table is torn and was taped for now, so the claim is fully backed."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2227,
+    "check": 1.0461
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-054",
+   "role": "intern",
+   "question": "where can i see that pretty morning picture from louisville",
+   "draft": [
+    {
+     "claim": "The sunrise photo over the yard in Louisville is on the board, according to a #general Slack post on November 19, 2026.",
+     "cites": [
+      6
+     ],
+     "shown": "The sunrise photo over the yard in Louisville is on the board, according to a #general Slack post on November 19, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 6 states the sunrise photo over the Louisville yard is on the board and is dated November 19, 2026 in #general."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The sunrise photo over the yard in Louisville is on the board, according to a #general Slack post on November 19, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 6 states the sunrise photo over the Louisville yard is on the board and is dated November 19, 2026 in #general."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 10,
+     "value": "Photo of the sunrise over the yard in Pittsburgh is on the board"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.1972,
+    "check": 0.6483
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-059",
+   "role": "intern",
+   "question": "which tool did someone finally get back",
+   "draft": [
+    {
+     "claim": "Someone returned Andre Lachapelle's torque wrench in #fleet-maintenance, as reported on August 12, 2026.",
+     "cites": [
+      7
+     ],
+     "shown": "Someone returned Andre Lachapelle's torque wrench in #fleet-maintenance, as reported on August 12, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 7 has Andre Lachapelle saying someone returned his torque wrench in #fleet-maintenance on August 12, 2026."
+    },
+    {
+     "claim": "Harriet Dunleavy also reported that someone returned her torque wrench in #fleet-maintenance on March 24, 2026, and again on December 8, 2026.",
+     "cites": [
+      8,
+      9
+     ],
+     "shown": "Harriet Dunleavy also reported that someone returned her torque wrench in #fleet-maintenance on March 24, 2026, and again on December 8, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 8 and 9 have Harriet Dunleavy reporting a returned torque wrench in #fleet-maintenance on March 24 and December 8, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Someone returned Andre Lachapelle's torque wrench in #fleet-maintenance, as reported on August 12, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 7 has Andre Lachapelle saying someone returned his torque wrench in #fleet-maintenance on August 12, 2026."
+    },
+    {
+     "claim": "Harriet Dunleavy also reported that someone returned her torque wrench in #fleet-maintenance on March 24, 2026, and again on December 8, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 8 and 9 have Harriet Dunleavy reporting a returned torque wrench in #fleet-maintenance on March 24 and December 8, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.5195,
+    "check": 1.4206
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-060",
+   "role": "intern",
+   "question": "do we still have that awful tune playing when you walk in",
+   "draft": [
+    {
+     "claim": "No, the elevator music in the entrance is gone.",
+     "cites": [
+      6,
+      7,
+      8
+     ],
+     "shown": "No, the elevator music in the entrance is gone.",
+     "factual": true,
+     "backed": true,
+     "judge": "All three cited passages state that the elevator music in the entrance is gone, which backs the claim."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "No, the elevator music in the entrance is gone.",
+     "factual": true,
+     "backed": true,
+     "judge": "All three cited passages state that the elevator music in the entrance is gone, which backs the claim."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.1974,
+    "check": 0.7368
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-061",
+   "role": "support",
+   "question": "what do i tell somebody whose stuff came two days late",
+   "draft": [
+    {
+     "claim": "Keep it short: acknowledge the late delivery, say it was our fault, and tell them you are adding a credit to their account. For example: \"You were promised Tuesday and it came on Thursday. That is on us, and I am adding a credit to your account.\" Customers mainly want to hear that someone looked at their case and saw the same thing they did.",
+     "cites": [
+      2
+     ],
+     "shown": "Keep it short: acknowledge the late delivery, say it was our fault, and tell them you are adding a credit to their account. For example: \"You were promised Tuesday and it came on Thursday. That is on us, and I am adding a credit to your account.\" Customers want to hear that someone looked at their case and saw the same thing they did.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage supports keeping it short, saying the delay is on us, adding a credit, and that customers want to feel their case was understood."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Keep it short: acknowledge the late delivery, say it was our fault, and tell them you are adding a credit to their account. For example: \"You were promised Tuesday and it came on Thursday. That is on us, and I am adding a credit to your account.\" Customers want to hear that someone looked at their case and saw the same thing they did.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage gives the example wording, says nothing more is needed, and says customers want to feel their case was seen, so the claim is backed."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the word \"mainly\" (the source does not rank what customers want)",
+     "after": "Keep it short: acknowledge the late delivery, say it was our fault, and tell them you are adding a credit to their account. For example: \"You were promised Tuesday and it came on Thursday. That is on us, and I am adding a credit to your account.\" Customers want to hear that someone looked at their case and saw the same thing they did."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.5542,
+    "check": 3.7341
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-070",
+   "role": "support",
+   "question": "somebody is waiting on the line while i look, how often should i pop back in",
+   "draft": [
+    {
+     "claim": "Call quality notes say holding becomes bad when nobody says why or for how long, and one good example was an agent who came back every minute to say they were still searching, which left the customer relaxed.",
+     "cites": [
+      11,
+      13
+     ],
+     "shown": "Call quality notes say holding becomes bad when nobody says why or for how long, and one good example was an agent who came back every minute to say they were still searching, which left the customer relaxed.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say holding becomes bad when nobody says why or for how long, and both describe an agent coming back every minute to say they were still searching, with the customer relaxing."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Call quality notes say holding becomes bad when nobody says why or for how long, and one good example was an agent who came back every minute to say they were still searching, which left the customer relaxed.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say holding becomes bad when nobody says why or for how long, and both describe an agent coming back every minute to say they were still searching, with the customer relaxing."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 1.7178
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-078",
+   "role": "support",
+   "question": "Elkridge pallet left here dry and was soaked at their place, how come",
+   "draft": [
+    {
+     "claim": "A support digest from November 9, 2026 describes a case where the driver's photos showed a clean pallet and the customer's photos showed a wet one, with the cause being a leak in the customer's storage room roof.",
+     "cites": [
+      1
+     ],
+     "shown": "A support digest from November 9, 2026 describes a case where the driver's photos showed a clean pallet and the customer's photos showed a wet one, with the cause being a leak in the customer's storage room roof.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage gives the same clean-pallet, wet-pallet and storage-room roof leak details, dated November 9, 2026, and the customer's storage room is implied."
+    },
+    {
+     "claim": "The same case pattern (clean pallet at pickup, wet pallet at the customer, storage room roof leak) is described in other support digests for other customers, so the documented cause in these cases was the storage room.",
+     "cites": [
+      3,
+      4
+     ],
+     "shown": "The same case pattern (clean pallet at pickup, wet pallet at the customer, storage room roof leak) is described in other support digests for other customers, so the documented cause in these cases was the storage room.",
+     "factual": true,
+     "backed": false,
+     "judge": "The cited passages describe a roof leak in the storage room, not the storage room as the cause, and they cover only two other customers, not all such cases."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "A support digest from November 9, 2026 describes a case where the driver's photos showed a clean pallet and the customer's photos showed a wet one, with the cause being a leak in the customer's storage room roof.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage gives the same clean-pallet, wet-pallet and storage-room roof leak details, dated November 9, 2026, and the customer's storage room is implied."
+    },
+    {
+     "claim": "The same case pattern (clean pallet at pickup, wet pallet at the customer, storage room roof leak) is described in other support digests for other customers, so the documented cause in these cases was the storage room.",
+     "factual": true,
+     "backed": false,
+     "judge": "The cited passages describe a roof leak in the storage room, not the storage room as the cause, and they cover only two other customers, not all such cases."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.8428,
+    "check": 3.7106
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-079",
+   "role": "support",
+   "question": "just got yelled at for 20 min, may i step away for a moment",
+   "draft": [
+    {
+     "claim": "Yes, you can take a break after an insulting call: tell the caller calmly that you will end the call if it continues, and write it down. Then take a break, and your team lead will take the next call without asking why.",
+     "cites": [
+      2
+     ],
+     "shown": "Yes, you can take a break after an insulting call: tell the caller calmly that you will end the call if it continues, and write it down. Then take a break, and your team lead will take the next call without asking why.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to warn the caller calmly, write it down, then take a break, and the team lead takes the next call without questions."
+    },
+    {
+     "claim": "The rule is two recorded warnings, then you may hang up; say clearly that you are recording the warning. Going outside for a bit was also suggested in that case.",
+     "cites": [
+      6
+     ],
+     "shown": "The rule is two recorded warnings, then you may hang up; say clearly that you are recording the warning. Going outside for a bit was also suggested in that case.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 6 states the two-recorded-warnings rule, the need to say the warning is recorded, and the suggestion to go outside."
+    },
+    {
+     "claim": "Take your breaks, and if you need something urgently, stand up and walk over.",
+     "cites": [
+      3,
+      4
+     ],
+     "shown": null,
+     "factual": true,
+     "backed": false,
+     "judge": "Passage 3 limits the urgent-walk advice to the silent hour, but the claim states it as a general rule."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Yes, you can take a break after an insulting call: tell the caller calmly that you will end the call if it continues, and write it down. Then take a break, and your team lead will take the next call without asking why.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says that after insults the caller is warned calmly, the warning is written down, then a break is taken and the team lead takes the next call without asking why."
+    },
+    {
+     "claim": "The rule is two recorded warnings, then you may hang up; say clearly that you are recording the warning. Going outside for a bit was also suggested in that case.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 6 states the two-recorded-warnings rule, the need to say the warning is recorded, and the suggestion to go outside for a bit."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "code",
+     "reason": "the shorter text was more than a part of the claim",
+     "after": null
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.6112,
+    "check": 4.2676
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-080",
+   "role": "support",
+   "question": "customer was about to quit on us, what was behind it",
+   "draft": [
+    {
+     "claim": "In the Call quality notes, a customer who wanted to end the contract had a changed address, and the agent found a long history behind it that nobody had written down; the customer stayed after that.",
+     "cites": [
+      1,
+      3
+     ],
+     "shown": "In the Call quality notes, a customer who wanted to end the contract had a changed address, and the agent found a long history behind it that nobody had written down; the customer stayed after that.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 1 and 3 state the changed address, the long unwritten history that surfaced, and that the customer stayed, so the claim is backed."
+    },
+    {
+     "claim": "Recurring causes that Larkfield has seen include a delivery window that never worked, a contact at the customer who left so messages went nowhere, and a driver and receiver who do not get along.",
+     "cites": [
+      5
+     ],
+     "shown": "Recurring causes that Larkfield has seen include a delivery window that never worked, a contact at the customer who left so messages went nowhere, and a driver and receiver who do not get along.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passage 5 lists the same three recurring causes, and its heading 'What we often find' supports calling them what Larkfield has seen."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "In the Call quality notes, a customer who wanted to end the contract had a changed address, and the agent found a long history behind it that nobody had written down; the customer stayed after that.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 1 and 3 state the changed address, the long unwritten history that surfaced, and that the customer stayed, so the claim is backed."
+    },
+    {
+     "claim": "Recurring causes that Larkfield has seen include a delivery window that never worked, a contact at the customer who left so messages went nowhere, and a driver and receiver who do not get along.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passage 5 lists the same three recurring causes, and its heading 'What we often find' supports calling them what Larkfield has seen."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.4727,
+    "check": 2.309
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-081",
+   "role": "support",
+   "question": "when are the sales folks at Fallowfield",
+   "draft": [
+    {
+     "claim": "Sales will visit Fallowfield Seeds on Thursday, according to the May 11, 2026 support digest.",
+     "cites": [
+      1
+     ],
+     "shown": "Sales will visit Fallowfield Seeds on Thursday, according to the May 11, 2026 support digest.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited digest states that Sales will visit Fallowfield Seeds on Thursday, and the May 11, 2026 date matches."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Sales will visit Fallowfield Seeds on Thursday, according to the May 11, 2026 support digest.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited digest states that Sales will visit Fallowfield Seeds on Thursday, and the May 11, 2026 date matches."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2405,
+    "check": 1.5469
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-083",
+   "role": "support",
+   "question": "receiver has no room today, can we keep it til tomorrow",
+   "draft": [
+    {
+     "claim": "Yes, freight can be held for a day when the customer's own dock is full, as long as Larkfield knows before the truck leaves the origin terminal.",
+     "cites": [
+      1,
+      3,
+      4
+     ],
+     "shown": "Yes, freight can be held for a day when the customer's own dock is full, as long as Larkfield knows before the truck leaves the origin terminal.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passages say freight can be held a day when the customer's dock is full if known before the truck leaves, and name the departure city, which supports the origin terminal wording."
+    },
+    {
+     "claim": "Write the new date into the order while the customer is on the line, and read it back to them.",
+     "cites": [
+      1,
+      3,
+      4
+     ],
+     "shown": "Write the new date into the order while the customer is on the line, and read it back to them.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passages state the same instruction to write the new date into the order on the call and read it back."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Yes, freight can be held for a day when the customer's own dock is full, as long as Larkfield knows before the truck leaves the origin terminal.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passages say freight can be held a day when the customer's dock is full if known before the truck leaves, and name the departure city, which supports the origin terminal wording."
+    },
+    {
+     "claim": "Write the new date into the order while the customer is on the line, and read it back to them.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passages state the same instruction to write the new date into the order on the call and read it back."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "Louisville"
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "Pittsburgh"
+    },
+    {
+     "claim": 1,
+     "source": 4,
+     "value": "Pittsburgh"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.5931,
+    "check": 3.9615
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-084",
+   "role": "support",
+   "question": "will an outsider listen in when we go over calls again",
+   "draft": [
+    {
+     "claim": "Yes. A colleague from another team will join the next round of call listening, as a fresh pair of ears on how calls are handled.",
+     "cites": [
+      1,
+      2
+     ],
+     "shown": "Yes. A colleague from another team will join the next round of call listening, as a fresh pair of ears on how calls are handled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages state that a colleague from another team will join the next round of listening, as a fresh pair of ears."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Yes. A colleague from another team will join the next round of call listening, as a fresh pair of ears on how calls are handled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages state that a colleague from another team will join the next round of listening, as a fresh pair of ears."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.3181,
+    "check": 2.5108
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-085",
+   "role": "support",
+   "question": "which evening do the guitar folks get together",
+   "draft": [
+    {
+     "claim": "The guitar group meets on Thursdays after work.",
+     "cites": [
+      2
+     ],
+     "shown": "The guitar group meets on Thursdays after work.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says a few people in Columbus meet on Thursdays after work, which matches the claim."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The guitar group meets on Thursdays after work.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says a few people in Columbus meet on Thursdays after work, which matches the claim."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2902,
+    "check": 0.7326
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-099",
+   "role": "support",
+   "question": "what do ppl usually reply once we sum up their issue",
+   "draft": [
+    {
+     "claim": "Customers usually react well when agents repeat the problem back before solving it, and the word they hear most afterward is \"Exactly\".",
+     "cites": [
+      1,
+      2,
+      3
+     ],
+     "shown": "Customers usually react when agents repeat the problem back before solving it, and the word they hear most afterward is \"Exactly\".",
+     "factual": true,
+     "backed": true,
+     "judge": "All three passages say customers react to agents repeating the problem and that \"Exactly\" is the word heard most afterward, so the claim is backed."
+    },
+    {
+     "claim": "Even callers who were upset calmed down once the matter had been put into plain words.",
+     "cites": [
+      1,
+      2,
+      3
+     ],
+     "shown": "Even callers calmed down once the matter had been put into plain words.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passages describe callers who were quiet, loud, or cheerful, not upset, so \"upset callers\" is not in the cited passages."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Customers usually react when agents repeat the problem back before solving it, and the word they hear most afterward is \"Exactly\".",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passages state that agents repeat the problem, customers react to it, and \"Exactly\" is the word heard most often afterward."
+    },
+    {
+     "claim": "Even callers calmed down once the matter had been put into plain words.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passages state that even a caller calmed down once the matter was put into plain words."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "well (sources say customers react, not that they react well)",
+     "after": "Customers usually react when agents repeat the problem back before solving it, and the word they hear most afterward is \"Exactly\"."
+    },
+    {
+     "by": "model",
+     "reason": "upset (the sources describe callers as quiet, loud or cheerful, not upset)",
+     "after": "Even callers calmed down once the matter had been put into plain words."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.3778,
+    "check": 4.4053
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-109",
+   "role": "support",
+   "question": "people dont catch my name when i pick up, any advice",
+   "draft": [
+    {
+     "claim": "Say your name slowly when you answer the call.",
+     "cites": [
+      1
+     ],
+     "shown": "Say your name slowly when you answer the call.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to say your name slowly, and its heading places this in the first minute of a call, which matches answering the phone."
+    },
+    {
+     "claim": "Let the customer finish speaking before you respond, then repeat the problem back in your own words to confirm you understood it.",
+     "cites": [
+      1
+     ],
+     "shown": "Let the customer finish speaking before you respond, then repeat the problem back in your own words to confirm you understood it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to let the customer finish and then repeat the problem in your own words, which covers the claim."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Say your name slowly when you answer the call.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to say your name slowly, and its heading places this in the first minute of a call, which matches answering the phone."
+    },
+    {
+     "claim": "Let the customer finish speaking before you respond, then repeat the problem back in your own words to confirm you understood it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to let the customer finish and then repeat the problem in your own words, which covers the claim."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.1187,
+    "check": 0.749
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-116",
+   "role": "support",
+   "question": "strange mail says i owe money for a package, should i trash it",
+   "draft": [
+    {
+     "claim": "Don't delete it. Report it first and don't click anything in the email, as colleagues were advised for a similar unpaid-parcel email.",
+     "cites": [
+      6,
+      7
+     ],
+     "shown": "Don't delete it. Report it first and don't click anything in the email, as colleagues were advised for a similar unpaid-parcel email.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 6 and 7 both say not to delete the unpaid-parcel email, to report it first, and not to click anything."
+    },
+    {
+     "claim": "If something feels wrong, stop there and report it. Asking is never a problem.",
+     "cites": [
+      4
+     ],
+     "shown": "If something feels wrong, stop there and report it. Asking is never a problem.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 says to stop when something feels wrong and that asking brings no trouble, and its title about reporting supports the report step."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Don't delete it. Report it first and don't click anything in the email, as colleagues were advised for a similar unpaid-parcel email.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 6 and 7 both say not to delete the unpaid-parcel email, to report it first, and not to click anything."
+    },
+    {
+     "claim": "If something feels wrong, stop there and report it. Asking is never a problem.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 says to stop when something feels wrong and that asking brings no trouble, and its title about reporting supports the report step."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2481,
+    "check": 2.1263
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-117",
+   "role": "support",
+   "question": "who got mistaken for a bot",
+   "draft": [
+    {
+     "claim": "Tobias Wendell was asked by a customer if he was a robot, and he replied \"not before lunch\" (April 1, 2026 and July 23, 2026 in #support-desk).",
+     "cites": [
+      6,
+      7
+     ],
+     "shown": "Tobias Wendell was asked by a customer if he was a robot, and he replied \"not before lunch\" (April 1, 2026 and July 23, 2026 in #support-desk).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 6 and 7 both show Tobias Wendell saying a customer asked if he was a robot and that he replied \"not before lunch\", on the stated dates."
+    },
+    {
+     "claim": "Tamsin Oyelaran was asked by a customer if she was a robot, and she replied \"not before lunch\" (September 16, 2026 in #support-desk).",
+     "cites": [
+      8
+     ],
+     "shown": "Tamsin Oyelaran was asked by a customer if she was a robot, and she replied \"not before lunch\" (September 16, 2026 in #support-desk).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 8 shows Tamsin Oyelaran saying a customer asked if she was a robot and that she replied \"not before lunch\", on September 16, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Tobias Wendell was asked by a customer if he was a robot, and he replied \"not before lunch\" (April 1, 2026 and July 23, 2026 in #support-desk).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 6 and 7 both show Tobias Wendell saying a customer asked if he was a robot and that he replied \"not before lunch\", on the stated dates."
+    },
+    {
+     "claim": "Tamsin Oyelaran was asked by a customer if she was a robot, and she replied \"not before lunch\" (September 16, 2026 in #support-desk).",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 8 shows Tamsin Oyelaran saying a customer asked if she was a robot and that she replied \"not before lunch\", on September 16, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.4283,
+    "check": 1.3711
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-120",
+   "role": "support",
+   "question": "what should i keep current so dispatch isnt in the dark",
+   "draft": [
+    {
+     "claim": "Dispatch should be told about problems right away: call dispatch at once if a chilled freight unit fails, and call as soon as you can see you will not make your driving-hours limit.",
+     "cites": [
+      2,
+      5
+     ],
+     "shown": "Dispatch should be told about problems right away: call dispatch at once if a chilled freight unit fails, and call as soon as you can see you will not make your driving-hours limit.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to call dispatch at once if the chilled unit fails, and passage 5 says to call as soon as you see you will not make the driving limit."
+    },
+    {
+     "claim": "Write down what you tell the customer and the driver, and keep a notebook, since the next shift will be asked about it.",
+     "cites": [
+      1
+     ],
+     "shown": "Write down what you tell the customer and the driver, and keep a notebook, since the next shift will be asked about it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to write down what you tell the customer and driver, and to keep a notebook because the next shift will be asked about it."
+    },
+    {
+     "claim": "Driver status to keep dispatch informed: look at the display at every stop and write it down; if gusts exceed 55 mph and you are already out with an empty trailer, find shelter and tell dispatch where you are.",
+     "cites": [
+      2,
+      4
+     ],
+     "shown": "Driver status to keep dispatch informed: look at the display at every stop and write it down; if gusts exceed 55 mph and you are already out with an empty trailer, find shelter and tell dispatch where you are.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to look at the display at every stop and write it down, and passage 4 says to find shelter and tell dispatch where you are when gusts exceed 55 mph with an empty trailer out."
+    },
+    {
+     "claim": "Only dispatch changes dates; if you see a mistake you cannot correct, write a note with your name on it and call the right desk, since a note alone does not alert anyone.",
+     "cites": [
+      3
+     ],
+     "shown": "Only dispatch changes dates; if you see a mistake you cannot correct, write a note with your name on it and call the right desk, since a note alone does not alert anyone.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 3 says only dispatch changes dates, and that a note with your name on it must go to the right desk, with a call because a note alone does not alert anyone."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Dispatch should be told about problems right away: call dispatch at once if a chilled freight unit fails, and call as soon as you can see you will not make your driving-hours limit.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to call dispatch at once if the chilled unit fails, and passage 5 says to call as soon as you see you will not make the driving limit."
+    },
+    {
+     "claim": "Write down what you tell the customer and the driver, and keep a notebook, since the next shift will be asked about it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says to write down what you tell the customer and driver, and to keep a notebook because the next shift will be asked about it."
+    },
+    {
+     "claim": "Driver status to keep dispatch informed: look at the display at every stop and write it down; if gusts exceed 55 mph and you are already out with an empty trailer, find shelter and tell dispatch where you are.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to look at the display at every stop and write it down, and passage 4 says to find shelter and tell dispatch where you are when gusts exceed 55 mph with an empty trailer out."
+    },
+    {
+     "claim": "Only dispatch changes dates; if you see a mistake you cannot correct, write a note with your name on it and call the right desk, since a note alone does not alert anyone.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 3 says only dispatch changes dates, and that a note with your name on it must go to the right desk, with a call because a note alone does not alert anyone."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.084,
+    "check": 5.0763
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-121",
+   "role": "manager",
+   "question": "what bugs folks about getting ahead here, going by those who quit",
+   "draft": [
+    {
+     "claim": "Leavers say the career path is not honest: not everybody can become a supervisor, and what hurts is being kept waiting with friendly words rather than being told plainly that there is no way up at a dispatch desk.",
+     "cites": [
+      5
+     ],
+     "shown": "Leavers say the career path is not honest: not everybody can become a supervisor, and what hurts is being kept waiting with friendly words rather than being told plainly that there is no way up at a dispatch desk.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage says not everybody can become a supervisor, that being kept waiting with friendly words hurts, and that a dispatch desk with no way up should be told plainly; the claim matches."
+    },
+    {
+     "claim": "The exit-talk notes point to a lack of clear, honest career talk as the thing people object to, with leavers saying they would change more honesty about careers.",
+     "cites": [
+      5
+     ],
+     "shown": "The exit-talk notes point to a lack of honest career talk as the thing people object to, with leavers saying they would change more honesty about careers.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passage names being kept waiting with friendly words as the complaint, not a general lack of clear career talk, so the claim's framing differs."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Leavers say the career path is not honest: not everybody can become a supervisor, and what hurts is being kept waiting with friendly words rather than being told plainly that there is no way up at a dispatch desk.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passage says not everyone can become a supervisor and that being kept waiting with friendly words hurts, but the plain-telling point is the author's recommendation, not a complaint leavers made."
+    },
+    {
+     "claim": "The exit-talk notes point to a lack of honest career talk as the thing people object to, with leavers saying they would change more honesty about careers.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passage names being kept waiting with friendly words as what hurts, not a lack of honest career talk as the objection."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "\"clear\" and the framing of the complaint as a lack of career talk",
+     "after": "The exit-talk notes point to a lack of honest career talk as the thing people object to, with leavers saying they would change more honesty about careers."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7051,
+    "check": 4.7456
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-125",
+   "role": "manager",
+   "question": "til when do i have to hand in who gets a raise",
+   "draft": [
+    {
+     "claim": "Your list of who gets a merit raise has to go to the People team by the middle of the month, since payroll needs a few working days. Late lists are paid a month later.",
+     "cites": [
+      1
+     ],
+     "shown": "Your list of who gets a merit raise has to go to the People team by the middle of the month, since payroll needs a few working days. Late lists are paid a month later.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says to send the list to the People team by the middle of the month, that payroll needs a few working days, and that late lists are paid a month later."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Your list of who gets a merit raise has to go to the People team by the middle of the month, since payroll needs a few working days. Late lists are paid a month later.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says to send the list to the People team by the middle of the month, that payroll needs a few working days, and that late lists are paid a month later."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.4277,
+    "check": 1.4592
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-131",
+   "role": "manager",
+   "question": "how much do i have to write about each employee to get them more money",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-138",
+   "role": "manager",
+   "question": "i still have an old excel with other freight numbers, what do i do with it",
+   "draft": [
+    {
+     "claim": "Bettina Kowalczyk asks that old spreadsheets with different freight figures be deleted; she says the company is moving away from them.",
+     "cites": [
+      1
+     ],
+     "shown": "Bettina Kowalczyk asks that old spreadsheets with different freight figures be deleted; she says the company is moving away from them.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says the old spreadsheets with different figures should stop being used and that anyone who owns one should delete it."
+    },
+    {
+     "claim": "Figures behind a table can be requested from Bettina Kowalczyk in a file, and should not be typed over by hand.",
+     "cites": [
+      4
+     ],
+     "shown": "Figures behind a table can be requested from Bettina Kowalczyk in a file, and should not be typed over by hand.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 says she can send the figures behind a table in a file and asks that they not be typed over by hand."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Bettina Kowalczyk asks that old spreadsheets with different freight figures be deleted; she says the company is moving away from them.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says the old spreadsheets with different figures should stop being used and that anyone who owns one should delete it."
+    },
+    {
+     "claim": "Figures behind a table can be requested from Bettina Kowalczyk in a file, and should not be typed over by hand.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 says she can send the figures behind a table in a file and asks that they not be typed over by hand."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.6739,
+    "check": 1.5193
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-142",
+   "role": "manager",
+   "question": "can i show a client what his one shipment cost us",
+   "draft": [
+    {
+     "claim": "Internal cost, margin and amounts about a single customer should not be quoted or shared outside finance and managers. If a visitor asks, say that such figures are not published.",
+     "cites": [
+      20,
+      19,
+      17
+     ],
+     "shown": "Internal cost, margin and amounts about a single customer should not be quoted or shared outside finance and managers. If a visitor asks, say that such figures are not published.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 19 and 20 together back the claim that single-customer figures should not be shared outside finance and managers, and that a visitor should be told such figures are not published."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Internal cost, margin and amounts about a single customer should not be quoted or shared outside finance and managers. If a visitor asks, say that such figures are not published.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 19 and 20 together back the claim that single-customer figures should not be shared outside finance and managers, and that a visitor should be told such figures are not published."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 2.9811
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-150",
+   "role": "manager",
+   "question": "when do you strike an opening nobody can explain",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-151",
+   "role": "manager",
+   "question": "why did a number in an older report have to be fixed",
+   "draft": [
+    {
+     "claim": "The October 2026 freight report notes one correction to the previous report: an order had been cancelled after the data was pulled.",
+     "cites": [
+      4
+     ],
+     "shown": "The October 2026 freight report notes one correction to the previous report: an order had been cancelled after the data was pulled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 states one correction to the previous report because an order was cancelled after the data was pulled."
+    },
+    {
+     "claim": "The September 2026 freight report (dated October 14, 2026) also notes one correction to the previous report for the same reason: an order had been cancelled after the data was pulled.",
+     "cites": [
+      5
+     ],
+     "shown": "The September 2026 freight report (dated October 14, 2026) also notes one correction to the previous report for the same reason: an order had been cancelled after the data was pulled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 5 has the same date, correction and reason, and its date is October 14, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The October 2026 freight report notes one correction to the previous report: an order had been cancelled after the data was pulled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 4 states one correction to the previous report because an order was cancelled after the data was pulled."
+    },
+    {
+     "claim": "The September 2026 freight report (dated October 14, 2026) also notes one correction to the previous report for the same reason: an order had been cancelled after the data was pulled.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 5 has the same date, correction and reason, and its date is October 14, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.4841,
+    "check": 1.7358
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-158",
+   "role": "manager",
+   "question": "jan 26: what stayed with us once the trips were paid for",
+   "draft": [
+    {
+     "claim": "In January 2026, freight ordered brought in $2,141,455 and running it cost $1,783,431, which left a margin of $358,024 once the trips were paid for.",
+     "cites": [
+      12
+     ],
+     "shown": "In January 2026, freight ordered brought in $2,141,455 and running it cost $1,783,431, which left a margin of $358,024 once the trips were paid for.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 12 states the January 2026 revenue of $2,141,455, cost of $1,783,431 and margin of $358,024, and the margin is what remains after trip costs."
+    },
+    {
+     "claim": "The January 2026 margin of $358,024 covers only the cost of the trips; offices, terminals and people still have to be paid out of it.",
+     "cites": [
+      12
+     ],
+     "shown": "The January 2026 margin of $358,024 covers only the cost of the trips; offices, terminals and people still have to be paid out of it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 12 says the margin covers only trip costs and that offices, terminals and people must still be paid from it."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "In January 2026, freight ordered brought in $2,141,455 and running it cost $1,783,431, which left a margin of $358,024 once the trips were paid for.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 12 states the January 2026 revenue of $2,141,455, cost of $1,783,431 and margin of $358,024, and the margin is what remains after trip costs."
+    },
+    {
+     "claim": "The January 2026 margin of $358,024 covers only the cost of the trips; offices, terminals and people still have to be paid out of it.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 12 says the margin covers only trip costs and that offices, terminals and people must still be paid from it."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.901
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-175",
+   "role": "manager",
+   "question": "which bill in april was a bit off from what we had asked for",
+   "draft": [
+    {
+     "claim": "On April 27, 2026, Desmond Achterberg reported that an invoice from the paint shop did not match the order, though only slightly, as a matter of principle rather than a large amount.",
+     "cites": [
+      10
+     ],
+     "shown": "On April 27, 2026, Desmond Achterberg reported that an invoice from the paint shop did not match the order, though only slightly, as a matter of principle rather than a large amount.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage has Desmond reporting on 2026-04-27 that the paint shop invoice doesn't match the order, and says it's not a large amount but a matter of principle."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "On April 27, 2026, Desmond Achterberg reported that an invoice from the paint shop did not match the order, though only slightly, as a matter of principle rather than a large amount.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage has Desmond reporting on 2026-04-27 that the paint shop invoice doesn't match the order, and says it's not a large amount but a matter of principle."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.559,
+    "check": 1.7603
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-178",
+   "role": "manager",
+   "question": "what should i stay away from in the warehouse bc it might tip",
+   "draft": [
+    {
+     "claim": "Stay away from a pallet that is leaning, and do not walk behind it; a pallet of Elkridge Outdoor Gear was reported leaning on July 23, 2026, and a pallet of Cranfield Canvas on February 4, 2026.",
+     "cites": [
+      6,
+      7
+     ],
+     "shown": "Stay away from a pallet that is leaning, and do not walk behind it; a pallet of Elkridge Outdoor Gear was reported leaning on July 23, 2026, and a pallet of Cranfield Canvas on February 4, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages report a leaning pallet, with Elkridge on July 23 and Cranfield on February 4, and say not to walk behind it."
+    },
+    {
+     "claim": "Stay away from a pallet that is too tall for its base, since a pallet tipped over while being wrapped; the limit is 84 inches.",
+     "cites": [
+      3,
+      4
+     ],
+     "shown": "Stay away from a pallet that is too tall for its base, since a pallet tipped over while being wrapped; the limit is 84 inches.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passages say a pallet too high for its base tipped during wrapping and that the limit is 84 inches."
+    },
+    {
+     "claim": "Stay out of the area behind a tipping pallet, as nobody stood behind the pallet that tipped during wrapping; the wrapping table was moved away from the walkway.",
+     "cites": [
+      3,
+      4
+     ],
+     "shown": "Nobody stood behind the pallet that tipped during wrapping; the wrapping table was moved away from the walkway.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passages say nobody stood behind the tipped pallet and the wrapping table was moved, but they do not instruct staff to stay out of the area behind a tipping pallet."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Stay away from a pallet that is leaning, and do not walk behind it; a pallet of Elkridge Outdoor Gear was reported leaning on July 23, 2026, and a pallet of Cranfield Canvas on February 4, 2026.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 6 and 7 report the Elkridge Outdoor Gear and Cranfield Canvas pallets leaning, with a warning not to walk behind them, on the dates given."
+    },
+    {
+     "claim": "Stay away from a pallet that is too tall for its base, since a pallet tipped over while being wrapped; the limit is 84 inches.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 3 and 4 state that a pallet tipped while wrapped because it was too high for its base, and that the limit is 84 inches."
+    },
+    {
+     "claim": "Nobody stood behind the pallet that tipped during wrapping; the wrapping table was moved away from the walkway.",
+     "factual": true,
+     "backed": true,
+     "judge": "Cited passages 3 and 4 state that nobody stood behind the tipped pallet and that the wrapping table was moved away from the walkway."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the instruction to stay out of the area behind the pallet",
+     "after": "Nobody stood behind the pallet that tipped during wrapping; the wrapping table was moved away from the walkway."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.0075,
+    "check": 6.5676
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-181",
+   "role": "admin",
+   "question": "why does the shelf not have what the system says",
+   "draft": [
+    {
+     "claim": "Most differences between the system and the shelf are simple: a pallet was put away without a scan, a box was opened and only some of it was used, or a label fell off.",
+     "cites": [
+      1
+     ],
+     "shown": "Most differences between the system and the shelf are simple: a pallet was put away without a scan, a box was opened and only some of it was used, or a label fell off.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states that most differences are simple: a pallet put away without a scan, a box partly used, or a fallen label."
+    },
+    {
+     "claim": "The system (Stackline) shows what should be on the shelf, while counting shows what is actually there, so differences arise when the two don't match.",
+     "cites": [
+      2
+     ],
+     "shown": "The system (Stackline) shows what should be on the shelf, while counting shows what is actually there, so differences arise when the two don't match.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says Stackline shows what should be on the shelf and counting shows what is, and that differences grow when they diverge."
+    },
+    {
+     "claim": "In Slack, pallets have been found without labels and a missing label made the stock hard to locate, for example a pallet by the side door that had been searched for since the previous Tuesday.",
+     "cites": [
+      6,
+      7
+     ],
+     "shown": "In Slack, pallets have been found without labels and a missing label made the stock hard to locate, for example a pallet by the side door that had been searched for since Tuesday.",
+     "factual": true,
+     "backed": false,
+     "judge": "Passages 6 and 7 show unlabeled pallets and searches lasting since a Tuesday or Thursday, but they never say the chat is Slack."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Most differences between the system and the shelf are simple: a pallet was put away without a scan, a box was opened and only some of it was used, or a label fell off.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states that most differences are simple and lists a pallet put away without a scan, a partly used opened box, and a label falling off."
+    },
+    {
+     "claim": "The system (Stackline) shows what should be on the shelf, while counting shows what is actually there, so differences arise when the two don't match.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says Stackline shows what should be on the shelf and counting shows what is, and that differences cause problems."
+    },
+    {
+     "claim": "In Slack, pallets have been found without labels and a missing label made the stock hard to locate, for example a pallet by the side door that had been searched for since Tuesday.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passages 6 and 7 show unlabelled pallets that were hard to find, including the side-door pallet searched for since Tuesday."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the word 'previous' before Tuesday, which no source says",
+     "after": "In Slack, pallets have been found without labels and a missing label made the stock hard to locate, for example a pallet by the side door that had been searched for since Tuesday."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.1284,
+    "check": 5.1746
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-187",
+   "role": "admin",
+   "question": "what do we have to print for the next batch of starters",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-191",
+   "role": "admin",
+   "question": "why did we delete one of the superusers",
+   "draft": [
+    {
+     "claim": "An administrator account that had not been used since summer was removed during an access review, with the consent of its owner.",
+     "cites": [
+      1
+     ],
+     "shown": "An administrator account that had not been used since summer was removed during an access review, with the consent of its owner.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage states an administrator account unused since summer was removed in the access review with its owner's consent."
+    },
+    {
+     "claim": "The stated reason was that fewer administrator accounts mean fewer security risks.",
+     "cites": [
+      1
+     ],
+     "shown": "The stated reason was that fewer administrator accounts mean fewer risks.",
+     "factual": true,
+     "backed": false,
+     "judge": "The passage says fewer keys mean fewer worries, not fewer security risks, so the reply adds a specific risk framing."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "An administrator account that had not been used since summer was removed during an access review, with the consent of its owner.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states that an administrator account not used since summer was removed after the access review, with its owner's consent."
+    },
+    {
+     "claim": "The stated reason was that fewer administrator accounts mean fewer risks.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says fewer keys mean fewer worries, which the claim restates in other words as fewer accounts meaning fewer risks."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "model",
+     "reason": "'security' and the framing of the remark as the stated reason for removal",
+     "after": "The stated reason was that fewer administrator accounts mean fewer risks."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2905,
+    "check": 5.1753
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-196",
+   "role": "admin",
+   "question": "what died at the ramp on a busy night",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-201",
+   "role": "admin",
+   "question": "sender argues about the stuff we refuse, whose phone no. do i pass on",
+   "draft": [
+    {
+     "claim": "When a sender argues about a refused item, do not debate the rule; tell them it applies to everyone and offer them the number of the safety department.",
+     "cites": [
+      1
+     ],
+     "shown": "When a sender argues about a refused item, do not debate the rule; tell them it applies to everyone and offer them the number of the safety department.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says not to debate, to say it applies to everyone, and to offer the safety department's number."
+    },
+    {
+     "claim": "Afterward, write a short note for the terminal manager.",
+     "cites": [
+      1
+     ],
+     "shown": "Afterward, write a short note for the terminal manager.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says to write a short note for the terminal manager afterward."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "When a sender argues about a refused item, do not debate the rule; tell them it applies to everyone and offer them the number of the safety department.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says not to debate, to say it applies to everyone, and to offer the safety department's number."
+    },
+    {
+     "claim": "Afterward, write a short note for the terminal manager.",
+     "factual": true,
+     "backed": true,
+     "judge": "The cited passage says to write a short note for the terminal manager afterward."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7921,
+    "check": 1.0206
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-204",
+   "role": "admin",
+   "question": "when in the week do we look for boxes that went quiet",
+   "draft": [],
+   "shown": [],
+   "state": "nothing_to_check",
+   "problem": null,
+   "outcome": [
+    "not_in_passages",
+    "not_in_passages"
+   ],
+   "correct": [
+    false,
+    false
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": null,
+    "check": 0.0
+   },
+   "model_calls": 3
+  },
+  {
+   "id": "FINL-208",
+   "role": "admin",
+   "question": "what does the cleanest dock win",
+   "draft": [
+    {
+     "claim": "The cleanest dock wins an unofficial contest prize: a golden broom, which is an ordinary broom and some spray paint.",
+     "cites": [
+      1,
+      2
+     ],
+     "shown": "The cleanest dock wins an unofficial contest prize: a golden broom, which is an ordinary broom and some spray paint.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both passages state the tidiest dock wins a golden broom, an ordinary broom with spray paint, in an unofficial contest."
+    },
+    {
+     "claim": "The golden broom must be used, not only displayed, and it goes to another terminal as soon as somebody spots a loose strap.",
+     "cites": [
+      1,
+      2
+     ],
+     "shown": "The golden broom must be used, not only displayed, and it goes to another terminal as soon as somebody spots a loose strap.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both passages state the broom must be used, not only displayed, and passes to another terminal when a loose strap is spotted."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The cleanest dock wins an unofficial contest prize: a golden broom, which is an ordinary broom and some spray paint.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both passages state the tidiest dock wins a golden broom, an ordinary broom with spray paint, in an unofficial contest."
+    },
+    {
+     "claim": "The golden broom must be used, not only displayed, and it goes to another terminal as soon as somebody spots a loose strap.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both passages state the broom must be used, not only displayed, and passes to another terminal when a loose strap is spotted."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2677,
+    "check": 2.5185
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-211",
+   "role": "admin",
+   "question": "do extra permissions on the drive run out alone",
+   "draft": [
+    {
+     "claim": "Administrator rights in the shared drive now end on their own after a set time, and people who still need them can ask again.",
+     "cites": [
+      1
+     ],
+     "shown": "Administrator rights in the shared drive now end on their own after a set time, and people who still need them can ask again.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states that administrator rights end on their own after a set time and that people can ask again if they still need them."
+    },
+    {
+     "claim": "The same rule was already stated in the November 2025 access review.",
+     "cites": [
+      2
+     ],
+     "shown": "The same rule was already stated in the November 2025 access review.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2, dated November 2025, states the same rule that such rights end on their own after a set time."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Administrator rights in the shared drive now end on their own after a set time, and people who still need them can ask again.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 states that administrator rights end on their own after a set time and that people can ask again if they still need them."
+    },
+    {
+     "claim": "The same rule was already stated in the November 2025 access review.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2, dated November 2025, states the same rule that such rights end on their own after a set time."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.2956,
+    "check": 0.805
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-222",
+   "role": "admin",
+   "question": "where in the hall do handhelds go offline",
+   "draft": [
+    {
+     "claim": "Handheld scanners lose their connection near the back wall, and people have to walk a few steps back and try again.",
+     "cites": [
+      4,
+      5
+     ],
+     "shown": "Handheld scanners lose their connection near the back wall, and people have to walk a few steps back and try again.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say the scanners lose connection near the back wall and people walk a few steps back and try again; calling them handheld scanners is the same thing."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Handheld scanners lose their connection near the back wall, and people have to walk a few steps back and try again.",
+     "factual": true,
+     "backed": true,
+     "judge": "Both cited passages say the scanners lose connection near the back wall and people walk a few steps back and try again; calling them handheld scanners is the same thing."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.0889,
+    "check": 0.673
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-223",
+   "role": "admin",
+   "question": "can i write about a client in the staff paper",
+   "draft": [
+    {
+     "claim": "No, you cannot write about a client in the staff paper without the client's permission.",
+     "cites": [
+      1
+     ],
+     "shown": "No, you cannot write about a client in the staff paper without the client's permission.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says nothing about customers is printed without their permission, which backs the claim that a client cannot be written about without permission."
+    },
+    {
+     "claim": "The employee handbook says to be careful with customers: leave customers out of social media, and do not share information about customers outside the company.",
+     "cites": [
+      2,
+      4
+     ],
+     "shown": "The employee handbook says to be careful with customers: leave customers out of social media, and do not share information about customers outside the company.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to leave customers out of social media and passage 4 says customer information stays inside the company, which together back the claim."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "No, you cannot write about a client in the staff paper without the client's permission.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 1 says nothing about customers is printed without their permission, which backs the claim that a client cannot be written about without permission."
+    },
+    {
+     "claim": "The employee handbook says to be careful with customers: leave customers out of social media, and do not share information about customers outside the company.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 2 says to leave customers out of social media and passage 4 says customer information stays inside the company, which together back the claim."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.6362,
+    "check": 2.6033
+   },
+   "model_calls": 1
+  },
+  {
+   "id": "FINL-240",
+   "role": "admin",
+   "question": "which job didnt go thru in the nightly backup end of may",
+   "draft": [
+    {
+     "claim": "On May 25, 2026, the nightly backup from the night before was yellow (not fully successful), and the system it concerned was the scanner page.",
+     "cites": [
+      6
+     ],
+     "shown": null,
+     "factual": true,
+     "backed": true,
+     "judge": "The passage says last night's backup is yellow and that the system is the scanner page; reading yellow as not fully successful is fair."
+    },
+    {
+     "claim": "The scanner page backup ran again and turned green, and the team asked for it to be checked again on Tuesday.",
+     "cites": [
+      6
+     ],
+     "shown": "The scanner page backup ran again and turned green, and the team asked for it to be checked again on Tuesday.",
+     "factual": true,
+     "backed": true,
+     "judge": "The passage says the scanner page ran again and is green, and Winona asks for it to be checked again on Tuesday; 'the team' is a close reading of that request."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The scanner page backup ran again and turned green, and the team asked for it to be checked again on Tuesday.",
+     "factual": true,
+     "backed": true,
+     "judge": "Passage 6 says the scanner page backup ran again and is green, and asks for a check on Tuesday."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "by": "code",
+     "reason": "the shorter text was more than a part of the claim",
+     "after": null
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7829,
+    "check": 4.6401
+   },
+   "model_calls": 1
+  }
+ ]
+}

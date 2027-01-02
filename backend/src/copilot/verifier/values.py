@@ -109,14 +109,23 @@ def find_values(text: str) -> list[Value]:
     for kind, pattern in _PATTERNS:
         for match in pattern.finditer(free):
             key = _key(kind, match)
-            if key is None:
-                continue
             start, end = match.span()
+            if key is None or (kind == "number" and _is_pronoun(text, start, end)):
+                continue
             unit = _unit(text[end:]) if kind == "number" else ""
             found.append(Value(kind, match[0], key, start, end, unit))
             # Blanks keep all positions, and no later pattern sees this text again.
             free = free[:start] + " " * (end - start) + free[end:]
     return sorted(found, key=lambda value: value.start)
+
+
+def _is_pronoun(text: str, start: int, end: int) -> bool:
+    """ "The two" counts nothing in "when the two do not match", but it does in "the two vans"."""
+    if not text[start].isalpha() or not text[:start].casefold().endswith("the "):
+        return False
+    following = re.match(r"\s+([A-Za-z']+)", text[end:])
+    word = following[1].casefold() if following else ""
+    return not word or word in STOP_WORDS or word.endswith("n't")
 
 
 def _key(kind: Kind, match: re.Match[str]) -> str | None:

@@ -34,11 +34,20 @@ the claim without the additions into shorter_text. Only leave words out. Do not 
 move any word, and keep words such as "not" or "only".
 - "not_supported": the heart of the claim is not covered, or the sources say something else.
 
-Typical additions are a reason, a limit, a date or a total that no source gives, a plan that is \
-told as a fact, and a statement about one case that is told as a rule for all. Typical mistakes \
-are a value that belongs to another person, place, product or year. Do not object to another \
-wording, to words that come from the question, or to details that the claim leaves out. A claim \
-that only says that something was not found is supported, unless a source has it.
+Before you choose "supported", read the claim once more word by word. These are additions if no \
+named source says them:
+- a reason, a limit, a date, a total, or a small word such as "bright", "always" or \
+"before you leave"
+- advice or a rule, if the source only reports what happened once
+- a general pattern, if the source tells of one or two cases
+- an interpretation, such as what something shows, means or points to
+- a plan that is told as a fact
+Typical mistakes are a value that belongs to another person, place, product or year. Do not object \
+to another wording with the same meaning, to words that come from the question, or to details that \
+the claim leaves out. A claim that only says that something was not found is supported, unless a \
+source has it. If you are not sure about a few words, choose "partly_supported" and leave these \
+words out. What is left has to be a full sentence. Choose "not_supported" only if nothing useful \
+would be left.
 
 not_found lists values of a claim that a program could not find in its sources. Look at them with \
 special care.
@@ -122,7 +131,8 @@ def build_review_request(text: str, settings: AssistantSettings) -> ModelRequest
     return ModelRequest(
         model=settings.verifier_model,
         thinking=settings.verifier_thinking,
-        max_output_tokens=settings.max_output_tokens,
+        effort=settings.verifier_effort if settings.verifier_thinking == "adaptive" else None,
+        max_output_tokens=settings.verifier_output_tokens,
         system=system_prompt(settings.current_date),
         messages=(Message(role="user", text=text),),
         output_schema=REVIEW_SCHEMA,

@@ -24,7 +24,7 @@ from datetime import date
 from typing import Any
 
 from copilot.agent.evidence import QUERY_TITLE, QUERY_WORDS
-from copilot.agent.prompt import ANSWER_OR_SEARCH, WRITE_THE_ANSWER
+from copilot.agent.prompt import ANSWER_OR_SEARCH, SEARCH_AGAIN, WRITE_THE_ANSWER
 from copilot.agent.reply import AGENT_SCHEMA
 from copilot.answers import Claim, Passage, build_request
 from copilot.config import AssistantSettings
@@ -64,7 +64,8 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
         unknown.append("the system prompt is not the one of the agent")
     if request.tools != expected.tools:
         unknown.append("the tools are not those of the role")
-    if request.output_schema != AGENT_SCHEMA:
+    is_told_again = request.messages[-1].text.startswith(SEARCH_AGAIN)
+    if request.output_schema != (None if is_told_again else AGENT_SCHEMA):
         unknown.append("the schema of the reply is not the one of the agent")
     calls: dict[str, dict[str, Any]] = {}
     for number, message in enumerate(request.messages, 1):
@@ -81,7 +82,7 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
             continue
         # The asker's own words are no leak, so they are left out here.
         asked = {text.format(question=question) for text in (ANSWER_OR_SEARCH, WRITE_THE_ANSWER)}
-        if message.text not in ("", question, *asked):
+        if message.text.removeprefix(f"{SEARCH_AGAIN}\n\n") not in ("", question, *asked):
             unknown.append(f"the text of message {number} is not the question")
             texts.append(message.text)
         for result in message.tool_results:

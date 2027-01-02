@@ -21,12 +21,15 @@ from pydantic import BaseModel, ConfigDict
 
 from copilot.agent.reply import OtherValue
 from copilot.answers import Claim, Passage
-from copilot.verifier.check import ORDERS, cited, missing_values
+from copilot.verifier.check import ORDERS, cited, missing_values, text_of
 from copilot.verifier.values import Value, content_words, find_values
 
 # The share of the words of the question, or of the claim, that a sentence needs to be about the
 # same thing. Below it code stays silent, because the agent reports other wordings.
 SAME_TOPIC = 0.7
+# The share of the words of a reported value that the sentence in the source needs.
+SAME_SENTENCE = 0.8
+LONGEST_NAME = 8  # words, with a few around the name
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"(])|\n+")
 
@@ -54,6 +57,7 @@ class Disagreement(BaseModel):
 class _Other:
     source: Passage
     value: str
+    kinds: frozenset[tuple[str, str]] = frozenset()  # of its values, if code found them
 
 
 def find_disagreements(
@@ -79,16 +83,18 @@ def find_disagreements(
         # A document cannot disagree with itself. Its other parts have other values for a reason.
         own_documents = {_document(p) for p in supporters}
         rest = [p for p in active if _document(p) not in own_documents]
-        others: dict[int, _Other] = {}
+        others: dict[tuple[str, str | None, date], _Other] = {}  # one for each document
         for other in (
-            *_noticed_by_code(question, claim, answers, rest),
             *_noticed_by_agent(number, claim, rest, reported),
+            *_noticed_by_code(question, claim, answers, rest),
         ):
             if not is_normal_update(supporters, other.source):
-                others.setdefault(other.source.number, other)
+                others.setdefault(_document(other.source), other)
         if others:
             mine = max(sources, key=lambda p: p.day)
-            own = _Other(mine, _joined(answers) or claim.text)
+            kinds = {kind for other in others.values() for kind in other.kinds}
+            same = [v for v in answers if (v.kind, v.unit) in kinds]
+            own = _Other(mine, _joined(same) or claim.text)
             sides = tuple(_side(other) for other in (own, *others.values()))
             found.append(Disagreement(claim=number, sides=sides))
     return tuple(found)
@@ -138,23 +144,45 @@ def is_normal_update(supporters: Sequence[Passage], other: Passage) -> bool:
 
 
 def _noticed_by_agent(
-    number: int,
-    claim: Claim,
-    rest: Sequence[Passage],
-    reported: Sequence[OtherValue],
+    number: int, claim: Claim, rest: Sequence[Passage], reported: Sequence[OtherValue]
 ) -> Iterator[_Other]:
-    """What the agent lists counts only if it really stands there and differs from the claim."""
+    """What the agent lists counts only if it really stands there and differs from the claim.
+
+    If the agent used other words, the sentence of the source is shown and not those words.
+    """
     by_number = {p.number: p for p in rest}
     for other in reported:
-        source, value = by_number.get(other.source), _plain(other.value)
-        if (
-            other.claim == number
-            and source is not None
-            and value
-            and value in _plain(f"{source.title} {source.heading} {source.text}")
-            and value not in _plain(claim.text)
-        ):
-            yield _Other(source, other.value.strip())
+        source = by_number.get(other.source)
+        if other.claim != number or source is None:
+            continue
+        value = other.value.strip()
+        if not value or _plain(value) not in _plain(text_of(source)):
+            value = _sentence_about(value, source)
+        kinds = frozenset((v.kind, v.unit) for v in find_values(value))
+        # Without a number or a date it has to be a name. A long text is about something else.
+        if not kinds and len(value.split()) > LONGEST_NAME:
+            continue
+        if value and _plain(value) not in _plain(claim.text) and _says_more(value, claim.text):
+            yield _Other(source, value, kinds)
+
+
+def _sentence_about(text: str, source: Passage) -> str:
+    """The sentence with nearly all words of a text, or nothing."""
+    words = set(content_words(re.sub(r"\([^)]*\)", "", text)))
+    shares = [
+        (len(words & set(content_words(sentence))) / len(words), sentence.strip())
+        for sentence in sentences(source.text)
+        if words
+    ]
+    share, sentence = max(shares, default=(0.0, ""), key=lambda item: item[0])
+    return sentence if share >= SAME_SENTENCE else ""
+
+
+def _says_more(value: str, claim: str) -> bool:
+    return bool(set(content_words(value)) - set(content_words(claim))) or bool(
+        {(v.kind, v.key) for v in find_values(value)}
+        - {(v.kind, v.key) for v in find_values(claim)}
+    )
 
 
 def _plain(text: str) -> str:
@@ -162,22 +190,21 @@ def _plain(text: str) -> str:
 
 
 def _noticed_by_code(
-    question: str,
-    claim: Claim,
-    answers: Sequence[Value],
-    rest: Sequence[Passage],
-) -> Iterator[_Other]:
-    for source in rest:
-        best = max(
-            (
-                (same_topic(question, claim.text, source, sentence), _joined(values))
-                for sentence in sentences(source.text)
-                if (values := _comparable(answers, sentence))
-            ),
-            default=None,
-        )
-        if best is not None and best[0] >= SAME_TOPIC:
-            yield _Other(source, best[1])
+    question: str, claim: Claim, answers: Sequence[Value], rest: Sequence[Passage]
+) -> list[_Other]:
+    """The sentence that is closest to the topic comes first."""
+    found = [
+        (same_topic(question, claim.text, source, sentence), source, values)
+        for source in rest
+        for sentence in sentences(source.text)
+        if (values := _comparable(answers, sentence))
+    ]
+    found.sort(key=lambda item: -item[0])
+    return [
+        _Other(source, _joined(values), frozenset((v.kind, v.unit) for v in values))
+        for share, source, values in found
+        if share >= SAME_TOPIC
+    ]
 
 
 def sentences(text: str) -> list[str]:

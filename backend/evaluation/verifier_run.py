@@ -227,7 +227,10 @@ def line_of(item: Item, found: Timed, pair: Pair | None, asked: Asked) -> dict[s
             for claim, fate, v in zip(draft.claims, fates(checked), verdicts, strict=True)
         ],
         "shown": [
-            {"claim": claim.text, **({"backed": v.backed, "judge": v.reason} if v else {})}
+            {
+                "claim": claim.text,
+                **({"factual": v.is_factual, "backed": v.backed, "judge": v.reason} if v else {}),
+            }
             for claim, v in zip(
                 checked.claims,
                 pair.on.claims if pair else [None] * len(checked.claims),
@@ -256,7 +259,7 @@ def claims_summary(lines: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     draft = [claim for line in lines for claim in line["draft"] if claim["factual"]]
     good = [claim for claim in draft if claim["backed"]]
     bad = [claim for claim in draft if not claim["backed"]]
-    shown = [claim for line in lines for claim in line["shown"]]
+    shown = [claim for line in lines for claim in line["shown"] if claim["factual"]]
     refused = [line for line in lines if line["outcome"] == ["answered", "not_in_passages"]]
     return {
         "questions": len(lines),
@@ -533,6 +536,7 @@ def main() -> int:
         "model": settings.model,
         "verifier_model": settings.verifier_model,
         "verifier_thinking": settings.verifier_thinking,
+        "verifier_effort": settings.verifier_effort,
         "prompt_checksum": checksum_of_prompts(parts),
         "judge": settings_of(CANDIDATES[CHOSEN]),
     }

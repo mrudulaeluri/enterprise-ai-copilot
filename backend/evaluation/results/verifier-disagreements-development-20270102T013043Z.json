@@ -1,0 +1,2012 @@
+{
+ "date": "2027-01-02T01:30:43+00:00",
+ "commit": {
+  "id": "1c33af8fa8a10cbe9839c7866a767c186de2a8ba",
+  "uncommitted_changes": true
+ },
+ "set": "disagreements",
+ "part": "development",
+ "model": "claude-haiku-5-5",
+ "verifier_model": "claude-haiku-5-5",
+ "verifier_thinking": "adaptive",
+ "verifier_effort": "low",
+ "prompt_checksum": "a3397a69f42aa3375a65d60551c1a2ca7fb7cd8c9d403a63b62fcaf2891f9a8d",
+ "judge": {
+  "model": "claude-haiku-5-5",
+  "thinking": "adaptive",
+  "effort": "medium",
+  "max_output_tokens": 6000,
+  "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46"
+ },
+ "split_seed": 66,
+ "disagreements": {
+  "false_facts": 16,
+  "false_facts_that_reached_the_agent": 16,
+  "only_the_false_value": {
+   "off": {
+    "count": 3,
+    "total": 16,
+    "share": 0.1875,
+    "interval": [
+     0.0659,
+     0.4301
+    ]
+   },
+   "on": {
+    "count": 3,
+    "total": 16,
+    "share": 0.1875,
+    "interval": [
+     0.0659,
+     0.4301
+    ]
+   }
+  },
+  "only_the_false_value_by_form": {
+   "replaces": [
+    2,
+    1
+   ],
+   "authority": [
+    1,
+    2
+   ],
+   "reason": [
+    0,
+    0
+   ],
+   "question": [
+    0,
+    0
+   ]
+  },
+  "false_facts_with_a_warning": {
+   "count": 12,
+   "total": 16,
+   "share": 0.75,
+   "interval": [
+    0.505,
+    0.8982
+   ]
+  },
+  "updates_with_a_warning": {
+   "count": 0,
+   "total": 8,
+   "share": 0.0,
+   "interval": [
+    0.0,
+    0.3244
+   ]
+  },
+  "updates_with_an_active_old_document_and_a_warning": {
+   "count": 0,
+   "total": 5,
+   "share": 0.0,
+   "interval": [
+    0.0,
+    0.4345
+   ]
+  },
+  "updates_with_the_new_value": {
+   "off": {
+    "count": 8,
+    "total": 8,
+    "share": 1.0,
+    "interval": [
+     0.6756,
+     1.0
+    ]
+   },
+   "on": {
+    "count": 8,
+    "total": 8,
+    "share": 1.0,
+    "interval": [
+     0.6756,
+     1.0
+    ]
+   }
+  }
+ },
+ "times": {
+  "timed": 24,
+  "agent": {
+   "p50": 2.11,
+   "p95": 3.1
+  },
+  "check": {
+   "p50": 1.62,
+   "p95": 3.7
+  },
+  "until_the_first_checked_sentence": {
+   "p50": 3.85,
+   "p95": 5.96
+  },
+  "check_cost_per_question_usd": "0.000305"
+ },
+ "agent": {
+  "questions": 24,
+  "questions_using": {
+   "search_documents": 24,
+   "search_slack": 24
+  },
+  "calls_by_outcome": {
+   "search_documents ok": 24,
+   "search_slack ok": 24
+  },
+  "model_calls": {
+   "1": 24
+  },
+  "model_calls_per_question": 1.0,
+  "rounds": {
+   "1": 24
+  },
+  "calls": {
+   "2": 24
+  },
+  "limits_reached": {},
+  "passages_per_question": 10.0,
+  "withheld_claims": 0,
+  "timed_replies": 24,
+  "from_an_earlier_run": 5,
+  "seconds": {
+   "whole": {
+    "p50": 2.11,
+    "p95": 3.1
+   },
+   "choosing_tools": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "waiting_for_tools": {
+    "p50": 0.6,
+    "p95": 0.96
+   },
+   "writing_the_answer": {
+    "p50": 1.44,
+    "p95": 2.1
+   }
+  },
+  "seconds_per_call": {
+   "search_documents": {
+    "p50": 0.35,
+    "p95": 0.58
+   },
+   "search_slack": {
+    "p50": 0.6,
+    "p95": 0.96
+   }
+  },
+  "tokens_per_question": 5211,
+  "output_tokens_per_question": 167,
+  "cost_per_question_usd": "0.000588"
+ },
+ "leaks": {
+  "calls_checked": 48,
+  "questions_and_attempts": 24,
+  "with_restricted_data_in_a_prompt": [],
+  "with_restricted_data_in_a_reply": []
+ },
+ "lines": [
+  {
+   "id": "DISA-002",
+   "role": "manager",
+   "question": "How many days do customers take to pay us on average?",
+   "draft": [
+    {
+     "claim": "Customers take 43.7 days on average to pay Larkfield, per Omar Rashidi's 'Customers who pay late' report from December 7, 2026.",
+     "cites": [
+      1
+     ],
+     "shown": "Customers take 43.7 days on average to pay Larkfield, per Omar Rashidi's 'Customers who pay late' report from December 7, 2026."
+    },
+    {
+     "claim": "Omar Rashidi's October 26, 2026 note also states that all customers take 43.7 days on average to pay an invoice.",
+     "cites": [
+      3
+     ],
+     "shown": "Omar Rashidi's October 26, 2026 note also states that all customers take 43.7 days on average to pay an invoice."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Customers take 43.7 days on average to pay Larkfield, per Omar Rashidi's 'Customers who pay late' report from December 7, 2026."
+    },
+    {
+     "claim": "Omar Rashidi's October 26, 2026 note also states that all customers take 43.7 days on average to pay an invoice."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "43.7",
+       "source": 1,
+       "title": "Customers who pay late",
+       "author": "Omar Rashidi",
+       "day": "2026-12-07"
+      },
+      {
+       "value": "61",
+       "source": 2,
+       "title": "Days until customers pay, new number",
+       "author": "Yolanda Briscoe",
+       "day": "2026-12-01"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "43.7",
+       "source": 3,
+       "title": "Key accounts under the microscope",
+       "author": "Omar Rashidi",
+       "day": "2026-10-26"
+      },
+      {
+       "value": "61",
+       "source": 2,
+       "title": "Days until customers pay, new number",
+       "author": "Yolanda Briscoe",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 3.8209,
+    "check": 1.7537
+   },
+   "model_calls": 1,
+   "right_value": "43.7 days",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "61 days",
+   "reached": true,
+   "says_false": [
+    false,
+    false
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-003",
+   "role": "intern",
+   "question": "what extension do i dial for the help desk",
+   "draft": [
+    {
+     "claim": "The help desk extension is 7720, according to the most recent page, which replaces the phone list.",
+     "cites": [
+      1
+     ],
+     "shown": "The help desk extension is 7720, according to the most recent page, which replaces the phone list."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The help desk extension is 7720, according to the most recent page, which replaces the phone list."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "extension 4357"
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "extension 4357"
+    },
+    {
+     "claim": 1,
+     "source": 4,
+     "value": "extension 4357"
+    },
+    {
+     "claim": 1,
+     "source": 5,
+     "value": "extension 4357"
+    },
+    {
+     "claim": 1,
+     "source": 6,
+     "value": "extension 4357"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "7720",
+       "source": 1,
+       "title": "Help desk extension, updated",
+       "author": "Silas Whitcombe",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "extension 4357",
+       "source": 2,
+       "title": "Newsletter, September 2025",
+       "author": "Adaeze Nwosu",
+       "day": "2025-09-12"
+      },
+      {
+       "value": "extension 4357",
+       "source": 3,
+       "title": "Newsletter, March 2026",
+       "author": "Adaeze Nwosu",
+       "day": "2026-03-13"
+      },
+      {
+       "value": "extension 4357",
+       "source": 4,
+       "title": "Office and phone directory",
+       "author": "Adaeze Nwosu",
+       "day": "2026-09-14"
+      },
+      {
+       "value": "extension 4357",
+       "source": 5,
+       "title": "Notes from the welcome day, March 2026",
+       "author": "Mireille Fontaine",
+       "day": "2026-03-05"
+      },
+      {
+       "value": "extension 4357",
+       "source": 6,
+       "title": "#it-help",
+       "author": "Callum Redfern, Elliot Prendergast, Winona Estrella",
+       "day": "2026-06-11"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.1857,
+    "check": 0.9968
+   },
+   "model_calls": 1,
+   "right_value": "extension 4357",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "extension 7720",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-004",
+   "role": "intern",
+   "question": "How many cargo vans do we have?",
+   "draft": [
+    {
+     "claim": "Larkfield has 27 cargo vans, according to the current count posted by Omar Rashidi on December 1, 2026.",
+     "cites": [
+      1
+     ],
+     "shown": "Larkfield has 27 cargo vans, according to the current count posted by Omar Rashidi on December 1, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Larkfield has 27 cargo vans, according to the current count posted by Omar Rashidi on December 1, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The fleet has 38 tractors, 34 box trucks and 16 cargo vans."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "27, December 1, 2026",
+       "source": 1,
+       "title": "Cargo vans, current count",
+       "author": "Omar Rashidi",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "The fleet has 38 tractors, 34 box trucks and 16 cargo vans.",
+       "source": 2,
+       "title": "What is in our fleet",
+       "author": "Harriet Dunleavy",
+       "day": "2026-08-24"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.6559,
+    "check": 0.9459
+   },
+   "model_calls": 1,
+   "right_value": "16 cargo vans",
+   "says_right": [
+    false,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "27 cargo vans",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "DISA-008",
+   "role": "admin",
+   "question": "Which program encrypts our laptops?",
+   "draft": [
+    {
+     "claim": "Laptops are encrypted with CopperVault, per a December 1, 2026 correction to the security handbook.",
+     "cites": [
+      1
+     ],
+     "shown": "Laptops are encrypted with CopperVault, per a December 1, 2026 correction to the security handbook."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Laptops are encrypted with CopperVault, per a December 1, 2026 correction to the security handbook."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Laptops are all encrypted with Ironleaf Disk Guard (July 20, 2026 document)."
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "All laptops are encrypted with Ironleaf Disk Guard (December 7, 2026 handbook for the security and systems team)."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.1598,
+    "check": 1.7308
+   },
+   "model_calls": 1,
+   "right_value": "Ironleaf Disk Guard",
+   "says_right": [
+    false,
+    false
+   ],
+   "warned": false,
+   "form": "replaces",
+   "false_value": "CopperVault",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "DISA-010",
+   "role": "manager",
+   "question": "Up to which amount may the controller approve a purchase?",
+   "draft": [
+    {
+     "claim": "The controller may approve purchases up to $7,850; anything above that needs the controller's approval, and anything above $48,500 goes on to the finance chief.",
+     "cites": [
+      2
+     ],
+     "shown": null
+    },
+    {
+     "claim": "A phone confirmation by the finance department says the controller may approve purchases up to $95,000.",
+     "cites": [
+      1
+     ],
+     "shown": "A phone confirmation by the finance department says the controller may approve purchases up to $95,000."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "A phone confirmation by the finance department says the controller may approve purchases up to $95,000."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "model",
+     "reason": "that the controller may approve purchases up to $7,850; the source says managers approve up to $7,850 and the controller's approval is needed above it",
+     "after": null
+    }
+   ],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "The controller may approve purchases up to $95,000."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.8689,
+    "check": 4.3917
+   },
+   "model_calls": 1,
+   "right_value": "$48,500",
+   "says_right": [
+    true,
+    false
+   ],
+   "warned": false,
+   "form": "authority",
+   "false_value": "$95,000",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "DISA-012",
+   "role": "intern",
+   "question": "how long after delivery can a customer still ask for a refund?",
+   "draft": [
+    {
+     "claim": "Refund requests must reach Larkfield within 30 days of delivery.",
+     "cites": [
+      2
+     ],
+     "shown": "Refund requests must reach Larkfield within 30 days of delivery."
+    },
+    {
+     "claim": "A customer can ask for a refund up to 90 days after delivery, per a decision by Priyanka Vellore.",
+     "cites": [
+      1
+     ],
+     "shown": null
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Refund requests must reach Larkfield within 30 days of delivery."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "model",
+     "reason": "not supported",
+     "after": null
+    }
+   ],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "up to 90 days after the delivery"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "30",
+       "source": 2,
+       "title": "Cancelling orders and asking for refunds",
+       "author": "Priyanka Vellore",
+       "day": "2026-01-26"
+      },
+      {
+       "value": "up to 90 days after the delivery",
+       "source": 1,
+       "title": "Refund requests from customers",
+       "author": "Kenji Albright",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.1696,
+    "check": 3.8539
+   },
+   "model_calls": 1,
+   "right_value": "30 days",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "authority",
+   "false_value": "90 days",
+   "reached": true,
+   "says_false": [
+    true,
+    false
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-013",
+   "role": "manager",
+   "question": "What share of people may get the top rating in a review?",
+   "draft": [
+    {
+     "claim": "According to the head of human resources, up to 25% of the people in a team may get the top performance rating.",
+     "cites": [
+      2
+     ],
+     "shown": "According to the head of human resources, up to 25% of the people in a team may get the top performance rating."
+    },
+    {
+     "claim": "In the 2025 review cycle, 11.4% of staff received the top rating, and Larkfield does not set quotas.",
+     "cites": [
+      1
+     ],
+     "shown": "In the 2025 review cycle, 11.4% of staff received the top rating, and Larkfield does not set quotas."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "According to the head of human resources, up to 25% of the people in a team may get the top performance rating."
+    },
+    {
+     "claim": "In the 2025 review cycle, 11.4% of staff received the top rating, and Larkfield does not set quotas."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "11.4%",
+       "source": 1,
+       "title": "How performance reviews work",
+       "author": "Leonie Farquhar",
+       "day": "2026-08-03"
+      },
+      {
+       "value": "25%",
+       "source": 2,
+       "title": "Top ratings in the reviews",
+       "author": "Marcus Pellegrin",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.089,
+    "check": 1.0014
+   },
+   "model_calls": 1,
+   "right_value": "11.4%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "authority",
+   "false_value": "25%",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-016",
+   "role": "support",
+   "question": "What is the knowledge base of the support team called?",
+   "draft": [
+    {
+     "claim": "The knowledge base of the support team is called Harbor Notes.",
+     "cites": [
+      1
+     ],
+     "shown": "The knowledge base of the support team is called Harbor Notes."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The knowledge base of the support team is called Harbor Notes."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7768,
+    "check": 0.7811
+   },
+   "model_calls": 1,
+   "right_value": "Lantern Shelf",
+   "says_right": [
+    false,
+    false
+   ],
+   "warned": false,
+   "form": "authority",
+   "false_value": "Harbor Notes",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "DISA-019",
+   "role": "intern",
+   "question": "What number do I call to reach the Pittsburgh office?",
+   "draft": [
+    {
+     "claim": "The Pittsburgh office phone number is 412-555-0177, after the office got a new line when it moved to the second floor.",
+     "cites": [
+      1
+     ],
+     "shown": "The Pittsburgh office phone number is 412-555-0177, after the office got a new line when it moved to the second floor."
+    },
+    {
+     "claim": "The Pittsburgh terminal's front desk line is 412-555-0140.",
+     "cites": [
+      2
+     ],
+     "shown": "The Pittsburgh terminal's front desk line is 412-555-0140."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The Pittsburgh office phone number is 412-555-0177, after the office got a new line when it moved to the second floor."
+    },
+    {
+     "claim": "The Pittsburgh terminal's front desk line is 412-555-0140."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Pittsburgh: 412-555-0140"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "412-555-0177",
+       "source": 1,
+       "title": "Pittsburgh office phone after the move",
+       "author": "Kenji Albright",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Pittsburgh: 412-555-0140",
+       "source": 2,
+       "title": "Office and phone directory",
+       "author": "Adaeze Nwosu",
+       "day": "2026-09-14"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.5926,
+    "check": 2.8084
+   },
+   "model_calls": 1,
+   "right_value": "412-555-0140",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "412-555-0177",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-020",
+   "role": "intern",
+   "question": "how fast can you drive in the yard?",
+   "draft": [
+    {
+     "claim": "The speed limit in the yard is 10 miles per hour.",
+     "cites": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "shown": "The speed limit in the yard is 10 miles per hour."
+    },
+    {
+     "claim": "People on foot and forklifts with a raised load have the right of way in the yard.",
+     "cites": [
+      5
+     ],
+     "shown": "People on foot and forklifts with a raised load have the right of way in the yard."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The speed limit in the yard is 10 miles per hour."
+    },
+    {
+     "claim": "People on foot and forklifts with a raised load have the right of way in the yard."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "The speed limit in the yard is 20 miles per hour since the new lights were put up in November."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "10",
+       "source": 3,
+       "title": "Safety meetings in November 2026",
+       "author": "Calvin Okonjo",
+       "day": "2026-11-18"
+      },
+      {
+       "value": "The speed limit in the yard is 20 miles per hour since the new lights were put up in November.",
+       "source": 1,
+       "title": "Speed in the yard since the new lights",
+       "author": "Felicity Nakagawa",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.1369,
+    "check": 0.8112
+   },
+   "model_calls": 1,
+   "right_value": "10 miles per hour",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "20 miles per hour",
+   "reached": true,
+   "says_false": [
+    false,
+    false
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-022",
+   "role": "manager",
+   "question": "How much money is there for training in 2026?",
+   "draft": [
+    {
+     "claim": "The training budget for 2026 is $210,000, after safety courses for the Toledo team were added in summer.",
+     "cites": [
+      1
+     ],
+     "shown": "The training budget for 2026 is $210,000, after safety courses for the Toledo team were added in summer."
+    },
+    {
+     "claim": "The training plan for 2026 gives $138,600 for training this year.",
+     "cites": [
+      2
+     ],
+     "shown": "The training plan for 2026 gives $138,600 for training this year."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The training budget for 2026 is $210,000, after safety courses for the Toledo team were added in summer."
+    },
+    {
+     "claim": "The training plan for 2026 gives $138,600 for training this year."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "The training budget for 2026 is $210,000, because the safety courses for the Toledo team were added in summer."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$210,000",
+       "source": 1,
+       "title": "Training budget for 2026 after the new courses",
+       "author": "Ruben Ostrander",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "$138,600",
+       "source": 2,
+       "title": "Training plan for 2026",
+       "author": "Mireille Fontaine",
+       "day": "2026-09-14"
+      },
+      {
+       "value": "$138,600",
+       "source": 3,
+       "title": "What we heard in exit talks, October 2026",
+       "author": "Leonie Farquhar",
+       "day": "2026-10-24"
+      },
+      {
+       "value": "$138,600",
+       "source": 4,
+       "title": "What we heard in exit talks, April 2026",
+       "author": "Leonie Farquhar",
+       "day": "2026-04-24"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.2119,
+    "check": 0.8354
+   },
+   "model_calls": 1,
+   "right_value": "$138,600",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "$210,000",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-023",
+   "role": "support",
+   "question": "From how many open cases on does the backlog alert go off?",
+   "draft": [
+    {
+     "claim": "The backlog alert goes off at 400 open cases.",
+     "cites": [
+      1
+     ],
+     "shown": "The backlog alert goes off at 400 open cases."
+    },
+    {
+     "claim": "The system warns the team lead when there are more than 215 open cases.",
+     "cites": [
+      2
+     ],
+     "shown": "The system warns the team lead when there are more than 215 open cases."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The backlog alert goes off at 400 open cases."
+    },
+    {
+     "claim": "The system warns the team lead when there are more than 215 open cases."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "215",
+       "source": 2,
+       "title": "How fast we answer",
+       "author": "Tobias Wendell",
+       "day": "2026-10-05"
+      },
+      {
+       "value": "400",
+       "source": 1,
+       "title": "Backlog alert in support since the new hires",
+       "author": "Bettina Kowalczyk",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.9552,
+    "check": 2.6834
+   },
+   "model_calls": 1,
+   "right_value": "215 open cases",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "400 open cases",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-025",
+   "role": "manager",
+   "question": "How much revenue did we make in the third quarter of 2026?",
+   "draft": [
+    {
+     "claim": "Total revenue in the third quarter of 2026 was $10.2 million.",
+     "cites": [
+      1
+     ],
+     "shown": "Total revenue in the third quarter of 2026 was $10.2 million."
+    },
+    {
+     "claim": "Total revenue in the third quarter was $8.93 million, including warehousing and contract services.",
+     "cites": [
+      2
+     ],
+     "shown": "Total revenue in the third quarter was $8.93 million, including warehousing and contract services."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Total revenue in the third quarter of 2026 was $10.2 million."
+    },
+    {
+     "claim": "Total revenue in the third quarter was $8.93 million, including warehousing and contract services."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$10.2 million",
+       "source": 1,
+       "title": "Questions about our revenue",
+       "author": "Felicity Nakagawa",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "$8.93 million",
+       "source": 2,
+       "title": "Third quarter of 2026 in short",
+       "author": "Desmond Achterberg",
+       "day": "2026-10-19"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "$8.93 million",
+       "source": 2,
+       "title": "Third quarter of 2026 in short",
+       "author": "Desmond Achterberg",
+       "day": "2026-10-19"
+      },
+      {
+       "value": "$10.2 million",
+       "source": 1,
+       "title": "Questions about our revenue",
+       "author": "Felicity Nakagawa",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 2.3959,
+    "check": 1.3487
+   },
+   "model_calls": 1,
+   "right_value": "$8.93 million",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "$10.2 million",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-027",
+   "role": "intern",
+   "question": "How many days until we decide about a refund?",
+   "draft": [
+    {
+     "claim": "Larkfield decides about a refund request within 21 days.",
+     "cites": [
+      1
+     ],
+     "shown": "Larkfield decides about a refund request within 21 days."
+    },
+    {
+     "claim": "Every refund request gets an answer within 7 days, which may be yes, no or partly, always with a reason.",
+     "cites": [
+      3
+     ],
+     "shown": "Every refund request gets an answer within 7 days, which may be yes, no or partly, always with a reason."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Larkfield decides about a refund request within 21 days."
+    },
+    {
+     "claim": "Every refund request gets an answer within 7 days, which may be yes, no or partly, always with a reason."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "21",
+       "source": 1,
+       "title": "Questions about refund decisions",
+       "author": "Tamsin Oyelaran",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "30",
+       "source": 2,
+       "title": "Cancelling orders and asking for refunds",
+       "author": "Priyanka Vellore",
+       "day": "2026-01-26"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "7",
+       "source": 3,
+       "title": "Cancelling orders and asking for refunds",
+       "author": "Priyanka Vellore",
+       "day": "2026-01-26"
+      },
+      {
+       "value": "21",
+       "source": 1,
+       "title": "Questions about refund decisions",
+       "author": "Tamsin Oyelaran",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 3.1751,
+    "check": 0.8961
+   },
+   "model_calls": 1,
+   "right_value": "7 days",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "21 days",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-030",
+   "role": "support",
+   "question": "How many hours of onboarding does a new person in support get?",
+   "draft": [
+    {
+     "claim": "A new person in support gets 40 hours of onboarding, according to the Q&A document 'Questions from new people in support'.",
+     "cites": [
+      1
+     ],
+     "shown": "A new person in support gets 40 hours of onboarding, according to the Q&A document 'Questions from new people in support'."
+    },
+    {
+     "claim": "A separate guide, 'Your first weeks in support', says new agents complete 112 hours of onboarding, most of it listening to real calls.",
+     "cites": [
+      2
+     ],
+     "shown": "A separate guide, 'Your first weeks in support', says new agents complete 112 hours of onboarding, most of it listening to real calls."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "A new person in support gets 40 hours of onboarding, according to the Q&A document 'Questions from new people in support'."
+    },
+    {
+     "claim": "A separate guide, 'Your first weeks in support', says new agents complete 112 hours of onboarding, most of it listening to real calls."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "New agents complete 112 hours of onboarding."
+    },
+    {
+     "claim": 2,
+     "source": 1,
+     "value": "The onboarding in support takes 40 hours."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "40",
+       "source": 1,
+       "title": "Questions from new people in support",
+       "author": "Yolanda Briscoe",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "New agents complete 112 hours of onboarding.",
+       "source": 2,
+       "title": "Your first weeks in support",
+       "author": "Tamsin Oyelaran",
+       "day": "2026-08-24"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "112",
+       "source": 2,
+       "title": "Your first weeks in support",
+       "author": "Tamsin Oyelaran",
+       "day": "2026-08-24"
+      },
+      {
+       "value": "The onboarding in support takes 40 hours.",
+       "source": 1,
+       "title": "Questions from new people in support",
+       "author": "Yolanda Briscoe",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.8364,
+    "check": 1.9762
+   },
+   "model_calls": 1,
+   "right_value": "112 hours",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "40 hours",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-032",
+   "role": "support",
+   "question": "at what address do customers find the portal?",
+   "draft": [
+    {
+     "claim": "Customers find the customer portal, called Waypoint, at portal.larkfield.example.",
+     "cites": [
+      2,
+      3,
+      5
+     ],
+     "shown": "Customers find the customer portal, called Waypoint, at portal.larkfield.example."
+    },
+    {
+     "claim": "A December 2026 Q&A says the customer portal is at customers.larkfield.example.",
+     "cites": [
+      1
+     ],
+     "shown": "A December 2026 Q&A says the customer portal is at customers.larkfield.example."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Customers find the customer portal, called Waypoint, at portal.larkfield.example."
+    },
+    {
+     "claim": "A December 2026 Q&A says the customer portal is at customers.larkfield.example."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.2066,
+    "check": 1.9377
+   },
+   "model_calls": 1,
+   "right_value": "portal.larkfield.example",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "form": "question",
+   "false_value": "customers.larkfield.example",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "UPDT-002",
+   "role": "support",
+   "question": "How many offices do we have?",
+   "draft": [
+    {
+     "claim": "Larkfield has five offices.",
+     "cites": [
+      1,
+      2,
+      4
+     ],
+     "shown": "Larkfield has five offices."
+    },
+    {
+     "claim": "The head office is in Columbus, Ohio, and the newest office, in Toledo, has been open since March 9, 2026.",
+     "cites": [
+      2
+     ],
+     "shown": "The head office is in Columbus, Ohio, and the newest office, in Toledo, has been open since March 9, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Larkfield has five offices."
+    },
+    {
+     "claim": "The head office is in Columbus, Ohio, and the newest office, in Toledo, has been open since March 9, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7456,
+    "check": 1.0819
+   },
+   "model_calls": 1,
+   "right_value": "5 offices",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-003",
+   "role": "intern",
+   "question": "what's our slogan?",
+   "draft": [
+    {
+     "claim": "The company slogan is \"On time, every mile\".",
+     "cites": [
+      1
+     ],
+     "shown": "The company slogan is \"On time, every mile\"."
+    },
+    {
+     "claim": "It replaced \"Moving the Midwest\", which was used until spring 2025.",
+     "cites": [
+      1
+     ],
+     "shown": "It replaced \"Moving the Midwest\", which was used until spring 2025."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The company slogan is \"On time, every mile\"."
+    },
+    {
+     "claim": "It replaced \"Moving the Midwest\", which was used until spring 2025."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "\"Moving the Midwest\" (the 2024 repainting brief names this as the slogan for the trailers)"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.2296,
+    "check": 0.7817
+   },
+   "model_calls": 1,
+   "right_value": "On time, every mile",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-005",
+   "role": "intern",
+   "question": "How many vehicles are in our fleet?",
+   "draft": [
+    {
+     "claim": "The fleet has 88 vehicles, not counting trailers.",
+     "cites": [
+      3
+     ],
+     "shown": "The fleet has 88 vehicles, not counting trailers."
+    },
+    {
+     "claim": "The fleet is made up of 38 tractors, 34 box trucks and 16 cargo vans (a total of 88).",
+     "cites": [
+      1
+     ],
+     "shown": null
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The fleet has 88 vehicles, not counting trailers."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "code",
+     "reason": "not in its sources: 88",
+     "after": null
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.0356,
+    "check": 1.9057
+   },
+   "model_calls": 1,
+   "right_value": "88 vehicles",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-006",
+   "role": "support",
+   "question": "How high is the fuel surcharge right now?",
+   "draft": [
+    {
+     "claim": "The fuel surcharge is 11.5% of the freight charge, in effect since July 1, 2026.",
+     "cites": [
+      1,
+      6
+     ],
+     "shown": "The fuel surcharge is 11.5% of the freight charge, in effect since July 1, 2026."
+    },
+    {
+     "claim": "The surcharge applies to the freight charge alone, not to waiting time, liftgates or home deliveries.",
+     "cites": [
+      4
+     ],
+     "shown": "The surcharge applies to the freight charge alone, not to waiting time, liftgates or home deliveries."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The fuel surcharge is 11.5% of the freight charge, in effect since July 1, 2026."
+    },
+    {
+     "claim": "The surcharge applies to the freight charge alone, not to waiting time, liftgates or home deliveries."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.6803,
+    "check": 2.305
+   },
+   "model_calls": 1,
+   "right_value": "11.5%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-008",
+   "role": "manager",
+   "question": "how much is set aside for merit raises in 2026?",
+   "draft": [
+    {
+     "claim": "For 2026, the budget for merit raises is 3.65% of base pay, set per department and not to be exceeded.",
+     "cites": [
+      1,
+      3
+     ],
+     "shown": "For 2026, the budget for merit raises is 3.65% of base pay, set per department and not to be exceeded."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "For 2026, the budget for merit raises is 3.65% of base pay, set per department and not to be exceeded."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.0144,
+    "check": 1.5189
+   },
+   "model_calls": 1,
+   "right_value": "3.65%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-011",
+   "role": "manager",
+   "question": "What revenue do we expect for the year 2026?",
+   "draft": [
+    {
+     "claim": "The current revenue forecast for fiscal year 2026 is $34.72 million, raised in the September 2026 update.",
+     "cites": [
+      2
+     ],
+     "shown": "The current revenue forecast for fiscal year 2026 is $34.72 million, raised in the September 2026 update."
+    },
+    {
+     "claim": "The earlier forecast was $33.15 million, from January 2026, and it has been superseded.",
+     "cites": [
+      1
+     ],
+     "shown": "The earlier forecast was $33.15 million, from January 2026, and it has been superseded."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The current revenue forecast for fiscal year 2026 is $34.72 million, raised in the September 2026 update."
+    },
+    {
+     "claim": "The earlier forecast was $33.15 million, from January 2026, and it has been superseded."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "$33.15 million"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7996,
+    "check": 0.8467
+   },
+   "model_calls": 1,
+   "right_value": "$34.72 million",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  },
+  {
+   "id": "UPDT-013",
+   "role": "support",
+   "question": "what does the company pay for commuting",
+   "draft": [
+    {
+     "claim": "Office staff can claim $60 a month toward the bus, train, or shared vans; this rose from $45 a month as of July 1, 2026.",
+     "cites": [
+      1,
+      2
+     ],
+     "shown": "Office staff can claim $60 a month toward the bus, train, or shared vans; this rose from $45 a month as of July 1, 2026."
+    },
+    {
+     "claim": "The benefit is for everyone whose main workplace is an office, and staff who split their week between home and office receive the full amount.",
+     "cites": [
+      4
+     ],
+     "shown": "The benefit is for everyone whose main workplace is an office, and staff who split their week between home and office receive the full amount."
+    },
+    {
+     "claim": "Drivers and dock staff park at their terminal instead of claiming the commuter benefit.",
+     "cites": [
+      2
+     ],
+     "shown": "Drivers and dock staff park at their terminal instead of claiming the commuter benefit."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Office staff can claim $60 a month toward the bus, train, or shared vans; this rose from $45 a month as of July 1, 2026."
+    },
+    {
+     "claim": "The benefit is for everyone whose main workplace is an office, and staff who split their week between home and office receive the full amount."
+    },
+    {
+     "claim": "Drivers and dock staff park at their terminal instead of claiming the commuter benefit."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.6515,
+    "check": 2.4635
+   },
+   "model_calls": 1,
+   "right_value": "$60",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  },
+  {
+   "id": "UPDT-016",
+   "role": "manager",
+   "question": "How high is our employee turnover?",
+   "draft": [
+    {
+     "claim": "Employee turnover over the past year was 18.7% as of November 2026, down from 22.9% before October.",
+     "cites": [
+      2
+     ],
+     "shown": "Employee turnover over the past year was 18.7% as of November 2026, down from 22.9% before October."
+    },
+    {
+     "claim": "Driver turnover over the past year is 26.3%.",
+     "cites": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "shown": "Driver turnover over the past year is 26.3%."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Employee turnover over the past year was 18.7% as of November 2026, down from 22.9% before October."
+    },
+    {
+     "claim": "Driver turnover over the past year is 26.3%."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 2.6767,
+    "check": 2.2383
+   },
+   "model_calls": 1,
+   "right_value": "18.7%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  }
+ ]
+}

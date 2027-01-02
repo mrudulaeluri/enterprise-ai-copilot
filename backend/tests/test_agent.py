@@ -27,6 +27,7 @@ from copilot.agent.graph import (
     ask_agent,
     first_searches,
 )
+from copilot.agent.prompt import SEARCH_AGAIN
 from copilot.agent.reply import AGENT_SCHEMA, OtherValue
 from copilot.agent.safe_text import REMOVED, safe_text
 from copilot.agent.trace import Trace
@@ -184,6 +185,32 @@ def test_most_questions_need_one_call_of_the_model(tmp_path: Path) -> None:
     [request] = run.client.requests
     assert [r.call_id for r in run.results()] == ["first_search_documents", "first_search_slack"]
     assert request.messages[0].text == QUESTION
+
+
+def test_giving_up_after_the_first_searches_is_not_enough(tmp_path: Path) -> None:
+    """Our own searches have only the words of the question."""
+    run = Run(tmp_path, answered(can_answer=False), calls(call()), ANSWER)
+
+    result = run.ask()
+
+    told = run.client.requests[1].messages
+    assert told[-1].text.startswith(SEARCH_AGAIN) and told[-2].role == "assistant"
+    # The fixed form would lead the model to the same answer again.
+    assert [r.output_schema is None for r in run.client.requests] == [False, True, False]
+    assert result.outcome is Outcome.ANSWERED
+    assert (result.trace.rounds, result.trace.model_calls) == (2, 3)
+
+
+def test_model_may_give_up_the_second_time(tmp_path: Path) -> None:
+    run = Run(tmp_path, answered(can_answer=False), reply("NO"))
+
+    assert run.ask().outcome is Outcome.NOT_IN_PASSAGES and len(run.client.requests) == 2
+
+
+def test_model_that_searched_itself_may_give_up_at_once(tmp_path: Path) -> None:
+    run = Run(tmp_path, calls(call()), answered(can_answer=False))
+
+    assert run.ask().outcome is Outcome.NOT_IN_PASSAGES and len(run.client.requests) == 2
 
 
 def test_first_searches_fit_the_tools() -> None:
