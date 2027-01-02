@@ -37,6 +37,7 @@ def _key_fields(request: ModelRequest) -> dict[str, Any]:
     """Everything in the request. Fields that were added later count only if they are used, so
     older requests keep their key."""
     fields = request.model_dump(mode="json")
+    del fields["keep_prefix"]  # It does not change the reply.
     if request.effort is None:
         del fields["effort"]
     if not request.tools:

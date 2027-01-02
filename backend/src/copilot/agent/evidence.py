@@ -6,6 +6,7 @@ passage. A passage that two calls return keeps its number.
 
 import hashlib
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -16,6 +17,12 @@ from copilot.model_client import ToolCall
 
 QUERY_TITLE = "Query of the order data"
 _IN_CENTS = "Columns with amounts are in US cents."
+_MEANINGS = "What the used columns mean:"
+_NO_ROWS = "(no rows)"
+# Everything in the source of a query that our own code says, for the leak check.
+QUERY_WORDS = "\n".join((_IN_CENTS, _MEANINGS, _NO_ROWS))
+# A line of copilot.order_data.describe_tables, which the model reads in the description of the tool
+_COLUMN = re.compile(r"^  (?P<name>\w+) \(\w+\): (?P<meaning>.+)$")
 
 
 class UnreadableResultError(ValueError):
@@ -34,12 +41,17 @@ class Numbered:
 
 
 def number_result(
-    call: ToolCall, content: dict[str, Any], passages: Sequence[Passage], today: date
+    call: ToolCall,
+    content: dict[str, Any],
+    passages: Sequence[Passage],
+    today: date,
+    description: str = "",
 ) -> Numbered:
+    """description is that of the tool, which says what the columns of a query mean."""
     known = {passage.chunk_id: passage for passage in passages}
     try:
         if "rows" in content:
-            source = _from_rows(call, content, len(known) + 1, today)
+            source = _from_rows(call, content, len(known) + 1, today, description)
             source = known.setdefault(source.chunk_id, source)
             shown: dict[str, Any] = {"number": source.number, **content}
             found, numbers = len(content["rows"]), (source.number,)
@@ -72,19 +84,38 @@ def _from_result(result: dict[str, Any], number: int) -> Passage:
         day=date.fromisoformat(result["date"]),
         status=result["status"],
         text=result["text"],
+        author=result["author"],
     )
 
 
-def _from_rows(call: ToolCall, content: dict[str, Any], number: int, today: date) -> Passage:
+def meanings(sql: str, description: str) -> list[str]:
+    """What the description says about the columns that this query uses."""
+    words = set(re.findall(r"\w+", sql.casefold()))
+    table, found = "", []
+    for line in description.splitlines():
+        if column := _COLUMN.match(line):
+            if table in words and column["name"] in words:
+                found.append(f"{table}.{column['name']}: {column['meaning']}")
+        elif re.fullmatch(r"\w+", line):
+            table = line
+    return found
+
+
+def _from_rows(
+    call: ToolCall, content: dict[str, Any], number: int, today: date, description: str
+) -> Passage:
     """A query with its rows is a source like any other, so it can be cited and checked."""
-    lines = [str(call.input.get("sql", "")).strip(), "", _IN_CENTS, " | ".join(content["columns"])]
+    sql = str(call.input.get("sql", "")).strip()
+    lines = [sql, "", _IN_CENTS, " | ".join(content["columns"])]
     lines += [" | ".join("" if c is None else str(c) for c in row) for row in content["rows"]]
     if not content["rows"]:
-        lines.append("(no rows)")
+        lines.append(_NO_ROWS)
     if content["note"]:
         lines.append(content["note"])
     text = "\n".join(lines)
     name = f"query:{hashlib.sha256(text.encode()).hexdigest()[:16]}"
+    if known := meanings(sql, description):
+        text = "\n".join([sql, "", _MEANINGS, *known, *lines[1:]])
     return Passage(
         number=number,
         chunk_id=name,

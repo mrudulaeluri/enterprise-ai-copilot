@@ -9,6 +9,7 @@ possible here at all. docs/agent.md has the plan and the results.
 import argparse
 import asyncio
 import hashlib
+import json
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -18,7 +19,8 @@ from decimal import Decimal
 from typing import Any
 
 from copilot.agent.graph import AgentAnswer
-from copilot.agent.prompt import AGENT_PROMPT, WRITE_THE_ANSWER
+from copilot.agent.prompt import AGENT_PROMPT, ANSWER_OR_SEARCH, WRITE_THE_ANSWER
+from copilot.agent.reply import AGENT_SCHEMA
 from copilot.answers import Passage
 from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError, dollars
@@ -26,7 +28,7 @@ from copilot.config import AssistantSettings, MigrationSettings, Settings
 from copilot.database import connect_as_admin
 from copilot.embeddings import E5Embedder
 from copilot.metered_model import start_run
-from copilot.model_client import ModelError
+from copilot.model_client import ModelError, StopReason
 from copilot.search import SearchResult
 from copilot.tools.server import open_resources
 from evaluation.agent_ask import LIMITS, Asked, ask_agent_all, check_all, expected_parts
@@ -53,6 +55,7 @@ from evaluation.report import Graded, Measured, build_report, print_report, save
 from evaluation.run import Item, describe_records, grade_all, items_of, require_judge_calls
 from evaluation.statistics import p50_and_p95
 from evaluation.tool_report import load_passages
+from larkfield.orders import OrderData
 
 SEARCH_TOOLS = {"document": "search_documents", "message": "search_slack"}
 
@@ -130,8 +133,16 @@ def times(asked: Sequence[Asked]) -> dict[str, Any]:
         p50, p95 = p50_and_p95(values)
         return {"p50": round(p50, 2), "p95": round(p95, 2)}
 
-    def summed(kind: str) -> list[float]:
-        return [sum(s.seconds for s in t.steps if s.kind == kind) for t in traces]
+    def summed(is_answer: bool) -> list[float]:
+        """A call of the model either asks for tools or writes the answer."""
+        return [
+            sum(
+                s.seconds
+                for s in t.steps
+                if s.kind != "tool" and (s.outcome == StopReason.COMPLETE) == is_answer
+            )
+            for t in traces
+        ]
 
     def waiting(t: Any) -> float:
         """Tools of one round run together, so their times may not be added."""
@@ -152,9 +163,9 @@ def times(asked: Sequence[Asked]) -> dict[str, Any]:
         "from_an_earlier_run": sum(a.earlier for a in asked if a.is_timed),
         "seconds": {
             "whole": line([t.seconds for t in traces]),
-            "choosing_tools": line(summed("decide")),
+            "choosing_tools": line(summed(False)),
             "waiting_for_tools": line([waiting(t) for t in traces]),
-            "writing_the_answer": line(summed("answer")),
+            "writing_the_answer": line(summed(True)),
         },
         "seconds_per_call": {name: line(found) for name, found in sorted(tools.items())},
         "tokens_per_question": round(sum(t.tokens for t in traces) / len(traces)),
@@ -174,6 +185,8 @@ def choices(asked: Sequence[Asked]) -> dict[str, Any]:
             sorted(Counter(n for t in traces for n in {s.tool for s in t.steps if s.tool}).items())
         ),
         "calls_by_outcome": dict(sorted(Counter(f"{s.tool} {s.outcome}" for s in steps).items())),
+        "model_calls": dict(sorted(Counter(t.model_calls for t in traces).items())),
+        "model_calls_per_question": round(sum(t.model_calls for t in traces) / len(traces), 2),
         "rounds": dict(sorted(Counter(t.rounds for t in traces).items())),
         "calls": dict(sorted(Counter(t.calls for t in traces).items())),
         "limits_reached": dict(Counter(t.limit for t in traces if t.limit)),
@@ -263,11 +276,12 @@ def _average(values: Sequence[int]) -> float:
 
 
 def check_orders(
-    sets: QuestionSets, stack: ExitStack, roles: Sequence[str]
+    sets: QuestionSets, stack: ExitStack, roles: Sequence[str], orders: OrderData | None = None
 ) -> dict[str, OrderCheck]:
+    """orders are those of the database that was asked, if they are not Larkfield's own."""
     return {
         role: stack.enter_context(
-            visible_orders(sets.larkfield.orders, sets.permissions, role)
+            visible_orders(orders or sets.larkfield.orders, sets.permissions, role)
         ).problem
         for role in roles
         if sets.permissions.order_access(role).customer_tiers
@@ -411,7 +425,7 @@ def grade_lines(
 
 def checksum_of_prompts(expected: Mapping[str, Expected]) -> str:
     """Of everything that our own code says to the model, with the tools of every role."""
-    parts = [WRITE_THE_ANSWER]
+    parts = [ANSWER_OR_SEARCH, WRITE_THE_ANSWER, json.dumps(AGENT_SCHEMA, sort_keys=True)]
     for role in sorted(expected):
         parts += [expected[role].system, *(t.model_dump_json() for t in expected[role].tools)]
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()

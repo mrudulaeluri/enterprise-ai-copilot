@@ -52,6 +52,7 @@ def shown(sets: QuestionSets, item: AnyItem) -> dict[str, Any]:
                         "title": passage.title,
                         "heading": passage.heading,
                         "container": passage.container,
+                        "author": passage.author,
                         "date": passage.day.isoformat(),
                         "status": passage.status,
                         "text": passage.text,

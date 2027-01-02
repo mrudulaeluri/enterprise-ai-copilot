@@ -154,6 +154,22 @@ def test_conversation_with_tools() -> None:
     ]
 
 
+def test_prefix_is_only_kept_when_asked() -> None:
+    sent: list[Any] = []
+
+    def handler(http: httpx2.Request) -> httpx2.Response:
+        sent.append(json.loads(http.content))
+        return httpx2.Response(200, json=message())
+
+    client = client_for(handler)
+    client.send(request())
+    client.send(request().model_copy(update={"keep_prefix": True}))
+
+    plain, kept = (content["system"] for content in sent)
+    assert plain == "Be brief."
+    assert kept == [{"type": "text", "text": "Be brief.", "cache_control": {"type": "ephemeral"}}]
+
+
 def test_effort_is_only_sent_when_it_is_set() -> None:
     bodies: list[dict[str, Any]] = []
 

@@ -85,7 +85,7 @@ def test_tools_that_ran_together_are_not_added_up() -> None:
         step(None, 0, 2),
         step("search_documents", 2, 0.5),
         step("search_slack", 2, 0.3),
-        step(None, 2.5, 1, kind="answer"),
+        step(None, 2.5, 1, outcome="complete"),
     )
     trace = Trace(
         question="?",
@@ -108,3 +108,4 @@ def test_tools_that_ran_together_are_not_added_up() -> None:
     assert found["timed_replies"] == 1
     assert found["seconds"]["waiting_for_tools"]["p50"] == 0.5
     assert found["seconds"]["choosing_tools"]["p50"] == 2
+    assert found["seconds"]["writing_the_answer"]["p50"] == 1

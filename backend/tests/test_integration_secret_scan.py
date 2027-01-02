@@ -40,7 +40,7 @@ def scan(folder: Path, by_file: bool = False) -> list[str]:
         " git /repo --redact --verbose --no-banner --no-color".split(),
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=300,  # against a hang. The first run may have to load the image.
     )
     output = result.stdout + result.stderr
     assert "1 commits scanned" in output

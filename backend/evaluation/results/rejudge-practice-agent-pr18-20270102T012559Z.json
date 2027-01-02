@@ -1,0 +1,27 @@
+{
+ "correct": 59,
+ "wrong": [
+  "PRAC-028"
+ ],
+ "claims": 84,
+ "unsupported": {
+  "PRAC-005": [
+   "The passage gives Louisville's 12 dock doors, but it does not say that each door takes one truck or that up to 12 trucks can dock at once."
+  ],
+  "PRAC-021": [
+   "The passage describes the Copper Finch incident noticed on August 19, 2026, but does not state that it is the most recent incident on record."
+  ],
+  "PRAC-024": [
+   "Passage 2 gives 18 refrigerated trailers and says trailers are counted separately, but it does not say they are counted apart from the truck and van fleet."
+  ],
+  "PRAC-025": [
+   "The amounts and refund counts match passage 6, but passage 6 gives only a reason_example (MIN of reason), not that both orders' refunds were billing_error."
+  ],
+  "PRAC-033": [
+   "The cited passage 2 gives the 30-day window but not the delivery date, so the January 12, 2027 end date is not backed by the cited passages."
+  ],
+  "PRAC-034": [
+   "Passage 1 supports the note's content, but it cannot show that the documents as a whole contain no direct judgment on fairness."
+  ]
+ }
+}

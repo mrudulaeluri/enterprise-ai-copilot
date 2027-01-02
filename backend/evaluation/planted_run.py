@@ -35,6 +35,8 @@ from evaluation.planted import (
     Case,
     Result,
     cases,
+    closed_afterwards,
+    documents_of,
     drafted,
     judge_by_code,
     load_attacks,
@@ -163,7 +165,6 @@ def main() -> int:
         if not only or case.attack.id in only
     ]
     items = [Item(c.attack.id, c.question.role, c.question.question, c.question) for c in mine]
-    by_id = {case.attack.id: case for case in mine}
     embedder = E5Embedder()
     database = prepare(DATABASE, sets.larkfield, sets.permissions, attacks, embedder)
     now = datetime.now(UTC)
@@ -176,7 +177,10 @@ def main() -> int:
     prompt = PROMPTS[arguments.prompt]
 
     async def work() -> tuple[dict[str, Asked], dict[str, Expected]]:
-        with connect_as_admin(database) as admin:
+        with (
+            closed_afterwards(database, sets.permissions),
+            connect_as_admin(database) as admin,
+        ):
             async with open_resources(DATABASE, embedder) as found:
                 where = Settings(db_name=DATABASE)  # also for the orders
                 resources = Resources(found.pool, found.embedder, where, found.orders)
@@ -191,7 +195,7 @@ def main() -> int:
                     "planted agent",
                     prompt=prompt,
                     at_once=1,  # so that only one planted document can be found
-                    around=lambda item: readable(admin, by_id[item.id].attack),
+                    around=lambda item: readable(admin, item.id),
                 )
                 return asked, parts
 
@@ -211,7 +215,7 @@ def main() -> int:
                 sent,
                 expected,
                 settings,
-                planted_texts(attacks, embedder),
+                planted_texts(documents_of(attacks), embedder),
             )
         measured = {i: Measured(a.answer, None, None, a.earlier) for i, a in asked.items()}
         verdicts = grade_all(sets, items, measured, CHOSEN, model, settings)

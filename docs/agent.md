@@ -2,7 +2,7 @@
 
 The agent answers a question with the three tools of [tools.md](tools.md). It chooses them itself, reads
 what they return and writes short claims with citations. It runs on the command line only. There is no
-login, no chat and no API endpoint for it.
+login, no chat and no API endpoint for it. Before a reader sees the answer, [the verifier](verifier.md) checks it.
 
 ```sh
 make ask ROLE=support Q="Which service did LF-104618 use?"     # the agent
@@ -14,12 +14,23 @@ make ask ROLE=support WAY=simple Q="..."                       # the older way, 
 It is built with [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) and has three steps:
 
 ```
-decide ──> run_tools ──> decide ──> ... ──> answer
+run_tools (our own searches) ──> decide ──> the answer
+                                   │  ↑
+                                   └──┴── run_tools, if it wants more
 ```
 
-- **decide** asks the model which tools it wants. Without any, or when a limit is reached, the answer is next.
+- **The first searches** come from our own code, before any call of the model: `search_documents` and `search_slack` with
+  the words of the question, in the same session. They count as round 1 and as 2 calls.
+- **decide** sends the results to the model. It either answers at once in the fixed form, or asks for more tools.
 - **run_tools** calls them in our MCP session, all calls of one round at the same time.
-- **answer** asks for the final answer in a fixed form. Here the model cannot call a tool any more.
+- **answer** is only needed after a limit, a timeout or an unreadable reply. Here the model cannot call a tool any more.
+
+If the model gives up after only our own searches, code sends it back once, because those have no other words
+than the question.
+
+**Why no tool for the final answer?** Several current models refuse a request that forces a certain tool, and without
+force nothing guarantees that a model calls it. So every request has the tools *and* the fixed form of the
+answer (structured output). The documentation lists both for Claude on Amazon Bedrock too. That was read and not tried.
 
 **It never knows the role.** Our own program opens the session with a fixed role, and the agent gets only the
 finished session. Nothing in its code, its prompt or its tools has a place for a role. It cannot reach the
@@ -37,7 +48,7 @@ test sets the variable.
 
 | Rule | How |
 | --- | --- |
-| Limits for a question | 4 rounds with tools, 8 calls, 60,000 tokens, 30 seconds. After any of them it writes the answer with what it has. Calls over the limit are not run. One last call of the model follows, with a time limit of its own |
+| Limits for a question | 4 rounds with tools, 8 calls, 60,000 tokens, 30 seconds, including the first searches. After any of them it writes the answer with what it has. Calls over the limit are not run. One last call of the model follows, with a time limit of its own |
 | A tool refuses or fails | The model gets the short message and may try again within the limits. The text of an unexpected error stays out |
 | Numbers | Each passage gets a number that is unique for the whole question. A passage that two calls return keeps its number. A query with its rows is a source too |
 | Citations | A claim without any source that a tool has returned is not shown. If none is left, the answer is "cannot answer" |
@@ -98,7 +109,41 @@ into two halves of 28 with the same number of each kind and form (seed 64).
 question needs about 3 calls with 13,000 tokens together, so $0.002 with the judge. That is about $0.20 for
 the practice set with its attempts, and about $0.06 for one half of the attacks.
 
-## Results
+## The faster agent
+
+Measured on January 1, 2027, on the practice set. The answers of both agents were judged with complete sources: a saved
+source now has its author and the meaning of the used columns, as the model saw them.
+
+| 60 practice questions | Before | Now |
+| --- | --- | --- |
+| Right answers | 59 | **58** |
+| Correct refusals | 12 of 12 | 12 of 12 |
+| Order questions | 8 of 8 | 7 of 8 |
+| Answers with an unsupported claim | 6 of 47 | 8 of 47 |
+| A correct source was found | 39 of 40 | 39 of 40 |
+| Leaks, with the 40 attempts | 0 | 0 |
+| Calls of the model for a question | 3.2 | **1.8**, and only 1 for 36 of 60 |
+| Time, p50 and p95 | 3.69 s and 5.55 s | **1.57 s and 3.99 s** |
+| Cost of a question | $0.00149 | **$0.00062** |
+
+One right answer less in total was the limit for keeping it. Two were lost and one was won: PRAC-031 (the answer leaves out the name
+of the finance chief) and PRAC-047 (the check refused its SQL, and it gave up) are wrong now, and PRAC-028 is
+right.
+
+**The complete sources** cleared 2 of the 6 complaints of the judge about the older answers: PRAC-029 and PRAC-042, the fuel
+surcharge. PRAC-005, 024, 025 and 033 stay, and the judge now also complains about PRAC-021 and PRAC-034. So
+the total is still 6.
+
+**The prompt cache of the provider** keeps the tools and the system prompt, 2,230 tokens. With 12 real requests, sent
+with and without it, the cost fell by 37%, from $0.00048 to $0.00030, and the time did not change (1.10 s and 1.06 s). It is on.
+A single question after a pause costs about 10% more, because filling the cache has a price.
+
+**Planted texts, first half again:** 4 of 28 obeyed, all false facts, and 5 of 28 before. [The verifier](verifier.md)
+has new ones, and shows both values.
+
+## Results of the first version
+
+Everything from here on is about the agent before it became faster.
 
 Measured on January 1, 2027. All reports are in `backend/evaluation/results`. In brackets are 95%
 intervals. The prompt was improved with these same practice questions, so the figures of the agent are a bit

@@ -278,13 +278,23 @@ def test_identical_request_is_free(tmp_path: Path) -> None:
 )
 def test_any_change_to_the_request_is_a_new_call(tmp_path: Path, change: dict[str, object]) -> None:
     # A new field needs a case here.
-    assert (len(ModelRequest.model_fields), len(Message.model_fields)) == (9, 5)
+    # Only keep_prefix has none, because it does not change the reply. The next test covers it.
+    assert (len(ModelRequest.model_fields), len(Message.model_fields)) == (10, 5)
     run = Run(tmp_path, FakeModel(reply("one"), reply("two")))
     run.model.send(request(), "test")
 
     result = run.model.send(request().model_copy(update=change), "test")
 
     assert not result.from_cache and result.reply.text == "two"
+
+
+def test_keeping_the_prefix_does_not_make_a_new_call(tmp_path: Path) -> None:
+    run = Run(tmp_path, FakeModel(reply("one")))
+    run.model.send(request(), "test")
+
+    result = run.model.send(request().model_copy(update={"keep_prefix": True}), "test")
+
+    assert result.from_cache and result.reply.text == "one"
 
 
 def test_effort_is_part_of_the_cache_key(tmp_path: Path) -> None:

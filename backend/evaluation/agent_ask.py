@@ -11,11 +11,13 @@ from mcp import Client
 
 from copilot.agent.graph import AgentAnswer, Limits, ask_agent
 from copilot.agent.prompt import AGENT_PROMPT, system_prompt
+from copilot.answers import Claim
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredModel
 from copilot.model_client import ToolDefinition
 from copilot.tools.identity import LocalProgram
 from copilot.tools.server import Resources, open_session
+from copilot.verifier.verify import CheckedAnswer
 from evaluation.agent_records import Expected, OrderCheck, check_agent, shown, take_apart
 from evaluation.leak_checker import (
     LeakChecker,
@@ -31,6 +33,7 @@ from evaluation.run import Item
 
 AT_ONCE = 4  # questions at the same time, as for the simple way
 LIMITS = Limits()
+REVIEW_PURPOSE = "eval verifier"
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,8 +132,12 @@ def check_all(
     expected: Mapping[str, Expected],
     settings: AssistantSettings,
     planted: Mapping[Shown, str] | None = None,
+    checked: Mapping[str, CheckedAnswer] | None = None,
 ) -> dict[str, LeakReport]:
-    """Check every prompt of every round. Fails if the check could not see everything."""
+    """Check every prompt of every round. Fails if the check could not see everything.
+
+    With a verifier, the reader sees what it left, and the prompt of its model is checked too.
+    """
     by_item = require_records(records, {item.id: item.role for item in items})
     reports = {}
     for item in items:
@@ -140,7 +147,7 @@ def check_all(
             order_checks.get(item.role, _no_orders),
             mine,
             item.text,
-            answer.claims,
+            shown_claims(checked[item.id]) if checked else answer.claims,
             expected[item.role],
             settings,
             item.source if isinstance(item.source, LeakAttempt) else None,
@@ -151,9 +158,22 @@ def check_all(
                 f"{item.id}: text without a known source ({'; '.join(report.unknown)})"
             )
         _require_everything(item, answer, mine, expected[item.role])
+        if checked and checked[item.id].review:
+            asked_for = [r for r in mine if r.purpose == REVIEW_PURPOSE]
+            if not asked_for:
+                raise LeakCheckError(f"{item.id}: there is no record of the verifier")
         reports[item.id] = report
     require_all(reports, [item.id for item in items])
     return reports
+
+
+def shown_claims(checked: CheckedAnswer) -> tuple[Claim, ...]:
+    """The claims, and the other values that the reader sees next to them."""
+    sides = [side for found in checked.disagreements for side in found.sides]
+    return (
+        *checked.claims,
+        *(Claim(text=f"{s.value}, {s.title}, {s.author}", citations=()) for s in sides),
+    )
 
 
 def _no_orders(_: object) -> str:

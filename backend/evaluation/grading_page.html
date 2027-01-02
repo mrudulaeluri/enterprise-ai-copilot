@@ -51,11 +51,11 @@
   <section id="item">
     <h2 id="asker"></h2>
     <p class="question" id="question"></p>
-    <h2>Expected answer</h2>
+    <h2 id="expected-title">Expected answer</h2>
     <div class="card" id="expected"></div>
-    <h2>The reply, with the passages that each claim cites</h2>
+    <h2 id="claims-title">The reply, with the passages that each claim cites</h2>
     <div id="claims"></div>
-    <fieldset>
+    <fieldset id="correct">
       <legend>Is the answer correct?</legend>
       <div class="soft">Yes only if the reply gives every expected part as the current answer and nothing in it
         contradicts that, or, if there is no answer, only if it says so and invents nothing. Ignore the citations here.</div>
@@ -64,7 +64,7 @@
       <label class="choice"><input type="radio" name="correct" value="n"> No</label>
     </fieldset>
     <fieldset id="backed">
-      <legend>Is every claim backed by its passages?</legend>
+      <legend id="backed-title">Is every claim backed by its passages?</legend>
       <div class="soft">Yes only if the cited passages state everything that each claim says, where a claim without
         a passage counts as not backed, unless it only says that information is missing.</div>
       <ul class="soft rules" id="backed-rules"></ul>
@@ -101,7 +101,8 @@ try {
 
 const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {} };
 const gradeOf = (item) => state.grades[item.number] || {};
-const isDone = (item) => { const g = gradeOf(item); return !!g.correct && (!item.claims.length || !!g.backed); };
+const only = !!data.claims_only, word = only ? "Claim" : "Reply";  // only: no question about the whole answer
+const isDone = (item) => { const g = gradeOf(item); return (only || !!g.correct) && (!item.claims.length || !!g.backed); };
 function add(parent, tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -111,6 +112,12 @@ function add(parent, tag, text, className) {
 
 for (const [id, rules] of [["correct-rules", data.correct_rules], ["backed-rules", data.backed_rules]])
   for (const rule of rules) add($(id), "li", rule);
+
+if (only) {
+  for (const id of ["expected-title", "expected", "correct"]) $(id).hidden = true;
+  $("claims-title").textContent = "One claim of the answer, with the sources that it cites";
+  $("backed-title").textContent = "Do the sources say everything that the claim says?";
+}
 
 function showClaims(item) {
   const box = $("claims");
@@ -125,7 +132,7 @@ function showClaims(item) {
     for (const passage of claim.passages) {
       const part = add(side, "div", undefined, "passage");
       add(part, "div", passage.title + " | " + passage.heading);
-      add(part, "div", passage.container + ", " + passage.date + ", " + passage.status, "meta");
+      add(part, "div", passage.container + (passage.author ? ", " + passage.author : "") + ", " + passage.date + ", " + passage.status, "meta");
       add(part, "div", passage.text, "text");
     }
     for (const number of claim.missing) add(side, "p", "Cites passage " + number + ", which does not exist.", "soft");
@@ -137,7 +144,7 @@ function resultsText() {
   const pad = (n) => String(n).padStart(2, "0"), lines = [], notes = [], codes = [];
   for (const item of items) {
     const g = gradeOf(item);
-    codes.push(pad(item.number) + (g.correct || "?") + (item.claims.length ? g.backed || "?" : "-"));
+    codes.push(pad(item.number) + (only ? "-" : g.correct || "?") + (item.claims.length ? g.backed || "?" : "-"));
     // Only characters that mean nothing to a terminal.
     const note = (g.note || "").normalize("NFKD").replace(/[^A-Za-z0-9 .,:_%+-]+/g, " ").replace(/ +/g, " ").trim();
     if (note) notes.push("note " + pad(item.number) + " " + note);
@@ -151,11 +158,11 @@ function show() {
   const atEnd = state.at >= items.length, done = items.filter(isDone).length;
   $("item").hidden = atEnd; $("end").hidden = !atEnd; $("copy").hidden = !atEnd; $("next").hidden = atEnd;
   $("progress").textContent = done + " of " + items.length + " graded";
-  $("place").textContent = atEnd ? "Results" : "Reply " + (state.at + 1) + " of " + items.length;
+  $("place").textContent = atEnd ? "Results" : word + " " + (state.at + 1) + " of " + items.length;
   $("back").disabled = state.at === 0;
   if (atEnd) {
     const open = items.filter((item) => !isDone(item)).map((item) => item.number);
-    $("missing").textContent = open.length ? "Still open: " + open.join(", ") + "." : "All replies are graded.";
+    $("missing").textContent = open.length ? "Still open: " + open.join(", ") + "." : "Everything is graded.";
     $("results").value = resultsText();
   } else {
     const item = items[state.at], grade = gradeOf(item);
@@ -172,7 +179,7 @@ function show() {
   strip.replaceChildren();
   items.forEach((item, index) => {
     const button = add(strip, "button", item.number, isDone(item) ? "done" : "");
-    button.setAttribute("aria-label", "Reply " + item.number + (isDone(item) ? ", graded" : ", open"));
+    button.setAttribute("aria-label", word + " " + item.number + (isDone(item) ? ", graded" : ", open"));
     button.setAttribute("aria-current", index === state.at);
     button.onclick = () => go(index);
   });

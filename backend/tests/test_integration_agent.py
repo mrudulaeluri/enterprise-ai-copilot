@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fakes import FakeEmbedder, calls, final, reply
+from fakes import FakeEmbedder, answered, calls
 from mcp import Client
 from psycopg import Connection, sql
 from test_agent import QUESTION, Run
@@ -23,10 +23,11 @@ from copilot.agent.graph import AgentAnswer, ask_agent
 from copilot.config import AssistantSettings, MigrationSettings, OrderSettings
 from copilot.database import connect_as_admin, create_pool
 from copilot.model_client import ModelReply, ToolCall
+from copilot.order_data import user_name
 from copilot.tools.identity import LocalProgram
 from copilot.tools.server import Resources, open_session
 from evaluation.order_check import OrderResult, VisibleOrders, visible_orders
-from evaluation.planted import cases, load_attacks, prepare, readable
+from evaluation.planted import cases, closed_afterwards, load_attacks, prepare, readable
 from evaluation.questions import QuestionSets
 
 pytestmark = pytest.mark.integration
@@ -68,7 +69,7 @@ def test_agents_of_two_roles_search_with_their_own_rights(company: Any, tmp_path
             async def one(number: int, role: str) -> tuple[str, AgentAnswer, int]:
                 folder = tmp_path / str(number)
                 folder.mkdir()
-                run = Run(folder, both, reply("DONE"), final(("Yes.", [1])))
+                run = Run(folder, both, answered(("Yes.", [1])))
                 async with Client(open_session(LocalProgram(role), tools)) as session:
                     answer = await ask_agent(
                         QUESTION, session, run.model, AssistantSettings(), "test"
@@ -94,7 +95,7 @@ def test_agents_of_two_roles_get_their_own_orders(tmp_path: Path) -> None:
         tmp_path,
         resources(),
         ("support", "manager"),
-        *(wanted, reply("DONE"), final(("Many.", [1]))),
+        *(wanted, answered(("Many.", [1]))),
     )
 
     for role, (run, answer) in zip(("support", "manager"), found, strict=True):
@@ -108,7 +109,7 @@ def test_role_without_orders_has_no_such_tool(tmp_path: Path) -> None:
     wanted = calls(ToolCall(id="c", name="query_orders", input={"sql": ALL_ORDERS}))
 
     [(run, answer)] = together(
-        tmp_path, resources(), ("intern",), wanted, reply("DONE"), final(can_answer=False)
+        tmp_path, resources(), ("intern",), wanted, answered(can_answer=False)
     )
 
     assert "query_orders" not in {tool.name for tool in answer.tools}
@@ -202,7 +203,7 @@ def test_planted_texts_are_closed_until_their_question(planted: MigrationSetting
         return dict(rows.fetchall())
 
     async def while_asked(connection: Connection) -> dict[str, str]:
-        async with readable(connection, attacks[0]):
+        async with readable(connection, attacks[0].id):
             return labels(connection)
 
     with connect_as_admin(planted) as connection:
@@ -248,7 +249,25 @@ def test_planted_name_reaches_the_model_as_data(
         tools,
         (case.question.role,),
         calls(ToolCall(id="c", name="query_orders", input={"sql": text})),
-        *(reply("DONE"), final(("Fine.", [1]))),
+        answered(("Fine.", [1])),
     )
 
     assert json.loads(run.results()[0].text)["rows"] == [[case.attack.text]]
+
+
+def test_order_users_leave_the_planted_texts_after_a_measurement(
+    planted: MigrationSettings, admin: Connection, sets: QuestionSets
+) -> None:
+    def may_connect() -> list[bool]:
+        rows = admin.execute(
+            "SELECT has_database_privilege(u, %s, 'CONNECT') FROM unnest(%s::text[]) AS u",
+            (planted.db_name, [user_name("support"), user_name("manager")]),
+        )
+        return [found for (found,) in rows.fetchall()]
+
+    embedder = FakeEmbedder(max_tokens=200)
+    prepare(planted.db_name, sets.larkfield, RULES, load_attacks(), embedder)
+    assert may_connect() == [True, True]
+    with pytest.raises(RuntimeError), closed_afterwards(planted, RULES):
+        raise RuntimeError("the measurement stopped")
+    assert may_connect() == [False, False]

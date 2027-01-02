@@ -22,11 +22,13 @@ from copilot.metered_model import start_run
 from copilot.model_client import ModelError
 from copilot.tools.identity import LocalProgram, NoSessionError
 from copilot.tools.server import open_resources, open_session
+from copilot.verifier.show import as_reader_sees_it
+from copilot.verifier.verify import check_answer
 
 CALL_SECONDS = 30  # for one call of the model
 
 
-async def _ask(question: str, role: str, database: str | None) -> AgentAnswer:
+async def _ask(question: str, role: str, database: str | None, *, is_checked: bool) -> AgentAnswer:
     settings = AssistantSettings()
     if settings.anthropic_api_key is None:
         raise SystemExit("COPILOT_ANTHROPIC_API_KEY is empty, set it in .env")
@@ -39,6 +41,14 @@ async def _ask(question: str, role: str, database: str | None) -> AgentAnswer:
     file = result.trace.save(settings.traces_folder)
     print(as_text(result, settings.company_domain))
     print(f"Trace:    {file}")
+    if settings.verifier and is_checked:
+        checked = await check_answer(result, model, settings, "ask verifier")
+        print(f"\nWHAT THE READER SEES, {checked.seconds:.2f} s later ", end="")
+        print(f"({dollars(checked.cost_usd)})\n")
+        print(as_reader_sees_it(checked, settings.company_domain))
+        for change in checked.changes:
+            print(f"\nChanged by {change.decided_by}: {change.before.text}")
+            print(f"  now: {change.after or 'removed'}\n  why: {change.reason}")
     return result
 
 
@@ -70,17 +80,14 @@ def as_text(result: AgentAnswer, domain: str) -> str:
         mark = "*" if passage.number in cited else " "
         shown = safe_text(f"{passage.title} | {passage.heading}", domain)
         lines.append(f"{mark} {passage.number}. {shown} ({passage.day}, {passage.status})")
-    parts = {
-        kind: sum(step.seconds for step in trace.steps if step.kind == kind)
-        for kind in ("decide", "answer")
-    }
+    in_model = sum(step.seconds for step in trace.steps if step.kind != "tool")
     lines += [
         "",
         f"Model:    {result.request.model}, thinking {result.request.thinking}",
         f"Rounds:   {trace.rounds} with {trace.calls} calls"
         + (f", stopped by the limit for {trace.limit}" if trace.limit else ""),
-        f"Duration: {trace.seconds:.2f} s ({parts['decide']:.2f} s choosing tools, "
-        f"{parts['answer']:.2f} s writing the answer)",
+        f"Duration: {trace.seconds:.2f} s ({in_model:.2f} s in {trace.model_calls} "
+        "calls of the model)",
         f"Tokens:   {trace.tokens}",
         f"Cost:     {dollars(trace.cost_usd)}",
     ]
@@ -91,11 +98,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m copilot.agent.ask")
     parser.add_argument("--role", required=True)
     parser.add_argument("--search-database", help="for example copilot_live")
+    parser.add_argument("--no-verifier", action="store_true", help="show only the draft")
     parser.add_argument("question")
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     try:
-        asyncio.run(_ask(arguments.question, arguments.role, arguments.search_database or None))
+        asyncio.run(
+            _ask(
+                arguments.question,
+                arguments.role,
+                arguments.search_database or None,
+                is_checked=not arguments.no_verifier,
+            )
+        )
     except NoSessionError as error:
         print(f"No session: {error}")
         return 2

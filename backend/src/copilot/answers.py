@@ -6,8 +6,15 @@ The caller chooses the passages, and is responsible for what the asker may see.
 from collections.abc import Sequence
 from datetime import date
 from enum import StrEnum
+from typing import Any
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    SerializerFunctionWrapHandler,
+    ValidationError,
+    model_serializer,
+)
 
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredModel, MeteredReply
@@ -52,6 +59,16 @@ class Passage(_Strict):
     day: date
     status: str
     text: str
+    # None if the model did not see it, as in the prompt below and in results from before step 6.6.
+    author: str | None = None
+
+    @model_serializer(mode="wrap")
+    def _as_before(self, write: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Without an author a passage is written as it always was, so old checksums still fit."""
+        fields: dict[str, Any] = write(self)
+        if self.author is None:
+            fields.pop("author", None)
+        return fields
 
 
 class Citation(_Strict):
