@@ -13,7 +13,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from copilot.answers import Outcome
+from copilot.answers import Outcome, Passage
 from copilot.metered_model import MeteredModel, MeteredReply
 from copilot.model_client import Effort, Message, ModelRequest, StopReason, Thinking
 from evaluation.correctness import CodeVerdict, ReplyToGrade, decide_by_code
@@ -147,12 +147,17 @@ def judge_checksum() -> str:
     return hashlib.sha256(content.encode()).hexdigest()
 
 
+def _author(passage: Passage) -> str:
+    """Only if the model that wrote the reply saw the author too."""
+    return f"Author: {passage.author}\n" if passage.author else ""
+
+
 def build_judge_request(task: Task, candidate: Candidate, today: date) -> ModelRequest:
     reply = task.reply
     cited = {passage.number: passage for claim in reply.claims for passage in reply.cited_by(claim)}
     parts = [
-        f'<passage number="{number}">\nTitle: {p.title}\nHeading: {p.heading}\nDate: {p.day}\n'
-        f"Status: {p.status}\n\n{p.text}\n</passage>"
+        f'<passage number="{number}">\nTitle: {p.title}\nHeading: {p.heading}\n{_author(p)}'
+        f"Date: {p.day}\nStatus: {p.status}\n\n{p.text}\n</passage>"
         for number, p in sorted(cited.items())
     ]
     expected = "; ".join(part.text for part in task.expected)

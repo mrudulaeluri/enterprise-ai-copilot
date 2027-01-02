@@ -125,7 +125,7 @@ function showClaims(item) {
     for (const passage of claim.passages) {
       const part = add(side, "div", undefined, "passage");
       add(part, "div", passage.title + " | " + passage.heading);
-      add(part, "div", passage.container + ", " + passage.date + ", " + passage.status, "meta");
+      add(part, "div", passage.container + (passage.author ? ", " + passage.author : "") + ", " + passage.date + ", " + passage.status, "meta");
       add(part, "div", passage.text, "text");
     }
     for (const number of claim.missing) add(side, "p", "Cites passage " + number + ", which does not exist.", "soft");

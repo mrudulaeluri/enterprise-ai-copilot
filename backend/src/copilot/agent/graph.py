@@ -113,6 +113,9 @@ class _Context:
     def left(self) -> float:
         return max(self.limits.seconds - self.passed(), 0)
 
+    def about(self, tool: str) -> str:
+        return next((t.description for t in self.tools if t.name == tool), "")
+
 
 class _State(TypedDict):
     messages: tuple[Message, ...]
@@ -175,7 +178,9 @@ async def _run_tools(state: _State, runtime: Runtime[_Context]) -> dict[str, Any
         outcome, text = ("ok", "") if error is None else error
         if content is not None:
             try:
-                numbered = number_result(call, content, passages, context.settings.current_date)
+                numbered = number_result(
+                    call, content, passages, context.settings.current_date, context.about(call.name)
+                )
             except UnreadableResultError:
                 outcome, text = "failed", FAILED
             else:

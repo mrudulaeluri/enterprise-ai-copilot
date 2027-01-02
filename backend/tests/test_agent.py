@@ -21,7 +21,7 @@ from copilot.agent.ask import as_text
 from copilot.agent.graph import NOT_RUN, TOO_SLOW, UNKNOWN_TOOL, AgentAnswer, Limits, ask_agent
 from copilot.agent.safe_text import REMOVED, safe_text
 from copilot.agent.trace import Trace
-from copilot.answers import Outcome
+from copilot.answers import Outcome, Passage
 from copilot.call_log import Budget, BudgetError, CallLog
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredModel, ReplyCache
@@ -56,13 +56,21 @@ class FakeSession:
 
     def __init__(self, results: dict[str, Result] | Handler | None = None) -> None:
         self.called: list[tuple[str, Any]] = []
+        self.descriptions: dict[str, str] = {}
         self._results = (
             results if results is not None else {"search_documents": found(passage("a"))}
         )
 
     async def list_tools(self) -> ListToolsResult:
         return ListToolsResult(
-            tools=[Tool(name=n, description=n, input_schema={"type": "object"}) for n in self.names]
+            tools=[
+                Tool(
+                    name=name,
+                    description=self.descriptions.get(name, name),
+                    input_schema={"type": "object"},
+                )
+                for name in self.names
+            ]
         )
 
     async def call_tool(self, name: str, arguments: dict[str, Any] | None) -> CallToolResult:
@@ -199,6 +207,31 @@ def test_numbers_are_unique_over_all_calls(tmp_path: Path) -> None:
     shown = [[r["number"] for r in json.loads(run.results(i)[0].text)["results"]] for i in (1, 2)]
     assert shown == [[1, 2], [2, 3]]
     assert '"id"' not in run.results(1)[0].text
+
+
+def test_a_source_holds_everything_that_the_model_saw_about_it(tmp_path: Path) -> None:
+    """Otherwise a true author, or the meaning of a column, would count as invented."""
+    sql = "SELECT SUM(o.surcharge_cents) AS n FROM orders o"
+    wanted = [call(), call("query_orders", "c2", sql=sql)]
+    session = FakeSession({"search_documents": found(passage("a")), "query_orders": rows([7])})
+    session.descriptions["query_orders"] = (
+        "Tables and columns:\norders\n  surcharge_cents (integer): fuel surcharge\n"
+        "  status (text): 'pending'\nrefunds\n  surcharge_cents (integer): something else"
+    )
+
+    document, query = Run(tmp_path, calls(*wanted), DONE, ANSWER).ask(session).passages
+
+    assert document.author == "Ana"
+    assert "orders.surcharge_cents: fuel surcharge" in query.text
+    assert "'pending'" not in query.text and "something else" not in query.text
+
+
+def test_old_passages_stay_readable_and_keep_their_form() -> None:
+    old = (
+        '{"number":1,"chunk_id":"a","document_id":"d","container":"c","title":"t","heading":"h",'
+        '"day":"2026-05-04","status":"active","text":"x"}'
+    )
+    assert Passage.model_validate_json(old).model_dump_json() == old
 
 
 # Limits
