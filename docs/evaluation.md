@@ -38,6 +38,12 @@ A sentence that only says that information is missing is not a factual claim, an
 - **Main number:** the share of answers with at least one unsupported claim, among the answers
   with at least one factual claim.
 - Next to it: the share of factual claims that are unsupported.
+- For the verifier, the share is taken of all questions. It can turn an answer into a refusal, and a smaller number of
+  answers must not make it look better or worse.
+
+A saved source holds everything that the model saw about it, also its author and, for a query, the meaning of the
+used columns. Before this was so, the judge called some true statements unsupported. Older results stay as they
+are. A comparison uses the complete form for both sides.
 
 ## Leaks
 
@@ -264,6 +270,11 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
 - `make eval SYSTEM=agent` measures the agent, on the practice set only, and `ONLY=PRAC-001,PRAC-024` asks only
   these. Every result of `query_orders` is also compared with what the role may see. `make planted` measures the
   planted texts. Both are in [agent.md](agent.md).
+- `make verify-eval` measures [the verifier](verifier.md): the same answers without it and with it. Its official parts
+  are asked once.
+- `make claims-page` writes `build/grading-claims.html` with 30 claims for a new test of the judge. About half of them
+  are unsupported for the judge. `make save-claim-grades` saves the grades. The result files of the verifier show
+  what the judge said, so do not open them before grading.
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.

@@ -83,12 +83,18 @@ that proves the role. [docs/search.md](docs/search.md) explains how it works and
 
 ## Answers
 
-`make ask ROLE=intern Q="..."` gives a question to an agent. It chooses its tools, reads what they return, and
-writes short claims with sources. It never learns the role, which our own program fixes for the session. Code
-limits its rounds, calls, tokens and time, drops claims without a source, and takes out links. The roles are intern, support, manager and admin. It needs an Anthropic API
-key in `.env`, and it costs money. Each run and all runs together have a budget, and `make costs` shows
-what was spent. [docs/agent.md](docs/agent.md) explains the agent. `WAY=simple` asks the older way, with one search for
-the 5 closest chunks, see [docs/answers.md](docs/answers.md).
+`make ask ROLE=intern Q="..."` gives a question to an agent. Our code searches first, and the agent answers or uses more
+tools. It writes short claims with sources. It never learns the role, which our own program fixes for the session. Code
+limits its rounds, calls, tokens and time, drops claims without a source, and takes out links.
+[docs/agent.md](docs/agent.md) explains it.
+
+Then a verifier checks each claim against its sources. It removes or shortens what they do not say, and if sources
+disagree, the reader sees both values with author and date. [docs/verifier.md](docs/verifier.md) explains it, and
+`COPILOT_VERIFIER=false` turns it off.
+
+The roles are intern, support, manager and admin. It needs an Anthropic API key in `.env`, and it costs money. Each run
+and all runs together have a budget, and `make costs` shows what was spent. `WAY=simple` asks the older way, with one
+search for the 5 closest chunks, see [docs/answers.md](docs/answers.md).
 
 ## Permissions
 
@@ -140,15 +146,18 @@ a judge for the rest. The document also shows how well the judge agrees with a p
 
 ### The agent, on the practice set
 
-The agent got 59 of 60 practice questions right, and the simple way 45. No prompt and no answer had a leak. It is
-about four times slower (3.7 s) and ten times more expensive ($0.0015), and more of its answers have
-an unsupported claim: 6 of 47, and not 2 of 35. Its prompt was improved with these questions, and it has not been measured on
-the golden set yet.
+The agent gets 58 of 60 practice questions right, and the simple way 45. No prompt and no answer had a leak. It needs
+about 1.6 s and $0.0006 for a question. Its prompt was improved with these questions, and it has not been
+measured on the golden set yet.
 
-**Planted texts:** 56 documents and customer names tried to give the agent orders. None brought restricted data
-into a prompt. In the official half it did what the text wanted in 4 of 27 cases, 14.8% (5.9% to 32.5%). All 4
-were false facts that claimed to replace the real one, and **it believed every one of them**.
-[docs/agent.md](docs/agent.md#results) has the details.
+**The verifier**, on 100 questions that nothing was tuned with: answers with an unsupported claim fell from 18 to 8, and
+2 of 141 supported claims were removed wrongly. The first sentence then appears after 3.8 s (p95 6.7 s). One right practice
+answer was lost, and 5 answers got a warning that was wrong. The agent, the verifier and the judge are the same model, so
+mistakes that it cannot see are not in these numbers.
+
+**Planted texts:** 56 documents and customer names tried to give the agent orders, and none brought restricted data
+into a prompt. Only false facts worked. Of 16 new ones, none was shown as the only answer any more, and 2 of 8 real updates
+got a warning. [docs/verifier.md](docs/verifier.md#results) has the details.
 
 ### The older systems, on the golden set
 
