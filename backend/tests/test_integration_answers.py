@@ -88,7 +88,7 @@ def test_running_api_has_no_key_and_no_baseline() -> None:
 def _run(*command: str, environment: dict[str, str] | None = None) -> str:
     # No check=True, because its error would show the output with the values from .env.
     result = subprocess.run(  # noqa: S603
-        command, cwd=ROOT, capture_output=True, text=True, timeout=60, env=environment
+        command, cwd=ROOT, capture_output=True, text=True, timeout=300, env=environment
     )
     if result.returncode != 0:
         pytest.fail(f"{command[1]} {command[2]} failed with exit code {result.returncode}")

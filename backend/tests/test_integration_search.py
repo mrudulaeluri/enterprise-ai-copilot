@@ -154,7 +154,7 @@ def test_model_works_without_network_access() -> None:
 
 def _run(*command: str) -> str:
     return subprocess.run(  # noqa: S603
-        command, cwd=ROOT, check=True, capture_output=True, text=True, timeout=60
+        command, cwd=ROOT, check=True, capture_output=True, text=True, timeout=300
     ).stdout
 
 

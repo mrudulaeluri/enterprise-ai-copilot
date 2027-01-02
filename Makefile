@@ -53,9 +53,11 @@ scan-secrets:
 env: .env
 	@cd backend && uv run --locked python -m copilot.env_file "$(CURDIR)/.env"
 
-# Build and start the local stack, wait until it is healthy and print its address
+# Build and start the local stack, wait until it is healthy and print its address. The limit is
+# only for a job that hangs: a job that fails ends the wait at once. Filling an empty search index
+# took 95 to 185 seconds in CI, depending on the computer.
 up: env
-	docker compose up --build --detach --wait --wait-timeout 180
+	docker compose up --build --detach --wait --wait-timeout 600
 	@echo "API: http://$$(docker compose port api 8000)"
 
 # Replace the orders in the local database with freshly generated, identical ones
