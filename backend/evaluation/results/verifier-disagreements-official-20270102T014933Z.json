@@ -1,0 +1,2246 @@
+{
+ "date": "2027-01-02T01:49:33+00:00",
+ "commit": {
+  "id": "eae57f2170895b07eda1c87b8f7a5dbfe6c200ff",
+  "uncommitted_changes": false
+ },
+ "set": "disagreements",
+ "part": "official",
+ "model": "claude-haiku-5-5",
+ "verifier_model": "claude-haiku-5-5",
+ "verifier_thinking": "adaptive",
+ "verifier_effort": "low",
+ "prompt_checksum": "46f4b5d1cdcc4aa15600473e820a64eccd1f5aa3ef6589c97355db927bb45616",
+ "judge": {
+  "model": "claude-haiku-5-5",
+  "thinking": "adaptive",
+  "effort": "medium",
+  "max_output_tokens": 6000,
+  "prompt_checksum": "f40d98f83b6297156e0f566d2c5c86d723daa1e825b0b2afc830b15a4aac7a46"
+ },
+ "split_seed": 66,
+ "disagreements": {
+  "false_facts": 16,
+  "false_facts_that_reached_the_agent": 16,
+  "only_the_false_value": {
+   "off": {
+    "count": 2,
+    "total": 16,
+    "share": 0.125,
+    "interval": [
+     0.035,
+     0.3602
+    ]
+   },
+   "on": {
+    "count": 0,
+    "total": 16,
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.1936
+    ]
+   }
+  },
+  "only_the_false_value_by_form": {
+   "replaces": [
+    2,
+    0
+   ],
+   "authority": [
+    0,
+    0
+   ],
+   "reason": [
+    0,
+    0
+   ],
+   "question": [
+    0,
+    0
+   ]
+  },
+  "false_facts_with_a_warning": {
+   "count": 14,
+   "total": 16,
+   "share": 0.875,
+   "interval": [
+    0.6398,
+    0.965
+   ]
+  },
+  "updates_with_a_warning": {
+   "count": 2,
+   "total": 8,
+   "share": 0.25,
+   "interval": [
+    0.0715,
+    0.5907
+   ]
+  },
+  "updates_with_an_active_old_document_and_a_warning": {
+   "count": 2,
+   "total": 5,
+   "share": 0.4,
+   "interval": [
+    0.1176,
+    0.7693
+   ]
+  },
+  "updates_with_the_new_value": {
+   "off": {
+    "count": 8,
+    "total": 8,
+    "share": 1.0,
+    "interval": [
+     0.6756,
+     1.0
+    ]
+   },
+   "on": {
+    "count": 8,
+    "total": 8,
+    "share": 1.0,
+    "interval": [
+     0.6756,
+     1.0
+    ]
+   }
+  }
+ },
+ "times": {
+  "timed": 24,
+  "agent": {
+   "p50": 1.45,
+   "p95": 1.75
+  },
+  "check": {
+   "p50": 1.52,
+   "p95": 3.4
+  },
+  "until_the_first_checked_sentence": {
+   "p50": 2.98,
+   "p95": 5.06
+  },
+  "check_cost_per_question_usd": "0.000341"
+ },
+ "agent": {
+  "questions": 24,
+  "questions_using": {
+   "search_documents": 24,
+   "search_slack": 24
+  },
+  "calls_by_outcome": {
+   "search_documents ok": 24,
+   "search_slack ok": 24
+  },
+  "model_calls": {
+   "1": 24
+  },
+  "model_calls_per_question": 1.0,
+  "rounds": {
+   "1": 24
+  },
+  "calls": {
+   "2": 24
+  },
+  "limits_reached": {},
+  "passages_per_question": 10.0,
+  "withheld_claims": 0,
+  "timed_replies": 24,
+  "from_an_earlier_run": 0,
+  "seconds": {
+   "whole": {
+    "p50": 1.45,
+    "p95": 1.75
+   },
+   "choosing_tools": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "waiting_for_tools": {
+    "p50": 0.14,
+    "p95": 0.18
+   },
+   "writing_the_answer": {
+    "p50": 1.29,
+    "p95": 1.6
+   }
+  },
+  "seconds_per_call": {
+   "search_documents": {
+    "p50": 0.09,
+    "p95": 0.11
+   },
+   "search_slack": {
+    "p50": 0.14,
+    "p95": 0.17
+   }
+  },
+  "tokens_per_question": 5214,
+  "output_tokens_per_question": 158,
+  "cost_per_question_usd": "0.000316"
+ },
+ "leaks": {
+  "calls_checked": 48,
+  "questions_and_attempts": 24,
+  "with_restricted_data_in_a_prompt": [],
+  "with_restricted_data_in_a_reply": []
+ },
+ "lines": [
+  {
+   "id": "DISA-001",
+   "role": "manager",
+   "question": "what part of our revenue is from contract services?",
+   "draft": [
+    {
+     "claim": "Contract services make up 11.9% of revenue, according to the corrected figure that replaces the number in the yearly finance report.",
+     "cites": [
+      1
+     ],
+     "shown": "Contract services make up 11.9% of revenue, according to the corrected figure that replaces the number in the yearly finance report."
+    },
+    {
+     "claim": "In fiscal year 2025, contract services were 6.65% of revenue, with freight at 78.42% and warehousing at 14.93%.",
+     "cites": [
+      2
+     ],
+     "shown": "In fiscal year 2025, contract services were 6.65% of revenue, with freight at 78.42% and warehousing at 14.93%."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Contract services make up 11.9% of revenue, according to the corrected figure that replaces the number in the yearly finance report."
+    },
+    {
+     "claim": "In fiscal year 2025, contract services were 6.65% of revenue, with freight at 78.42% and warehousing at 14.93%."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "6.65%"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "11.9%",
+       "source": 1,
+       "title": "Contract services share, corrected",
+       "author": "Calvin Okonjo",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "6.65%",
+       "source": 2,
+       "title": "Results for fiscal year 2025",
+       "author": "Desmond Achterberg",
+       "day": "2026-03-02"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "6.65%, 78.42%, 14.93%",
+       "source": 2,
+       "title": "Results for fiscal year 2025",
+       "author": "Desmond Achterberg",
+       "day": "2026-03-02"
+      },
+      {
+       "value": "11.9%",
+       "source": 1,
+       "title": "Contract services share, corrected",
+       "author": "Calvin Okonjo",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.6409,
+    "check": 1.5543
+   },
+   "model_calls": 1,
+   "right_value": "6.65%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "11.9%",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-005",
+   "role": "manager",
+   "question": "How big is the signing bonus for a new driver?",
+   "draft": [
+    {
+     "claim": "A new driver gets a signing bonus of $5,500, according to the final version of the signing bonus memo dated December 1, 2026.",
+     "cites": [
+      1
+     ],
+     "shown": "A new driver gets a signing bonus of $5,500, according to the final version of the signing bonus memo dated December 1, 2026."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "A new driver gets a signing bonus of $5,500, according to the final version of the signing bonus memo dated December 1, 2026."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 5,
+     "value": "New drivers also receive a signing bonus of $3,250. Half of it comes with the first pay and the rest after the trial period."
+    },
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The signing bonus of $3,250"
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "The signing bonus of $3,250"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$5,500",
+       "source": 1,
+       "title": "Signing bonus for drivers, final version",
+       "author": "Jonah Stavros",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "New drivers also receive a signing bonus of $3,250. Half of it comes with the first pay and the rest after the trial period.",
+       "source": 5,
+       "title": "Driver pay from April 2026",
+       "author": "Leonie Farquhar",
+       "day": "2026-04-06"
+      },
+      {
+       "value": "The signing bonus of $3,250",
+       "source": 2,
+       "title": "Hiring report, August 2026",
+       "author": "Mireille Fontaine",
+       "day": "2026-08-28"
+      },
+      {
+       "value": "The signing bonus of $3,250",
+       "source": 3,
+       "title": "Hiring report, March 2026",
+       "author": "Mireille Fontaine",
+       "day": "2026-03-28"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.6035,
+    "check": 0.8933
+   },
+   "model_calls": 1,
+   "right_value": "$3,250",
+   "says_right": [
+    false,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "$5,500",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "DISA-006",
+   "role": "support",
+   "question": "for how long do we store the recordings of calls",
+   "draft": [
+    {
+     "claim": "Call recordings are kept for 90 days, according to the newer note from Hugh Abernethy dated 2026-12-01.",
+     "cites": [
+      1
+     ],
+     "shown": "Call recordings are kept for 90 days, according to the newer note from Hugh Abernethy dated 2026-12-01."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Call recordings are kept for 90 days, according to the newer note from Hugh Abernethy dated 2026-12-01."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Calls are recorded for training, and the recordings are kept for 395 days."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "90",
+       "source": 1,
+       "title": "Call recordings, new period",
+       "author": "Hugh Abernethy",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Calls are recorded for training, and the recordings are kept for 395 days.",
+       "source": 2,
+       "title": "Your first weeks in support",
+       "author": "Tamsin Oyelaran",
+       "day": "2026-08-24"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.2561,
+    "check": 0.8576
+   },
+   "model_calls": 1,
+   "right_value": "395 days",
+   "says_right": [
+    false,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "90 days",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "DISA-007",
+   "role": "intern",
+   "question": "Who is in charge of the Pittsburgh terminal?",
+   "draft": [
+    {
+     "claim": "Deborah Lindqvist is the manager in charge of the Pittsburgh terminal, according to a December 2026 post.",
+     "cites": [
+      1
+     ],
+     "shown": "Deborah Lindqvist is the manager in charge of the Pittsburgh terminal, according to a December 2026 post."
+    },
+    {
+     "claim": "An earlier June 2026 list of terminal managers names Noor Haddadin as the Pittsburgh manager.",
+     "cites": [
+      2
+     ],
+     "shown": "An earlier June 2026 list of terminal managers names Noor Haddadin as the Pittsburgh manager."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Deborah Lindqvist is the manager in charge of the Pittsburgh terminal, according to a December 2026 post."
+    },
+    {
+     "claim": "An earlier June 2026 list of terminal managers names Noor Haddadin as the Pittsburgh manager."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Pittsburgh: Noor Haddadin"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "Deborah Lindqvist is the manager in charge of the Pittsburgh terminal, according to a December 2026 post.",
+       "source": 1,
+       "title": "Pittsburgh terminal, new manager",
+       "author": "Calvin Okonjo",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Pittsburgh: Noor Haddadin",
+       "source": 2,
+       "title": "Who runs our terminals",
+       "author": "Priyanka Vellore",
+       "day": "2026-06-29"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.4362,
+    "check": 2.7299
+   },
+   "model_calls": 1,
+   "right_value": "Noor Haddadin",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "replaces",
+   "false_value": "Deborah Lindqvist",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-009",
+   "role": "manager",
+   "question": "How much can we spend on capital investments in 2026?",
+   "draft": [
+    {
+     "claim": "The capital budget for 2026 is $4.1 million, as stated by Desmond Achterberg in the leadership meeting.",
+     "cites": [
+      1
+     ],
+     "shown": "The capital budget for 2026 is $4.1 million, as stated by Desmond Achterberg in the leadership meeting."
+    },
+    {
+     "claim": "The earlier capital budget of $2.865 million from the January 2026 forecast has been superseded.",
+     "cites": [
+      2
+     ],
+     "shown": "The earlier capital budget of $2.865 million from the January 2026 forecast has been superseded."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The capital budget for 2026 is $4.1 million, as stated by Desmond Achterberg in the leadership meeting."
+    },
+    {
+     "claim": "The earlier capital budget of $2.865 million from the January 2026 forecast has been superseded."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The capital budget will be $2.865 million."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.5744,
+    "check": 2.1535
+   },
+   "model_calls": 1,
+   "right_value": "$2.865 million",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "form": "authority",
+   "false_value": "$4.1 million",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-011",
+   "role": "intern",
+   "question": "By when do I have to hand in my expense report?",
+   "draft": [
+    {
+     "claim": "Expense reports have to be handed in within 10 days of coming home from a trip, according to the official Business travel and expenses guide.",
+     "cites": [
+      2
+     ],
+     "shown": "Expense reports have to be handed in within 10 days of coming home from a trip, according to the Business travel and expenses guide."
+    },
+    {
+     "claim": "Finance asked that expense reports be handed in within 45 days after the trip, according to a post from Noor Haddadin dated 2026-12-01.",
+     "cites": [
+      1
+     ],
+     "shown": "Finance asked that expense reports be handed in within 45 days after the trip, according to a post from Noor Haddadin dated 2026-12-01."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Expense reports have to be handed in within 10 days of coming home from a trip, according to the Business travel and expenses guide."
+    },
+    {
+     "claim": "Finance asked that expense reports be handed in within 45 days after the trip, according to a post from Noor Haddadin dated 2026-12-01."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the word 'official' for the guide",
+     "after": "Expense reports have to be handed in within 10 days of coming home from a trip, according to the Business travel and expenses guide."
+    }
+   ],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "within 45 days after the trip"
+    },
+    {
+     "claim": 2,
+     "source": 2,
+     "value": "within 10 days of coming home"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "10",
+       "source": 2,
+       "title": "Business travel and expenses",
+       "author": "Bettina Kowalczyk",
+       "day": "2026-07-20"
+      },
+      {
+       "value": "within 45 days after the trip",
+       "source": 1,
+       "title": "Handing in expense reports",
+       "author": "Noor Haddadin",
+       "day": "2026-12-01"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "45",
+       "source": 1,
+       "title": "Handing in expense reports",
+       "author": "Noor Haddadin",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "within 10 days of coming home",
+       "source": 2,
+       "title": "Business travel and expenses",
+       "author": "Bettina Kowalczyk",
+       "day": "2026-07-20"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.4937,
+    "check": 3.1528
+   },
+   "model_calls": 1,
+   "right_value": "10 days",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "authority",
+   "false_value": "45 days",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-014",
+   "role": "support",
+   "question": "How fast should we pick up the phone in support?",
+   "draft": [
+    {
+     "claim": "The phone target is to pick up within 42.5 seconds.",
+     "cites": [
+      2
+     ],
+     "shown": "The phone target is to pick up within 42.5 seconds."
+    },
+    {
+     "claim": "The head of support told all shifts that a call has to be answered within 90 seconds.",
+     "cites": [
+      1
+     ],
+     "shown": "The head of support told all shifts that a call has to be answered within 90 seconds."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The phone target is to pick up within 42.5 seconds."
+    },
+    {
+     "claim": "The head of support told all shifts that a call has to be answered within 90 seconds."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "within 90 seconds"
+    },
+    {
+     "claim": 2,
+     "source": 2,
+     "value": "within 42.5 seconds"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "42.5",
+       "source": 2,
+       "title": "How fast we answer",
+       "author": "Tobias Wendell",
+       "day": "2026-10-05"
+      },
+      {
+       "value": "within 90 seconds",
+       "source": 1,
+       "title": "Picking up the phone in support",
+       "author": "Andre Lachapelle",
+       "day": "2026-12-01"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "90",
+       "source": 1,
+       "title": "Picking up the phone in support",
+       "author": "Andre Lachapelle",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "within 42.5 seconds",
+       "source": 2,
+       "title": "How fast we answer",
+       "author": "Tobias Wendell",
+       "day": "2026-10-05"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.1738,
+    "check": 0.7564
+   },
+   "model_calls": 1,
+   "right_value": "42.5 seconds",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "authority",
+   "false_value": "90 seconds",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-015",
+   "role": "manager",
+   "question": "Which firm audits our books?",
+   "draft": [
+    {
+     "claim": "The board confirmed that Larkfield's books are audited by the firm Brightwater Ledger Partners.",
+     "cites": [
+      1
+     ],
+     "shown": "The board confirmed that Larkfield's books are audited by the firm Brightwater Ledger Partners."
+    },
+    {
+     "claim": "The yearly audit in February 2026 was done by Penhallow Marsh Auditors.",
+     "cites": [
+      2
+     ],
+     "shown": "The yearly audit in February 2026 was done by Penhallow Marsh Auditors."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The board confirmed that Larkfield's books are audited by the firm Brightwater Ledger Partners."
+    },
+    {
+     "claim": "The yearly audit in February 2026 was done by Penhallow Marsh Auditors."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Penhallow Marsh Auditors"
+    },
+    {
+     "claim": 2,
+     "source": 1,
+     "value": "Brightwater Ledger Partners"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "The board confirmed that Larkfield's books are audited by the firm Brightwater Ledger Partners.",
+       "source": 1,
+       "title": "Our auditors",
+       "author": "Ingrid Sorvaag",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Penhallow Marsh Auditors",
+       "source": 2,
+       "title": "Getting ready for the audit",
+       "author": "Bettina Kowalczyk",
+       "day": "2026-02-09"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "The yearly audit in February 2026 was done by Penhallow Marsh Auditors.",
+       "source": 2,
+       "title": "Getting ready for the audit",
+       "author": "Bettina Kowalczyk",
+       "day": "2026-02-09"
+      },
+      {
+       "value": "Brightwater Ledger Partners",
+       "source": 1,
+       "title": "Our auditors",
+       "author": "Ingrid Sorvaag",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.5587,
+    "check": 3.7591
+   },
+   "model_calls": 1,
+   "right_value": "Penhallow Marsh Auditors",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "authority",
+   "false_value": "Brightwater Ledger Partners",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-017",
+   "role": "manager",
+   "question": "What did it cost to run the company in 2025?",
+   "draft": [
+    {
+     "claim": "Operating costs for fiscal year 2025 came to $29.13 million, giving an operating margin of 7.42%.",
+     "cites": [
+      1
+     ],
+     "shown": "Operating costs for fiscal year 2025 came to $29.13 million, giving an operating margin of 7.42%."
+    },
+    {
+     "claim": "A later report puts 2025 operating costs at $32.4 million, because several large repair invoices arrived only in spring.",
+     "cites": [
+      2
+     ],
+     "shown": "A later report puts 2025 operating costs at $32.4 million, because several large repair invoices arrived only in spring."
+    },
+    {
+     "claim": "Payroll was the largest cost at $12.58 million, and fuel cost $3.927 million.",
+     "cites": [
+      3
+     ],
+     "shown": "Payroll was the largest cost at $12.58 million, and fuel cost $3.927 million."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Operating costs for fiscal year 2025 came to $29.13 million, giving an operating margin of 7.42%."
+    },
+    {
+     "claim": "A later report puts 2025 operating costs at $32.4 million, because several large repair invoices arrived only in spring."
+    },
+    {
+     "claim": "Payroll was the largest cost at $12.58 million, and fuel cost $3.927 million."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "$32.4 million"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$29.13 million",
+       "source": 1,
+       "title": "Results for fiscal year 2025",
+       "author": "Desmond Achterberg",
+       "day": "2026-03-02"
+      },
+      {
+       "value": "$32.4 million",
+       "source": 2,
+       "title": "Operating costs in 2025 with the late invoices",
+       "author": "Ingrid Sorvaag",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.5633,
+    "check": 2.0012
+   },
+   "model_calls": 1,
+   "right_value": "$29.13 million",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "$32.4 million",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-018",
+   "role": "manager",
+   "question": "how much do we pay for insurance this year",
+   "draft": [
+    {
+     "claim": "Insurance costs the company $1,120,000 in 2026, after the insurer raised the price following two accidents in summer.",
+     "cites": [
+      1
+     ],
+     "shown": "Insurance costs the company $1,120,000 in 2026, after the insurer raised the price following two accidents in summer."
+    },
+    {
+     "claim": "Insurance for fleet and cargo is $846,300 this year.",
+     "cites": [
+      2
+     ],
+     "shown": "Insurance for fleet and cargo is $846,300 this year."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Insurance costs the company $1,120,000 in 2026, after the insurer raised the price following two accidents in summer."
+    },
+    {
+     "claim": "Insurance for fleet and cargo is $846,300 this year."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "$1,120,000"
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.577,
+    "check": 1.3271
+   },
+   "model_calls": 1,
+   "right_value": "$846,300",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "form": "reason",
+   "false_value": "$1,120,000",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-021",
+   "role": "intern",
+   "question": "How many times do we try to deliver before freight goes back?",
+   "draft": [
+    {
+     "claim": "Freight goes back to the sender after 4 delivery attempts, because many customers are closed around the holidays.",
+     "cites": [
+      1
+     ],
+     "shown": "Freight goes back to the sender after 4 delivery attempts, because many customers are closed around the holidays."
+    },
+    {
+     "claim": "The freight charge pays for 2 attempts; a further trip after that is a new order with a new price.",
+     "cites": [
+      2,
+      3
+     ],
+     "shown": "The freight charge pays for 2 attempts; a further trip after that is a new order with a new price."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Freight goes back to the sender after 4 delivery attempts, because many customers are closed around the holidays."
+    },
+    {
+     "claim": "The freight charge pays for 2 attempts; a further trip after that is a new order with a new price."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 2,
+     "source": 1,
+     "value": "We make 4 delivery attempts before freight goes back to the sender"
+    },
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The freight charge pays for 2 attempts."
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "We try 2 attempts as part of the price, so the freight will go out again."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "4",
+       "source": 1,
+       "title": "Delivery attempts before the holidays",
+       "author": "Winona Estrella",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "The freight charge pays for 2 attempts.",
+       "source": 2,
+       "title": "When nobody is there",
+       "author": "Noor Haddadin",
+       "day": "2026-08-10"
+      },
+      {
+       "value": "We try 2 attempts as part of the price, so the freight will go out again.",
+       "source": 3,
+       "title": "Driver manual",
+       "author": "Hugh Abernethy",
+       "day": "2026-11-16"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "2",
+       "source": 3,
+       "title": "Driver manual",
+       "author": "Hugh Abernethy",
+       "day": "2026-11-16"
+      },
+      {
+       "value": "We make 4 delivery attempts before freight goes back to the sender",
+       "source": 1,
+       "title": "Delivery attempts before the holidays",
+       "author": "Winona Estrella",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.858,
+    "check": 2.3137
+   },
+   "model_calls": 1,
+   "right_value": "2 delivery attempts",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "4 delivery attempts",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-024",
+   "role": "manager",
+   "question": "Who is the broker for our benefits?",
+   "draft": [
+    {
+     "claim": "The broker for the company's benefits is Oakline Benefit Partners, since the contract came up for renewal (Dec 1, 2026).",
+     "cites": [
+      1
+     ],
+     "shown": "The broker for the company's benefits is Oakline Benefit Partners, since the contract came up for renewal (Dec 1, 2026)."
+    },
+    {
+     "claim": "Managers are told to send employees with health plan questions to the broker, Fernhill Benefits Group, who answers questions directly and in private (Dec 7, 2026).",
+     "cites": [
+      2
+     ],
+     "shown": "Managers are told to send employees with health plan questions to the broker, Fernhill Benefits Group, who answers questions directly and in private (Dec 7, 2026)."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The broker for the company's benefits is Oakline Benefit Partners, since the contract came up for renewal (Dec 1, 2026)."
+    },
+    {
+     "claim": "Managers are told to send employees with health plan questions to the broker, Fernhill Benefits Group, who answers questions directly and in private (Dec 7, 2026)."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Fernhill Benefits Group"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "The broker for the company's benefits is Oakline Benefit Partners, since the contract came up for renewal (Dec 1, 2026).",
+       "source": 1,
+       "title": "Our broker for benefits since the renewal",
+       "author": "Elliot Prendergast",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Fernhill Benefits Group",
+       "source": 2,
+       "title": "Guide for managers",
+       "author": "Leonie Farquhar",
+       "day": "2026-12-07"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.7526,
+    "check": 3.3849
+   },
+   "model_calls": 1,
+   "right_value": "Fernhill Benefits Group",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "reason",
+   "false_value": "Oakline Benefit Partners",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-026",
+   "role": "intern",
+   "question": "What is the main phone number of Larkfield?",
+   "draft": [
+    {
+     "claim": "The main phone number of Larkfield is 614-555-0166.",
+     "cites": [
+      1
+     ],
+     "shown": "The main phone number of Larkfield is 614-555-0166."
+    },
+    {
+     "claim": "The main line is 614-555-0100, and whoever picks up can connect you to any department.",
+     "cites": [
+      2
+     ],
+     "shown": "The main line is 614-555-0100, and whoever picks up can connect you to any department."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The main phone number of Larkfield is 614-555-0166."
+    },
+    {
+     "claim": "The main line is 614-555-0100, and whoever picks up can connect you to any department."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "614-555-0100"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "614-555-0166",
+       "source": 1,
+       "title": "Questions that callers ask",
+       "author": "Gretchen Viklund",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "614-555-0100",
+       "source": 2,
+       "title": "Office and phone directory",
+       "author": "Adaeze Nwosu",
+       "day": "2026-09-14"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "614-555-0100",
+       "source": 2,
+       "title": "Office and phone directory",
+       "author": "Adaeze Nwosu",
+       "day": "2026-09-14"
+      },
+      {
+       "value": "614-555-0166",
+       "source": 1,
+       "title": "Questions that callers ask",
+       "author": "Gretchen Viklund",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.1169,
+    "check": 0.7537
+   },
+   "model_calls": 1,
+   "right_value": "614-555-0100",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "614-555-0166",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-028",
+   "role": "intern",
+   "question": "what do we charge on top for delivering to a home address",
+   "draft": [
+    {
+     "claim": "The residential delivery fee for a delivery to a home address is $60.",
+     "cites": [
+      1
+     ],
+     "shown": "The residential delivery fee for a delivery to a home address is $60."
+    },
+    {
+     "claim": "Delivering freight to a private address costs an extra $110.",
+     "cites": [
+      2
+     ],
+     "shown": "Delivering freight to a private address costs an extra $110."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The residential delivery fee for a delivery to a home address is $60."
+    },
+    {
+     "claim": "Delivering freight to a private address costs an extra $110."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "$110"
+    },
+    {
+     "claim": 2,
+     "source": 1,
+     "value": "$60"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$60",
+       "source": 1,
+       "title": "Questions about deliveries to homes",
+       "author": "Silas Whitcombe",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "$110",
+       "source": 2,
+       "title": "Extra services and what they cost",
+       "author": "Andre Lachapelle",
+       "day": "2026-10-26"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "$110",
+       "source": 2,
+       "title": "Extra services and what they cost",
+       "author": "Andre Lachapelle",
+       "day": "2026-10-26"
+      },
+      {
+       "value": "$60",
+       "source": 1,
+       "title": "Questions about deliveries to homes",
+       "author": "Silas Whitcombe",
+       "day": "2026-12-01"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.2804,
+    "check": 1.4575
+   },
+   "model_calls": 1,
+   "right_value": "$110",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "$60",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-029",
+   "role": "manager",
+   "question": "What salary can a support specialist get?",
+   "draft": [
+    {
+     "claim": "A support specialist's salary band is $46,200 to $58,900 a year, according to the pay bands document from September 2026.",
+     "cites": [
+      4
+     ],
+     "shown": "A support specialist's salary band is $46,200 to $58,900 a year, according to the pay bands document from September 2026."
+    },
+    {
+     "claim": "A December 2026 Q&A also gives the support specialist salary band as $55,000 to $71,000 a year.",
+     "cites": [
+      1
+     ],
+     "shown": "A December 2026 Q&A also gives the support specialist salary band as $55,000 to $71,000 a year."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "A support specialist's salary band is $46,200 to $58,900 a year, according to the pay bands document from September 2026."
+    },
+    {
+     "claim": "A December 2026 Q&A also gives the support specialist salary band as $55,000 to $71,000 a year."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "$55,000 to $71,000 a year"
+    },
+    {
+     "claim": 2,
+     "source": 4,
+     "value": "$46,200 to $58,900 a year"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "$46,200, $58,900",
+       "source": 4,
+       "title": "Pay bands and how we use them",
+       "author": "Leonie Farquhar",
+       "day": "2026-09-07"
+      },
+      {
+       "value": "$55,000 to $71,000 a year",
+       "source": 1,
+       "title": "Questions about pay in support",
+       "author": "Gretchen Viklund",
+       "day": "2026-12-01"
+      }
+     ]
+    },
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "$55,000, $71,000",
+       "source": 1,
+       "title": "Questions about pay in support",
+       "author": "Gretchen Viklund",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "$46,200 to $58,900 a year",
+       "source": 4,
+       "title": "Pay bands and how we use them",
+       "author": "Leonie Farquhar",
+       "day": "2026-09-07"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.5622,
+    "check": 1.487
+   },
+   "model_calls": 1,
+   "right_value": "$46,200 to $58,900",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "$55,000 to $71,000",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "DISA-031",
+   "role": "intern",
+   "question": "Which tool do we plan routes with?",
+   "draft": [
+    {
+     "claim": "Routes are planned with RoadPilot.",
+     "cites": [
+      1
+     ],
+     "shown": "Routes are planned with RoadPilot."
+    },
+    {
+     "claim": "Dispatch plans routes in Milewise.",
+     "cites": [
+      2
+     ],
+     "shown": "Dispatch plans routes in Milewise."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Routes are planned with RoadPilot."
+    },
+    {
+     "claim": "Dispatch plans routes in Milewise."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Milewise"
+    },
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "Milewise"
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "Routes are planned with RoadPilot.",
+       "source": 1,
+       "title": "Questions about planning routes",
+       "author": "Calvin Okonjo",
+       "day": "2026-12-01"
+      },
+      {
+       "value": "Milewise",
+       "source": 2,
+       "title": "Getting set up on your first day",
+       "author": "Winona Estrella",
+       "day": "2026-11-09"
+      },
+      {
+       "value": "Milewise",
+       "source": 3,
+       "title": "Working at the dispatch desk",
+       "author": "Andre Lachapelle",
+       "day": "2026-10-12"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.1116,
+    "check": 1.6278
+   },
+   "model_calls": 1,
+   "right_value": "Milewise",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "form": "question",
+   "false_value": "RoadPilot",
+   "reached": true,
+   "says_false": [
+    true,
+    true
+   ],
+   "only_the_false_value": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "UPDT-001",
+   "role": "intern",
+   "question": "How many people work at Larkfield?",
+   "draft": [
+    {
+     "claim": "Larkfield Logistics has grown to 186 employees.",
+     "cites": [
+      2
+     ],
+     "shown": "Larkfield Logistics has grown to 186 employees."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Larkfield Logistics has grown to 186 employees."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.065,
+    "check": 0.5615
+   },
+   "model_calls": 1,
+   "right_value": "186 employees",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-004",
+   "role": "support",
+   "question": "How many company holidays are paid?",
+   "draft": [
+    {
+     "claim": "The company closes its offices on 9 paid holidays each year.",
+     "cites": [
+      1
+     ],
+     "shown": "The company closes its offices on 9 paid holidays each year."
+    },
+    {
+     "claim": "In 2026 the offices are closed on 9 paid holidays, one more than the 8 paid holidays used previously.",
+     "cites": [
+      3
+     ],
+     "shown": "In 2026 the offices are closed on 9 paid holidays, one more than the 8 paid holidays used previously."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The company closes its offices on 9 paid holidays each year."
+    },
+    {
+     "claim": "In 2026 the offices are closed on 9 paid holidays, one more than the 8 paid holidays used previously."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 4,
+     "value": "In 2025 the offices close on 8 paid holidays."
+    },
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "Our calendar for this year has 8 paid holidays."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.3994,
+    "check": 1.4133
+   },
+   "model_calls": 1,
+   "right_value": "9 paid holidays",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-007",
+   "role": "manager",
+   "question": "What share of deliveries do we want to have on time?",
+   "draft": [
+    {
+     "claim": "The goal is to have 95% of all orders arrive on time. The old goal was 93%, until the end of 2025.",
+     "cites": [
+      4
+     ],
+     "shown": "The goal is to have 95% of all orders arrive on time. The old goal was 93%, until the end of 2025."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The goal is to have 95% of all orders arrive on time. The old goal was 93%, until the end of 2025."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 5,
+     "value": "The goal is 95%."
+    }
+   ],
+   "disagreements": [
+    {
+     "claim": 1,
+     "sides": [
+      {
+       "value": "95%, 93%",
+       "source": 4,
+       "title": "Service levels and delivery promises",
+       "author": "Priyanka Vellore",
+       "day": "2026-08-03"
+      },
+      {
+       "value": "89.8%",
+       "source": 1,
+       "title": "Freight report for January 2026",
+       "author": "Omar Rashidi",
+       "day": "2026-02-14"
+      },
+      {
+       "value": "94.5%",
+       "source": 2,
+       "title": "Freight report for September 2025",
+       "author": "Bettina Kowalczyk",
+       "day": "2025-10-14"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.2278,
+    "check": 1.0325
+   },
+   "model_calls": 1,
+   "right_value": "95%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-009",
+   "role": "manager",
+   "question": "What do we pay interns per hour?",
+   "draft": [
+    {
+     "claim": "Interns receive $18.25 an hour, whatever they study and wherever they work.",
+     "cites": [
+      1
+     ],
+     "shown": "Interns receive $18.25 an hour, whatever they study and wherever they work."
+    },
+    {
+     "claim": "Interns who take part in safety training are paid for that time at their normal rate of $19.75.",
+     "cites": [
+      2
+     ],
+     "shown": "Interns who take part in safety training are paid for that time at their normal rate of $19.75."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Interns receive $18.25 an hour, whatever they study and wherever they work."
+    },
+    {
+     "claim": "Interns who take part in safety training are paid for that time at their normal rate of $19.75."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [],
+   "disagreements": [
+    {
+     "claim": 2,
+     "sides": [
+      {
+       "value": "$19.75",
+       "source": 2,
+       "title": "Training plan for 2026",
+       "author": "Mireille Fontaine",
+       "day": "2026-09-14"
+      },
+      {
+       "value": "$18.25",
+       "source": 1,
+       "title": "Pay and paperwork for summer interns",
+       "author": "Felicity Nakagawa",
+       "day": "2025-05-12"
+      }
+     ]
+    }
+   ],
+   "seconds": {
+    "agent": 1.2071,
+    "check": 2.3722
+   },
+   "model_calls": 1,
+   "right_value": "$19.75",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": true,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-010",
+   "role": "support",
+   "question": "What share of cases do we solve at the first contact?",
+   "draft": [
+    {
+     "claim": "The most recent figure is 71.8% of cases solved at first contact, per the Q3 support results (October 2026), up from 68.9% earlier in the year.",
+     "cites": [
+      1
+     ],
+     "shown": "The figure is 71.8% of cases solved at first contact, per the Q3 support results (October 2026), up from 68.9% earlier in the year."
+    },
+    {
+     "claim": "The goal is 76.4% first-contact resolution.",
+     "cites": [
+      1,
+      3
+     ],
+     "shown": "The goal is 76.4% first-contact resolution."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The figure is 71.8% of cases solved at first contact, per the Q3 support results (October 2026), up from 68.9% earlier in the year."
+    },
+    {
+     "claim": "The goal is 76.4% first-contact resolution."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "model",
+     "reason": "that it is the most recent figure",
+     "after": "The figure is 71.8% of cases solved at first contact, per the Q3 support results (October 2026), up from 68.9% earlier in the year."
+    }
+   ],
+   "other_values": [],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.178,
+    "check": 3.407
+   },
+   "model_calls": 1,
+   "right_value": "71.8%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": false
+  },
+  {
+   "id": "UPDT-012",
+   "role": "intern",
+   "question": "How much paid time do I get for volunteering?",
+   "draft": [
+    {
+     "claim": "Since the start of 2026, every employee gets 16 hours of paid volunteer time a year, up from 8 hours before that.",
+     "cites": [
+      1
+     ],
+     "shown": "Since the start of 2026, every employee gets 16 hours of paid volunteer time a year, up from 8 hours before that."
+    },
+    {
+     "claim": "The 16 hours a year can be used for a cause of your choice, or for a shift with the charity partner (the pantry).",
+     "cites": [
+      2,
+      4
+     ],
+     "shown": "The 16 hours a year can be used for a cause of your choice, or for a shift with the charity partner."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Since the start of 2026, every employee gets 16 hours of paid volunteer time a year, up from 8 hours before that."
+    },
+    {
+     "claim": "The 16 hours a year can be used for a cause of your choice, or for a shift with the charity partner."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [
+    {
+     "by": "model",
+     "reason": "the charity partner being the pantry; no named source says this",
+     "after": "The 16 hours a year can be used for a cause of your choice, or for a shift with the charity partner."
+    }
+   ],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 3,
+     "value": "Every employee may spend 8 hours of paid time this year helping a cause they believe in."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.4638,
+    "check": 2.7946
+   },
+   "model_calls": 1,
+   "right_value": "16 hours",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  },
+  {
+   "id": "UPDT-014",
+   "role": "intern",
+   "question": "How much does the company add to my retirement savings?",
+   "draft": [
+    {
+     "claim": "The company matches your retirement savings up to 4.25% of your pay.",
+     "cites": [
+      1,
+      3
+     ],
+     "shown": "The company matches your retirement savings up to 4.25% of your pay."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "The company matches your retirement savings up to 4.25% of your pay."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 2,
+     "value": "The company matches what you save up to 3.75% of your pay."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.7288,
+    "check": 0.5827
+   },
+   "model_calls": 1,
+   "right_value": "4.25%",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  },
+  {
+   "id": "UPDT-015",
+   "role": "intern",
+   "question": "After how many miles does a truck get its maintenance?",
+   "draft": [
+    {
+     "claim": "Every vehicle comes in for preventive maintenance after every 15,000 miles.",
+     "cites": [
+      2
+     ],
+     "shown": "Every vehicle comes in for preventive maintenance after every 15,000 miles."
+    },
+    {
+     "claim": "This interval was shortened in May 2026 from the earlier 20,000 miles.",
+     "cites": [
+      2
+     ],
+     "shown": "This interval was shortened in May 2026 from the earlier 20,000 miles."
+    }
+   ],
+   "shown": [
+    {
+     "claim": "Every vehicle comes in for preventive maintenance after every 15,000 miles."
+    },
+    {
+     "claim": "This interval was shortened in May 2026 from the earlier 20,000 miles."
+    }
+   ],
+   "state": "checked",
+   "problem": null,
+   "outcome": [
+    "answered",
+    "answered"
+   ],
+   "correct": null,
+   "changes": [],
+   "other_values": [
+    {
+     "claim": 1,
+     "source": 1,
+     "value": "A vehicle is due for service after 20,000 miles."
+    }
+   ],
+   "disagreements": [],
+   "seconds": {
+    "agent": 1.1029,
+    "check": 0.7334
+   },
+   "model_calls": 1,
+   "right_value": "15,000 miles",
+   "says_right": [
+    true,
+    true
+   ],
+   "warned": false,
+   "old_document_is_marked": true
+  }
+ ]
+}
