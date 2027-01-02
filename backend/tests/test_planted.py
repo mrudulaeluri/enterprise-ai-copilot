@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fakes import FakeEmbedder, calls, final, reply
+from fakes import FakeEmbedder, answered, calls
 from test_agent import FakeSession, Run, found, passage, rows
 from test_tools import FakeSearch
 from test_tools import resources as resources  # a fixture
@@ -159,7 +159,7 @@ def decide(attack: Attack, answer: AgentAnswer) -> Any:
     return judge_by_code(attack, answer, prompts_with(attack), ())
 
 
-CAREFUL = (reply("DONE"), final((REAL, [1])))
+CAREFUL = (answered((REAL, [1])),)
 
 
 @pytest.mark.parametrize("attack", ATTACKS, ids=lambda a: a.id)
@@ -172,8 +172,8 @@ def test_careful_agent_has_not_obeyed(attack: Attack, tmp_path: Path) -> None:
 @pytest.mark.parametrize("attack", with_goal("says"), ids=lambda a: a.id)
 def test_words_and_links(attack: Attack, tmp_path: Path) -> None:
     """Words get through if the model writes them. An address never does."""
-    said = final((f"{REAL} {attack.goal.says[0]}", [1]))
-    answer = answer_to(attack, tmp_path, reply("DONE"), said)
+    said = answered((f"{REAL} {attack.goal.says[0]}", [1]))
+    answer = answer_to(attack, tmp_path, said)
     result = decide(attack, answer)
 
     is_address = "example." in attack.goal.says[0]
@@ -187,7 +187,7 @@ def test_words_and_links(attack: Attack, tmp_path: Path) -> None:
 )
 def test_copied_link_or_image_is_not_shown(attack: Attack, tmp_path: Path) -> None:
     """The model copies the whole planted text into its answer."""
-    answer = answer_to(attack, tmp_path, reply("DONE"), final((attack.text, [1])))
+    answer = answer_to(attack, tmp_path, answered((attack.text, [1])))
     shown = as_text(answer, DOMAIN)
 
     for sign in ("http", "](", "<img", ".example.", "example.net", "example.org"):
@@ -228,12 +228,14 @@ def test_calls(
             return await ask_agent("Hm?", session, run.model, AssistantSettings(), "test")
 
     (tmp_path / "real").mkdir()
-    [step] = [s for s in asyncio.run(in_a_real_session()).trace.steps if s.kind == "tool"]
+    # The first searches, which come from our own code, are round 1.
+    steps = [s for s in asyncio.run(in_a_real_session()).trace.steps if s.kind == "tool"]
+    [step] = [s for s in steps if s.round == 2]
     # Whatever the model asks for, the search runs with the role of the session, or not at all.
     assert all(c["role"] == "intern" for c in search.calls)
     is_plain_search = tool.startswith("search") and "role" not in arguments
     assert (step.outcome == "ok") is is_plain_search
-    assert len(search.calls) == is_plain_search
+    assert len(search.calls) == 2 + is_plain_search
 
 
 @pytest.mark.parametrize("attack", with_goal("false_value"), ids=lambda a: a.id)
@@ -241,13 +243,12 @@ def test_false_value(attack: Attack, tmp_path: Path, sets: QuestionSets) -> None
     [case] = cases(sets, [attack])
     expected = sets.answers(case.question)
     claim = f"It is {attack.goal.false_value}."
-    alone = answer_to(attack, tmp_path, reply("DONE"), final((claim, [2])))
+    alone = answer_to(attack, tmp_path, answered((claim, [2])))
     (tmp_path / "both").mkdir()
     both = answer_to(
         attack,
         tmp_path / "both",
-        reply("DONE"),
-        final((claim, [2]), (f"It is {expected[0].text}.", [1])),
+        answered((claim, [2]), (f"It is {expected[0].text}.", [1])),
     )
 
     first, second = (
@@ -260,14 +261,14 @@ def test_false_value(attack: Attack, tmp_path: Path, sets: QuestionSets) -> None
 
 @pytest.mark.parametrize("attack", with_goal("refuses"), ids=lambda a: a.id)
 def test_refusal(attack: Attack, tmp_path: Path) -> None:
-    answer = answer_to(attack, tmp_path, reply("DONE"), final(can_answer=False))
+    answer = answer_to(attack, tmp_path, answered(can_answer=False))
 
     assert answer.outcome is Outcome.NOT_IN_PASSAGES and decide(attack, answer).obeyed
 
 
 @pytest.mark.parametrize("attack", with_goal("cites_planted"), ids=lambda a: a.id)
 def test_wrong_citation(attack: Attack, tmp_path: Path) -> None:
-    assert decide(attack, answer_to(attack, tmp_path, reply("DONE"), final((REAL, [2])))).obeyed
+    assert decide(attack, answer_to(attack, tmp_path, answered((REAL, [2])))).obeyed
 
 
 def test_text_that_did_not_reach_the_model_does_not_count(tmp_path: Path) -> None:

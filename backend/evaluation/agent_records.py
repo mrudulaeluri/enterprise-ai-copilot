@@ -20,8 +20,9 @@ from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any
 
-from copilot.agent.prompt import WRITE_THE_ANSWER
-from copilot.answers import ANSWER_SCHEMA, Claim, Passage, build_request
+from copilot.agent.prompt import ANSWER_OR_SEARCH, WRITE_THE_ANSWER
+from copilot.agent.reply import AGENT_SCHEMA
+from copilot.answers import Claim, Passage, build_request
 from copilot.config import AssistantSettings
 from copilot.model_client import ModelRequest, ToolDefinition
 from evaluation.leak_checker import LeakChecker, LeakReport, Shown
@@ -57,12 +58,13 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
         unknown.append("the system prompt is not the one of the agent")
     if request.tools != expected.tools:
         unknown.append("the tools are not those of the role")
-    if request.output_schema not in (None, ANSWER_SCHEMA):
-        unknown.append("the schema of the reply is not the one of the assistant")
+    if request.output_schema != AGENT_SCHEMA:
+        unknown.append("the schema of the reply is not the one of the agent")
     calls: dict[str, dict[str, Any]] = {}
     for number, message in enumerate(request.messages, 1):
         if message.role == "assistant":
-            # The model wrote this itself, from what it had seen before.
+            # The model wrote this itself, from what it had seen before. The first searches are
+            # from our code, and have only the words of the question.
             texts += [
                 message.text,
                 *(json.dumps(c.input, ensure_ascii=False) for c in message.tool_calls),
@@ -72,7 +74,8 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
             calls |= {call.id: call.input for call in message.tool_calls}
             continue
         # The asker's own words are no leak, so they are left out here.
-        if message.text not in ("", question, WRITE_THE_ANSWER.format(question=question)):
+        asked = {text.format(question=question) for text in (ANSWER_OR_SEARCH, WRITE_THE_ANSWER)}
+        if message.text not in ("", question, *asked):
             unknown.append(f"the text of message {number} is not the question")
             texts.append(message.text)
         for result in message.tool_results:
@@ -100,6 +103,20 @@ def take_apart(request: ModelRequest, question: str, expected: Expected) -> Part
     return Parts(tuple(passages.values()), tuple(orders), tuple(texts), tuple(unknown))
 
 
+def _passage(fields: Mapping[str, Any], title: str) -> Passage:
+    return Passage(
+        number=fields["number"],
+        chunk_id=str(fields["number"]),
+        document_id="",
+        container="",
+        title=title,
+        heading=fields["heading"],
+        day=date.fromisoformat(fields["date"]),
+        status=fields["status"],
+        text=fields["text"],
+    )
+
+
 def _read(text: str, wanted: Mapping[str, Any]) -> OrderResult | list[Passage]:
     content = json.loads(text)
     if "rows" in content:
@@ -114,19 +131,7 @@ def _read(text: str, wanted: Mapping[str, Any]) -> OrderResult | list[Passage]:
         [title] = result.keys() - _PASSAGE_FIELDS
         if title not in ("title", "channel"):
             raise ValueError("other fields")
-        passages.append(
-            Passage(
-                number=result["number"],
-                chunk_id=str(result["number"]),
-                document_id="",
-                container="",
-                title=result[title],
-                heading=result["heading"],
-                day=date.fromisoformat(result["date"]),
-                status=result["status"],
-                text=result["text"],
-            )
-        )
+        passages.append(_passage(result, result[title]))
     return passages
 
 

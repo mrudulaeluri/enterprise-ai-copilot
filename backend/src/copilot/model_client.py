@@ -69,6 +69,9 @@ class ModelRequest(_Frozen):
     tools: tuple[ToolDefinition, ...] = ()
     # False for the last request of a conversation with tools, which still has to list them.
     may_call_tools: bool = True
+    # Asks the provider to keep the tools and the system prompt for a few minutes, because the next
+    # requests begin in the same way. It only changes the price and the time, never the reply.
+    keep_prefix: bool = False
 
 
 class TokenUsage(_Frozen):

@@ -1,6 +1,10 @@
-"""The agent as a small graph: decide, run the tools, write the answer.
+"""The agent as a small graph: search, then let the model answer or call more tools.
 
-    decide -> run_tools -> decide -> ... -> answer
+    run_tools -> decide -> run_tools -> decide -> ... -> (answer)
+
+Our own code starts both searches with the question itself, so most questions need one call of the
+model. Each call may either ask for tools or give the answer in its fixed form. The step "answer"
+only comes after a limit, or if a reply could not be used. Then no tool is allowed any more.
 
 It gets an MCP session that our own program has opened. The session knows the role, and the agent
 does not: nothing here has a place for one. The agent never reaches the database or the search,
@@ -13,7 +17,7 @@ import asyncio
 import logging
 import operator
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Annotated, Any, Literal, Protocol, TypedDict
 
@@ -24,10 +28,11 @@ from mcp import MCPError
 from mcp.types import CallToolResult, ListToolsResult, TextContent
 
 from copilot.agent.evidence import UnreadableResultError, number_result
-from copilot.agent.prompt import AGENT_PROMPT, WRITE_THE_ANSWER, system_prompt
+from copilot.agent.prompt import AGENT_PROMPT, ANSWER_OR_SEARCH, WRITE_THE_ANSWER, system_prompt
+from copilot.agent.reply import AGENT_SCHEMA, OtherValue, read_agent_reply
 from copilot.agent.safe_text import safe_text
 from copilot.agent.trace import Step, Trace
-from copilot.answers import ANSWER_SCHEMA, Answer, Claim, Outcome, Passage, read_reply
+from copilot.answers import Answer, Claim, Outcome, Passage
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredReply
 from copilot.model_client import (
@@ -45,6 +50,11 @@ UNKNOWN_TOOL = "There is no tool with this name."
 NOT_RUN = "This call was not run, because the limit for calls is reached."
 TOO_SLOW = "The tool took too long and was stopped."
 FAILED = "The tool failed. Try again later."
+
+# What our own code looks up before the model is asked. A session without one of them leaves it out.
+FIRST_SEARCHES = ("search_documents", "search_slack")
+_LONGEST_QUERY = 500  # of the tools
+_SHORTEST_QUERY = 2
 
 # What an answer says if a tool had left something out. Code adds it, not the model.
 _MISSING = {
@@ -73,7 +83,7 @@ class Model(Protocol):
 
 @dataclass(frozen=True, slots=True)
 class Limits:
-    """For one question. After any of them the agent answers with what it has."""
+    """For one question, with the first searches. After any the agent answers with what it has."""
 
     rounds: int = 4  # with tools
     calls: int = 8
@@ -90,6 +100,9 @@ class AgentAnswer(Answer):
     # Claims that cite nothing that a tool returned. They are not part of the answer.
     withheld: tuple[Claim, ...]
     tools: tuple[ToolDefinition, ...]
+    # What the model noticed about results that state something else than a claim,
+    # with the numbers of the claims above, from 1.
+    other_values: tuple[OtherValue, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,7 +144,7 @@ class _State(TypedDict):
 
 
 async def _decide(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
-    """Ask the model which tools it needs next. Without any it is ready to answer."""
+    """Ask the model for the answer. Instead of it, the model may ask for more tools."""
     context = runtime.context
     request = _request(context, state["messages"])
     started = context.passed()
@@ -161,6 +174,8 @@ async def _decide(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
                 provider_parts=reply.provider_parts,
             ),
         )
+    elif reply.stop_reason is StopReason.COMPLETE:
+        changes["result"] = (request, response)
     return changes
 
 
@@ -221,7 +236,12 @@ async def _run_tools(state: _State, runtime: Runtime[_Context]) -> dict[str, Any
     return {
         "messages": (
             *state["messages"],
-            Message(role="user", text="", tool_results=tuple(results)),
+            # In the same turn as the results, because turns have to alternate with some providers.
+            Message(
+                role="user",
+                text=ANSWER_OR_SEARCH.format(question=context.question),
+                tool_results=tuple(results),
+            ),
         ),
         "passages": passages,
         "pending": (),
@@ -234,11 +254,10 @@ async def _run_tools(state: _State, runtime: Runtime[_Context]) -> dict[str, Any
 
 
 async def _answer(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
-    """Ask for the final answer in a fixed form. It cannot call a tool any more."""
+    """Ask for the answer once more. The model cannot call a tool any more."""
     context = runtime.context
     final = WRITE_THE_ANSWER.format(question=context.question)
     *before, last = state["messages"]
-    # In the same turn as the last results, because turns have to alternate with some providers.
     last = last.model_copy(update={"text": final})
     request = _request(context, (*before, last), is_final=True)
     started = context.passed()
@@ -251,7 +270,9 @@ async def _answer(state: _State, runtime: Runtime[_Context]) -> dict[str, Any]:
     }
 
 
-def _after_decide(state: _State) -> Literal["run_tools", "answer"]:
+def _after_decide(state: _State) -> Literal["run_tools", "answer", "__end__"]:
+    if state["result"]:
+        return "__end__"
     return "run_tools" if state["pending"] else "answer"
 
 
@@ -264,7 +285,7 @@ def _build() -> Any:
     graph.add_node("decide", _decide)
     graph.add_node("run_tools", _run_tools)
     graph.add_node("answer", _answer)
-    graph.add_edge(START, "decide")
+    graph.add_edge(START, "run_tools")
     graph.add_conditional_edges("decide", _after_decide)
     graph.add_conditional_edges("run_tools", _after_tools)
     graph.add_edge("answer", END)
@@ -298,13 +319,19 @@ async def ask_agent(
         for tool in (await session.list_tools()).tools
     )
     system = system_prompt(prompt, settings.current_date, limits.rounds, limits.calls)
+    searches = first_searches(question, tools)
     context = _Context(
         *(question, session, model, settings, purpose, limits, system, tools, clock, started)
     )
     first: _State = {
-        "messages": (Message(role="user", text=question),),
+        # They look like calls of the model, so that their results get the place that the provider
+        # has for texts of others.
+        "messages": (
+            Message(role="user", text=question),
+            Message(role="assistant", text="", tool_calls=searches),
+        ),
         "passages": (),
-        "pending": (),
+        "pending": searches,
         "rounds": 0,
         "calls": 0,
         "tokens": 0,
@@ -322,18 +349,32 @@ async def ask_agent(
     return _finish(context, state)
 
 
+def first_searches(question: str, tools: Sequence[ToolDefinition]) -> tuple[ToolCall, ...]:
+    """The question itself as a search, for each of the two kinds of text."""
+    query = question.strip()[:_LONGEST_QUERY].ljust(_SHORTEST_QUERY, "?")
+    names = {tool.name for tool in tools}
+    return tuple(
+        ToolCall(id=f"first_{name}", name=name, input={"query": query})
+        for name in FIRST_SEARCHES
+        if name in names
+    )
+
+
 def _finish(context: _Context, state: _State) -> AgentAnswer:
     assert state["result"] is not None  # noqa: S101
     request, response = state["result"]
     passages = state["passages"]
-    outcome, drafted = read_reply(response, passages)
+    outcome, drafted, other_values = read_agent_reply(response, passages)
     domain = context.settings.company_domain
     claims: list[Claim] = []
     withheld: list[Claim] = []
-    for claim in drafted:
+    new_number: dict[int, int] = {}  # a claim that is left out moves the later ones up
+    for number, claim in enumerate(drafted, 1):
         is_cited = any(citation.chunk_id for citation in claim.citations)
         safe = claim.model_copy(update={"text": safe_text(claim.text, domain)})
         (claims if is_cited else withheld).append(safe)
+        if is_cited:
+            new_number[number] = len(claims)
     if outcome is Outcome.ANSWERED and not claims:
         outcome = Outcome.NOT_IN_PASSAGES  # Nothing is left that a tool has returned.
     trace = Trace(
@@ -360,6 +401,11 @@ def _finish(context: _Context, state: _State) -> AgentAnswer:
         incomplete=tuple(dict.fromkeys(state["incomplete"])),
         withheld=tuple(withheld),
         tools=context.tools,
+        other_values=tuple(
+            other.model_copy(update={"claim": new_number[other.claim]})
+            for other in other_values
+            if other.claim in new_number
+        ),
     )
 
 
@@ -373,7 +419,7 @@ def _request(
         max_output_tokens=settings.max_output_tokens,
         system=context.system,
         messages=messages,
-        output_schema=ANSWER_SCHEMA if is_final else None,
+        output_schema=AGENT_SCHEMA,
         tools=context.tools,
         may_call_tools=not is_final,
     )

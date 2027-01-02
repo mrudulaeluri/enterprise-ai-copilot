@@ -4,7 +4,13 @@ from typing import Any
 
 import anthropic
 import httpx2
-from anthropic.types import MessageParam, OutputConfigParam, ThinkingConfigParam, ToolParam
+from anthropic.types import (
+    MessageParam,
+    OutputConfigParam,
+    TextBlockParam,
+    ThinkingConfigParam,
+    ToolParam,
+)
 from pydantic import SecretStr
 
 from copilot.model_client import (
@@ -75,7 +81,7 @@ class AnthropicClient:
             message = self._client.messages.create(
                 model=request.model,
                 max_tokens=request.max_output_tokens,
-                system=request.system,
+                system=_system(request),
                 messages=[_message(message) for message in request.messages],
                 tools=tools or anthropic.omit,
                 tool_choice=anthropic.omit if request.may_call_tools else {"type": "none"},
@@ -114,6 +120,13 @@ class AnthropicClient:
             ),
             detail=detail,
         )
+
+
+def _system(request: ModelRequest) -> str | list[TextBlockParam]:
+    """The mark at the end of the system prompt covers the tools too, which come before it."""
+    if not request.keep_prefix:
+        return request.system
+    return [{"type": "text", "text": request.system, "cache_control": {"type": "ephemeral"}}]
 
 
 def _message(message: Message) -> MessageParam:

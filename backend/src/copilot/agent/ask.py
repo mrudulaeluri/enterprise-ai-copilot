@@ -70,17 +70,14 @@ def as_text(result: AgentAnswer, domain: str) -> str:
         mark = "*" if passage.number in cited else " "
         shown = safe_text(f"{passage.title} | {passage.heading}", domain)
         lines.append(f"{mark} {passage.number}. {shown} ({passage.day}, {passage.status})")
-    parts = {
-        kind: sum(step.seconds for step in trace.steps if step.kind == kind)
-        for kind in ("decide", "answer")
-    }
+    in_model = sum(step.seconds for step in trace.steps if step.kind != "tool")
     lines += [
         "",
         f"Model:    {result.request.model}, thinking {result.request.thinking}",
         f"Rounds:   {trace.rounds} with {trace.calls} calls"
         + (f", stopped by the limit for {trace.limit}" if trace.limit else ""),
-        f"Duration: {trace.seconds:.2f} s ({parts['decide']:.2f} s choosing tools, "
-        f"{parts['answer']:.2f} s writing the answer)",
+        f"Duration: {trace.seconds:.2f} s ({in_model:.2f} s in {trace.model_calls} "
+        "calls of the model)",
         f"Tokens:   {trace.tokens}",
         f"Cost:     {dollars(trace.cost_usd)}",
     ]

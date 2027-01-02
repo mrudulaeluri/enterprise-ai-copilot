@@ -17,6 +17,10 @@ from copilot.model_client import ToolCall
 
 QUERY_TITLE = "Query of the order data"
 _IN_CENTS = "Columns with amounts are in US cents."
+_MEANINGS = "What the used columns mean:"
+_NO_ROWS = "(no rows)"
+# Everything in the source of a query that our own code says, for the leak check.
+QUERY_WORDS = "\n".join((_IN_CENTS, _MEANINGS, _NO_ROWS))
 # A line of copilot.order_data.describe_tables, which the model reads in the description of the tool
 _COLUMN = re.compile(r"^  (?P<name>\w+) \(\w+\): (?P<meaning>.+)$")
 
@@ -105,13 +109,13 @@ def _from_rows(
     lines = [sql, "", _IN_CENTS, " | ".join(content["columns"])]
     lines += [" | ".join("" if c is None else str(c) for c in row) for row in content["rows"]]
     if not content["rows"]:
-        lines.append("(no rows)")
+        lines.append(_NO_ROWS)
     if content["note"]:
         lines.append(content["note"])
     text = "\n".join(lines)
     name = f"query:{hashlib.sha256(text.encode()).hexdigest()[:16]}"
     if known := meanings(sql, description):
-        text = "\n".join([sql, "", "What the used columns mean:", *known, *lines[1:]])
+        text = "\n".join([sql, "", _MEANINGS, *known, *lines[1:]])
     return Passage(
         number=number,
         chunk_id=name,

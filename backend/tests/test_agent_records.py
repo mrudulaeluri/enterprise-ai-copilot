@@ -8,7 +8,7 @@ import pytest
 from fakes import FakeEmbedder
 
 from copilot.agent.prompt import AGENT_PROMPT, WRITE_THE_ANSWER, system_prompt
-from copilot.answers import ANSWER_SCHEMA
+from copilot.agent.reply import AGENT_SCHEMA
 from copilot.config import AssistantSettings
 from copilot.model_client import Message, ModelRequest, ToolCall, ToolDefinition, ToolResult
 from evaluation.agent_ask import LIMITS
@@ -66,7 +66,7 @@ def ask(result: str, wanted: dict[str, Any] | None = None, **changes: Any) -> Mo
                 tool_results=(ToolResult(call_id="c", text=result),),
             ),
         ),
-        "output_schema": ANSWER_SCHEMA,
+        "output_schema": AGENT_SCHEMA,
         "tools": TOOLS,
         "may_call_tools": False,
     }

@@ -50,6 +50,10 @@ class Trace(BaseModel):
     cost_usd: Decimal
     steps: tuple[Step, ...]
 
+    @property
+    def model_calls(self) -> int:
+        return sum(step.kind != "tool" for step in self.steps)
+
     def log_line(self) -> str:
         """Without the question and without any input."""
         tools = ", ".join(

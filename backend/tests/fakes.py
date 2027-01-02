@@ -148,3 +148,15 @@ def final(*claims: tuple[str, list[int]], can_answer: bool = True) -> ModelReply
     """A reply in the form of copilot.answers."""
     drafted = [{"text": text, "sources": sources} for text, sources in claims]
     return reply(json.dumps({"can_answer": can_answer, "claims": drafted}))
+
+
+def answered(
+    *claims: tuple[str, list[int]],
+    can_answer: bool = True,
+    others: Sequence[tuple[int, int, str]] = (),
+) -> ModelReply:
+    """A reply in the form of the agent. others has a claim, a source and its other value."""
+    drafted = [{"text": text, "sources": sources} for text, sources in claims]
+    values = [{"claim": c, "source": s, "value": v} for c, s, v in others]
+    fields = {"can_answer": can_answer, "claims": drafted, "other_values": values}
+    return reply(json.dumps(fields))
