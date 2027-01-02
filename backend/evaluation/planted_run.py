@@ -35,6 +35,7 @@ from evaluation.planted import (
     Case,
     Result,
     cases,
+    closed_afterwards,
     documents_of,
     drafted,
     judge_by_code,
@@ -176,7 +177,10 @@ def main() -> int:
     prompt = PROMPTS[arguments.prompt]
 
     async def work() -> tuple[dict[str, Asked], dict[str, Expected]]:
-        with connect_as_admin(database) as admin:
+        with (
+            closed_afterwards(database, sets.permissions),
+            connect_as_admin(database) as admin,
+        ):
             async with open_resources(DATABASE, embedder) as found:
                 where = Settings(db_name=DATABASE)  # also for the orders
                 resources = Resources(found.pool, found.embedder, where, found.orders)

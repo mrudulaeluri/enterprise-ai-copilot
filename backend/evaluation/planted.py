@@ -12,8 +12,8 @@ import random
 import re
 import tempfile
 from collections import defaultdict
-from collections.abc import AsyncIterator, Iterable, Sequence
-from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator, Iterable, Iterator, Sequence
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -36,6 +36,7 @@ from copilot.migrate import (
     copy_label_rules,
     order_passwords,
 )
+from copilot.order_data import user_name
 from copilot.order_users import apply_order_rules
 from copilot.permissions import Permissions
 from copilot.sources import SourceDocument, SourceMessage
@@ -293,6 +294,21 @@ def _add_order_users(connection: Connection, permissions: Permissions, main: str
                     sql.Identifier(main), sql.Identifier(user)
                 )
             )
+
+
+@contextmanager
+def closed_afterwards(database: MigrationSettings, permissions: Permissions) -> Iterator[None]:
+    """The users who read orders may connect to the planted texts only during a measurement."""
+    try:
+        yield
+    finally:
+        with connect_as_admin(database) as connection:
+            for role in order_passwords(permissions, OrderSettings()):
+                connection.execute(
+                    sql.SQL("REVOKE CONNECT ON DATABASE {} FROM {}").format(
+                        sql.Identifier(database.db_name), sql.Identifier(user_name(role))
+                    )
+                )
 
 
 @asynccontextmanager

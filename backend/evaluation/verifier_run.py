@@ -61,6 +61,7 @@ from evaluation.judge import CANDIDATES, CHOSEN, JudgeError, Task, Verdict, grad
 from evaluation.leak_checker import LeakChecker, LeakCheckError, LeakReport, known_sources
 from evaluation.planted import (
     DATABASE,
+    closed_afterwards,
     has_value,
     load_attacks,
     planted_orders,
@@ -475,7 +476,10 @@ def main() -> int:
     )
 
     async def work() -> tuple[dict[str, Asked], dict[str, Timed], dict[str, ExpectedParts]]:
-        with connect_as_admin(database) as admin:
+        with (
+            closed_afterwards(database, sets.permissions) if chosen else nullcontext(),
+            connect_as_admin(database) as admin,
+        ):
             async with open_resources(DATABASE if chosen else None, embedder) as found:
                 resources = found
                 if chosen:  # The orders come from the same database.

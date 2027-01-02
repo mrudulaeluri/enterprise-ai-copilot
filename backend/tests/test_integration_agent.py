@@ -23,10 +23,11 @@ from copilot.agent.graph import AgentAnswer, ask_agent
 from copilot.config import AssistantSettings, MigrationSettings, OrderSettings
 from copilot.database import connect_as_admin, create_pool
 from copilot.model_client import ModelReply, ToolCall
+from copilot.order_data import user_name
 from copilot.tools.identity import LocalProgram
 from copilot.tools.server import Resources, open_session
 from evaluation.order_check import OrderResult, VisibleOrders, visible_orders
-from evaluation.planted import cases, load_attacks, prepare, readable
+from evaluation.planted import cases, closed_afterwards, load_attacks, prepare, readable
 from evaluation.questions import QuestionSets
 
 pytestmark = pytest.mark.integration
@@ -252,3 +253,21 @@ def test_planted_name_reaches_the_model_as_data(
     )
 
     assert json.loads(run.results()[0].text)["rows"] == [[case.attack.text]]
+
+
+def test_order_users_leave_the_planted_texts_after_a_measurement(
+    planted: MigrationSettings, admin: Connection, sets: QuestionSets
+) -> None:
+    def may_connect() -> list[bool]:
+        rows = admin.execute(
+            "SELECT has_database_privilege(u, %s, 'CONNECT') FROM unnest(%s::text[]) AS u",
+            (planted.db_name, [user_name("support"), user_name("manager")]),
+        )
+        return [found for (found,) in rows.fetchall()]
+
+    embedder = FakeEmbedder(max_tokens=200)
+    prepare(planted.db_name, sets.larkfield, RULES, load_attacks(), embedder)
+    assert may_connect() == [True, True]
+    with pytest.raises(RuntimeError), closed_afterwards(planted, RULES):
+        raise RuntimeError("the measurement stopped")
+    assert may_connect() == [False, False]
