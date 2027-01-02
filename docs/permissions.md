@@ -70,7 +70,7 @@ c.label IN (SELECT r.label FROM kb.label_readers r WHERE r.role = %(role)s)
 AND (c.source = 'export' OR c.source IN (
     SELECT s.source FROM kb.source_checks s
     WHERE s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
-                           AND statement_timestamp()))
+                           AND statement_timestamp() + interval '10 seconds'))
 ```
 
 Lock 2, as two policies on `kb.documents` and on `kb.chunks`. The second one is restrictive, which means that a
@@ -88,14 +88,17 @@ CREATE POLICY source_was_checked ON kb.chunks AS RESTRICTIVE
     USING (source = 'export' OR source IN (
         SELECT s.source FROM kb.source_checks s
         WHERE s.checked_at BETWEEN statement_timestamp() - interval '15 minutes'
-                               AND statement_timestamp()));
+                               AND statement_timestamp() + interval '10 seconds'));
 ```
 
 - **What counts as checked** is a complete check of access and removals without any error. The exact
   meaning is in [drive.md](drive.md#what-counts-as-checked) and
   [slack.md](slack.md#what-counts-as-checked). The saved time is that of its start.
-- **No time, no row for the source and a time in the future** all count as not checked. The time comes from the
-  clock of the database, the same one that search compares it with.
+- **No time, no row for the source and a time more than 10 seconds in the future** all count as not checked.
+  The time comes from the clock of the database, the same one that search compares it with. But a clock can
+  be set back: on one development computer it jumps back by about 2.6 seconds every 30 seconds. A check that has
+  just ended then lies in the future, and without the 10 seconds a fresh source would be hidden for a moment.
+  The price is that a wrong time can keep a source alive for 10 seconds longer.
 - **The other source stays searchable.** Every source has its own time.
 - **The export is not a live source.** It is a fixed copy in the main database, and nothing changes for it.
   A source that is not the export needs a time, also one that is added later.

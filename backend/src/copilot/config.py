@@ -96,6 +96,8 @@ class AssistantSettings(BaseSettings):
 
     # Larkfield's data ends on this day, so this is "today" for the assistant.
     current_date: date = date(2026, 12, 15)
+    # Names in this domain and below may stand in an answer. All other addresses are removed.
+    company_domain: str = ".larkfield.example"
 
     @field_validator("anthropic_api_key")
     @classmethod
@@ -112,6 +114,11 @@ class AssistantSettings(BaseSettings):
     @property
     def call_log_file(self) -> Path:
         return self.model_calls_folder / "calls.sqlite3"
+
+    @property
+    def traces_folder(self) -> Path:
+        """What the agent did for each question."""
+        return self.model_calls_folder / "traces"
 
     @property
     def reply_cache_folder(self) -> Path:

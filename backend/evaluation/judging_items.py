@@ -22,10 +22,10 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from copilot.anthropic_client import AnthropicClient
 from copilot.config import AssistantSettings
+from copilot.metered_model import start_run
 from evaluation.correctness import ReplyToGrade, decide_by_code
 from evaluation.damage import DAMAGERS, Damage
 from evaluation.judge import Task
-from evaluation.naive_answer import start_run
 from evaluation.questions import Question, QuestionSets, data_directory, load_question_sets
 from evaluation.run import Recorder, ask_all, items_of, naive_system
 

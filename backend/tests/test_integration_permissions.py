@@ -10,6 +10,7 @@ import asyncio
 import secrets
 from collections.abc import Awaitable, Callable, Iterator
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
 import psycopg
@@ -527,8 +528,9 @@ def look(
     ("age", "is_found"),
     [
         *(("1 second", True), ("14 minutes 50 seconds", True)),
-        *(("15 minutes 1 second", False), ("3 days", False)),
-        *(("-10 seconds", False), ("-3 days", False), (None, False)),  # The future, and never.
+        *(("15 minutes 5 seconds", False), ("3 days", False)),
+        *(("-5 seconds", True), ("-15 seconds", False), ("-3 days", False)),  # The future.
+        (None, False),  # Never.
     ],
 )
 def test_live_source_is_only_found_within_15_minutes_of_its_last_check(
@@ -547,6 +549,46 @@ def test_live_source_is_only_found_within_15_minutes_of_its_last_check(
             **({"slack": allowed} if is_found else {}),
         }
         assert left_out == (() if is_found else ("slack",))
+
+
+def conditions_on_the_time(company: Company) -> dict[str, str]:
+    """The condition of each lock as it is in use, with %(now)s in place of the clock."""
+    rows = company.admin.execute(
+        "SELECT tablename, qual FROM pg_policies WHERE policyname = 'source_was_checked'"
+    ).fetchall()
+    found = {"query": search_module._WAS_CHECKED.replace("c.source", "source")}
+    found |= {f"policy on {table}": condition for table, condition in rows}
+    assert set(found) == {"query", "policy on documents", "policy on chunks"}
+    for lock, condition in found.items():
+        assert condition.count("statement_timestamp()") == 2, lock
+    return {k: v.replace("statement_timestamp()", "%(now)s") for k, v in found.items()}
+
+
+@in_two_sources
+@pytest.mark.parametrize(
+    ("age", "is_found"),
+    [
+        *(("-10.001 seconds", False), ("-10 seconds", True), ("0 seconds", True)),
+        *(("15 minutes", True), ("15 minutes 0.001 seconds", False)),
+    ],
+)
+def test_edges_of_each_lock_are_exact(two_sources: Company, age: str, is_found: bool) -> None:
+    """With a fixed time in place of the clock, because a real clock moves and may jump."""
+    now = datetime(2026, 12, 15, 12, tzinfo=UTC)
+    two_sources.admin.execute(
+        "UPDATE kb.source_checks SET checked_at = %s - %s::interval WHERE source = 'slack'",
+        (now, age),
+    )
+    for lock, condition in conditions_on_the_time(two_sources).items():
+        query = f"SELECT {condition} FROM (VALUES ('slack')) AS one (source)"  # noqa: S608
+        row = two_sources.admin.execute(query.encode(), {"now": now}).fetchone()
+        assert row == (is_found,), lock
+
+    left_out = search_module._LEFT_OUT
+    assert left_out.count("statement_timestamp()") == 2
+    query = left_out.replace("statement_timestamp()", "%(now)s")
+    named = {name for (name,) in two_sources.admin.execute(query.encode(), {"now": now})}
+    assert ("slack" in named) is not is_found
 
 
 @in_two_sources
@@ -616,7 +658,12 @@ def test_long_transaction_does_not_keep_a_source_alive(two_sources: Company) -> 
     query = "SELECT DISTINCT source FROM kb.{} ORDER BY 1"
     with connect_as_app(two_sources.settings) as app, app.transaction():
         app.execute(SET_ROLE, ("manager",))
-        app.execute("SELECT pg_sleep(1.2)")
+        # Until the clock of the database says so, also if it is set back in the meantime.
+        past = "SELECT clock_timestamp() > checked_at + interval '15 minutes 0.2 seconds'"
+        while app.execute(f"{past} FROM kb.source_checks WHERE source = 'slack'").fetchone() != (
+            True,
+        ):
+            app.execute("SELECT pg_sleep(0.1)")
         for table in TABLES:
             rows = app.execute(sql.SQL(query).format(sql.Identifier(table))).fetchall()
             assert rows == [("drive",), ("export",)]

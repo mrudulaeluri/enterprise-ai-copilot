@@ -24,6 +24,7 @@ from typing import Any, Literal
 from copilot.anthropic_client import AnthropicClient
 from copilot.call_log import BudgetError, dollars
 from copilot.config import AssistantSettings
+from copilot.metered_model import start_run
 from copilot.model_client import ModelError
 from evaluation.human_grades import Corrections, Discussed, Grade, HumanGrades
 from evaluation.judge import (
@@ -36,7 +37,6 @@ from evaluation.judge import (
     settings_of,
 )
 from evaluation.judging_items import Item, ItemFile, Part, task_of
-from evaluation.naive_answer import start_run
 from evaluation.questions import load_question_sets
 from evaluation.recall import RESULTS, current_commit
 from evaluation.run import AT_ONCE

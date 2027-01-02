@@ -20,7 +20,7 @@ from copilot.permissions import load_permissions
 from copilot.search import SearchResult, SearchResults
 from copilot.tools import order_tool, search_tools
 from copilot.tools.identity import IdentityProvider, LocalProgram, NoSessionError
-from copilot.tools.order_tool import MAX_ROW_CHARACTERS, _cells, _note, message_for
+from copilot.tools.order_tool import MAX_ROW_CHARACTERS, _note, message_for, read_cells
 from copilot.tools.server import Resources, main, open_session
 
 RULES = load_permissions()
@@ -359,7 +359,7 @@ def test_values_become_exact_cells() -> None:
         '{"a":1,"a":12.50,"b":0.12345678901234567890,"c":null,"d":true,'
         '"e":{"x":1,"y":"z"},"f":[1,2],"g":"NaN","h":[]}'
     )
-    assert _cells(text) == [
+    assert read_cells(text) == [
         *(1, 12.5, "0.1234567890123456789", None, True),
         *('{"x": 1, "y": "z"}', "[1, 2]", "NaN", "[]"),
     ]

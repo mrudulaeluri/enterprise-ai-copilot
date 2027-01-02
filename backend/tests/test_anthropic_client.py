@@ -21,6 +21,7 @@ from copilot.call_log import Budget, CallLog
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredModel, ReplyCache
 from copilot.model_client import (
+    Message,
     ModelConnectionError,
     ModelError,
     ModelTimeoutError,
@@ -31,6 +32,9 @@ from copilot.model_client import (
     SpendLimitError,
     StopReason,
     TokenUsage,
+    ToolCall,
+    ToolDefinition,
+    ToolResult,
 )
 from evaluation.prompt_records import PromptRecorder, asking
 
@@ -92,6 +96,62 @@ def test_request_and_reply() -> None:
         "thinking": {"type": "disabled"},
         "output_config": {"format": {"type": "json_schema", "schema": schema}},
     }
+
+
+def test_conversation_with_tools() -> None:
+    """Calls go back unchanged, and their results come first in the next turn."""
+    sent: list[dict[str, Any]] = []
+    thinking = {"type": "thinking", "thinking": "", "signature": "x"}
+    wanted = {"type": "tool_use", "id": "c1", "name": "look", "input": {"query": "lunch"}}
+
+    def handle(http_request: httpx2.Request) -> httpx2.Response:
+        sent.append(json.loads(http_request.content))
+        content = [thinking, {"type": "text", "text": "Let me look."}, wanted]
+        return httpx2.Response(200, json=message(content=content, stop_reason="tool_use"))
+
+    tool = ToolDefinition(name="look", description="Looks.", input_schema={"type": "object"})
+    first = request().model_copy(update={"tools": (tool,)})
+    client = client_for(handle)
+    result = client.send(first)
+
+    assert result.stop_reason is StopReason.TOOL_CALLS
+    assert result.tool_calls == (ToolCall(id="c1", name="look", input={"query": "lunch"}),)
+
+    turn = Message(
+        role="assistant",
+        text=result.text,
+        tool_calls=result.tool_calls,
+        provider_parts=result.provider_parts,
+    )
+    results = (
+        ToolResult(call_id="c1", text="noon"),
+        ToolResult(call_id="c2", text="no", is_error=True),
+    )
+    back = Message(role="user", text="Answer now.", tool_results=results)
+    client.send(
+        first.model_copy(
+            update={"messages": (*first.messages, turn, back), "may_call_tools": False}
+        )
+    )
+
+    described = [{"name": "look", "description": "Looks.", "input_schema": {"type": "object"}}]
+    assert sent[0]["tools"] == sent[1]["tools"] == described
+    assert "tool_choice" not in sent[0] and sent[1]["tool_choice"] == {"type": "none"}
+    assert sent[1]["messages"] == [
+        {"role": "user", "content": "Hello"},
+        {
+            "role": "assistant",
+            "content": [thinking, {"type": "text", "text": "Let me look."}, wanted],
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "tool_result", "tool_use_id": "c1", "content": "noon", "is_error": False},
+                {"type": "tool_result", "tool_use_id": "c2", "content": "no", "is_error": True},
+                {"type": "text", "text": "Answer now."},
+            ],
+        },
+    ]
 
 
 def test_effort_is_only_sent_when_it_is_set() -> None:

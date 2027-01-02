@@ -1,11 +1,14 @@
 """The Anthropic API as a ModelClient, through the official SDK."""
 
+from typing import Any
+
 import anthropic
 import httpx2
-from anthropic.types import MessageParam, OutputConfigParam, ThinkingConfigParam
+from anthropic.types import MessageParam, OutputConfigParam, ThinkingConfigParam, ToolParam
 from pydantic import SecretStr
 
 from copilot.model_client import (
+    Message,
     ModelConnectionError,
     ModelError,
     ModelReply,
@@ -18,6 +21,7 @@ from copilot.model_client import (
     SpendLimitError,
     StopReason,
     TokenUsage,
+    ToolCall,
 )
 
 # Set here, because the SDK would otherwise read it from ANTHROPIC_BASE_URL and send the key
@@ -26,6 +30,7 @@ BASE_URL = "https://api.anthropic.com"
 
 _STOP_REASONS = {
     "end_turn": StopReason.COMPLETE,
+    "tool_use": StopReason.TOOL_CALLS,
     "max_tokens": StopReason.CUT_OFF,
     "model_context_window_exceeded": StopReason.CUT_OFF,
     "refusal": StopReason.REFUSED,
@@ -49,11 +54,13 @@ class AnthropicClient:
         )
 
     def send(self, request: ModelRequest) -> ModelReply:
-        messages: list[MessageParam] = [
-            {"role": "user", "content": message.text}
-            if message.role == "user"
-            else {"role": "assistant", "content": message.text}
-            for message in request.messages
+        tools: list[ToolParam] = [
+            {
+                "name": tool.name,
+                "description": tool.description,
+                "input_schema": tool.input_schema,
+            }
+            for tool in request.tools
         ]
         thinking: ThinkingConfigParam = (
             {"type": "disabled"} if request.thinking == "disabled" else {"type": "adaptive"}
@@ -69,7 +76,9 @@ class AnthropicClient:
                 model=request.model,
                 max_tokens=request.max_output_tokens,
                 system=request.system,
-                messages=messages,
+                messages=[_message(message) for message in request.messages],
+                tools=tools or anthropic.omit,
+                tool_choice=anthropic.omit if request.may_call_tools else {"type": "none"},
                 thinking=thinking,
                 output_config=output_config or anthropic.omit,
             )
@@ -93,8 +102,47 @@ class AnthropicClient:
                 cache_read_tokens=usage.cache_read_input_tokens or 0,
                 cache_write_tokens=usage.cache_creation_input_tokens or 0,
             ),
+            tool_calls=tuple(
+                ToolCall(id=block.id, name=block.name, input=dict(block.input))
+                for block in message.content
+                if block.type == "tool_use"
+            ),
+            provider_parts=tuple(
+                block.model_dump(mode="json", exclude_none=True)
+                for block in message.content
+                if block.type in ("thinking", "redacted_thinking")
+            ),
             detail=detail,
         )
+
+
+def _message(message: Message) -> MessageParam:
+    if not (message.tool_calls or message.tool_results or message.provider_parts):
+        return _as(message.role, message.text)
+    parts: list[Any] = [*message.provider_parts]
+    # The results have to come first, and thinking before everything else.
+    parts += [
+        {
+            "type": "tool_result",
+            "tool_use_id": result.call_id,
+            "content": result.text,
+            "is_error": result.is_error,
+        }
+        for result in message.tool_results
+    ]
+    if message.text:
+        parts.append({"type": "text", "text": message.text})
+    parts += [
+        {"type": "tool_use", "id": call.id, "name": call.name, "input": call.input}
+        for call in message.tool_calls
+    ]
+    return _as(message.role, parts)
+
+
+def _as(role: str, content: Any) -> MessageParam:
+    if role == "user":
+        return {"role": "user", "content": content}
+    return {"role": "assistant", "content": content}
 
 
 def _translate(error: anthropic.APIError) -> ModelError:

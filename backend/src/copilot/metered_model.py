@@ -8,10 +8,12 @@ import uuid
 from collections.abc import Callable
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
 from copilot.call_log import Budget, CallLog
+from copilot.config import AssistantSettings
 from copilot.model_client import ModelClient, ModelError, ModelReply, ModelRequest, StopReason
 from copilot.pricing import cost, highest_cost
 
@@ -31,6 +33,23 @@ class MeteredReply(BaseModel):
     from_cache: bool
 
 
+def _key_fields(request: ModelRequest) -> dict[str, Any]:
+    """Everything in the request. Fields that were added later count only if they are used, so
+    older requests keep their key."""
+    fields = request.model_dump(mode="json")
+    if request.effort is None:
+        del fields["effort"]
+    if not request.tools:
+        del fields["tools"]
+    if request.may_call_tools:
+        del fields["may_call_tools"]
+    for message in fields["messages"]:
+        for name in ("tool_calls", "tool_results", "provider_parts"):
+            if not message[name]:
+                del message[name]
+    return fields
+
+
 class ReplyCache:
     """One file for each request, named after a hash of everything in the request."""
 
@@ -39,10 +58,7 @@ class ReplyCache:
         folder.mkdir(parents=True, exist_ok=True)
 
     def _file(self, provider: str, request: ModelRequest) -> Path:
-        fields = request.model_dump(mode="json")
-        if request.effort is None:
-            del fields["effort"]  # Added later. Older requests keep their key without it.
-        content = json.dumps([provider, fields], sort_keys=True)
+        content = json.dumps([provider, _key_fields(request)], sort_keys=True)
         return self._folder / f"{hashlib.sha256(content.encode()).hexdigest()}.json"
 
     def get(self, provider: str, request: ModelRequest) -> ModelReply | None:
@@ -140,3 +156,16 @@ class MeteredModel:
             raise
         finally:
             self._log.finish(call_id, outcome, price, usage, time.perf_counter() - started)
+
+
+def start_run(
+    client: ModelClient, settings: AssistantSettings, observer: Observer | None = None
+) -> MeteredModel:
+    """A run with the cost log, the cache and the budgets of the settings."""
+    return MeteredModel(
+        client,
+        CallLog(settings.call_log_file),
+        ReplyCache(settings.reply_cache_folder),
+        Budget(per_run=settings.run_budget_usd, total=settings.total_budget_usd),
+        observer=observer,
+    )

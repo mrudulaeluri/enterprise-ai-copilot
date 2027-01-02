@@ -45,6 +45,7 @@ Rules:
 - Send one SELECT that reads only these tables. Joins, subqueries, WITH, GROUP BY and window \
 functions work. Writing, settings, system tables and functions that are not about numbers, texts \
 or times do not.
+- One value in each cell. Functions that collect a list, such as array_agg, do not work.
 - All amounts are in US cents. Divide by 100.0 for dollars.
 - All times are in UTC. Filter a period like this: \
 ordered_at >= '2026-07-01' AND ordered_at < '2026-10-01'.
@@ -166,7 +167,7 @@ async def run_query(database: OrderDatabase, query: str) -> OrderRows:
         size += len(text)
         if len(text) > MAX_ROW_CHARACTERS or size > MAX_CHARACTERS:
             break
-        rows.append(_cells(text))
+        rows.append(read_cells(text))
     return OrderRows(notice=_NOTICE, note=_note(len(rows), len(found)), columns=columns, rows=rows)
 
 
@@ -181,7 +182,7 @@ def _note(shown: int, found: int) -> str | None:
     return None
 
 
-def _cells(text: str) -> list[Cell]:
+def read_cells(text: str) -> list[Cell]:
     # A list of pairs, because two columns may have the same name.
     pairs: list[tuple[str, Any]] = json.loads(
         text, object_pairs_hook=lambda found: found, parse_float=Decimal

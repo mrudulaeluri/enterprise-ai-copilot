@@ -15,7 +15,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from copilot.answers import Passage, _read
+from copilot.answers import Passage, read_reply
 from copilot.config import AssistantSettings
 from copilot.metered_model import MeteredReply, ReplyCache
 from evaluation.control import CacheOnly, read_result
@@ -64,7 +64,7 @@ def check_again(
             raise LeakCheckError(f"{item.id}: the reply is not in the cache")
         response = MeteredReply(reply=reply, cost_usd=Decimal(0), seconds=0, from_cache=True)
         no_passages: list[Passage] = []  # The chunk IDs of the citations are not needed here.
-        _, claims = _read(response, no_passages)
+        _, claims = read_reply(response, no_passages)
         line = lines[item.id]
         saved = [(claim["claim"], claim["cites"]) for claim in line["reply"]]
         if saved != [(claim.text, [c.number for c in claim.citations]) for claim in claims]:

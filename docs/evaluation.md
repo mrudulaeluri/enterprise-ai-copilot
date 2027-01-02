@@ -261,6 +261,9 @@ The full comparison is in `backend/evaluation/results/judges-baseline.json`.
   `CONTROL=<result file>`, `make eval` repeats an earlier run as a control. With
   `DATABASE=copilot_live` it asks the live copy of Drive and Slack, for the practice set only. It first
   checks that every text there is one of ours, because the leak checker knows no others.
+- `make eval SYSTEM=agent` measures the agent, on the practice set only, and `ONLY=PRAC-001,PRAC-024` asks only
+  these. Every result of `query_orders` is also compared with what the role may see. `make planted` measures the
+  planted texts. Both are in [agent.md](agent.md).
 - `make grading-page` writes `build/grading.html`, the page for grading the 50 replies by hand. It
   works without a network. `backend/evaluation/data/judging/items.json` says which replies are
   damaged, so do not open it before grading.

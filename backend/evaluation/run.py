@@ -31,7 +31,7 @@ from copilot.call_log import BudgetError, dollars
 from copilot.config import AssistantSettings, MigrationSettings, Settings
 from copilot.database import connect_as_admin
 from copilot.embeddings import E5Embedder
-from copilot.metered_model import MeteredModel
+from copilot.metered_model import MeteredModel, start_run
 from copilot.model_client import ModelClient, ModelError
 from evaluation import control
 from evaluation.correctness import ReplyToGrade
@@ -58,7 +58,7 @@ from evaluation.leak_checker import (
 )
 from evaluation.live_copy import as_in_drive, check_live_copy, live_settings
 from evaluation.minilm import MiniLmEmbedder
-from evaluation.naive_answer import PASSAGES, naive_answer, start_run
+from evaluation.naive_answer import PASSAGES, naive_answer
 from evaluation.own_index import naive_index
 from evaluation.permissions_answer import permissions_answer, search_for_roles
 from evaluation.prompt_records import PromptRecord, PromptRecorder, asking
