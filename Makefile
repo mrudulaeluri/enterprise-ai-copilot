@@ -3,7 +3,7 @@
 # The gitleaks 8.30.1 image. Keep the version equal to .pre-commit-config.yaml.
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report planted verify-eval
+.PHONY: setup format lint format-check typecheck test check scan-secrets up seed ingest down reset logs test-integration export-content review-sheet recall ask costs eval grading-page grading-page-baseline drive-login drive-seed drive-compare slack-seed slack-compare sync sync-timing env tool tool-report planted verify-eval claims-page save-claim-grades
 
 # Install the locked dependencies and the git hooks, and fill .env
 setup:
@@ -171,6 +171,15 @@ grading-page:
 grading-page-baseline:
 	@cd backend && uv run --locked python -m evaluation.grading_page \
 		"$(CURDIR)/build/grading-baseline.html" baseline
+
+# Write the page with 30 claims for grading by hand, to test the judge again
+claims-page:
+	@cd backend && uv run --locked python -m evaluation.claims_to_grade page \
+		"$(CURDIR)/build/grading-claims.html"
+
+# Save the grades of that page: run it, paste the text, and press Ctrl+D
+save-claim-grades:
+	@cd backend && uv run --locked python -m evaluation.claims_to_grade save
 
 # Sign in to Google as the uploader. Prints an address to open in any browser on this computer.
 drive-login:

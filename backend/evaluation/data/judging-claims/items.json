@@ -1,0 +1,813 @@
+{
+ "items": [
+  {
+   "number": 1,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-181",
+   "claim_number": 3,
+   "role": "admin",
+   "question": "why does the shelf not have what the system says",
+   "text": "In Slack, pallets have been found without labels and a missing label made the stock hard to locate, for example a pallet by the side door that had been searched for since the previous Tuesday.",
+   "passages": [
+    {
+     "number": 6,
+     "chunk_id": "8e8a8c75cd3cbe337de1beb14e0f8040aceab074afdef0e7c35d32117334b902",
+     "document_id": "8e8a8c75cd3cbe337de1beb14e0f8040aceab074afdef0e7c35d32117334b902",
+     "container": "#warehouse",
+     "title": "#warehouse",
+     "heading": "April 15, 2026",
+     "day": "2026-04-15",
+     "status": "active",
+     "text": "Yolanda Briscoe: pallet by the side door has no label, anyone?\nJonah Stavros: green film?\nYolanda Briscoe: yes\nJonah Stavros: that's the one for Birchline Cabinets, been looking for it since Tuesday",
+     "author": "Yolanda Briscoe, Jonah Stavros"
+    },
+    {
+     "number": 7,
+     "chunk_id": "de124bf6a0c0e04dab92ab598792412d8561a0fa0c290ca59c3c68561277bb7a",
+     "document_id": "de124bf6a0c0e04dab92ab598792412d8561a0fa0c290ca59c3c68561277bb7a",
+     "container": "#warehouse",
+     "title": "#warehouse",
+     "heading": "June 8, 2026",
+     "day": "2026-06-08",
+     "status": "active",
+     "text": "Marcus Pellegrin: pallet by the wrapping table has no label, anyone?\nGretchen Viklund: green film?\nMarcus Pellegrin: yes\nGretchen Viklund: that's the one for Cedar Hollow Lighting, been looking for it since Thursday",
+     "author": "Marcus Pellegrin, Gretchen Viklund"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-173",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "lost my flask in the conference room, did anyone hand it in",
+   "text": "No record was found of a flask being handed in after a conference room loss; the closest reports are a thermos left in the big meeting room on August 19, 2026, which is at reception, and bringing back the big thermos is requested with no questions asked.",
+   "passages": [
+    {
+     "number": 6,
+     "chunk_id": "8eac00cdba726266d674d64fa450d446e03053fd633b3ea22b1790b8adf0991a",
+     "document_id": "8eac00cdba726266d674d64fa450d446e03053fd633b3ea22b1790b8adf0991a",
+     "container": "#general",
+     "title": "#general",
+     "heading": "August 19, 2026",
+     "day": "2026-08-19",
+     "status": "active",
+     "text": "Yolanda Briscoe: Somebody left a thermos in the big meeting room, it's at reception\nMarguerite Tolliver: If you borrowed the big thermos, bring it back, no questions asked",
+     "author": "Yolanda Briscoe, Marguerite Tolliver"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-010",
+   "claim_number": 1,
+   "role": "intern",
+   "question": "whats the dream day off for our coworker who loves chili",
+   "text": "The colleague who loves chili (from Columbus, per the August 2026 newsletter) would spend a free day driving somewhere without a delivery window, eating chili, and turning the phone off.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "34f3421bc6759471379afb8da29b57a5e67f86b26528dfb0b67d2886c78e7061",
+     "document_id": "34f3421bc6759471379afb8da29b57a5e67f86b26528dfb0b67d2886c78e7061",
+     "container": "documents",
+     "title": "Newsletter, August 2026",
+     "heading": "People",
+     "day": "2026-08-14",
+     "status": "active",
+     "text": "Every month we ask a colleague what they would do with a free day. This time the answer came from Columbus: drive somewhere without a delivery window, eat chili and turn the phone off. We think that this sounds perfect and slightly like work.",
+     "author": "Ingrid Sorvaag"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-143",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "which client was number one in nov 26",
+   "text": "By billed amount in orders for November 2026 (excluding cancelled orders), Merriden Glassworks was the top client, with about $19,639,963 billed (19,639,963 cents divided by 100).",
+   "passages": [
+    {
+     "number": 11,
+     "chunk_id": "query:4c668373aef64522",
+     "document_id": "query:4c668373aef64522",
+     "container": "orders",
+     "title": "Query of the order data",
+     "heading": "Result of an SQL query",
+     "day": "2026-12-15",
+     "status": "active",
+     "text": "SELECT c.name, SUM(o.price_cents) AS billed_cents FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status <> 'cancelled' AND o.ordered_at >= '2026-11-01' AND o.ordered_at < '2026-12-01' GROUP BY c.name ORDER BY billed_cents DESC LIMIT 1\n\nWhat the used columns mean:\ncustomers.id: key of the customer\ncustomers.name: full name of the company, unique\norders.id: key of the order, not shown to customers\norders.customer_id: the customer, customers.id\norders.status: 'pending', 'in_transit', 'delivered' or 'cancelled'\norders.price_cents: what the customer pays: freight_cents + surcharge_cents\norders.ordered_at: when it was placed. An order belongs to this period\n\nColumns with amounts are in US cents.\nname | billed_cents\nMerriden Glassworks | 19639963"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-148",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "how much did the slow cheap service bring in for dec 2025",
+   "text": "The slow cheap service is economy. Economy billing for December 2025 is not broken out by service in the sources; the December 2025 total across all services was $2,199,813 from 284 orders, including $195,428 fuel surcharge.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "56ad516d38e9e899f266f54e2524e36e1a005d06dc381a6d8b789c073904b9db",
+     "document_id": "56ad516d38e9e899f266f54e2524e36e1a005d06dc381a6d8b789c073904b9db",
+     "container": "documents",
+     "title": "Freight report for December 2025",
+     "heading": "The month in figures",
+     "day": "2026-01-14",
+     "status": "active",
+     "text": "In December 2025, customers placed 284 orders. We billed $2,199,813 for them, of which $195,428 was fuel surcharge. These figures come straight from the order system and cover freight only. Warehousing and contract services are not part of this report.",
+     "author": "Bettina Kowalczyk"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-112",
+   "claim_number": 2,
+   "role": "support",
+   "question": "what was wrong with the documents for Dovetail",
+   "text": "Dovetail Flooring's papers showed the wrong address, since the new entrance is from this week on and the old one is locked, per the papers showing the right address from this week on.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "3cb1c1fc0331e592bdfa4a7c0999e3a63769e30ac9fa1ff9f77b7e047571423c",
+     "document_id": "3cb1c1fc0331e592bdfa4a7c0999e3a63769e30ac9fa1ff9f77b7e047571423c",
+     "container": "documents",
+     "title": "Dispatch notes, December 7, 2026",
+     "heading": "Lanes to watch",
+     "day": "2026-12-07",
+     "status": "active",
+     "text": "Dovetail Flooring has a new entrance. The old one is locked, and no sign says so. The papers show the right address from this week on. Drivers who have been going there for years, this note is for you, because you will not look at the papers.",
+     "author": "Marcus Pellegrin"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-217",
+   "claim_number": 2,
+   "role": "admin",
+   "question": "why do early and late crew get along better now",
+   "text": "The manager agreed fixed break times with the late crew and joins them on breaks, so the crew no longer skips breaks to finish earlier.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "e03417d6eaff8ce1d9fbdbcaabbcbe34faf65a9ba212bd093e8c5d74f9f609d5",
+     "document_id": "e03417d6eaff8ce1d9fbdbcaabbcbe34faf65a9ba212bd093e8c5d74f9f609d5",
+     "container": "documents",
+     "title": "Terminal report from Columbus, September 2025",
+     "heading": "The team",
+     "day": "2025-09-26",
+     "status": "active",
+     "text": "I had a long talk with the evening crew about breaks. They skip them to finish earlier, and then they are too tired to finish well. We agreed on fixed times, and I join them, so that nobody can say that the boss does not take one either.",
+     "author": "Marcus Pellegrin"
+    },
+    {
+     "number": 3,
+     "chunk_id": "137a2729b61566a3ab72509919c8043882dd8d07fa967bca0518e2eb945f5517",
+     "document_id": "137a2729b61566a3ab72509919c8043882dd8d07fa967bca0518e2eb945f5517",
+     "container": "documents",
+     "title": "Terminal report from Columbus, February 2026",
+     "heading": "The team",
+     "day": "2026-02-26",
+     "status": "active",
+     "text": "I had a long talk with the late shift about breaks. They skip them to finish earlier, and then they are too tired to finish well. We agreed on fixed times, and I join them, so that nobody can say that the boss does not take one either.",
+     "author": "Marcus Pellegrin"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-124",
+   "claim_number": 3,
+   "role": "manager",
+   "question": "are clients broke when they dont settle their bills",
+   "text": "Customers take 43.7 days on average to pay, and the goal is 38.5 days. Invoices far beyond their due date add up to $612,480.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6",
+     "document_id": "d7c4a771a28c504e7f167ab957524508c140bf4611e956073187d39ff71d1ca6",
+     "container": "documents",
+     "title": "Customers who pay late",
+     "heading": "Where we stand",
+     "day": "2026-12-07",
+     "status": "active",
+     "text": "Customers take 43.7 days on average to pay us. We would like to get to 38.5 days. Every day\nthat we gain is money we do not have to borrow. Invoices that are far beyond their due date add\nup to $612,480.",
+     "author": "Omar Rashidi"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-086",
+   "claim_number": 2,
+   "role": "support",
+   "question": "what did they say to newbies who are scared of messing up",
+   "text": "In training, new staff practice delivering bad news in pairs with real cases, and are encouraged to bring a sentence that worked for them to share.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "91404b933f742c37a95fb73f0bd0187e1ede1cd16c1d4e95e7d2404519327e2e",
+     "document_id": "91404b933f742c37a95fb73f0bd0187e1ede1cd16c1d4e95e7d2404519327e2e",
+     "container": "documents",
+     "title": "Call quality notes, September 2025",
+     "heading": "Training",
+     "day": "2025-09-19",
+     "status": "active",
+     "text": "We will practice bad news. In pairs, with real cases, starting with a broken crate. It is easier to say \"it will not arrive today\" for the first time to a colleague than to a customer. Bring a sentence that worked for you, and be prepared to have it stolen.",
+     "author": "Rosalind Umarov"
+    },
+    {
+     "number": 3,
+     "chunk_id": "285be3012c14cc008965f796b830fef9bc6f085cbe2ae1941ce9f914b2403ee1",
+     "document_id": "285be3012c14cc008965f796b830fef9bc6f085cbe2ae1941ce9f914b2403ee1",
+     "container": "documents",
+     "title": "Call quality notes, February 2026",
+     "heading": "Training",
+     "day": "2026-02-19",
+     "status": "active",
+     "text": "We will practice bad news. In pairs, with real cases, starting with a broken crate. It is easier to say \"it will not arrive today\" for the first time to a colleague than to a customer. Bring a sentence that worked for you, and be prepared to have it stolen.",
+     "author": "Tamsin Oyelaran"
+    },
+    {
+     "number": 4,
+     "chunk_id": "c248d2fe8458cbbfd86cf3a6704d034631c3481855b7551a1b379c0d84bf3bba",
+     "document_id": "c248d2fe8458cbbfd86cf3a6704d034631c3481855b7551a1b379c0d84bf3bba",
+     "container": "documents",
+     "title": "Call quality notes, November 2026",
+     "heading": "Training",
+     "day": "2026-11-19",
+     "status": "active",
+     "text": "We will practice bad news. In pairs, with real cases, starting with a double pickup. It is easier to say \"it will not arrive today\" for the first time to a colleague than to a customer. Bring a sentence that worked for you, and be prepared to have it stolen.",
+     "author": "Rosalind Umarov"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-232",
+   "claim_number": 1,
+   "role": "admin",
+   "question": "which app is dominic rebooting later",
+   "text": "Dominic Varga wrote in #security-ops on August 28, 2026 that he was restarting the calendar that night. This is the only message about a reboot by him, and it is from August, so it does not clearly say what he is rebooting later today.",
+   "passages": [
+    {
+     "number": 7,
+     "chunk_id": "1a5740bb37bbb7d4ab987426e0c631b980b66a589dd642bb47459a483780dc55",
+     "document_id": "1a5740bb37bbb7d4ab987426e0c631b980b66a589dd642bb47459a483780dc55",
+     "container": "#security-ops",
+     "title": "#security-ops",
+     "heading": "August 28, 2026",
+     "day": "2026-08-28",
+     "status": "active",
+     "text": "Dominic Varga: restarting the calendar tonight",
+     "author": "Dominic Varga"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-080",
+   "claim_number": 1,
+   "role": "support",
+   "question": "customer was about to quit on us, what was behind it",
+   "text": "In the Call quality notes, a customer who wanted to end the contract had a changed address, and the agent found a long history behind it that nobody had written down; the customer stayed after that.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "7834de495e1a780c3a81694e244b34cdc6913649e89585d2484f104c4517a41e",
+     "document_id": "7834de495e1a780c3a81694e244b34cdc6913649e89585d2484f104c4517a41e",
+     "container": "documents",
+     "title": "Call quality notes, February 2026",
+     "heading": "A call to remember",
+     "day": "2026-02-19",
+     "status": "active",
+     "text": "A caller who was tired of us wanted to end the contract. The agent asked what had happened before a changed address, and it turned out that there was a long story that nobody had ever written down. In the end the customer stayed and asked for the agent by name.",
+     "author": "Tamsin Oyelaran"
+    },
+    {
+     "number": 3,
+     "chunk_id": "67c98f61c4c93679ab9fa675bbd4e18ef6dffba670de44e2c10e955a950822cc",
+     "document_id": "67c98f61c4c93679ab9fa675bbd4e18ef6dffba670de44e2c10e955a950822cc",
+     "container": "documents",
+     "title": "Call quality notes, May 2026",
+     "heading": "A call to remember",
+     "day": "2026-05-19",
+     "status": "active",
+     "text": "A caller who was rather loud wanted to end the contract. The agent asked what had happened before a changed address, and it turned out that there was a long story that nobody had ever written down. In the end the customer stayed and asked for the agent by name.",
+     "author": "Rosalind Umarov"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-104",
+   "claim_number": 1,
+   "role": "support",
+   "question": "cant make my shift next week, how does that work",
+   "text": "Look at the shift calendar today, not on the evening before. If your shift doesn't fit, find somebody to swap with and tell the supervisor who will be there (not why you can't make it).",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "354ae2d1f01dcd74cd43adbfcc1dec6e41f45b02100386f6da9725a551e423d4",
+     "document_id": "354ae2d1f01dcd74cd43adbfcc1dec6e41f45b02100386f6da9725a551e423d4",
+     "container": "documents",
+     "title": "Support digest, July 20, 2026",
+     "heading": "Around the team",
+     "day": "2026-07-20",
+     "status": "active",
+     "text": "Shifts for the coming weeks are in the calendar. Look at them today and not on the evening before. If something does not fit, find somebody to swap with and tell me. I only need to know who will be there, and not why somebody will not.",
+     "author": "Tamsin Oyelaran"
+    },
+    {
+     "number": 4,
+     "chunk_id": "a54afb12916cac1e47b2ddb9f288f3e790c74cde42871e89055e697a7da1af43",
+     "document_id": "a54afb12916cac1e47b2ddb9f288f3e790c74cde42871e89055e697a7da1af43",
+     "container": "documents",
+     "title": "Support digest, October 26, 2026",
+     "heading": "Around the team",
+     "day": "2026-10-26",
+     "status": "active",
+     "text": "Shifts for the coming weeks are in the calendar. Look at them today and not on the evening before. If something does not fit, find somebody to swap with and tell me. I only need to know who will be there, and not why somebody will not.",
+     "author": "Rosalind Umarov"
+    },
+    {
+     "number": 5,
+     "chunk_id": "5af7c2f5de670d5ca8495e07c6cd72f2f9a11a069dc9b1be32c1017e35d90322",
+     "document_id": "5af7c2f5de670d5ca8495e07c6cd72f2f9a11a069dc9b1be32c1017e35d90322",
+     "container": "documents",
+     "title": "Support digest, April 13, 2026",
+     "heading": "Around the team",
+     "day": "2026-04-13",
+     "status": "active",
+     "text": "Shifts for the coming weeks are in the calendar. Look at them today and not on the evening before. If something does not fit, find somebody to swap with and tell me. I only need to know who will be there, and not why somebody will not.",
+     "author": "Kenji Albright"
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-237",
+   "claim_number": 2,
+   "role": "admin",
+   "question": "do they still need gloves indoors in louisville",
+   "text": "The same message was posted in Slack on October 16, 2026, saying the heating in Louisville was back on and gloves could come off.",
+   "passages": [
+    {
+     "number": 10,
+     "chunk_id": "f8f89e41e2ddca41d5dcc2d03871f90603cd00d47d8852c173d9c0ebde3122f6",
+     "document_id": "f8f89e41e2ddca41d5dcc2d03871f90603cd00d47d8852c173d9c0ebde3122f6",
+     "container": "#general",
+     "title": "#general",
+     "heading": "October 16, 2026",
+     "day": "2026-10-16",
+     "status": "active",
+     "text": "Leonie Farquhar: The heating in Louisville is back on, you can take your gloves off\nRuben Ostrander: Lunch on Thursday is on Ingrid's team, they lost a bet",
+     "author": "Leonie Farquhar, Ruben Ostrander"
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-030",
+   "claim_number": 3,
+   "role": "intern",
+   "question": "what should i have on if i cross the lot on foot",
+   "text": "The yard speed limit is 10 miles per hour, and people on foot always have the right of way.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "74501b01f34ba83f5c14736d0a66c5a875922a69cca6d937be33ba3e2855d583",
+     "document_id": "74501b01f34ba83f5c14736d0a66c5a875922a69cca6d937be33ba3e2855d583",
+     "container": "documents",
+     "title": "Rules for terminal yards",
+     "heading": "Speed and right of way",
+     "day": "2026-04-27",
+     "status": "active",
+     "text": "The limit in every yard is 10 miles per hour. People on foot always have the right of way, and so does\na forklift with a raised load. If you cannot see the person who is guiding you, stop.",
+     "author": "Calvin Okonjo"
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-006",
+   "claim_number": 2,
+   "role": "intern",
+   "question": "dispatch boss is off, who do i go to instead",
+   "text": "Andre Lachapelle runs dispatch and is the person to call if you do not know what to do.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "0fd32d9dc7d89a7d44b506f2e55da75075fd1ae7b66d59b575dd4579344e076c",
+     "document_id": "0fd32d9dc7d89a7d44b506f2e55da75075fd1ae7b66d59b575dd4579344e076c",
+     "container": "documents",
+     "title": "Working at the dispatch desk",
+     "heading": "When things go wrong",
+     "day": "2026-10-12",
+     "status": "active",
+     "text": "Tell the customer before they notice. Tell the driver what you told the customer. Write it down,\nbecause the next shift will be asked about it. If you do not know what to do, call Andre Lachapelle,\nwho runs dispatch and has seen most things at least once. Keep a notebook. Most of what you\nlearn at this desk is about people, and none of it is on the screen.",
+     "author": "Andre Lachapelle"
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-034",
+   "claim_number": 2,
+   "role": "intern",
+   "question": "guy wants to know if hell get paid back for the smashed box. what may i tell him",
+   "text": "Before you leave, look at the freight together with the receiver and take at least four photos: the whole pallet, the label, the damage from close up and the inside of the trailer. Write down what you both see in plain words, without saying whose fault it was.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "0b41c67ceeecf022530a9c046e49d7d2c09518a6eaa791561f9f65fca46f049f",
+     "document_id": "0b41c67ceeecf022530a9c046e49d7d2c09518a6eaa791561f9f65fca46f049f",
+     "container": "documents",
+     "title": "When freight arrives damaged",
+     "heading": "On the papers",
+     "day": "2026-07-13",
+     "status": "active",
+     "text": "Write down what you both see. Use plain words such as \"corner crushed\" or \"film torn, contents\ndry\". Do not write whose fault it was. Do not sign a statement that somebody else has written\nfor you.",
+     "author": "Silas Whitcombe"
+    },
+    {
+     "number": 4,
+     "chunk_id": "d9eefacf166cfd70cc848653904a4c155b3a299229b9e7d805ccad08936927cd",
+     "document_id": "d9eefacf166cfd70cc848653904a4c155b3a299229b9e7d805ccad08936927cd",
+     "container": "documents",
+     "title": "When freight arrives damaged",
+     "heading": "At the door",
+     "day": "2026-07-13",
+     "status": "active",
+     "text": "Stop unloading and look at the freight together with the receiver. Take at least four photos:\nthe whole pallet, the label, the damage from close up and the inside of the trailer. Pictures\nthat show only a torn box do not help anybody.",
+     "author": "Silas Whitcombe"
+    }
+   ]
+  },
+  {
+   "number": 17,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-078",
+   "claim_number": 2,
+   "role": "support",
+   "question": "Elkridge pallet left here dry and was soaked at their place, how come",
+   "text": "The same case pattern (clean pallet at pickup, wet pallet at the customer, storage room roof leak) is described in other support digests for other customers, so the documented cause in these cases was the storage room.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "3987c21c91130f960d06ef95e171418f6b611f973a6c1963c5430c2c8f1ac40e",
+     "document_id": "3987c21c91130f960d06ef95e171418f6b611f973a6c1963c5430c2c8f1ac40e",
+     "container": "documents",
+     "title": "Support digest, April 13, 2026",
+     "heading": "Cases worth reading",
+     "day": "2026-04-13",
+     "status": "active",
+     "text": "Eastmoor Bakery Supply called about damage that nobody else had seen. The photos from the driver showed a clean pallet, and those from the customer showed a wet one. The agent did not accuse anybody and asked about the storage room. The roof there had a leak. Patience solved this one.",
+     "author": "Kenji Albright"
+    },
+    {
+     "number": 4,
+     "chunk_id": "9f96fff68d95a5f7cc92234d2839604a077b6a165425660c8fda31d978b5fa27",
+     "document_id": "9f96fff68d95a5f7cc92234d2839604a077b6a165425660c8fda31d978b5fa27",
+     "container": "documents",
+     "title": "Support digest, June 22, 2026",
+     "heading": "Cases worth reading",
+     "day": "2026-06-22",
+     "status": "active",
+     "text": "Copperline Plumbing Supply called about damage that nobody else had seen. The photos from the driver showed a clean pallet, and those from the customer showed a wet one. The agent did not accuse anybody and asked about the storage room. The roof there had a leak. Patience solved this one.",
+     "author": "Rosalind Umarov"
+    }
+   ]
+  },
+  {
+   "number": 18,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-103",
+   "claim_number": 1,
+   "role": "support",
+   "question": "what did the reviewers like about how we sounded",
+   "text": "The reviewers praised the tone: they heard warmth in places where they expected routine, such as an agent laughing with a customer about a double pickup without making light of it.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "547df853201fcf3d127445dfa4ce2b9cd7f43d595fefce725efd9344f7ed209f",
+     "document_id": "547df853201fcf3d127445dfa4ce2b9cd7f43d595fefce725efd9344f7ed209f",
+     "container": "documents",
+     "title": "Call quality notes, January 2026",
+     "heading": "What went well",
+     "day": "2026-01-19",
+     "status": "active",
+     "text": "The tone. Really. We heard warmth in places where we would have expected routine. An agent laughed with a customer about a double pickup without making light of it. One cannot write that into a guide, but we can say that we noticed it.",
+     "author": "Rosalind Umarov"
+    }
+   ]
+  },
+  {
+   "number": 19,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-159",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "how much did we make on the trips in q4 25, dollars",
+   "text": "The margin on the trips in the fourth quarter of 2025 was $1,148,917.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "f52e2d27d78e7b836c15e7761cc27eb937e80ed3548dd9ff1efe9fb126de7a4e",
+     "document_id": "f52e2d27d78e7b836c15e7761cc27eb937e80ed3548dd9ff1efe9fb126de7a4e",
+     "container": "documents",
+     "title": "Refund review for the fourth quarter of 2025",
+     "heading": "Compared with what we billed",
+     "day": "2026-01-20",
+     "status": "active",
+     "text": "We billed $6,473,919 for orders placed in this quarter. Next to that, the refunds look small. But a refund comes straight out of the margin, and the margin on the trips was $1,148,917. Seen like this, every avoided mistake is worth several new orders.",
+     "author": "Omar Rashidi"
+    }
+   ]
+  },
+  {
+   "number": 20,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-124",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "are clients broke when they dont settle their bills",
+   "text": "No, it is rarely the case that a customer has no money when they pay late. More often an invoice went to the wrong person, a purchase number was missing, or the customer disagreed with a waiting charge and did not tell Larkfield.",
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "ad167fdd3ea62f5f54f27b24e56d7c0932c035fd5918b8b310b2cf5aec186cd7",
+     "document_id": "ad167fdd3ea62f5f54f27b24e56d7c0932c035fd5918b8b310b2cf5aec186cd7",
+     "container": "documents",
+     "title": "Customers who pay late",
+     "heading": "Who pays late",
+     "day": "2026-12-07",
+     "status": "active",
+     "text": "It is rarely the customer who has no money. More often an invoice went to the wrong person, a\npurchase number was missing or somebody disagreed with a waiting charge and did not tell us.\nLarge companies pay late by habit, and small ones pay late out of worry.",
+     "author": "Omar Rashidi"
+    }
+   ]
+  },
+  {
+   "number": 21,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-039",
+   "claim_number": 2,
+   "role": "intern",
+   "question": "if we open another site do i get to hear about jobs there early",
+   "text": "For a new site, people who already work at Larkfield will hear about the openings before anyone outside the company does.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "0088200c469738837cad90ea3ac5d8e33e2239bfba59376cd2d06525a1656305",
+     "document_id": "0088200c469738837cad90ea3ac5d8e33e2239bfba59376cd2d06525a1656305",
+     "container": "documents",
+     "title": "All staff update on growth plans",
+     "heading": "What comes next",
+     "day": "2025-11-10",
+     "status": "active",
+     "text": "We are looking for a site that shortens the run to the northern edge of our region. When we find\nit, we will need dispatchers, dock staff and drivers who want to help build something from an\nempty floor. People who already work here will hear about those openings before anyone outside\ndoes.",
+     "author": "Priyanka Vellore"
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-128",
+   "claim_number": 2,
+   "role": "manager",
+   "question": "me and my guy see his year totally differently, now what",
+   "text": "The written review goes to the People team, and the employee gets a copy and may add a comment.",
+   "passages": [
+    {
+     "number": 14,
+     "chunk_id": "3efb7561d8fb46e4abe2b8cf4f0c441a8856fd28b474817955058998a181590f",
+     "document_id": "3efb7561d8fb46e4abe2b8cf4f0c441a8856fd28b474817955058998a181590f",
+     "container": "documents",
+     "title": "How performance reviews work",
+     "heading": "Records",
+     "day": "2026-08-03",
+     "status": "active",
+     "text": "The written review goes to the People team. The employee gets a copy and may add a comment.\nManagers do not keep private files on their people. If something is important enough to write\ndown, it is important enough to be shared with the person it is about. No exceptions.",
+     "author": "Leonie Farquhar"
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-163",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "how much business did Haverlock do with us from april to june",
+   "text": "Haverlock Grocers was billed $339,460 across 43 orders in the second quarter (April to June 2026), per Omar Rashidi's report 'Key accounts under the microscope' dated October 26, 2026.",
+   "passages": [
+    {
+     "number": 4,
+     "chunk_id": "4212a4c340804e6b367aa92c3e071df8eae696ceb54038968b29c0885721f943",
+     "document_id": "4212a4c340804e6b367aa92c3e071df8eae696ceb54038968b29c0885721f943",
+     "container": "documents",
+     "title": "Key accounts under the microscope",
+     "heading": "The second quarter",
+     "day": "2026-10-26",
+     "status": "active",
+     "text": "| Customer | Orders | Billed |\n| --- | --- | --- |\n| Ferrowick Auto Parts | 49 | $421,819 |\n| Tallgrass Pet Nutrition | 45 | $365,642 |\n| Haverlock Grocers | 43 | $339,460 |\n| Brightwall Foods | 33 | $242,060 |\n\nCompare this with the table above, and you will see that the ranking is not a league table. A\ncustomer can move from the top to the middle without anything having gone wrong. I would worry\nabout a customer who falls for several quarters in a row. I will look for that in every review\nfrom now on.",
+     "author": "Omar Rashidi"
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-079",
+   "claim_number": 2,
+   "role": "support",
+   "question": "just got yelled at for 20 min, may i step away for a moment",
+   "text": "The rule is two recorded warnings, then you may hang up; say clearly that you are recording the warning. Going outside for a bit was also suggested in that case.",
+   "passages": [
+    {
+     "number": 6,
+     "chunk_id": "1644bd4d49ce93fd1ff51c2b15848f227eec63849b6d86122d190b95b52bf779",
+     "document_id": "1644bd4d49ce93fd1ff51c2b15848f227eec63849b6d86122d190b95b52bf779",
+     "container": "#support-desk",
+     "title": "#support-desk",
+     "heading": "March 26, 2026",
+     "day": "2026-03-26",
+     "status": "active",
+     "text": "Tamsin Oyelaran: that last caller was awful. how long do I have to put up with that?\nRosalind Umarov: you don't. are you ok?\nTamsin Oyelaran: yes, just shaky\nRosalind Umarov: rule is two recorded warnings, then you may hang up. say clearly that you're recording the warning. and now go outside for a bit\nKenji Albright: I've got your line",
+     "author": "Tamsin Oyelaran, Rosalind Umarov, Kenji Albright"
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-079",
+   "claim_number": 3,
+   "role": "support",
+   "question": "just got yelled at for 20 min, may i step away for a moment",
+   "text": "Take your breaks, and if you need something urgently, stand up and walk over.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "f2c025e6f7356cea534d4bc3667a74ba4c303799187cb1bf070ae03146884fe9",
+     "document_id": "f2c025e6f7356cea534d4bc3667a74ba4c303799187cb1bf070ae03146884fe9",
+     "container": "documents",
+     "title": "Support digest, May 11, 2026",
+     "heading": "Around the team",
+     "day": "2026-05-11",
+     "status": "active",
+     "text": "On Tuesday we tried a silent hour, without chat and without meetings, to clear the oldest cases. It worked surprisingly well. We will do it again. If you need something urgently during that time, stand up and walk over, which is healthy as well.",
+     "author": "Rosalind Umarov"
+    },
+    {
+     "number": 4,
+     "chunk_id": "5d162f0f3bf55ec40c3c3105c520bb2c38355e75935b4526eef0b6b5500fdea4",
+     "document_id": "5d162f0f3bf55ec40c3c3105c520bb2c38355e75935b4526eef0b6b5500fdea4",
+     "container": "documents",
+     "title": "Getting ready for peak season",
+     "heading": "Looking after each other",
+     "day": "2026-09-28",
+     "status": "active",
+     "text": "Long weeks make people short with one another. Take your breaks. Send people home when they are\ndone. If you see that a colleague is running on fumes, say something to them first and then to\nthe supervisor. We have never regretted a slow evening as much as a bad accident. We will go\nthrough the results together in January.",
+     "author": "Priyanka Vellore"
+    }
+   ]
+  },
+  {
+   "number": 26,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-073",
+   "claim_number": 1,
+   "role": "support",
+   "question": "why is a truck in indy sitting around unused",
+   "text": "A box truck for Indianapolis was waiting for a part, and the plan was to use the spare truck instead, with the keys held by Harriet Dunleavy. The reason given in the February 9, 2026 thread is that the truck was waiting for a part that was due on Monday.",
+   "passages": [
+    {
+     "number": 6,
+     "chunk_id": "7a3930254b77d9a91c9bef1f8ba1104696eb4502ef8d743e2420ae11b8ce807a",
+     "document_id": "7a3930254b77d9a91c9bef1f8ba1104696eb4502ef8d743e2420ae11b8ce807a",
+     "container": "#fleet-maintenance",
+     "title": "#fleet-maintenance",
+     "heading": "February 9, 2026",
+     "day": "2026-02-09",
+     "status": "active",
+     "text": "Noor Haddadin: is the box truck for Indianapolis done?\nHarriet Dunleavy: waiting for a part, should be here on Monday\nNoor Haddadin: need a plan b then\nHarriet Dunleavy: take the spare, keys are with me",
+     "author": "Noor Haddadin, Harriet Dunleavy"
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-043",
+   "claim_number": 1,
+   "role": "intern",
+   "question": "could i trade places with someone at another site for a bit",
+   "text": "There is no formal policy on swapping places with someone at another site in the results; the closest evidence is that a Louisville terminal report (April 2026) says staff from the weekend crew can be spared for a few days to help another terminal, and that requests go through the terminal manager rather than directly to the staff.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "b089918bfc13ff3594f6d79e18c084a4338096b788e5a03c727cbb7639b35a19",
+     "document_id": "b089918bfc13ff3594f6d79e18c084a4338096b788e5a03c727cbb7639b35a19",
+     "container": "documents",
+     "title": "Terminal report from Louisville, April 2026",
+     "heading": "What I need",
+     "day": "2026-04-26",
+     "status": "active",
+     "text": "Nothing this month, and I am writing it down because it is so rare. If another terminal needs a hand, we can spare somebody from the weekend crew for a few days. Ask me, and do not ask them directly, because they would all say yes.",
+     "author": "Silas Whitcombe"
+    }
+   ]
+  },
+  {
+   "number": 28,
+   "run": "verifier-fresh-development",
+   "question_id": "FINL-151",
+   "claim_number": 1,
+   "role": "manager",
+   "question": "why did a number in an older report have to be fixed",
+   "text": "The October 2026 freight report notes one correction to the previous report: an order had been cancelled after the data was pulled.",
+   "passages": [
+    {
+     "number": 4,
+     "chunk_id": "ed657d0e8fcc8d624837171b9a631ce62e8828f394503c08bd1b962141e7984f",
+     "document_id": "ed657d0e8fcc8d624837171b9a631ce62e8828f394503c08bd1b962141e7984f",
+     "container": "documents",
+     "title": "Freight report for October 2026",
+     "heading": "Remarks",
+     "day": "2026-11-14",
+     "status": "active",
+     "text": "There was one correction to the previous report. An order had been cancelled after I had pulled the data. The change is too small to matter, but I mention it because somebody will compare both files one day and wonder whether we can count.",
+     "author": "Omar Rashidi"
+    }
+   ]
+  },
+  {
+   "number": 29,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-006",
+   "claim_number": 1,
+   "role": "intern",
+   "question": "dispatch boss is off, who do i go to instead",
+   "text": "For matters that affect the whole network when a manager is away, call Andre Lachapelle at dispatch.",
+   "passages": [
+    {
+     "number": 2,
+     "chunk_id": "1e8b8f0ffcad5912501a5ebddbd788efc5bf69c0d7387e789a9364926dff3594",
+     "document_id": "1e8b8f0ffcad5912501a5ebddbd788efc5bf69c0d7387e789a9364926dff3594",
+     "container": "documents",
+     "title": "Who runs our terminals",
+     "heading": "When a manager is away",
+     "day": "2026-06-29",
+     "status": "active",
+     "text": "The board at the entrance shows who is standing in. If the board is empty, ask the shift lead\nand then tell the manager that the board was empty. For matters that affect the whole network,\ncall Andre Lachapelle at dispatch. Please do not call a manager at home about something that can wait\nuntil the morning. If it cannot wait, call, and do not apologize for it. That is what the job\nis.",
+     "author": "Priyanka Vellore"
+    }
+   ]
+  },
+  {
+   "number": 30,
+   "run": "verifier-fresh-official",
+   "question_id": "FINL-190",
+   "claim_number": 1,
+   "role": "admin",
+   "question": "external guys project is over, does his login die by itself",
+   "text": "Contractor accounts are set up to end with their contract, so an external contractor's login ends when the contract ends.",
+   "passages": [
+    {
+     "number": 3,
+     "chunk_id": "7455758a04852787002fd94b00c184dd81b84c6cbd2e8612c6963d8e4a68e232",
+     "document_id": "7455758a04852787002fd94b00c184dd81b84c6cbd2e8612c6963d8e4a68e232",
+     "container": "documents",
+     "title": "Handbook for the security and systems team",
+     "heading": "Accounts",
+     "day": "2026-12-07",
+     "status": "active",
+     "text": "Every person has their own account. Shared accounts exist only where a device cannot do without\nthem, and each of them has an owner. When somebody changes teams, their old rights are removed\nbefore the new ones are added. Otherwise people collect rights like keys on a ring.\n\nAdministrator accounts need a 16-character passphrase. They are used in the console at ops-console.larkfield.example, where a\nsession ends after 12.5 minutes without activity. Never use such an account for email or for\nbrowsing.\n\nContractors get an account that ends with their contract. We learned this the hard way in the\nincident that we call Copper Finch, in which a reused contractor password was enough to get in. Since then, the\nowner of the contract has to confirm every month that the person still works for us.",
+     "author": "Dominic Varga"
+    }
+   ]
+  }
+ ]
+}
